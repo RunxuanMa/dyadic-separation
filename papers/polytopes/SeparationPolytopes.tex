@@ -126,6 +126,15 @@ For $z\in C(E,W)$ convexity along the feasible segment gives $g\cdot z\le0$. If 
 A common kernel vector of all active rows would lie in the cone with both signs. Thus some $dn$ rows are independent. Use their wall equations and squared contact equations. Each solution with this nonsingular Jacobian is an isolated complex zero, so the isolated-point B\'ezout bound gives at most $2^{dn}$ per choice \cite{CLO}. Compactness away from the finitely many global optima proves the last assertion.
 \end{proof}
 
+\paragraph{A real proof of the counting step.}
+Here is the argument used in the formalization. Let $f_1,\ldots,f_m$ have degree at most two on $\R^m$. Choose any $N$ distinct regular common zeros. For small positive $\tau$ the system
+\[
+                 f_i(z)=\tau z_i^2 \qquad(1\le i\le m)
+\]
+has at least $N$ distinct real solutions. Indeed the map $(\tau,z)\mapsto(\tau,f(z)-\tau(z_i^2)_i)$ is locally open at each chosen zero with $\tau=0$. Use disjoint neighbourhoods.
+
+On the space of polynomials of degree at most $N$ choose a linear operator $B$ as follows. Send a square-free monomial to zero. In every other monomial select a repeated factor $z_i^2$ and replace it by $f_i(z)$. This preserves the degree bound. On the perturbed solutions, evaluations of $(\tau I-B)p$ lie in the span of square-free evaluations. Choose $\tau$ outside the finite real spectrum of $B$. All evaluations then belong to this span of dimension at most $2^m$. On any $N$ distinct points, products of $N-1$ affine factors interpolate the coordinate vectors of $\R^N$. Thus $N\le 2^m$. This proof allows arbitrary singular zeros elsewhere. The Lean implementation takes a linear section of the monomial replacement relation, avoiding a choice of monomial basis for polynomial functions.
+
 \begin{corollary}[Envelope and curvature]\label{c:curve}
 On $(0,T]$ there are finitely many Nash graphs of local maximizers on a finite interval partition, with isolated parameter fibres included separately. The graph of $F$ is their upper envelope. On a smooth piece of the partition with fixed active sets, a branch of global maximizers is either a constant vertex tuple or has strictly decreasing, strictly convex score there. In particular $F$ is strictly decreasing on $(0,T]$ if $n>v(P)$.
 \end{corollary}
@@ -203,7 +212,27 @@ For the converse geometric statement, at each moving step choose a relative inte
 \end{equation}
 with positive constants chosen successively small. A removed wall opens at its first nonzero term. A removed pair opens linearly in that step's scale or, for a forced row, has first positive term $a_j^2 Q_e(v_j)r^{2^{j+1}}$. Choose $a_{j+1}$ small enough that the next linear term consumes less than half of each such gain. Earlier terms have zero relative displacement on that pair. All subsequent terms are higher order. Retained walls stay satisfied, as do inactive constraints for small $r$.
 
-This makes every pair outside the core strict, holding the core fixed. Move the remaining points slightly toward an interior point to make their walls strict as well. The construction stays arbitrarily close to $X$ and in its component by paths or finite component separation. There is now a relative open ball in the indicated affine space. This proves the dimension, density and fixed-label assertions, including when the entire tuple is locked. A core forces $\delta=s$ throughout its component. The remaining components admit dense strictly separated tuples. Finiteness of semialgebraic components completes the proof.
+This makes every pair outside the core strict, holding the core fixed. Move the remaining points slightly toward an interior point to make their walls strict as well. For small $r$ the arc itself and the subsequent short segment stay in the component of $X$. There is now a relative open ball in the indicated affine space. This proves the dimension, density and fixed-label assertions, including when the entire tuple is locked. A core forces $\delta=s$ throughout its component. The remaining components admit dense strictly separated tuples. Compactness of the components and the fixed-label assertion give the two decompositions.
+\end{proof}
+
+\paragraph{An alternative proof of density.}
+In any relatively open neighbourhood in a component, choose a tuple minimizing the total number of active pairs and walls. A sufficiently short ray in its cone stays in the neighbourhood. It cannot lose an active incidence since nearby points gain none. Hence every contact has zero relative velocity on the entire cone, by the exact quadratic identity, and each active wall has zero derivative. All contact endpoints therefore belong to the core. A label outside the core cannot touch a wall, since it could move toward an interior point. A small relative ball with the core held fixed now lies in the component by straight segments. This gives the full affine span in every neighbourhood, including at boundary tuples.
+
+\begin{lemma}[Local paths]\label{l:paths}
+For each $X\in K_s$, every sufficiently close $Y\in K_s$ can be joined to $X$ in $K_s$ by a path of length at most $3\|Y-X\|$ in the maximum site norm. The connected components of $K_s$ are path connected, relatively open and finite in number.
+\end{lemma}
+\begin{proof}
+Use squared rows $L_e^Xv=2\langle D_eX,D_ev\rangle$ and put $r=\|Y-X\|>0$. For nearby $Y$, its active pattern $(S,W)$ is contained in that of $X$. With this pattern fixed, $X-Y$ satisfies the cone inequalities at $X$, since
+\[
+ L_e^X(X-Y)=\|D_e(X-Y)\|^2=-L_e^Y(X-Y),\qquad B_w(X-Y)=0 .
+\]
+Choose $u$ of norm at most one in the same cone with every pair row positive that can be positive. One may sum finitely many witnesses and rescale. If $L_e^Xu=0$ the identity implies $D_e(X-Y)=0$, hence $L_e^Yu=0$. On the other rows, continuity gives $L_e^Yu>8r$ for small $r$. There are finitely many patterns, so the neighbourhood is uniform in $Y$. As $\|D_e(X-Y)\|\le2r$, the vector
+\[
+                      v=2(X-Y)/r+u
+\]
+is in the cone at $Y$ and has norm at most three. Along the resulting feasible short segment, $\|Y+av-X\|\le r-a$ for sufficiently small $a\ge0$.
+
+For completeness, arbitrarily short steps suffice. Set $R=\|Y-X\|$. Maximize $t\in[0,R]$ over $3$-Lipschitz maps $p:\R\to K_s$ with $p(0)=Y$ and $\|p(a)-X\|\le R-\min(a,t)$ for $a\ge0$. The constant map works at zero. These conditions are closed in the product topology, so compactness gives a maximizer. If $p(t)\ne X$ then $t<R$. Truncate at $t$, append a short segment as above and continue constantly. This increases $t$, a contradiction. The path components are therefore relatively open. Connectedness and compactness give the last assertions.
 \end{proof}
 
 \begin{corollary}[Which topological event matters]\label{c:h0}
@@ -214,7 +243,7 @@ For $0<s<T$ and all sufficiently small $h>0$, the cokernel of the inclusion
 has a basis indexed by the lower-dimensional components of $K_s$. A jump occurs precisely if \emph{every} component meeting $M_s$ is among these missing components. Its size equals the difference between the best score on $K_s$ and the best score on its full-dimensional components.
 \end{corollary}
 \begin{proof}
-Each full-dimensional component contains a tuple with a positive spacing margin. Take the minimum of one such margin per component. Each such basis vector is hit for all smaller $h$, and none of the other basis vectors is hit. Apply \eqref{eq:jump}.
+By Lemma~\ref{l:paths}, singular zero-chains modulo endpoint boundaries have one generator per connected component. Each full-dimensional component contains a tuple with a positive spacing margin. Take the minimum of one such margin per component. Each such basis vector is hit for all smaller $h$, and none of the other basis vectors is hit. Apply \eqref{eq:jump}.
 \end{proof}
 Thus a jump forces a failure of surjectivity. A difference of Betti numbers alone does not record this map, since components can also split as the parameter increases. Also $M_s^+$ consists of local maxima on $K_s$, so Theorem~\ref{t:sharp} applies to the right trace even at a jump. In particular all jumps belong to the finite stress list of Lemma~\ref{l:stress}.
 
@@ -284,6 +313,17 @@ Every cluster point of right-hand optimizers has depth $k_*$. The displacement f
 The slack alternative follows by inclusion. Otherwise every trace maximizer is a sharp local maximum on $K_s$. In a sufficiently small closed ball around each such $X$ take the maximum over $K_{s+h}$. Theorem~\ref{t:opening} and Lipschitz continuity of $S$ give loss at most $O(h^{2^{-k(X)}})$. Sharpness and the opposite opening bound give loss at least a positive multiple of the same power. The local optimal configurations have that displacement scale. Bounded semialgebraic germs with these orders have positive leading coefficients. All global optimizers lie in these finitely many disjoint balls for sufficiently small $h$, since every cluster point belongs to $M_s^+$. The smallest loss comes from the smallest depth, then the smallest coefficient. The stress test follows from Lemma~\ref{l:stress}, which also applies to residual rows.
 \end{proof}
 
+\paragraph{A stress test for every depth.}
+For a trace maximizer $X$ let $\mathcal S_j(X)$ mean that a nonzero nonnegative dependence is supported on the rows left after $j$ deletions. For any $k\ge0$ in the nonconstant case,
+\[
+ k_*=k \quad\Longleftrightarrow\quad
+ \begin{cases}
+  \mathcal S_j(X) \text{ for every } X\in M_s^+ \text{ and every } j<k,\\
+  \neg\mathcal S_k(X) \text{ for some } X\in M_s^+ .
+ \end{cases}
+\]
+Indeed the same strict interior point excludes a dependence on the residual walls alone. Before the first open step a forced pair yields a dependence by the finite alternative. At the first open step a simultaneous strict velocity on the remaining pairs excludes one. A right-trace winner never locks. Taking the minimum over the winners proves the claim, including the case of an empty final pair set.
+
 A local coefficient can be computed without a Puiseux expansion of the coordinates. Fix $X\in M_s^+$ at contact, put $k=k(X)$ and $b_j=\mathbf1_{\{j=k\}}$. Define $\mathcal V_X$ by the following inequalities on $v_0,\ldots,v_k\in\R^{dn}$.
 \begin{align}
  B_{W_j}v_j&\ge0,\qquad A_{E_j}v_j\ge b_j\mathbf1
@@ -350,7 +390,15 @@ It is nonempty by separation. Linear programming duality gives
  \ell_X=\min_{\Lambda_X}\sum_e\lambda_e,\qquad
  a_X=\max_{\Lambda_X}\sum_e\lambda_e\quad(k=0).
 \]
-At positive depth a stress makes the second supremum infinite. At depth zero a minimizing vector $v$ of the right linear program gives a feasible point $X+hv$ by the supporting plane inequality. Sharpness bounds a local optimizing displacement by $O(h)$. After division by $h$ it violates the linear program by $O(h)$, so the same Hoffman estimate as on the left gives an $O(h^2)$ remainder in the score. This is a direct sensitivity calculation in the spirit of \cite{BS}, valid even when the active rows are dependent.
+At positive depth a stress makes the second supremum infinite. For a regular right branch the linear approximation has $O(h^2)$ remainder as shown below. This is a direct sensitivity calculation in the spirit of \cite{BS}, valid even when the active rows are dependent.
+
+\paragraph{A forward motion suffices for a quadratic error bound.}
+Suppose one $X\in M_s$ admits $v$ with $Bv\ge0$ and $A_ev\ge1$ on all its active rows. Then
+\[
+ r=\max_{X\in M_s,\ v\ {\rm as\ above}}g_X\cdot v,\qquad
+             0\le F(s+h)-F(s)-hr\le Ch^2
+\]
+for sufficiently small $h>0$. In fact the tangent ray for each such pair is feasible and convexity gives its linear lower bound. One witness thus gives $O(h)$ loss. Given any sequence of optimizers as $h\downarrow0$, compactness and sharpness give, on a subsequence, $X_h=X+h v_h$ with $X\in M_s$ and $v_h\to v$. Passing to the limit in the active rows gives the forward inequalities. The resulting score derivative dominates every linear lower bound, so the maximum is attained. Moreover the squared constraints give $A_e v_h\ge1-C_0h$ for a fixed $C_0$ along this subsequence. Thus $v_h+C_0hv$ is an admissible forward velocity at $X$. Apply the maximum formula and Taylor expansion to obtain the upper bound on the subsequence. If no uniform constant existed, a sequence with the error divided by $h^2$ tending to infinity would contradict this argument.
 
 \begin{corollary}[A test for inequivalent optimizers]\label{c:tied}
 At an interior point of continuity, a strict upward change $F'_-(s)<F'_+(s)$ implies at least two inequivalent maximizing tuples. For a single orbit with finite slopes, their downward difference $F'_-(s)-F'_+(s)$ is the range of the total pair multiplier on $\Lambda_X$.
@@ -410,6 +458,22 @@ In inward coordinates each component of $c_p$ is at least $q+q/\sqrt2$ and at mo
 \end{proof}
 The remainder here is for fixed $n$. The growth law concerns the sequence of one-sided derivatives and does not interchange a limit in $n$ with a limit in $t$.
 
+\paragraph{Explicit bounds for the square.}
+We record the constants obtained by an independent comparison in Lean. With each unordered pair counted once,
+\[
+ \frac{n^2\sqrt n}{4800}\le a_n([0,1]^2)\le 2n^2\sqrt n
+ \qquad(n\ge200).
+\]
+Write $m(v)=|v_1|+|v_2|$. For a corner $P$ and an inward velocity $v$ put $L(P,Q;v)=\langle Q-P,v\rangle/\|Q-P\|$ if $Q\ne P$ and $L(P,P;v)=-m(v)$. For $P_1,P_2,P_{12}$ obtained by flipping the respective coordinates, put $\Delta_R=\|P-Q\|-\|R-Q\|$. The four possibilities for $Q$ give
+\[
+ L(P,Q;v)\ge \frac{m(v)}{50}
+ +\frac34\bigl(|v_1|\Delta_{P_1}+|v_2|\Delta_{P_2}\bigr)
+ +\frac{m(v)}5\Delta_{P_{12}} .
+\]
+Moving one label from $P$ to $R$ cannot improve an optimal corner tuple. Summing over all labels $Q$, including the moved label, gives $\sum_Q\Delta_R\ge-\|P-R\|\ge-2$. For tied labels use $-\|v_i-v_j\|\ge-m(v_i)-m(v_j)$. Summing $L$ also includes negative self terms, so the total loss coefficient is at least $(n/50-2)\sum_i m(v_i)\ge(n/100)\sum_i m(v_i)$.
+
+Let $k=\lfloor\sqrt n/3\rfloor$. At each corner the velocities with $m(v)<k/4$ lie in $[-k/4,k/4)^2$, partitioned into $k^2$ half-open squares of side $1/2$. Unit separation permits at most one per cell. Since $4k^2\le n/2$ and $k\ge\sqrt n/6$, the sum of the masses is at least $n\sqrt n/48$. For the upper bound assign distinct lattice points in $\{0,\ldots,\lfloor\sqrt n\rfloor\}^2$ to the labels, reflecting each into its inward quadrant. The cost is at most $n\sum_i m(v_i)\le2n^2\sqrt n$.
+
 \section{Attaining the smallest possible exponent}\label{sec:examples}
 The upper bound $k\le n-1$ is attained by global optimizers, even with a unique maximizing orbit. Dimension is allowed to vary in this statement. We give the planar example first.
 
@@ -458,9 +522,16 @@ Thus $A_y>B_y$, $A_y\ge a$ and $t^2\le(1-A_x)^2+A_y^2$ gives $A_x\le A_y^2$. Mor
 The middle expression exceeds $A_y^4\ge A_x^2$, so $C_x>A_x$ and $C_x\ge c$. The proposed tuple dominates in all signed coordinates. Integrate the derivative signs on the joining segment. Finally $c=2^{3/4}h^{1/4}(1+O(h))$ gives the expansion.
 \end{proof}
 
+\paragraph{An explicit remainder.}
+The formal comparison uses squared lengths in a coordinate neighbourhood of radius $1/10$ about the three vertices. It gives the same orbit and, for all sufficiently small $h>0$,
+\[
+ \left|F(1)-F(1+h)-2^{1/4}h^{1/4}\right|\le4\sqrt h .
+\]
+Indeed $\sqrt{2h}\le a\le\sqrt{2h}+h$ and $a\le2\sqrt h$. Thus $0\le\sqrt a-(2h)^{1/4}\le\sqrt h$. Write $d=\sqrt{1+(1-c)^2}$ and $m=\sqrt2-\sqrt a$. Then $d^2-m^2=a$ and $d+m\ge1$, so $0\le d-m\le a$. Substitution gives the bound.
+
 \subsection{A sharp family for all depths}
 \begin{theorem}[Global attainment in dimension $n-1$]\label{t:family}
-For every $d\ge2$ there is a $d$-polytope with $d+2$ vertices for which the $n=d+1$ site problem has a unique maximizing orbit on $[0,1+\eta]$ for some $\eta>0$. The value is constant on $[0,1]$. The branch to the right is given by $d$ successive square roots, with
+For every $d\ge2$ there is a $d$-polytope with $d+2$ vertices for which the $n=d+1$ site problem has a unique maximizing orbit on $[0,1+\eta]$ for some $\eta>0$. The value is constant on $[0,1]$. At spacing one the maximizing tuple has deletion depth $d$. The branch to the right is given by $d$ successive square roots, with
 \[
  F(1)-F(1+h)\sim 2^{1-2^{-d}}G_d\,h^{2^{-d}},
  \qquad G_d=\begin{cases}1/\sqrt2&d=2,\\ (d+1)/(2\sqrt2)&d\ge3.\end{cases}
@@ -532,27 +603,34 @@ Finally $a_1\sim\sqrt{2h}$ and $a_i\sim\sqrt{2a_{i-1}}$ for $i>1$. Thus $a_d\sim
 \paragraph{Depth of the example.}
 Denote contact $V_{i-1}V_i$ by $i$. Each active derivative is nonpositive under the two opposite supporting planes of $p_i$, so it vanishes in the cone. Each vertex incident to two consecutive retained pairs is fixed, because the corresponding two tangent rays intersect only at zero. The first minimum face fixes $V_0$. Initially $V_d$ alone can move, along $-u_{d-1}$. With prefix $1,\ldots,i$, all original wall rows at $V_0,\ldots,V_i$ have survived since these vertices were fixed at every earlier step. At $V_i$ the possible velocities now form the ray along $u_{i+1}$ if $i<d$. It is attained by moving along that edge. Hence exactly the last contact of the prefix is deleted. At stage $d$ the contact set is empty. The initial graph is connected and $k=d=n-1$.
 
+The calculation applies to any finite halfspace description of this hull, including a redundant one in the ambient coordinates. Indeed the active wall inequalities for a velocity are equivalent to feasibility of a short ray, since there are finitely many inactive walls. At a fixed label all active walls are retained. The calculation therefore needs the original tangent test only along the surviving prefix.
+
+For the formal existence of such a description, homogenize the vertices as $(V_i,1)$ and $(W,1)$, where here $W$ denotes the extra vertex. Start with the zero cone. If a cone has inequalities $f(x)\ge0$ and a new generator $v$ is adjoined, eliminate $t$ from $t\ge0$ and $tf(v)\le f(x)$. Keep $f(x)\ge0$ for $f(v)\ge0$, and compare each lower bound $g(x)/g(v)$, $g(v)<0$, with each upper bound $f(x)/f(v)$, $f(v)>0$. The maximum of zero and all lower bounds witnesses sufficiency. This gives a finite system at each step. Slice the final cone at height one. Thus the depth calculation and the global comparison refer to the same convex hull.
+
 The construction allows dimension to grow. How large the depth of a right-trace optimum can be in a fixed square remains a separate question. The square classification cited in Section~\ref{sec:core} supplies examples for $n\le9$.
 
 \section*{Verification and scope}
-
+\begingroup\small
 \noindent The \href{https://github.com/RunxuanMa/dyadic-separation}{companion repository} uses Lean 4.24.0 and Mathlib v4.24.0. For a finite set of labels the norm on tuples is the supremum of the site norms. The general theory accepts a set of ordered pairs without loops covering every unordered pair. Choosing one orientation per pair gives $S$. In the path construction we sum over both orientations and divide by two.
 
-\paragraph{Sharpness and release.}
-The formal proofs give strict first variation at a weak local maximum, full rank of the active rows, finiteness of the global maximizing sets and uniform linear loss. They check the graph bound, the obstruction criterion, the constancy of the located core on connected components, and the trace and jump tests. The largest-core result uses an inward direction. The homogeneous linear estimate on vanishing rows and the simultaneous opening construction give matching bounds at every finite depth.
+\paragraph{Value, rank and release.}
+Lean checks compact attainment, the feasible interval, continuity and the jump test. At a local maximum it proves strict first variation, active rank and the real counting argument of Section~\ref{sec:sharp}. It also gives the curvature bound and strict decrease above the vertex count. The stress alternative, support uniqueness and binomial bound use a strict interior point. Simultaneous opening and the bounds for all perturbations give the exact orders.
+
+\paragraph{Components.}
+The fixed labels determine the local span at every radius and relative balls are dense. Lemma~\ref{l:paths} supplies paths. Theorem \texttt{homology\_cokernel} computes the quotient for inclusion at ordinary spacings using point chains modulo endpoint differences. For uniform survival, maximize the spacing in each component with empty core. Its maximum lies above the base level and belongs to the finite obstruction list.
 
 \paragraph{Coefficient normalization.}
-Lean uses the squared increment $u=(s+h)^2-s^2$ and the rows $2sA_e$, $2sQ_e$. Its inductive predicate \texttt{Contact.Jet} specifies the first vector and quantifies over all later vectors. To obtain the vectors in~\eqref{eq:jets}, multiply the vector at level $j$ by $(2s)^{2^{j-k}}$. At a transition the preceding factor is squared, and at level $k$ the factor is $2s$. Thus a minimum $a_{\rm sq}$ in Lean gives the ordinary coefficient $(2s)^{2^{-k}}a_{\rm sq}$. The proofs of \texttt{localCoefficient} and \texttt{finiteCoefficient} include existence of the limit and attainment. The theorem \texttt{right\_expansion} subtracts the jump before normalization.
+Lean uses the squared increment $u=(s+h)^2-s^2$ and the rows $2sA_e$, $2sQ_e$. Its inductive predicate \texttt{Contact.Jet} specifies the first vector and quantifies over all later vectors. To obtain the vectors in~\eqref{eq:jets}, multiply the vector at level $j$ by $(2s)^{2^{j-k}}$. At a transition the preceding factor is squared, and at level $k$ the factor is $2s$. Thus a minimum $a_{\rm sq}$ in Lean gives the ordinary coefficient $(2s)^{2^{-k}}a_{\rm sq}$. The proofs of \texttt{localCoefficient} and \texttt{finiteCoefficient} include existence of the limit and attainment. The theorem \texttt{right\_expansion} subtracts the jump before normalization. The proofs also give the depth and displacement bounds for every convergent selection of optimizers and the residual stress test at each depth.
 
 \paragraph{Other limits.}
-The left classification uses the transverse second variation of each norm. It gives the quadratic remainder bound after the linear term, the second coefficient at zero slope, and the plateau and vertex-count implications. At zero separation the split into tied and distinct pairs gives a separate proof of the vertex property, attained cluster minima, the sum formula and the quadratic remainder for each fixed problem.
+Lean checks the left classification through the double-zero case, the forward quadratic error, multiplier endpoints and inequivalence at finite slopes. It gives analytic continuation at a regular basis, the rank obstruction for a leading order $p<1$ and crossing parity. At zero the proofs include vertex concentration, cluster minima, decoupling and the quadratic error. The square growth bounds and the trapezoid proposition include the explicit constants above.
 
 \paragraph{Sharp family.}
-The theorem \texttt{Path.all\_depths} takes $d\ge2$ as its sole hypothesis. It includes the intrinsic dimension, extreme-point count, uniqueness up to permutations throughout $[0,1+\eta]$, the plateau and the limit for the actual supremum. The formal comparison uses an exact secant in the last coordinate and a Lipschitz estimate for the other errors. This replaces the integration step in the proof of Theorem~\ref{t:family}.
+With $d\ge2$ as its sole hypothesis, \texttt{Path.all\_depths} gives the dimension, vertex count, plateau, unique orbit on $[0,1+\eta]$ and asymptotic coefficient. It uses an exact secant in the last coordinate. For the same hull \texttt{Path.realized\_depth} gives finite walls and every contact prefix. The calculation works for any exact finite halfspace representation.
 
 \paragraph{Scope.}
-The semialgebraic preparation, the explicit B\'ezout count, the local dimension and homology arguments, the square-specific growth estimate and the separate examples retain their paper proofs. The general results use no computation from the companion square manuscript.
-
+The \texttt{Field} modules construct ordered-field formulas for both values, their optimizers and the local maxima. Quantifier elimination, finite Nash decomposition, Puiseux convergence, algebraic specialization and Hardt triviality remain external, as does the resulting global partition. Identifying the local span dimension using the relative balls invokes standard semialgebraic dimension properties. The counterexamples in Sections~\ref{sec:core} and~\ref{sec:powers} retain paper proofs. The general proofs use no data from the companion square manuscript.
+\endgroup
 
 \section*{Statements and Declarations}
 \noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or non-profit sectors.

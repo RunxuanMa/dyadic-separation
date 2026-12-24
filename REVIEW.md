@@ -30,12 +30,12 @@ See the [manuscript](papers/polytopes/SeparationPolytopes.pdf), [proof audit](pa
 | Claim | Check |
 |---|---|
 | §1, two traces | Take the closure of the union of strict superlevels for the right limit. The left limit uses nested compact fibres. |
-| §2, sharpness and branches | Exclude translations and collinear interior sites. Equality for all pair norms forces a homothety. Rank gives nonsingular subsystems. The isolated-root count and Nash decomposition are paper arguments. |
-| §3, deletion and components | A zero length derivative permits transverse motion. Retention of a pair requires the entire relative velocity to vanish. A removed edge disconnects its endpoints. The paper gives the local dimension and homology arguments. |
+| §2, sharpness and branches | Exclude translations and collinear interior sites. Equality for all pair norms forces a homothety. Rank gives nonsingular subsystems. Lean proves the count by real perturbation and interpolation. The Nash decomposition uses real algebraic geometry. |
+| §3, deletion and components | A zero length derivative permits transverse motion. Retention of a pair requires the entire relative velocity to vanish. A removed edge disconnects its endpoints. Lean checks local span, relative balls, paths and the degree-zero cokernel. The usual dimension interpretation uses standard dimension properties. |
 | §4, opening and selection | The homogeneous linear bound gives the upper order for arbitrary displacements. Successive transverse gains give recovery motions. Compare all right-trace winners after subtracting the jump. |
 | §4, coefficient | Project off the row kernels to extract an attaining tuple. Repair zero-gain transitions in increasing order. The manuscript explains the conversion from squared spacing in Lean. |
-| §4, other limits | Test the linear face for the left derivative and its Hessian for a flat contact. At collisions separate coincident pairs before scaling. The square growth estimate is for the sequence of derivatives at zero. |
-| §5, examples | The trapezoid proof compares signed coordinates. The higher-dimensional family compares the entire convex hull using the terminal displacement. The dimension increases with the depth. |
+| §4, other limits | Test the linear face for the left derivative and its Hessian for a flat contact. At collisions separate coincident pairs before scaling. Lean checks the square growth estimate for the sequence of derivatives at zero. |
+| §5, examples | The trapezoid proof compares signed coordinates. The higher-dimensional family compares the entire convex hull using the terminal displacement. Lean checks the global optima in both constructions and counts the deletion rounds. The dimension increases with the depth. |
 
 ## Reference register
 

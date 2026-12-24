@@ -53,10 +53,23 @@ lake env bash scripts/recheck.sh
 lake env lean -DwarningAsError=true --run scripts/KernelReplay.lean
 ```
 
-The shell script recompiles the project into a temporary directory with warnings as errors. It checks the module list against the source directory and audits 65 declarations. The last command reconstructs the logical declarations in a fresh environment using Lean’s kernel and checks the union of their axiom dependencies. Lean and Mathlib are pinned to v4.24.0.
+The shell script recompiles the project into a temporary directory with warnings as errors. It checks the module list against the source directory and audits 143 declarations. The last command reconstructs the logical declarations in a fresh environment using Lean’s kernel and checks the union of their axiom dependencies. Lean and Mathlib are pinned to v4.24.0.
 
 | Result | Main file |
 |---|---|
+| Closed feasible interval, continuity and strict decrease | [Value](Separation/Value.lean) |
+| Ordered-field descriptions of both optimizing families and local maxima | [ValueGraphs](Separation/ValueGraphs.lean) and [LocalGraph](Separation/LocalGraph.lean) |
+| Real quadratic zero count and the explicit bound for all local maxima | [Bezout](Separation/Bezout.lean) and [MaximaCount](Separation/MaximaCount.lean) |
+| Stress supports and a finite list of critical levels | [Stress](Separation/Stress.lean) and [StressCount](Separation/StressCount.lean) |
+| Free coordinates, dense relative balls and local dimension | [Interior](Separation/Interior.lean) and [LocalDimension](Separation/LocalDimension.lean) |
+| Paths and the cokernel of inclusion on rational zero-dimensional homology | [LocalPaths](Separation/LocalPaths.lean), [SingularZero](Separation/SingularZero.lean) and [Homology](Separation/Homology.lean) |
+| Jump-free range in all cube dimensions at least two | [Cube](Separation/Cube.lean) |
+| Curvature and the right linear term with quadratic error | [Curvature](Separation/Curvature.lean) and [RegularRight](Separation/RegularRight.lean) |
+| Multiplier range and inequivalence at an upward change of slope | [Multipliers](Separation/Multipliers.lean) and [Coexistence](Separation/Coexistence.lean) |
+| Analytic crossing parity, continuation and loss of rank | [Continuation](Separation/Continuation.lean) and [RankLoss](Separation/RankLoss.lean) |
+| Explicit square growth constants and the three-site fourth root | [SquareGrowth](Separation/SquareGrowth.lean) and [Trapezoid](Separation/Trapezoid.lean) |
+| Finite wall representation and every contact deletion of the extremal family | [PathWalls](Separation/PathWalls.lean) and [PathDepth](Separation/PathDepth.lean) |
+| Limiting depth, optimal displacement scale and residual stress test | [Localization](Separation/Localization.lean) and [ResidualStress](Separation/ResidualStress.lean) |
 | Sharpness from a weak local maximum | [Exclusion](Separation/Exclusion.lean) |
 | Parallel deletion and the graph bound | [Deletion](Separation/Deletion.lean) |
 | Euclidean opening order and locking | [Geometry](Separation/Geometry.lean) |
@@ -70,7 +83,7 @@ The shell script recompiles the project into a temporary directory with warnings
 | Global orbit in the path polytope | [GlobalFamily](Separation/GlobalFamily.lean) and [Dimension](Separation/Dimension.lean) |
 | Full rank, finite maximizing sets, ordinary right expansion and complete family theorem | [EnvelopeFormula](Separation/EnvelopeFormula.lean) |
 
-The two main statements are `Separation.Geometry.right_expansion` and `Separation.Path.all_depths`. The former includes the jump, the attained minimum over jets and the conversion to ordinary spacing. The latter takes the single assumption $d\ge 2$ and proves the global result on the full convex hull. The verification record gives the [hypotheses, proof boundaries and replay log](VERIFICATION.md#paper-ii).
+The two main statements are `Separation.Geometry.right_expansion` and `Separation.Path.all_depths`. The former includes the jump, the attained minimum over jets and the conversion to ordinary spacing. The latter takes the single assumption $d\ge 2$ and proves the global result on the full convex hull. The companion theorem `Separation.Path.realized_depth` starts from the same vertices and verifies every deletion round. The ordered-field descriptions are formalized. The global Nash partition and the general Puiseux and algebraicity results use the cited literature. The verification record gives the [hypotheses, proof boundaries and replay log](VERIFICATION.md#paper-ii).
 
 ### Building the manuscripts
 

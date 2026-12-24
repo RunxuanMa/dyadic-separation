@@ -22,13 +22,13 @@ The separate command `python3 scripts/check_atlas.py` checks each panel against 
 
 ## Paper II
 
-The development has 45 Lean modules under [Separation](Separation), with 65 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.
+The development has 92 Lean modules under [Separation](Separation), with 143 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.
 
 The run used Lean 4.24.0 and local copies of Mathlib v4.24.0 and its dependencies. Lake reported a manifest warning because the local dependency used a path in place of the published Git source. The replay compiled every module into a temporary directory with warnings as errors. It compared the module list with the files on disk, checked for proof placeholders and audited the selected declarations against the allowlist of `propext`, `Classical.choice` and `Quot.sound`. The local dependency override is absent from the repository.
 
 ### Kernel replay
 
-[KernelReplay.lean](scripts/KernelReplay.lean) reads the project object files as data and builds a fresh environment from the external imports. It rejects project imports in that environment, duplicate names, new axioms, placeholders, partial definitions and unsafe declarations. The one explicit exclusion is the compiler-generated executable helper `Separation.Deletion.iterate._unsafe_rec`. Its logical definition `Separation.Deletion.iterate` is included. Lean's `Environment.replay` checks the declarations and compares generated constructors and recursors with their stored versions. A final pass traverses the dependencies of every reconstructed logical constant with Lean's axiom collector. The [kernel log](verification/kernel.txt) reports 1,051 logical constants, including 789 theorem declarations. These counts include generated declarations. Their axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
+[KernelReplay.lean](scripts/KernelReplay.lean) reads the project object files as data and builds a fresh environment from the external imports. It rejects project imports in that environment, duplicate names, new axioms, placeholders, partial definitions and unsafe declarations. The one explicit exclusion is the compiler-generated executable helper `Separation.Deletion.iterate._unsafe_rec`. Its logical definition `Separation.Deletion.iterate` is included. Lean's `Environment.replay` checks the declarations and compares generated constructors and recursors with their stored versions. A final pass traverses the dependencies of every reconstructed logical constant with Lean's axiom collector. The [kernel log](verification/kernel.txt) reports 1,638 logical constants, including 1,225 theorem declarations. These counts include generated declarations. Their axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Theorem map
 
@@ -36,6 +36,27 @@ Names below are relative to `Separation`. The two main conclusions appear togeth
 
 | Claim | Lean statements |
 |---|---|
+| Feasible interval, monotonicity, upper semicontinuity, left continuity and continuity at zero | `Geometry.feasible_interval`, `Geometry.upper_semicontinuous`, `Geometry.left_continuous`, `Geometry.zero_continuous` |
+| Both values and solution correspondences, including strict superlevel closure, in the ordered field | `Field.score_graph`, `Field.trace`, `Field.four_graphs`, `Field.local_graph` |
+| Regular real roots of square quadratic systems | `Quadratic.generic_bound`, `Quadratic.persists_distinct`, `Quadratic.real_bezout` |
+| Explicit bound for the entire set of weak local maxima | `Geometry.regular_subsystem`, `Geometry.local_maxima_count` |
+| Contact curvature on differentiable selections and strict decrease above the vertex count | `Geometry.branch_curvature`, `Geometry.strict_decrease` |
+| Sparse stresses, alternative, fixed support and count of levels | `Geometry.sparse_stress`, `Geometry.stress_iff`, `Geometry.support_unique`, `Geometry.stress_count` |
+| Relative balls, fixed labels and span at every radius | `Geometry.relative_ball`, `Geometry.fixed_iff`, `Geometry.component_dimension`, `Geometry.closure_of_relative_interior` |
+| Uniform margin for the components meeting strict superlevels | `Geometry.peak_in_obstruction`, `Geometry.uniform_survival`, `Geometry.component_cokernel` |
+| Paths by radial descent and finiteness of connected components | `Descent.join`, `Geometry.inward_secant`, `Geometry.local_join`, `Geometry.paths_in_piece`, `Geometry.finite_components` |
+| Point chains modulo endpoint boundaries, naturality and cokernel at ordinary spacing | `Singular.boundary_kernel`, `Singular.natural`, `Singular.cokernel`, `Geometry.homology_cokernel` |
+| Rigidity bound and equality of the level with its trace in the cube | `Cube.cube_bound`, `Cube.full_trace` |
+| Forward velocity program and quadratic right error | `Geometry.finite_right_slope`, `Geometry.regular_right` |
+| Duality and the two multiplier endpoints | `finite_dual`, `active_dual`, `Geometry.least_multiplier`, `Geometry.greatest_multiplier` |
+| Slope comparison under affine symmetries | `Geometry.multiplier_range`, `Geometry.inequivalent_optimizers` |
+| Parity, analytic extension and rank obstruction at a fractional leading loss | `Geometry.crossing_parity`, `Geometry.analytic_continuation`, `Geometry.rank_loss` |
+| Square loss slope at zero for $n\ge200$, with bounds $n^2\sqrt n/4800$ and $2n^2\sqrt n$ | `Square.cost_lower`, `Square.mass_lower`, `Square.grid_launch`, `Square.growth` |
+| Three points in the rational trapezoid, exact plateau, unique global orbit just above one and error at most $4\sqrt h$ | `Trapezoid.initial_value`, `Trapezoid.global_optimum`, `Trapezoid.quartic_error` |
+| Exact finite wall description from the vertices | `Path.cut_ray`, `Path.cut_span`, `Path.wall_exists` |
+| Surviving contact prefix and depth of the very same polytope | `Path.deletion_prefix`, `Path.exact_rounds`, `Path.realized_depth` |
+| Every convergent selection of right optimizers has the least trace depth and two-sided displacement bounds | `Geometry.optimizer_scale` |
+| Characterization of every depth by the surviving stress supports and a square-root equivalence | `Geometry.residual_alternative`, `Geometry.depth_by_stresses`, `Geometry.square_root_test` |
 | Weak local maximum, strict first variation and linear loss | `Geometry.negative_of_max`, `Geometry.sharpness_of_max` |
 | Active rank, finite maximizing sets and global linear error bounds | `Geometry.rank_dimension`, `Geometry.old_sharpness`, `Geometry.trace_sharpness` |
 | Graph bound including isolated labels | `Deletion.depth_add_count`, `Deletion.depth_le_card_sub_one` |
@@ -62,4 +83,10 @@ Names below are relative to `Separation`. The two main conclusions appear togeth
 
 **Concrete family.** The ambient coordinate implementation is in $\mathbb R^{d+2}$. The hull contains zero and its span has dimension $d$. There are $d+2$ extreme points and $d+1$ labels. The score is half the sum over all ordered pairs. `Optimal` includes feasibility, the upper bound for every tuple at the same spacing and equality exactly on the label-permutation orbit. The positive interval length may depend on $d$. The exponent and coefficient describe the supremum over the product of the convex hulls.
 
-**Scope.** The semialgebraic preparation, explicit Bézout bound on the number of local maxima, dimension and homology of the general components, specific examples, and square-specific asymptotic growth estimate retain paper arguments. The sharp family proves the stated exponent by direct comparison. Its separate description of each deletion round in the manuscript is not a premise of the Lean theorem. Paper I and its 25 branches use their own certificates. See the [audit](papers/polytopes/AUDIT.md) for the literature comparison.
+**Depth and choice of walls.** The vertices define a convex hull in the ambient space. Homogenization and elimination of one nonnegative scalar at a time construct an exact finite halfspace representation. The prefix theorem accepts every such representation. At round $k$ the graph consists of the first $d-k$ edges and isolated sites. Every original incident wall remains at the sites of the prefix. The theorem `Path.realized_depth` assumes $d\ge2$ and proves both existence of the wall system and depth $d$. Ambient equalities can be encoded by opposite walls. This argument does not require a strict ambient interior.
+
+**Components.** The local dimension statement computes the rank of the span of displacements in every ball. The matching relative ball and containment yield the usual semialgebraic dimension by standard dimension properties. The Lean proof of the homology result uses the degree-zero definition with rational point chains modulo the span of endpoint differences of paths. It checks compatibility with inclusion on the quotient. This is a direct construction in degree zero. No comparison with a separate category-theoretic homology API is used.
+
+**Analytic and algebraic scope.** `Field.Formula` uses only polynomial comparisons, negation, conjunction, linear substitutions and projection over finite-dimensional real blocks. The graphs have real parameters. Converting them to quantifier-free formulas, Nash partition and selection, convergent Puiseux expansions, algebraicity of partition data and Hardt triviality remain external results. The analytic continuation theorem assumes a regular limiting subsystem and verifies the analytic lift and its uniqueness. The separate sign test takes analytic germs. These results do not require a global Nash partition.
+
+**Manuscript coverage.** The theorem map records the formal conclusions and the hypotheses for reading them. The illustrative counterexamples in Sections 3 and 4, the detailed comparisons to earlier work and the standard real algebraic geometry results above use the manuscript arguments. Paper I and its 25 branches use their own certificates. See the [audit](papers/polytopes/AUDIT.md) for the comparison.

@@ -1,6 +1,6 @@
 # Proof and literature audit for Paper II
 
-This note concerns Sections 2–5. The theorem names match the [manuscript](SeparationPolytopes.pdf). It records a targeted comparison with the primary texts below. It is not a bibliometric certification of priority.
+This note covers the general argument in Sections 1–5. The theorem names match the [manuscript](SeparationPolytopes.pdf). It records a targeted comparison with the primary texts below. It is not a bibliometric certification of priority.
 
 ## 1. What changed in the proof
 
@@ -23,6 +23,21 @@ This note concerns Sections 2–5. The theorem names match the [manuscript](Sepa
 
 [Coefficient.lean](../../Separation/Coefficient.lean) proves an attained minimum on closed restrictions whose maximizing points are interior to the restriction. A small ball isolates one trace winner. Taking the whole space includes all winners. The two-sided rate excludes higher depths and the uniqueness of a least real number gives convergence for the full one-sided filter. [EnvelopeFormula.lean](../../Separation/EnvelopeFormula.lean) gives the jump-adjusted result in ordinary spacing.
 
+### Additional proofs for Sections 1–5
+
+| Manuscript claim | What the formal argument checks |
+|---|---|
+| Proposition 1.1 and Corollary 2.2 | [Value](../../Separation/Value.lean) supplies the topological regularity statements. [ValueGraphs](../../Separation/ValueGraphs.lean) and [LocalGraph](../../Separation/LocalGraph.lean) construct first-order descriptions. Quantifier elimination, finite Nash decomposition and the algebraic and Puiseux conclusions still use the cited theory. |
+| Theorem 2.1 | [Bezout](../../Separation/Bezout.lean) proves the required real quadratic bound directly by persistence, square-free evaluations and interpolation. [MaximaCount](../../Separation/MaximaCount.lean) counts nonsingular systems indexed by unoriented pairs and walls. Singular roots elsewhere in a system are allowed. |
+| Lemma 3.1 and Theorem 3.2 | The stress and dimension arguments use [Stress](../../Separation/Stress.lean), [StressCount](../../Separation/StressCount.lean), [Interior](../../Separation/Interior.lean) and [LocalDimension](../../Separation/LocalDimension.lean). The local span has the stated rank at every radius, with relative balls dense in the component. |
+| Lemma 3.3 and Corollary 3.4 | [Radial](../../Separation/Radial.lean) corrects the inward chord by one bounded vector for each contact pattern. [Descent](../../Separation/Descent.lean) gives paths by compactness of bounded-speed partial paths. [Homology](../../Separation/Homology.lean) identifies the cokernel on point chains modulo path boundaries. |
+| Corollary 3.5 | [Cube](../../Separation/Cube.lean) handles equality at the threshold for at least three labels. The equality case excludes a transversely movable intermediate site. |
+| Theorem 4.2 | [Localization](../../Separation/Localization.lean) uses a general nontrivial filter to treat convergent selections of right-side optimizers. [ResidualStress](../../Separation/ResidualStress.lean) tests each depth with positive dependence supports and proves the equivalence for an actual nonzero square-root leading loss. |
+| Section 4 | [RegularRight](../../Separation/RegularRight.lean) proves the quadratic error estimate from one admissible forward motion. [Coexistence](../../Separation/Coexistence.lean) permits any affine bijection of tuple space preserving the score and every feasible level. [Continuation](../../Separation/Continuation.lean) and [RankLoss](../../Separation/RankLoss.lean) treat distinct analytic score germs and continuation of the active equations. |
+| The square and the trapezoid | [SquareGrowth](../../Separation/SquareGrowth.lean) uses a single-corner exchange and separated velocities to obtain two explicit constants. [Trapezoid](../../Separation/Trapezoid.lean) localizes all potentially competitive tuples before applying an exact comparison. Its error bound is asymptotic with a specified constant and an existential neighbourhood. |
+
+The two counterexamples in the square and the quadrilateral example about a local branch are illustrative paper arguments. The [verification record](../../VERIFICATION.md#paper-ii) spells out the formal scope and normalization.
+
 ## 2. Independent check of sharpness in every depth
 
 For each dimension $d\ge2$ use $d+1$ sites in the hull of the path vertices and one extra vertex. The proof in Section 5 has independent checks at three levels.
@@ -34,6 +49,8 @@ For each dimension $d\ge2$ use $d+1$ sites in the hull of the path vertices and 
 Consequently the construction gives a unique global orbit, up to the stated symmetries, for an interval to the right of 1. The existence of this interval is qualitative for each fixed dimension. No uniform interval in dimension or realization in a fixed square is asserted.
 
 The Lean proof of [Path.all_depths](../../Separation/EnvelopeFormula.lean) derives the geometric estimates within the development. [Faces.lean](../../Separation/Faces.lean) and [OffFace.lean](../../Separation/OffFace.lean) bound displacements from the designated edges, using the full directional projection even in the last slot. [Terminal.lean](../../Separation/Terminal.lean) subtracts two norms by rationalizing the difference. This gives an exact secant coefficient tending to the terminal gradient. [Domination.lean](../../Separation/Domination.lean) absorbs the remaining distances with a Lipschitz bound. [GlobalFamily.lean](../../Separation/GlobalFamily.lean) excludes distant competitors by compactness and the equality case in [Polytope.lean](../../Separation/Polytope.lean).
+
+The deletion calculation is now separately verified. [Halfspaces](../../Separation/Halfspaces.lean) eliminates coefficients of the homogenized cone. [PathWalls](../../Separation/PathWalls.lean) recovers the hull at height one. [Prefix](../../Separation/Prefix.lean) uses this exact wall description to prove rigidity of each site preceding the last active one. [PathDepth](../../Separation/PathDepth.lean) moves the final site and counts every deletion. This derivation of depth is independent of the asymptotic loss calculation.
 
 The [verification record](../../VERIFICATION.md#paper-ii) also gives the separate left-hand and zero-spacing statements. The latter allow coincident labels and split the score into smooth and tied terms before minimizing over occupied vertices.
 
@@ -52,4 +69,3 @@ The searches covered canonical pushes, rigid subpackings, infinitesimal and high
 | [Pham](https://doi.org/10.1137/19M1237466), [Gortler, Holmes-Cerfon and Theran](https://arxiv.org/abs/2506.03108), Theorems 3.13, 3.15 and 4.1, and [Li, Santangelo and Holmes-Cerfon](https://arxiv.org/abs/2509.23072), §3 | Tangency exponents, rational sharp growth from flex jets, constrained extrema of bar frameworks | Here a finite sequence of linear feasibility tests gives a dyadic exponent. A smaller system retaining only the relevant transition rows determines the leading coefficient. |
 
 **Status.** Semialgebraic finiteness, the qualitative release argument, linear error bounds and repeated-root phenomena have established precedents. The component and homology statements are deductions in this setting. The precise local order, its graph bound, the finite coefficient problem and the explicit global family are the main candidate contributions. No matching theorem covering the entire combination was located in the works compared above. Priority beyond those comparisons remains unverified.
-
