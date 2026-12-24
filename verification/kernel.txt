@@ -1,6 +1,6 @@
 warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
 Excluded compiler-generated executable helper: Separation.Deletion.iterate._unsafe_rec
-Project modules: 92 plus the root module
-Logical constants: 1638 including 1225 theorem declarations
+Project modules: 120 plus the root module
+Logical constants: 2019 including 1510 theorem declarations
 Kernel replay passed. All logical constants are present in the reconstructed environment.
 Axiom union across all logical declarations: #[propext, Classical.choice, Quot.sound]

@@ -29,10 +29,10 @@ See the [manuscript](papers/polytopes/SeparationPolytopes.pdf), [proof audit](pa
 
 | Claim | Check |
 |---|---|
-| §1, two traces | Take the closure of the union of strict superlevels for the right limit. The left limit uses nested compact fibres. |
-| §2, sharpness and branches | Exclude translations and collinear interior sites. Equality for all pair norms forces a homothety. Rank gives nonsingular subsystems. Lean proves the count by real perturbation and interpolation. The Nash decomposition uses real algebraic geometry. |
-| §3, deletion and components | A zero length derivative permits transverse motion. Retention of a pair requires the entire relative velocity to vanish. A removed edge disconnects its endpoints. Lean checks local span, relative balls, paths and the degree-zero cokernel. The usual dimension interpretation uses standard dimension properties. |
-| §4, opening and selection | The homogeneous linear bound gives the upper order for arbitrary displacements. Successive transverse gains give recovery motions. Compare all right-trace winners after subtracting the jump. |
+| §1, two traces | Take the closure of the union of strict superlevels for the right limit. The left limit uses nested compact fibres. The formal proofs cover elimination, convergent one-sided expansions and algebraic specialization with algebraic wall data. |
+| §2, sharpness and branches | Exclude translations and collinear interior sites. Equality for all pair norms forces a homothety. Rank gives nonsingular subsystems. Lean proves the count by real perturbation and interpolation. The formal Nash partition keeps the exceptional fibres. A maximum of the score minus a line would contradict strict positivity of the second variation on an advancing tangent. |
+| §3, deletion and components | A zero length derivative permits transverse motion. Retention of a pair requires the entire relative velocity to vanish. A removed edge disconnects its endpoints. Lean checks the projection definition of local dimension, relative balls, the length bound on all subdivisions and the degree-zero cokernel. |
+| §4, opening and selection | The homogeneous linear bound gives the upper order for arbitrary displacements. Successive transverse gains give recovery motions. The maximum opening in ordinary spacing is attained in each closed ball. Compare all right-trace winners after subtracting the jump. |
 | §4, coefficient | Project off the row kernels to extract an attaining tuple. Repair zero-gain transitions in increasing order. The manuscript explains the conversion from squared spacing in Lean. |
 | §4, other limits | Test the linear face for the left derivative and its Hessian for a flat contact. At collisions separate coincident pairs before scaling. Lean checks the square growth estimate for the sequence of derivatives at zero. |
 | §5, examples | The trapezoid proof compares signed coordinates. The higher-dimensional family compares the entire convex hull using the terminal displacement. Lean checks the global optima in both constructions and counts the deletion rounds. The dimension increases with the depth. |
@@ -55,7 +55,7 @@ The two lists contain 6 and 20 published entries. Three are shared. The links id
 | [Connelly and Whiteley](https://doi.org/10.1137/S0895480192229236) | II | Second-order strut equations |
 | [Cox, Little and O’Shea](https://doi.org/10.1007/b138611) | II | Second edition, isolated-root Bézout bound for the nonsingular active subsystems |
 | [Donev et al.](https://doi.org/10.1016/j.jcp.2003.11.022) | II | Linear programming tests for jamming |
-| [Hardt](https://doi.org/10.2307/2374240) | II | Simultaneous semialgebraic triviality on the open pieces |
+| [Hardt](https://doi.org/10.2307/2374240) | II | Optional simultaneous semialgebraic triviality on the open pieces. The formal proof does not use it. |
 | [Hinow](https://doi.org/10.1007/s11590-012-0566-5) | Both | §2, Lemma 1 and Fig. 3 on clearance maxima and jamming |
 | [Hoffman](https://doi.org/10.6028/jres.049.027) | II | Linear inequalities and distance to a fixed polyhedron |
 | [Li, Mordukhovich, Nghia and Pham](https://doi.org/10.1007/s10107-016-1014-6) | II | Parametric polynomial systems, published version in *Math. Program.* 168, 313–346 |

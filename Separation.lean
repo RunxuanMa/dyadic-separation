@@ -21,3 +21,12 @@ import Separation.RankLoss
 import Separation.PathDepth
 import Separation.Localization
 import Separation.ResidualStress
+import Separation.EnvelopePartition
+import Separation.AlgebraicWalls
+import Separation.AlgebraicLimits
+import Separation.ProjectionDimension
+import Separation.ActivePartition
+import Separation.BranchShape
+import Separation.LocalLength
+import Separation.OrdinaryOpening
+import Separation.Characterizations

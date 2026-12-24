@@ -76,7 +76,7 @@ This formula gives the actual right limit, and
 The graphs of the value and the two optimizer correspondences are semialgebraic. A finite partition into points and open intervals makes $F$ Nash on each interval. Its bounded one-sided germs have convergent Puiseux expansions. With real algebraic input the partition can be chosen algebraic. At algebraic parameters the finite limiting values and leading coefficients are algebraic.
 \end{proposition}
 \begin{proof}
-Compactness, nesting and $\bigcap_{t<s}K_t=K_s$ give the left limit by taking limits of maximizers. To the right take the supremum over $\bigcup_{t>s}K_t$ and then its closure. Distinct tuples are dense at zero. Equation \eqref{eq:jump} follows by attainment on a compact set. To express the graphs by first-order formulae, introduce one nonnegative length variable per pair, square its defining equality, and quantify over competitors. Closure can also be written with real quantifiers. Apply quantifier elimination, one-dimensional Nash decomposition and the Puiseux theorem \cite{BCR}. See also M.~Coste, \href{https://perso.univ-rennes1.fr/michel.coste/polyens/RASroot.pdf}{\emph{Real Algebraic Sets}} (lecture notes, 2005, Chap.~1). Over the real algebraic field the same construction works over that field. The finite partition may be refined by simultaneous Hardt triviality \cite{Hardt} for the feasible and optimizing families. Triviality over an open interval describes its fibres. It does not specify the maps at its endpoints.
+Compactness, nesting and $\bigcap_{t<s}K_t=K_s$ give the left limit by taking limits of maximizers. To the right take the supremum over $\bigcup_{t>s}K_t$ and then its closure. At zero the strict superlevel is dense. Indeed, take the segment from any tuple to a fixed tuple of distinct sites. Each pair can coincide at most once along the segment. Equation \eqref{eq:jump} follows by attainment on a compact set. To express the graphs by first-order formulae, introduce one nonnegative length variable per pair, square its defining equality, and quantify over competitors. Closure can also be written with real quantifiers. Apply quantifier elimination, one-dimensional Nash decomposition and the Puiseux theorem \cite{BCR}. The \hyperref[app:real]{appendix} gives the argument used in the formal proof. See also M.~Coste, \href{https://perso.univ-rennes1.fr/michel.coste/polyens/RASroot.pdf}{\emph{Real Algebraic Sets}} (lecture notes, 2005, Chap.~1). Over the real algebraic field the same construction works over that field. The finite partition may be refined by simultaneous Hardt triviality \cite{Hardt} for the feasible and optimizing families. Triviality over an open interval describes its fibres. It does not specify the maps at its endpoints.
 \end{proof}
 
 This is the compact parametric maximum argument underlying Berge's theorem \cite{Berge}. Lower semicontinuity of the entire feasible correspondence from the right can fail. A formula for a graph in the real field does not imply expressibility by radicals. The next results use the signs of the quadratic contact constraints and the particular objective.
@@ -614,10 +614,10 @@ The construction allows dimension to grow. How large the depth of a right-trace 
 \noindent The \href{https://github.com/RunxuanMa/dyadic-separation}{companion repository} uses Lean 4.24.0 and Mathlib v4.24.0. For a finite set of labels the norm on tuples is the supremum of the site norms. The general theory accepts a set of ordered pairs without loops covering every unordered pair. Choosing one orientation per pair gives $S$. In the path construction we sum over both orientations and divide by two.
 
 \paragraph{Value, rank and release.}
-Lean checks compact attainment, the feasible interval, continuity and the jump test. At a local maximum it proves strict first variation, active rank and the real counting argument of Section~\ref{sec:sharp}. It also gives the curvature bound and strict decrease above the vertex count. The stress alternative, support uniqueness and binomial bound use a strict interior point. Simultaneous opening and the bounds for all perturbations give the exact orders.
+Lean checks compact attainment, the feasible interval, continuity and the jump test. At zero, \texttt{trace\_zero} uses another argument for density. The trace is relatively open and closed by local constancy of the core, and the level is convex. The theorem \texttt{right\_trace\_value} covers $0\le s<T$. The two equivalences in Theorem~\ref{t:sharp} appear together in \texttt{sharp\_iff}. Lean also checks the active rank and the real counting argument of Section~\ref{sec:sharp}. It also gives the curvature bound and strict decrease above the vertex count. For strict convexity, \texttt{branch\_shape} uses an interior maximum of the difference from a chord. The advancing tangent has strictly positive second variation, ruling out an upper supporting line there. The stress alternative, support uniqueness and binomial bound use a strict interior point. The theorem \texttt{ordinary\_opening} bounds the actual maximum in the ball in ordinary spacing.
 
 \paragraph{Components.}
-The fixed labels determine the local span at every radius and relative balls are dense. Lemma~\ref{l:paths} supplies paths. Theorem \texttt{homology\_cokernel} computes the quotient for inclusion at ordinary spacings using point chains modulo endpoint differences. For uniform survival, maximize the spacing in each component with empty core. Its maximum lies above the base level and belongs to the finite obstruction list.
+The local dimension in Theorem~\ref{t:component} is the largest $m$ for which some linear image in $\R^m$ has interior, computed in every ball about the given point. The proof extends coordinates from the free subspace and uses the relative balls for the lower bound. An image with interior forces surjectivity on the span of the differences, giving the upper bound. The theorem \texttt{local\_length} bounds the length sums over every subdivision in Lemma~\ref{l:paths}. Theorem \texttt{homology\_cokernel} computes the quotient for inclusion at ordinary spacings using point chains modulo endpoint differences. For uniform survival, maximize the spacing in each component with empty core. Its maximum lies above the base level and belongs to the finite obstruction list.
 
 \paragraph{Coefficient normalization.}
 Lean uses the squared increment $u=(s+h)^2-s^2$ and the rows $2sA_e$, $2sQ_e$. Its inductive predicate \texttt{Contact.Jet} specifies the first vector and quantifies over all later vectors. To obtain the vectors in~\eqref{eq:jets}, multiply the vector at level $j$ by $(2s)^{2^{j-k}}$. At a transition the preceding factor is squared, and at level $k$ the factor is $2s$. Thus a minimum $a_{\rm sq}$ in Lean gives the ordinary coefficient $(2s)^{2^{-k}}a_{\rm sq}$. The proofs of \texttt{localCoefficient} and \texttt{finiteCoefficient} include existence of the limit and attainment. The theorem \texttt{right\_expansion} subtracts the jump before normalization. The proofs also give the depth and displacement bounds for every convergent selection of optimizers and the residual stress test at each depth.
@@ -629,8 +629,62 @@ Lean checks the left classification through the double-zero case, the forward qu
 With $d\ge2$ as its sole hypothesis, \texttt{Path.all\_depths} gives the dimension, vertex count, plateau, unique orbit on $[0,1+\eta]$ and asymptotic coefficient. It uses an exact secant in the last coordinate. For the same hull \texttt{Path.realized\_depth} gives finite walls and every contact prefix. The calculation works for any exact finite halfspace representation.
 
 \paragraph{Scope.}
-The \texttt{Field} modules construct ordered-field formulas for both values, their optimizers and the local maxima. Quantifier elimination, finite Nash decomposition, Puiseux convergence, algebraic specialization and Hardt triviality remain external, as does the resulting global partition. Identifying the local span dimension using the relative balls invokes standard semialgebraic dimension properties. The counterexamples in Sections~\ref{sec:core} and~\ref{sec:powers} retain paper proofs. The general proofs use no data from the companion square manuscript.
+The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/AUDIT.md}{proof index} matches the sixteen numbered results to the Lean declarations. The appendix describes the proofs of the real algebraic assertions in Proposition~\ref{p:standard} and Corollary~\ref{c:curve}. The optional refinement by Hardt triviality is a reference to \cite{Hardt} and is unused in the verification. The illustrative counterexamples in Sections~\ref{sec:core} and~\ref{sec:powers} retain paper proofs. The general proofs use no data from the companion square manuscript.
 \endgroup
+
+\section*{Appendix. Real algebraic steps in the verification}\phantomsection
+\label{app:real}
+The real algebraic results used here are classical \cite{BCR}. The Lean proofs specify which parameters are preserved by elimination and what convergence means at a jump. The proof of the dyadic rate in Section~\ref{sec:powers} is independent of these steps.
+
+\paragraph{Eliminating one real variable.}
+A finite sign test for a predicate is a finite list of polynomials whose signs determine its truth value. For a commutative coefficient ring $A$, the tests in the elimination step must work simultaneously under every homomorphism $A\to\R$. In particular, the degree of a polynomial can drop at specialization.
+
+First work over $\R$. For $p,q\ne0$ let $I(p,q)$ be the sum over distinct real roots $a$ of $p$ with $\operatorname{ord}_a q<\operatorname{ord}_a p$ of
+\[
+ \operatorname{sgn}(pq)(a+)-\operatorname{sgn}(pq)(a-).
+\]
+Give the index value zero if either polynomial is zero. At a common root of equal orders the product has even order. Thus for nonzero $p,q$ the sum $I(p,q)+I(q,p)$ telescopes to the difference of the signs of $pq$ at $+\infty$ and $-\infty$. Adding a polynomial multiple of $p$ to $q$ and multiplying $q$ by a positive scalar preserve $I(p,q)$. Factoring $p$ at a root also gives the Sturm--Tarski identity
+\[
+ I(p,p'q)=2\sum_{a\in\R:\,p(a)=0}\operatorname{sgn}q(a)\qquad (p\ne0).
+\]
+The multiplicity of $a$ enters the sign calculation as a positive factor. Each distinct root contributes once.
+
+If $\deg q\ge\deg p$ and $b,c$ are the leading coefficients of $p,q$, respectively, replace $q$ by $b^2q-bcX^{\deg q-\deg p}p$. This lowers the formal degree and preserves the specialized index when $b$ specializes to a nonzero number. On the other branch discard the vanishing leading term of $p$. Together with reciprocity, this gives finite coefficient tests by induction. It requires no division in $A$.
+
+For a given list, the indicator of an assigned sign is a polynomial in the sign $e\in\{-1,0,1\}$, namely $(e^2+e)/2$, $(e^2-e)/2$ or $1-e^2$. Multiplying the indicators reduces each sign count at the roots of a polynomial to the preceding queries. Set aside the identically zero specializations, whose signs are known. Form the product of the remaining polynomials. Its roots cover all their zeros. Rolle's theorem supplies a root of its derivative in each bounded complementary interval, and the two signs at infinity cover the tails. The case of a constant product needs just the tail tests. This determines all realizable sign vectors. Eliminating one coordinate at a time proves \texttt{Field.eliminate} for arbitrary finite real blocks. Applying it to the distance variables, feasible competitors and neighbourhood tests gives the two value graphs, both maximizing correspondences and the local maxima.
+
+\paragraph{One common partition.}
+A semialgebraic predicate on a line is locally constant outside the finite union of the root sets of its nonzero test polynomials. For a single-valued graph, apply this observation to preimages of intervals with rational endpoints. Outside a countable union of finite exceptional sets the function is continuous. Continuity itself is expressible by real quantifiers, so its failure, a set with empty interior, is finite.
+
+At any point on a scalar graph some sign polynomial must vanish there without vanishing identically in the dependent variable at that parameter. Otherwise varying the dependent variable slightly would preserve every sign, contradicting uniqueness. For each polynomial and each of its successive derivatives in that variable, incidence with the graph is locally constant off a finite set. At a regular parameter, differentiate a vanishing equation up to one less than the multiplicity of the root. This gives a simple root of an equation still satisfied nearby. Continuity identifies the graph locally with the analytic implicit function. Apply this argument coordinatewise.
+
+Theorem~\ref{t:sharp} bounds all positive-spacing local fibres uniformly. Repeatedly select their lexicographic minimum and remove it, filling empty slots by zero. Membership tests discard unused slots. A common finite refinement makes each selection and its score analytic and fixes all incidences and the three tests for local, global and right-limit optimality. The pointwise envelope identity in \texttt{Field.envelope\_partition} also covers the exceptional fibres.
+
+\paragraph{Convergent one-sided germs.}
+For a bounded semialgebraic scalar germ $f$ on the positive side the conclusion is the existence of $m\ge1$ and a real analytic $g$ at zero such that $f(u^m)=g(u)$ for all sufficiently small $u>0$. Thus $g(0)$ is the one-sided limit. It need not be the assigned value at the base point. On a sufficiently short punctured interval the incidence tests are constant and the branch is continuous. This gives a single nontrivial polynomial equation there. We allow coefficients analytic at zero and bounded degree in the dependent variable. Remove the common power of the parameter so the specialization at zero is a nonzero polynomial. Every cluster point of the root function is one of its finitely many roots. Continuity and the intermediate value theorem exclude two distinct cluster points.
+
+Induct on the multiplicity $k$ of this limiting root. Translate the dependent variable by the analytic root of the $(k-1)$st Hasse derivative furnished by the implicit function theorem. The translated root $y(t)$ tends to zero. In its equation $Q(t,y)=\sum_i q_i(t)y^i=0$ we have $q_k(0)\ne0$, $q_{k-1}\equiv0$ near zero and $q_i(0)=0$ for $i<k$. If all the lower coefficients vanish identically near zero, factoring out $y^k$ gives $y=0$ there. Otherwise set
+\[
+ \frac{a}{m}=\min_{\substack{i<k\\q_i\not\equiv0}}
+       \frac{\operatorname{ord}_0 q_i}{k-i},\qquad
+ R(u,v)=u^{-ak} Q(u^m,u^a v),\qquad a,m\in\mathbb N_{>0}.
+\]
+The coefficients of $R$ extend analytically. Indeed the coefficient of $v^i$ is $u^{a(i-k)}q_i(u^m)$ and the minimum makes its order nonnegative. The polynomial $R(0,v)$ has degree $k$, zero coefficient at $k-1$ and a nonzero lower coefficient. To control the rescaled root $v=y(u^m)/u^a$, write
+\[
+ B(u)v^k+\sum_{i<k}R_i(u)v^i=0,\qquad
+ B(u)=\sum_{i\ge k}q_i(u^m)y(u^m)^{i-k}\longrightarrow q_k(0).
+\]
+For $|v|\ge1$ this gives $|B(u)|\,|v|\le\sum_{i<k}|R_i(u)|$. Hence $v$ remains bounded and has a limit by the same root argument. A root of multiplicity $k$ would force $R(0,v)$ to be a multiple of $(v-b)^k$. Its penultimate coefficient forces $b=0$, contrary to the surviving lower coefficient. Multiplicity therefore drops. Composing the substitutions and undoing the translations gives convergence. Theorem \texttt{Field.value\_puiseux} applies this to $F(s\pm t)$ and to the value on the right limit set.
+
+\paragraph{Algebraic input.}
+Let $K$ be the field of real algebraic numbers. Fix an orthonormal frame in which all wall normals have coordinates in $K$ and assume that the offsets lie in $K$. Keeping the tests over $K$ makes every univariate sign locally constant at any transcendental parameter. Rational interval tests give continuity there, and the derivative incidence argument gives analyticity there. Thus the finite exceptional set for $F$ can be taken algebraic. The same sign argument applied to feasibility gives $T\in K$.
+
+A singleton defined over $K$ must be a root of a nonzero polynomial over $K$, since otherwise all signs would persist on a neighbourhood. Apply this to $F(s)$, to the one-sided limit $L$, and to the unique finite limit, when it exists, of
+\[
+             \frac{F(s+\sigma u^m)-L}{u^j},\qquad u\downarrow0,
+             \qquad s\in K,\quad \sigma\in\{-1,1\}.
+\]
+The limit conditions are real quantified formulas. This proves algebraicity of the signed leading term even when $L\ne F(s)$. The exponent and its positive loss coefficient in Theorem~\ref{t:right} come from the contact problem.
 
 \section*{Statements and Declarations}
 \noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or non-profit sectors.

@@ -92,6 +92,34 @@ Checking Separation.Prefix
 Checking Separation.PathDepth
 Checking Separation.Localization
 Checking Separation.ResidualStress
+Checking Separation.SignedJumps
+Checking Separation.CauchyIndex
+Checking Separation.SignTests
+Checking Separation.RootPatterns
+Checking Separation.SignSampling
+Checking Separation.Projection
+Checking Separation.Elimination
+Checking Separation.Line
+Checking Separation.Selections
+Checking Separation.Nash
+Checking Separation.EnvelopePartition
+Checking Separation.AnalyticPolynomial
+Checking Separation.RootLimit
+Checking Separation.WeightedScale
+Checking Separation.NewtonEdge
+Checking Separation.ScaleBound
+Checking Separation.Puiseux
+Checking Separation.ValuePuiseux
+Checking Separation.Ground
+Checking Separation.AlgebraicWalls
+Checking Separation.Transcendental
+Checking Separation.AlgebraicLimits
+Checking Separation.ProjectionDimension
+Checking Separation.ActivePartition
+Checking Separation.BranchShape
+Checking Separation.LocalLength
+Checking Separation.OrdinaryOpening
+Checking Separation.Characterizations
 'Separation.cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_add_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_le_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -235,4 +263,57 @@ Checking Separation.ResidualStress
 'Separation.Geometry.residual_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Geometry.depth_by_stresses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Geometry.square_root_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 143 declaration audits.
+'Separation.Signs.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Signs.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Signs.sturm_tarski' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Signs.indexTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Signs.queryTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Signs.rootTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Signs.all_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.project_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.semialgebraic_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.Formula.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.Graph.continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.implicit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.Graph.nash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.Graph.nash_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.value_nash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.envelope_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ramification.Good.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ramification.Good.lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ramification.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ramification.Factors.eval_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ramification.face_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ramification.bounded_zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ramification.by_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ramification.analytic_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.Graph.puiseux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.value_puiseux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.overK_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.OverK.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.OverK.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.algebraic_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.OverK.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.OverK.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.packing_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Ground.value_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.projection_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Field.Graph.active_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.strict_chords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.vertex_of_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.branch_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Descent.timed_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.local_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.trace_full_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.opening_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.ordinary_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.right_trace_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.component_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 196 declaration audits.

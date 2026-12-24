@@ -112,11 +112,12 @@ lemma extend (ht : t ∈ Icc 0 R) (hlt : t < R) (hf : ∀ a, f a ∈ K) (h0 : f 
     simpa only [min_eq_left h] using hp a ha
   exact (h4 a h).2
 
-theorem join (hk : IsCompact K) (hy : y ∈ K)
+theorem timed_join (hk : IsCompact K) (hy : y ∈ K)
     (hd : ∀ z ∈ K, 0 < dist z x → dist z x ≤ dist y x →
       ∃ v : X, ‖v‖ ≤ 3 ∧ ∃ δ : ℝ, 0 < δ ∧
         ∀ u ∈ Icc 0 δ, z + u • v ∈ K ∧ dist (z + u • v) x ≤ dist z x-u) :
-    JoinedIn K y x := by
+    ∃ t ∈ Icc 0 (dist y x), ∃ f : ℝ → X,
+      (∀ a, f a ∈ K) ∧ f 0 = y ∧ speed f ∧ f t = x := by
   let R := dist y x
   obtain ⟨t,ht,f,hf,h0,hs,hp,hm⟩ := longest hk hy (show dist y x = R from rfl)
   have he : f t = x := by
@@ -128,6 +129,14 @@ theorem join (hk : IsCompact K) (hy : y ∈ K)
     obtain ⟨w,hw,g,hg,hg0,hgs,hgp,hw'⟩ := extend ht (by linarith) hf h0 hs hp hv hδ
       (fun u hu => ⟨(hd u hu).1,(hd u hu).2.trans (sub_le_sub h1 le_rfl)⟩)
     exact hw'.not_ge (hm w hw g hg hg0 hgs hgp)
+  exact ⟨t,ht,f,hf,h0,hs,he⟩
+
+theorem join (hk : IsCompact K) (hy : y ∈ K)
+    (hd : ∀ z ∈ K, 0 < dist z x → dist z x ≤ dist y x →
+      ∃ v : X, ‖v‖ ≤ 3 ∧ ∃ δ : ℝ, 0 < δ ∧
+        ∀ u ∈ Icc 0 δ, z + u • v ∈ K ∧ dist (z + u • v) x ≤ dist z x-u) :
+    JoinedIn K y x := by
+  obtain ⟨t,_,f,hf,h0,hs,he⟩ := timed_join hk hy hd
   have hc : LipschitzWith 3 f := by
     apply LipschitzWith.of_dist_le_mul
     intro a b

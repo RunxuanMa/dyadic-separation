@@ -36,7 +36,7 @@ The atlas check uses 70-digit decimal arithmetic to detect transcription errors 
 
 **Paper II · 间距约束下距离最大化问题的二进幂奇异性**
 
-[Read Paper II (PDF)](papers/polytopes/SeparationPolytopes.pdf) · [LaTeX](papers/polytopes/SeparationPolytopes.tex) · [Literature and proof audit](papers/polytopes/AUDIT.md) · [Lean theorems](Separation/EnvelopeFormula.lean)
+[Read Paper II (PDF)](papers/polytopes/SeparationPolytopes.pdf) · [LaTeX](papers/polytopes/SeparationPolytopes.tex) · [Literature and proof audit](papers/polytopes/AUDIT.md) · [Numbered results and Lean proofs](papers/polytopes/AUDIT.md#numbered-results-in-sections-15)
 
 The companion paper treats a compact full-dimensional polytope in dimension at least two. For a positive interior spacing $s$, let $D(h)=F(s+)-F(s+h)$. Either $D$ vanishes locally, or its leading exponent is $2^{-k_*}$, with $k_*$ the least deletion depth among all maximizers on the right trace. The bound $k_*\le n-1$ is attained by a unique global orbit in dimension $n-1$ for every $n\ge3$. This construction varies the dimension. The general rate proof is independent of the square computations.
 
@@ -53,18 +53,22 @@ lake env bash scripts/recheck.sh
 lake env lean -DwarningAsError=true --run scripts/KernelReplay.lean
 ```
 
-The shell script recompiles the project into a temporary directory with warnings as errors. It checks the module list against the source directory and audits 143 declarations. The last command reconstructs the logical declarations in a fresh environment using Lean’s kernel and checks the union of their axiom dependencies. Lean and Mathlib are pinned to v4.24.0.
+The shell script recompiles the project into a temporary directory with warnings as errors. It checks the module list against the source directory and audits 196 declarations. The last command reconstructs the logical declarations in a fresh environment using Lean’s kernel and checks the union of their axiom dependencies. Lean and Mathlib are pinned to v4.24.0.
 
 | Result | Main file |
 |---|---|
-| Closed feasible interval, continuity and strict decrease | [Value](Separation/Value.lean) |
+| Closed feasible interval, both traces including zero and strict decrease | [Value](Separation/Value.lean) and [Characterizations](Separation/Characterizations.lean) |
 | Ordered-field descriptions of both optimizing families and local maxima | [ValueGraphs](Separation/ValueGraphs.lean) and [LocalGraph](Separation/LocalGraph.lean) |
+| Quantifier elimination by sign tests | [CauchyIndex](Separation/CauchyIndex.lean), [SignSampling](Separation/SignSampling.lean) and [Elimination](Separation/Elimination.lean) |
+| A common finite Nash partition, including the upper envelope and active sets | [Nash](Separation/Nash.lean), [EnvelopePartition](Separation/EnvelopePartition.lean) and [ActivePartition](Separation/ActivePartition.lean) |
+| Convergent Puiseux germs for both values from either side | [Puiseux](Separation/Puiseux.lean) and [ValuePuiseux](Separation/ValuePuiseux.lean) |
+| Algebraic packing limit, partition for the value, one-sided limits and signed leading coefficients | [Transcendental](Separation/Transcendental.lean) and [AlgebraicLimits](Separation/AlgebraicLimits.lean) |
 | Real quadratic zero count and the explicit bound for all local maxima | [Bezout](Separation/Bezout.lean) and [MaximaCount](Separation/MaximaCount.lean) |
 | Stress supports and a finite list of critical levels | [Stress](Separation/Stress.lean) and [StressCount](Separation/StressCount.lean) |
-| Free coordinates, dense relative balls and local dimension | [Interior](Separation/Interior.lean) and [LocalDimension](Separation/LocalDimension.lean) |
-| Paths and the cokernel of inclusion on rational zero-dimensional homology | [LocalPaths](Separation/LocalPaths.lean), [SingularZero](Separation/SingularZero.lean) and [Homology](Separation/Homology.lean) |
+| Free coordinates, dense relative balls and local dimension | [Interior](Separation/Interior.lean) and [ProjectionDimension](Separation/ProjectionDimension.lean) |
+| Paths and the cokernel of inclusion on rational zero-dimensional homology | [LocalLength](Separation/LocalLength.lean), [SingularZero](Separation/SingularZero.lean) and [Homology](Separation/Homology.lean) |
 | Jump-free range in all cube dimensions at least two | [Cube](Separation/Cube.lean) |
-| Curvature and the right linear term with quadratic error | [Curvature](Separation/Curvature.lean) and [RegularRight](Separation/RegularRight.lean) |
+| Strict convexity of nonconstant smooth branches and the right linear term with quadratic error | [BranchShape](Separation/BranchShape.lean) and [RegularRight](Separation/RegularRight.lean) |
 | Multiplier range and inequivalence at an upward change of slope | [Multipliers](Separation/Multipliers.lean) and [Coexistence](Separation/Coexistence.lean) |
 | Analytic crossing parity, continuation and loss of rank | [Continuation](Separation/Continuation.lean) and [RankLoss](Separation/RankLoss.lean) |
 | Explicit square growth constants and the three-site fourth root | [SquareGrowth](Separation/SquareGrowth.lean) and [Trapezoid](Separation/Trapezoid.lean) |
@@ -72,7 +76,7 @@ The shell script recompiles the project into a temporary directory with warnings
 | Limiting depth, optimal displacement scale and residual stress test | [Localization](Separation/Localization.lean) and [ResidualStress](Separation/ResidualStress.lean) |
 | Sharpness from a weak local maximum | [Exclusion](Separation/Exclusion.lean) |
 | Parallel deletion and the graph bound | [Deletion](Separation/Deletion.lean) |
-| Euclidean opening order and locking | [Geometry](Separation/Geometry.lean) |
+| Maximum opening in ordinary spacing and locking | [OrdinaryOpening](Separation/OrdinaryOpening.lean) and [Geometry](Separation/Geometry.lean) |
 | Located core and trace | [Trace](Separation/Trace.lean) |
 | Global two-sided estimate | [Main](Separation/Main.lean) |
 | Right limit, jump criterion and logarithmic order | [Limits](Separation/Limits.lean) |
@@ -83,7 +87,9 @@ The shell script recompiles the project into a temporary directory with warnings
 | Global orbit in the path polytope | [GlobalFamily](Separation/GlobalFamily.lean) and [Dimension](Separation/Dimension.lean) |
 | Full rank, finite maximizing sets, ordinary right expansion and complete family theorem | [EnvelopeFormula](Separation/EnvelopeFormula.lean) |
 
-The two main statements are `Separation.Geometry.right_expansion` and `Separation.Path.all_depths`. The former includes the jump, the attained minimum over jets and the conversion to ordinary spacing. The latter takes the single assumption $d\ge 2$ and proves the global result on the full convex hull. The companion theorem `Separation.Path.realized_depth` starts from the same vertices and verifies every deletion round. The ordered-field descriptions are formalized. The global Nash partition and the general Puiseux and algebraicity results use the cited literature. The verification record gives the [hypotheses, proof boundaries and replay log](VERIFICATION.md#paper-ii).
+The two main statements are `Separation.Geometry.right_expansion` and `Separation.Path.all_depths`. The former includes the jump, the attained minimum over jets and the conversion to ordinary spacing. The latter takes the single assumption $d\ge 2$ and proves the global result on the full convex hull. The companion theorem `Separation.Path.realized_depth` starts from the same vertices and verifies every deletion round. The appendix explains the independent Lean proofs of the real algebraic steps, including convergence after an integer power substitution. The verification record gives the [hypotheses, proof boundaries and replay log](VERIFICATION.md#paper-ii).
+
+The [proof index](papers/polytopes/AUDIT.md#numbered-results-in-sections-15) covers all 16 numbered results of Paper II. Run `python3 scripts/check_paper_ii.py` to compare the index with the manuscript, the declarations in `Audit.lean` and the archived replay records. This checks references. The Lean commands above check the proofs.
 
 ### Building the manuscripts
 
