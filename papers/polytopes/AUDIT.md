@@ -17,6 +17,12 @@ This note concerns Sections 2–5. The theorem names match the [manuscript](Sepa
 | Is the coefficient minimum attained? | Project a subsequence realizing the normalized lower limit off the common row kernels. It gives an admissible tuple. Dilate and perturb in increasing order to construct recovery arcs from every admissible tuple. Each transition with both zero right side and zero quadratic gain is repaired before perturbing the next vector. This bounds the upper limit by the same minimum. |
 | Can an arbitrary local branch limit use a new nonsingular basis? | No. Section 4 supplies a four-site counterexample in a quadrilateral. The revised continuation assertion assumes a positive limiting spacing and global maximizers, for which the appropriate left or right trace gives local maximality. |
 
+### Lean proof of the coefficient minimum
+
+[Jets.lean](../../Separation/Jets.lean) constructs a linear projection using a section of the quotient by the span of the current cone. The projection preserves all rows vanishing on the cone. A quadratic bound makes the projected velocities bounded after rescaling. An ultrafilter extracts the next velocity without requiring a regular optimizer path. [Recovery.lean](../../Separation/Recovery.lean) dilates the entire jet and uses successive neighbourhoods to keep all repaired inequalities strict. This includes the case in which the transition right side and incoming quadratic term are both zero.
+
+[Coefficient.lean](../../Separation/Coefficient.lean) proves an attained minimum on closed restrictions whose maximizing points are interior to the restriction. A small ball isolates one trace winner. Taking the whole space includes all winners. The two-sided rate excludes higher depths and the uniqueness of a least real number gives convergence for the full one-sided filter. [EnvelopeFormula.lean](../../Separation/EnvelopeFormula.lean) gives the jump-adjusted result in ordinary spacing.
+
 ## 2. Independent check of sharpness in every depth
 
 For each dimension $d\ge2$ use $d+1$ sites in the hull of the path vertices and one extra vertex. The proof in Section 5 has independent checks at three levels.
@@ -26,6 +32,10 @@ For each dimension $d\ge2$ use $d+1$ sites in the hull of the path vertices and 
 3. **Strict comparison.** Excesses $\Delta_i$ in the indicated face directions satisfy $\Delta_i\ge0$ and $\Delta_{i-1}+\beta_i\le C\rho\Delta_i$. The terminal projection supplies the first-order score change $-G_d\Delta_d$. Every other change is bounded by $C'\rho\Delta_d$. These estimates hold for any competitor in the chosen neighbourhood. Equality forces every displacement to agree with the proposed branch.
 
 Consequently the construction gives a unique global orbit, up to the stated symmetries, for an interval to the right of 1. The existence of this interval is qualitative for each fixed dimension. No uniform interval in dimension or realization in a fixed square is asserted.
+
+The Lean proof of [Path.all_depths](../../Separation/EnvelopeFormula.lean) derives the geometric estimates within the development. [Faces.lean](../../Separation/Faces.lean) and [OffFace.lean](../../Separation/OffFace.lean) bound displacements from the designated edges, using the full directional projection even in the last slot. [Terminal.lean](../../Separation/Terminal.lean) subtracts two norms by rationalizing the difference. This gives an exact secant coefficient tending to the terminal gradient. [Domination.lean](../../Separation/Domination.lean) absorbs the remaining distances with a Lipschitz bound. [GlobalFamily.lean](../../Separation/GlobalFamily.lean) excludes distant competitors by compactness and the equality case in [Polytope.lean](../../Separation/Polytope.lean).
+
+The [verification record](../../VERIFICATION.md#paper-ii) also gives the separate left-hand and zero-spacing statements. The latter allow coincident labels and split the score into smooth and tied terms before minimizing over occupied vertices.
 
 ## 3. Prior results and the remaining comparison
 

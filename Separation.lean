@@ -3,3 +3,7 @@ import Separation.Obstruction
 import Separation.Family
 import Separation.Path
 import Separation.Limits
+import Separation.Dimension
+import Separation.LeftPlateau
+import Separation.Clusters
+import Separation.EnvelopeFormula

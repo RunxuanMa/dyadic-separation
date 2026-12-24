@@ -29,7 +29,7 @@ To add runtime checks for undefined C++ behaviour use `bash scripts/square.sh --
 
 **Paper II · 多面体中的点间距与欧氏距离和**
 
-[Read Paper II (PDF)](papers/polytopes/SeparationPolytopes.pdf) · [LaTeX](papers/polytopes/SeparationPolytopes.tex) · [Literature and proof audit](papers/polytopes/AUDIT.md) · [Lean theorems](Separation/Main.lean)
+[Read Paper II (PDF)](papers/polytopes/SeparationPolytopes.pdf) · [LaTeX](papers/polytopes/SeparationPolytopes.tex) · [Literature and proof audit](papers/polytopes/AUDIT.md) · [Lean theorems](Separation/EnvelopeFormula.lean)
 
 The companion paper treats a compact full-dimensional polytope in dimension at least two. For a positive interior spacing $s$, let $D(h)=F(s+)-F(s+h)$. Either $D$ vanishes locally, or its leading exponent is $2^{-k_*}$, with $k_*$ the least deletion depth among all maximizers on the right trace. The bound $k_*\le n-1$ is attained by a unique global orbit in dimension $n-1$ for every $n\ge3$. This construction varies the dimension. The general rate proof is independent of the square computations.
 
@@ -43,9 +43,10 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 lake env bash scripts/recheck.sh
+lake env lean -DwarningAsError=true --run scripts/KernelReplay.lean
 ```
 
-The last command recompiles the project into a temporary directory with warnings as errors. It checks the axiom dependencies of selected results. Lean and Mathlib are pinned to v4.24.0.
+The shell script recompiles the project into a temporary directory with warnings as errors. It checks the module list against the source directory and audits 65 declarations. The last command reconstructs the logical declarations in a fresh environment using Lean’s kernel and checks the union of their axiom dependencies. Lean and Mathlib are pinned to v4.24.0.
 
 | Result | Main file |
 |---|---|
@@ -55,9 +56,14 @@ The last command recompiles the project into a temporary directory with warnings
 | Located core and trace | [Trace](Separation/Trace.lean) |
 | Global two-sided estimate | [Main](Separation/Main.lean) |
 | Right limit, jump criterion and logarithmic order | [Limits](Separation/Limits.lean) |
-| Path geometry, terminal comparison and nested radicals | [Path](Separation/Path.lean) and [Family](Separation/Family.lean) |
+| Jet extraction and recovery | [Jets](Separation/Jets.lean) and [Recovery](Separation/Recovery.lean) |
+| Attained local and global right coefficients | [Coefficient](Separation/Coefficient.lean) |
+| Left derivative, second coefficient and plateau | [LeftExpansion](Separation/LeftExpansion.lean) and [LeftPlateau](Separation/LeftPlateau.lean) |
+| Collision endpoint and independent cluster minima | [ZeroExpansion](Separation/ZeroExpansion.lean) and [Clusters](Separation/Clusters.lean) |
+| Global orbit in the path polytope | [GlobalFamily](Separation/GlobalFamily.lean) and [Dimension](Separation/Dimension.lean) |
+| Full rank, finite maximizing sets, ordinary right expansion and complete family theorem | [EnvelopeFormula](Separation/EnvelopeFormula.lean) |
 
-The two-sided estimate and logarithmic exponent have no Puiseux assumption. The coefficient minimization, the final geometric assembly of the sharpness family and the computer-assisted square catalogue are paper proofs. See [verification boundaries](VERIFICATION.md).
+The two main statements are `Separation.Geometry.right_expansion` and `Separation.Path.all_depths`. The former includes the jump, the attained minimum over jets and the conversion to ordinary spacing. The latter takes the single assumption $d\ge 2$ and proves the global result on the full convex hull. The verification record gives the [hypotheses, proof boundaries and replay log](VERIFICATION.md#paper-ii).
 
 ### Building the manuscripts
 

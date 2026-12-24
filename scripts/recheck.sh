@@ -12,7 +12,10 @@ if grep -nE '(^|[^a-zA-Z_])(sorry|admit|axiom|native_decide)([^a-zA-Z_]|$)' Sepa
   echo 'Unexpected declaration or proof shortcut' >&2
   exit 1
 fi
-for name in Hoffman Chain Upper Generic Arc Opening Deletion Geometry Trace Obstruction Parallel Sharpness Distance Rates Envelope Param Maxima Exclusion Main Limits Family Path; do
+modules=(Hoffman Chain Upper Generic Arc Opening Deletion Geometry Trace Obstruction Parallel Sharpness Distance Rates Envelope Param Maxima Exclusion Main Limits Family Path Jets Recovery Comparison Coefficient Polytope Faces Branch Terminal OffFace Domination GlobalFamily Dimension SecondVariation LeftModel LeftCompact LeftExpansion LeftPlateau Collision Vertex ZeroLimit ZeroExpansion Clusters EnvelopeFormula)
+diff -u <(printf '%s\n' "${modules[@]}" | LC_ALL=C sort) \
+  <(for file in Separation/*.lean; do basename "$file" .lean; done | LC_ALL=C sort)
+for name in "${modules[@]}"; do
   echo "Checking Separation.$name"
   lean -DwarningAsError=true -o "$target/Separation/$name.olean" "Separation/$name.lean"
 done

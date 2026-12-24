@@ -530,13 +530,23 @@ The construction allows dimension to grow. How large the depth of a right-trace 
 
 \section*{Verification and scope}
 \addcontentsline{toc}{section}{Verification and scope}
-\noindent The public \href{https://github.com/RunxuanMa/dyadic-separation}{companion repository} uses Lean 4.24.0 and Mathlib v4.24.0. The inner product space is finite dimensional. A site tuple has the supremum norm over labels. In Lean, $s$ in \texttt{RealFeas} denotes a squared spacing, wall normals point inward, and the active row is $2(x_i-x_j)\cdot D_e z$. Theorems \texttt{right\_classification} and \texttt{leading\_exponent} take the ordinary separation and convert the increment by $h\mapsto 2sh+h^2$. The list of score pairs is a finite set that covers each unordered pair, with no loops. Taking one orientation per pair gives exactly the objective in this paper.
+\noindent The \href{https://github.com/RunxuanMa/dyadic-separation}{companion repository} uses Lean 4.24.0 and Mathlib v4.24.0. For a finite set of labels the norm on tuples is the supremum of the site norms. The general theory accepts a set of ordered pairs without loops covering every unordered pair. Choosing one orientation per pair gives $S$. In the path construction we sum over both orientations and divide by two.
 
-\paragraph{Kernel-checked results.}
-The files \texttt{Exclusion} and \texttt{Sharpness} prove the passage from a weak local maximum to linear growth. \texttt{Deletion}, \texttt{Geometry} and \texttt{Trace} prove the graph count, the local obstruction equivalence and constancy of the located core on connected components. The largest-core statement uses the inward-direction hypothesis, supplied here by the interior of $P$. \texttt{Hoffman} proves the homogeneous estimate on vanishing rows used in the upper bound. \texttt{Arc} and \texttt{Opening} prove the uniform lower construction. \texttt{Main} treats the actual supremum on compact fibres. Its two-sided theorem assumes compactness of the baseline feasible set, a strictly feasible higher level, and a container contained in no line. These follow from the stated setting. The theorem on identification of a leading power assumes the corresponding normalized limit exists and is nonzero.
+\paragraph{Sharpness and release.}
+The formal proofs give strict first variation at a weak local maximum, full rank of the active rows, finiteness of the global maximizing sets and uniform linear loss. They check the graph bound, the obstruction criterion, the constancy of the located core on connected components, and the trace and jump tests. The largest-core result uses an inward direction. The homogeneous linear estimate on vanishing rows and the simultaneous opening construction give matching bounds at every finite depth.
 
-\paragraph{Boundary of the formalization.}
-The real algebraic results on Puiseux series and finite fibres, the homology corollary, the finite minimum for the coefficient, and the left-hand and collision formulae are proved or invoked in the paper. The files \texttt{Path} and \texttt{Family} verify the path Gram realization, distance and face identities for the old vertices, the scalar contact comparison, and the nested radical limits. The vertex collapse and score comparison theorems take explicit geometric and analytic inequalities as inputs. The derivation of these inputs from the polytope, the localization argument and the assembly of the full global example remain paper proofs. No theorem of Paper I enters the kernel dependency graph for the general rate.
+\paragraph{Coefficient normalization.}
+Lean uses the squared increment $u=(s+h)^2-s^2$ and the rows $2sA_e$, $2sQ_e$. Its inductive predicate \texttt{Contact.Jet} specifies the first vector and quantifies over all later vectors. To obtain the vectors in~\eqref{eq:jets}, multiply the vector at level $j$ by $(2s)^{2^{j-k}}$. At a transition the preceding factor is squared, and at level $k$ the factor is $2s$. Thus a minimum $a_{\rm sq}$ in Lean gives the ordinary coefficient $(2s)^{2^{-k}}a_{\rm sq}$. The proofs of \texttt{localCoefficient} and \texttt{finiteCoefficient} include existence of the limit and attainment. The theorem \texttt{right\_expansion} subtracts the jump before normalization.
+
+\paragraph{Other limits.}
+The left classification uses the transverse second variation of each norm. It gives the quadratic remainder bound after the linear term, the second coefficient at zero slope, and the plateau and vertex-count implications. At zero separation the split into tied and distinct pairs gives a separate proof of the vertex property, attained cluster minima, the sum formula and the quadratic remainder for each fixed problem.
+
+\paragraph{Sharp family.}
+The theorem \texttt{Path.all\_depths} takes $d\ge2$ as its sole hypothesis. It includes the intrinsic dimension, extreme-point count, uniqueness up to permutations throughout $[0,1+\eta]$, the plateau and the limit for the actual supremum. The formal comparison uses an exact secant in the last coordinate and a Lipschitz estimate for the other errors. This replaces the integration step in the proof of Theorem~\ref{t:family}.
+
+\paragraph{Scope.}
+The semialgebraic preparation, the explicit B\'ezout count, the local dimension and homology arguments, the square-specific growth estimate and the separate examples retain their paper proofs. The general results use no computation from Paper~I.
+
 
 \begin{thebibliography}{99}\small
 \bibitem{Ho} A. J. Hoffman. On approximate solutions of systems of linear inequalities. \emph{Journal of Research of the National Bureau of Standards} 49 (1952), 263--265. \href{https://doi.org/10.6028/jres.049.027}{doi 10.6028/jres.049.027}.

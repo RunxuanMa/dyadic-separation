@@ -13,9 +13,9 @@ This file checks three independent parts of the argument.
 * The discrete comparison and rigidity of the nearby maximizing branch.
 * The exact normalized limit of the successive radicals at every positive depth.
 
-The realization of the Gram matrix, the geometric score estimates and localization
-are external to these results. In particular the score comparison uses scalar
-inequalities supplied by the geometric argument.
+The path realization is in Path.lean. Polytope.lean through GlobalFamily.lean
+derive the geometric estimates and prove localization. The combined statement
+Path.all_depths is in EnvelopeFormula.lean.
 -/
 
 open Finset Filter

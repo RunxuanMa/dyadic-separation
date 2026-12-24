@@ -20,22 +20,44 @@ The six-site searches report 390,460 nodes. Seven sites give 4,287,090. Nine sit
 
 ## Paper II
 
-The formal development contains 22 modules below `Separation/`. Run the commands in the [main README](README.md). The [clean compilation and axiom log](verification/lean.txt) reports 29 selected declarations, all depending only on `propext`, `Classical.choice` and `Quot.sound`. The replay checks the proof sources for placeholders and compiles them with warnings treated as errors. The run used the official Lean 4.24.0 release and local copies of Mathlib v4.24.0 and its pinned dependencies. Lake reported the local path override in place of the Git dependency. The published project uses the standard Git dependency. The build and recheck were run locally.
+The development has 45 Lean modules under [Separation](Separation), with 65 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.
 
-| Claim | Kernel entry point or proof location |
+The run used Lean 4.24.0 and local copies of Mathlib v4.24.0 and its dependencies. Lake reported a manifest warning because the local dependency used a path in place of the published Git source. The replay compiled every module into a temporary directory with warnings as errors. It compared the module list with the files on disk, checked for proof placeholders and audited the selected declarations against the allowlist of `propext`, `Classical.choice` and `Quot.sound`. The local dependency override is absent from the repository.
+
+### Kernel replay
+
+[KernelReplay.lean](scripts/KernelReplay.lean) reads the project object files as data and builds a fresh environment from the external imports. It rejects project imports in that environment, duplicate names, new axioms, placeholders, partial definitions and unsafe declarations. The one explicit exclusion is the compiler-generated executable helper `Separation.Deletion.iterate._unsafe_rec`. Its logical definition `Separation.Deletion.iterate` is included. Lean's `Environment.replay` checks the declarations and compares generated constructors and recursors with their stored versions. A final pass traverses the dependencies of every reconstructed logical constant with Lean's axiom collector. The [kernel log](verification/kernel.txt) reports 1,051 logical constants, including 789 theorem declarations. These counts include generated declarations. Their axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
+
+### Theorem map
+
+Names below are relative to `Separation`. The two main conclusions appear together in [EnvelopeFormula.lean](Separation/EnvelopeFormula.lean).
+
+| Claim | Lean statements |
 |---|---|
-| Linear loss at a weak local maximum | `Geometry.sharpness_of_max` |
-| Full graph bound, including isolated labels | `Deletion.depth_add_count` |
-| Simultaneous arc and uniform upper bound | `Arc.Witness.hasArc`, `Contact.Chain.upper`, `Geometry.real_exact_order` |
+| Weak local maximum, strict first variation and linear loss | `Geometry.negative_of_max`, `Geometry.sharpness_of_max` |
+| Active rank, finite maximizing sets and global linear error bounds | `Geometry.rank_dimension`, `Geometry.old_sharpness`, `Geometry.trace_sharpness` |
+| Graph bound including isolated labels | `Deletion.depth_add_count`, `Deletion.depth_le_card_sub_one` |
+| Simultaneous opening and an upper bound for all perturbations | `Arc.Witness.hasArc`, `Contact.Chain.upper`, `Geometry.real_exact_order` |
 | Locking and component invariance | `Geometry.no_gain_iff_core_nonempty`, `Geometry.locatedCore_eq_of_connectedComponent` |
-| Ordinary right limit and jump criterion | `Geometry.trace_limit`, `Geometry.jump_iff_all_locked` |
-| Plateau or global two-sided estimate | `Geometry.right_classification` |
-| Unconditional logarithmic exponent in the active case | `Geometry.right_log_order` |
-| Uniqueness and positivity for a given nonzero normalized limit | `Geometry.leading_exponent` |
-| Existence and minimization of the coefficient | Paper II, Section 4, projection of the lower-limit sequence and strict recovery arcs |
-| Sharp family | `Path.gram`, `Path.face`, `Path.positive`, `Family.Collapse.global_optimality`, `Family.ContactChain.optimality`, `Family.dyadic_limit`, `Family.value_limit` |
+| Right limit, jump criterion and logarithmic exponent | `Geometry.trace_limit`, `Geometry.jump_iff_all_locked`, `Geometry.right_log_order` |
+| Exact projection, limits of feasible velocities and perturbed realizations | `Contact.Chain.extract`, `Contact.Jet.recover`, `Geometry.compareJet` |
+| Local and global coefficient minima, including existence of limits | `Geometry.localCoefficient`, `Geometry.squaredCoefficient`, `Geometry.finiteCoefficient` |
+| Ordinary right expansion with jump or local plateau on the right trace | `Geometry.right_expansion` |
+| Left slope, quadratic remainder and second coefficient | `Geometry.second_variation`, `Geometry.left_first`, `Geometry.left_second` |
+| Double-zero case and vertex obstruction | `Geometry.left_plateau`, `Geometry.left_vertex_bound` |
+| Repeated labels and the zero-spacing plateau criterion | `Geometry.zero_vertex`, `Geometry.zero_strict`, `Geometry.no_repetition` |
+| Cluster minima and expansion at zero | `Geometry.cluster_sum`, `Geometry.cluster_attainment`, `Geometry.decoupling` |
+| Unrestricted optimum over the full product of convex hulls | `Path.plateau` |
+| Off-edge errors, branch feasibility and local comparison | `Path.faces`, `Path.length_bound`, `Path.candidate_feasible`, `Path.local_domination` |
+| Global localization, exact branch and actual supremum | `Path.radical_optimal`, `Path.global_optimality`, `Path.optimum_coefficient` |
+| Dimension, vertex count, interval of uniqueness and sharp coefficient for every $d\ge 2$ | `Path.all_depths` |
 
-In Lean the threshold in `RealFeas` is squared. For an ordinary spacing increment the squared increment is $2sh+h^2$. The pair list covers every unordered pair without loops. Choose one orientation per pair for the objective in the papers. The container is given by its inward wall inequalities. The hypotheses of a compact baseline level, a strictly higher feasible level and a container lying in no line express the interior-spacing case in the paper.
+### Reading the hypotheses
 
-**Proof boundary.** The general two-sided estimate, logarithmic order and jump test are kernel-checked. The limit giving the positive coefficient has a paper proof independent of Puiseux expansions. The realization files prove the algebraic and scalar steps with explicit inputs for the geometric estimates, Jensen comparison and Taylor remainder. Instantiation of these bounds for the full polytope and compact localization are in Section 5. Other paper arguments outside Lean include the semialgebraic preparations, active-basis count, homology, left-hand and collision formulas, and the 25-branch classification. The [audit](papers/polytopes/AUDIT.md) distinguishes prior methods and the claims under review.
+**General model.** The sites and walls are finite. The ambient space is a finite-dimensional real inner product space. A wall is an inward inequality. The pair set covers every unordered pair and excludes loops. Taking one orientation per pair recovers the distance sum. The right expansion assumes a positive spacing, a compact baseline level, a feasible higher level and a container lying in no line. The left theorem uses `LeftData` with a compact zero level and a nonempty positive level. The collision theorem uses `ZeroData` with a compact zero level and some positive feasible spacing. For the left vertex obstruction, the extreme-point set is assumed finite.
 
+**Normalization.** The active pair row in Lean is $2(x_i-x_j)\cdot D_ez$, and the gain parameter is squared spacing. For $u=(s+h)^2-s^2$ and $q=2^{-k}$, the ordinary leading coefficient is $(2s)^q$ times the minimum returned by `squaredCoefficient`. The admissible velocity at level $j$ is multiplied by $(2s)^{2^{j-k}}$ to get the manuscript normalization. The theorem `right_expansion` is stated directly for $F(s)-F(s+h)$ after subtracting the jump. Its proof uses no hypothesis on the existence of a Puiseux expansion or a normalized limit.
+
+**Concrete family.** The ambient coordinate implementation is in $\mathbb R^{d+2}$. The hull contains zero and its span has dimension $d$. There are $d+2$ extreme points and $d+1$ labels. The score is half the sum over all ordered pairs. `Optimal` includes feasibility, the upper bound for every tuple at the same spacing and equality exactly on the label-permutation orbit. The positive interval length may depend on $d$. The exponent and coefficient describe the supremum over the product of the convex hulls.
+
+**Scope.** The semialgebraic preparation, explicit Bézout bound on the number of local maxima, dimension and homology of the general components, specific examples, and square-specific asymptotic growth estimate retain paper arguments. The sharp family proves the stated exponent by direct comparison. Its separate description of each deletion round in the manuscript is not a premise of the Lean theorem. Paper I and its 25 branches use their own certificates. See the [audit](papers/polytopes/AUDIT.md) for the literature comparison.
