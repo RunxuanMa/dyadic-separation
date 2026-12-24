@@ -27,3 +27,6 @@ open Separation
 #print axioms Path.interval_norm
 #print axioms Path.face
 #print axioms Path.positive
+#print axioms Geometry.trace_limit
+#print axioms Geometry.jump_iff_all_locked
+#print axioms Geometry.right_log_order

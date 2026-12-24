@@ -1,0 +1,54 @@
+warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Separation.Hoffman
+Checking Separation.Chain
+Checking Separation.Upper
+Checking Separation.Generic
+Checking Separation.Arc
+Checking Separation.Opening
+Checking Separation.Deletion
+Checking Separation.Geometry
+Checking Separation.Trace
+Checking Separation.Obstruction
+Checking Separation.Parallel
+Checking Separation.Sharpness
+Checking Separation.Distance
+Checking Separation.Rates
+Checking Separation.Envelope
+Checking Separation.Param
+Checking Separation.Maxima
+Checking Separation.Exclusion
+Checking Separation.Main
+Checking Separation.Limits
+Checking Separation.Family
+Checking Separation.Path
+'Separation.cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Deletion.depth_add_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Deletion.depth_le_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Deletion.core_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Contact.Chain.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Arc.Witness.hasArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Contact.Chain.exactOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.real_exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.no_gain_iff_core_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.isClopen_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.locatedCore_eq_of_connectedComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.finite_obstruction_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.negative_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.sharpness_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.winner_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.squared_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.right_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.leading_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Family.Collapse.global_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Family.ContactChain.optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Family.dyadic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Family.value_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Path.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Path.interval_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Path.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Path.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.jump_iff_all_locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Geometry.right_log_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 29 declaration audits.

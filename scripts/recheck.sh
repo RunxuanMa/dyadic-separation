@@ -12,7 +12,7 @@ if grep -nE '(^|[^a-zA-Z_])(sorry|admit|axiom|native_decide)([^a-zA-Z_]|$)' Sepa
   echo 'Unexpected declaration or proof shortcut' >&2
   exit 1
 fi
-for name in Hoffman Chain Upper Generic Arc Opening Deletion Geometry Trace Obstruction Parallel Sharpness Distance Rates Envelope Param Maxima Exclusion Main Family Path; do
+for name in Hoffman Chain Upper Generic Arc Opening Deletion Geometry Trace Obstruction Parallel Sharpness Distance Rates Envelope Param Maxima Exclusion Main Limits Family Path; do
   echo "Checking Separation.$name"
   lean -DwarningAsError=true -o "$target/Separation/$name.olean" "Separation/$name.lean"
 done

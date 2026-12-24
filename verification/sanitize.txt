@@ -1,0 +1,13 @@
+Running verify.py
+  PASS  verify.py  (1.1 s)
+Running five_strict.py
+  PASS  five_strict.py  (1.1 s)
+Running six.cpp
+  PASS  six.cpp  (8.4 s)
+Running seven.cpp
+  PASS  seven.cpp  (46.5 s)
+Running eight_bounds.py
+  PASS  eight_bounds.py  (0.0 s)
+Running nine.cpp
+  PASS  nine.cpp  (80.9 s)
+All selected finite checks passed and matched the transcripts.
