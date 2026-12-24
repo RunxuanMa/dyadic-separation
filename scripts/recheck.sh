@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# After lake build run lake env bash scripts/recheck.sh.
+# Also works with lean on PATH and the matching mathlib on LEAN_PATH.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+target=$(mktemp -d)
+trap 'rm -rf "$target"' EXIT
+mkdir -p "$target/Separation"
+export LEAN_PATH="$target:${LEAN_PATH:-}"
+lean --version
+if grep -nE '(^|[^a-zA-Z_])(sorry|admit|axiom|native_decide)([^a-zA-Z_]|$)' Separation/*.lean Separation.lean; then
+  echo 'Unexpected declaration or proof shortcut' >&2
+  exit 1
+fi
+for name in Hoffman Chain Upper Generic Arc Opening Deletion Geometry Trace Obstruction Parallel Sharpness Distance Rates Envelope Param Maxima Exclusion Main Family Path; do
+  echo "Checking Separation.$name"
+  lean -DwarningAsError=true -o "$target/Separation/$name.olean" "Separation/$name.lean"
+done
+lean -DwarningAsError=true -o "$target/Separation.olean" Separation.lean
+lean -DwarningAsError=true Audit.lean | tee "$target/audit"
+python3 - "$target/audit" <<'PY'
+import re, sys
+from pathlib import Path
+log = Path(sys.argv[1]).read_text()
+deps = re.findall(r'depends on axioms:\s*\[([^\]]+)\]', log)
+assert len(deps) == Path("Audit.lean").read_text().count("#print axioms")
+for row in deps:
+    assert set(map(str.strip, row.split(','))) <= {'propext', 'Classical.choice', 'Quot.sound'}, row
+print(f'Passed {len(deps)} declaration audits.')
+PY
