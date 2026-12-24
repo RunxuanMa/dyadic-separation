@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,titlesec,tikz}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\hypersetup{hidelinks,pdftitle={Online Resource 1. Local comparisons for six through nine sites},pdfauthor={Runxuan Ma}}
+\titleformat{\section}{\Large\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{.55em}{}
+\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{3em}
+\urlstyle{same}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\begin{center}
+{\large\bfseries Online Resource 1}\\[5pt]
+{\Large\bfseries Local comparisons for six through nine sites}\\[6pt]
+Supplement to \emph{Maximum Sum of Pairwise Euclidean Distances in the\\ Unit Square Under a Minimum Separation Constraint}\\[6pt]
+Runxuan Ma \quad Sydney, Australia \quad \href{mailto:1817671010@qq.com}{1817671010@qq.com}
+\end{center}
+\section{How the finite covers enter the proof}\label{rules}
+The Roman numerals refer to the successive rows for a fixed number of sites in the article. We use its coordinates and breakpoints. The article proves the initial rows, the full second row for six sites (Theorem V3) and the terminal packing estimates (Theorem V2) independently of the comparisons below. Here we prove the remaining score comparisons, including equality. The \href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{programs and reference transcripts} supply the finite inequalities. From the repository root run \texttt{bash scripts/square.sh}. All terminating decimals used as bounds are rationals. A radius bounds each scalar coordinate separately.
+
+\paragraph{Coverage.}
+In each search, the cell diameter is less than the least spacing under consideration. Enumerate all sets of occupied closed cells, one site per cell. A boundary point may be assigned to any incident cell. With scale $D$, keep closed integer intervals enclosing the scaled parameters and coordinates. If the largest vertical gap of two sites is $q$ and the lower scaled spacing is $l>q$, their horizontal gap is at least $\lfloor\sqrt{l^2-q^2}\rfloor$. Test both possible orders, discard a box if neither works, and tighten the endpoints when one order is forced. Use also the transposed rule. Stopping a sweep early preserves containment.
+
+\paragraph{Score.}
+A feasible tuple at the largest spacing gives a lower bound $L$ throughout the parameter interval. At a rounded endpoint outside the domain we use the actual endpoint enclosed in a box or a decreasing extension of the score. A coordinate error of $e$ costs at most $(n-1)e$ by the triangle inequality. Minimum coordinate gaps give another lower bound for an enclosed candidate. An upper bound on competitors is the sum of the norms of the maximum coordinate gaps. A sharper test takes anchors $a_i$ and uses
+\[
+ 2S(X)\le\sum_i U_i(x_i),\qquad U_i(z)=\sum_{j\ne i}\|2z-a_i-a_j\|.
+\]
+Indeed insert $(a_i+a_j)/2$ between each pair. Each $U_i$ is convex, so vertex tests bound it on a rectangle and on each edge. Let $M_i$ be the largest rounded upper bound at a vertex and $\sigma=\sum M_i-2L$. A negative $\sigma$ excludes the box. If the upper bound on one edge is $M_i-p$ with $p>\sigma\ge0$, interpolation across width $w$ confines the point to distance at most $\lceil w\sigma/p\rceil$ from the opposite edge. These cuts preserve all ties.
+
+\paragraph{Containment and subdivision.}
+For a candidate coordinate enclosed by $[c^-,c^+]$, a sufficient test for radius $\rho$ is inclusion of the entire scaled competitor interval in $[c^+-D\rho,c^-+D\rho]$. Require a single square symmetry and a one-to-one assignment for all sites. The fixed boxes in Sect.~\ref{r6} are tested directly. Unless a stated local exclusion applies, every undecided node is split into two closed boxes covering the parent. In a completed tree each leaf has a proved exclusion or inclusion. For $b$ initial boxes and $m$ splits the total node count is $b+2m$.
+
+\paragraph{Rounding and derivatives.}
+For integer $N\ge0$ a lower radical bound $k$ satisfies $k^2\le N<(k+1)^2$ and $k+1$ is an upper bound. For a derivative term $d/\sqrt{d^2+v^2}$ take the lower endpoint of $d$ and then the largest $|v|$ if $d\ge0$, the smallest otherwise. Round the denominator up in the first case and down in the second. Allow a unit for integer division and negate the lower bound for the reversed numerator to obtain an upper bound. All boxes used for derivatives separate the sites. We integrate these bounds along segments in the product of rectangles, which need not stay feasible. The C++ searches use signed 64-bit integer bounds and wider arithmetic for the fine isolations. The Python computations use arbitrary precision integers. The short comparisons of algebraic constants below can also be checked by squaring positive quantities.
+
+
+\section{Six sites}\label{r6}
+Write $d=d_6$, $e=e_6$, $\alpha=\alpha_6$, $a=1-t$, $b=\sqrt{2t-1}$, $L=1-b$, $h=\sqrt{t^2-1/4}$ and $J_i=S(P_{6,i})$. Use \texttt{six.cpp} with scale $D=300000000$ and the 84 choices of six cells in a three by three grid. All comparisons allow moving corners. Let $g(z)=t-\sqrt{t^2-z^2}$ and $v_\pm=\max(\pm v,0)$.
+
+\subsection{Row II and the first jump}
+Theorem V3 of the paper proves the comparison up to $d$. For $t>d$ exclude the box of radius $.20$ about the last tuple on row II. Let $h_d=(1-d)/2>.20$. For either side site let $l$ be its inward height and $\delta$ its signed displacement from the midline. Its distance to the nearer corner site on its side is bounded by the norm of $(1/2-|\delta|,\max(.20,l))$. Thus $l>h_d$ and
+$|\delta|\le1/2-\sqrt{d^2-l^2}\le1.24(l-h_d)$ by $l<.426$.
+With $W$ the sum of both excess heights, $0<W\le.40$, their squared distance is at most $(d-W)^2+1.24^2W^2<d^2$. Uniqueness at $d$ and compactness give the strict jump.
+
+\subsection{Rows III and IV}
+Label the four common sites $O,P,B,Z$ in the order in $\mathcal A$, and the remaining two $Y,Q$. The boundary gaps follow from $a^2+b^2=t^2$ and $L\ge t$. On III the upper site meets both upper corners and clears $B$ exactly for $2h\le L$. On IV it meets $Y,B$ and is at least as far from $Z$ as from $Y$. Up to $.5822$ we have $.487\le Q_x\le.5$, $.681\le Q_y\le.775$ by monotonicity of $r_4$ and $r_4(.5822)<.021$, so $O,P$ are clear.
+
+On $(d,e]$ the \texttt{m6} cover gives radius $.005$ about III up to $\alpha$ or IV from $\alpha$ to $.5822$, allowing also radius $.025$ about V from $.582$ to $e$. It uses the preceding exclusion and scaled endpoints $164575131,175735932$. At $174567050<D\alpha<174567051$ enclose both formulas across the switch, clipping the lower radicand to zero. Enclose $e$ by the last unit interval. Use the better of the applicable right endpoint lower bounds. The derivative tests cover the comparison segments.
+
+Write the actual $O,P,B,Q$ as $(o,z),(t+u,p),(1-m,b+v),(x,y)$. Let $N$ sum the six absolute corner displacements. With $f(s)=\sqrt{t^2-(1-s)^2}$, the first two gaps give
+\[
+ u\ge o-p^2-z^2,\qquad
+ v\ge p+f(t+u+m)-f(t)=p+\lambda(u+m),\quad .95\le\lambda\le1.6 .
+\]
+Use $g(w)\le w^2$ up to $.005$ and the derivative of $f$ on $[.543,.593]$. Thus $v_-\le1.6z^2$ and $v_+\ge.95u_+$. The corner losses are at least $2.7$, the normal losses at $P,B$ at least 3, and $S_{P_x}\in(0,.6), S_{B_y}\in(-1.5,-.8)$ by \texttt{m6}. Consequently the outer gain is at most
+\[
+ -2.7N-3(p+m)-.16u_++2.4z^2 .
+\]
+The two derivatives at $Q$ lie in $(-.65,0),(1.1,1.8)$. On III the true upper vertices are farther than the displaced corners, so $(1/2-|x-1/2|)^2+(1-y)^2\ge t^2$. This gives $\delta=1-h-y\ge0$, $|x-1/2|\le.8\delta$ by differentiation up to $1-y=.324$. The interior gain is at most $(.65\cdot.8-1.1)\delta$.
+
+On IV put $r=r_4$, $U=1/2-x$, $V=(1+b)/2-y$, $\Delta=(1+L^2)r^2$. Then $|U|\le.018$, $0\le h-L/2\le V\le.030$. The upper corners and $B$ give
+\[
+ -|U|+LV+U^2+V^2\ge\Delta,\qquad
+ U-LV+U^2+V^2+(L-2V)v_-+v_-^2\ge\Delta .
+\]
+If $V\ge r$, then $(U-Lr)(1-U-Lr)\le(L+V+r)(V-r)$ and the ratio of the coefficients is below $.7$. The gain is at most $(.65\cdot.7-1.1)(V-r)$, strict at $V=r$ unless $U=Lr$. If $V<r$, the first inequality gives $|U|<Lr$ by monotonicity of $z-z^2$ near zero. Adding gives $(r-V)^2\le r^2-V^2\le.30v_-\le.48z^2$. The interior can gain at most $1.26z$, even as $r$ tends to zero. Both cases force $N=p=m=u_+=0$ for equality, then $u=0$, $v\ge0$ and strict loss unless $v=0$ and $Q$ is ideal.
+
+\subsection{Row V and the first crossing}
+Row V adds the central images of $P,B$ to the common four sites. Distances within each half are as above, and the cross distances between the two pairs have a unit coordinate gap or length $\sqrt{t^2+L^2}$. Write the actual lower right pair as $(s,p),(1-m,w)$, and put $z=\widetilde O_y,n=1-\widetilde Z_x$. The three successive gaps give
+\[
+ s\ge t-p^2-z^2,\qquad w\ge p+f(s+m)\ge f(s),\qquad w\le a+m^2+n^2 .
+\]
+On $[.557,.611]$, $.8<f'<1.3$ and $f(t)=b$, $f(L)=a$. Clip $s$ to $s_*\in[t,L]$, replacing the pair by $(s_*,0),(1,f(s_*))$. Do the same after central reflection for the other pair and restore the corners. Let $N$ be total corner displacement in the coordinate sum norm and $J$ the sum of both $p+m$. The \texttt{m6} bounds give normal gain at least $2.8N+3J$ and tangential derivatives in $(.5,1.2),(-1.2,-.5)$ respectively. For $s<t$ the harmful change is at most $1.3(p^2+z^2)$ in height, and for $s>L$ at most $1.25(m^2+n^2)$ horizontally. Total cost is at most $1.2\cdot1.3\cdot.025(N+J)$. Equality requires $N=J=0$ and $w=f(s)$ on both sides.
+
+With the other pair fixed the score is strictly convex in $s$. The strictly concave graph of $f$ lies above its chord and the score decreases in this coordinate and is jointly convex. Both parameters are therefore endpoints. The two equal choices are equivalent. Writing $H(v)=\sqrt{1+v^2}$, their advantage over a mixed choice is
+\[
+ H(2t-1)+H(2L-1)-2H(t+L-1)+2\sqrt{t^2+L^2}-\sqrt2(t+L).
+\]
+Both differences are positive for $t<L$, and the endpoints coincide at $e$.
+On $[.582,.5822]$, $b'=1/b<2.5$ and
+$r_4'=t/[r_4(1+L^2)]+t^2L/[br_4(1+L^2)^2]>20$.
+Thus $J_4'\le.6+.65Lr_4'+1.8/(2b)-1.1r_4'<-11$, while $|J_5'|\le8.4$. The signed enclosures of \texttt{m6} at the ends of the paper's bracket give exactly one tie. At the left endpoint $J_4-J_5$ lies in $[35482,35571]\,10^{-17}$, and at the right endpoint in $[-33913,-33824]\,10^{-17}$.
+
+\subsection{Second jump and row VI}
+Exclude the $.01$ box about row V at $e$ for $t>e$. In cyclic order write the sites
+$(u,v),(X,p),(1-m,Y),(1-r,1-s),(X',1-p'),(m',Y')$.
+With $a_0=1-e$ and $g_e(l)=e-\sqrt{e^2-l^2}\le.01l$ up to $.01$, the first and third gaps give $X\ge u+e-.01(v+p)$ and $Y\le a_0-s+.01(r+m)$. Thus the two positive coordinate gaps of the second and third sites are bounded by
+$a_0-u-m+.01(v+p)$ and $a_0-s-p+.01(r+m)$.
+For the fifth and sixth use the central images, interchanging $(u,v,p,m)$ with $(r,s,p',m')$. All four actual gaps $D'$ lie in $[.39,.44]$. In $(D'-a_0)(D'+a_0)$ bound positive terms with $.86$ and negative ones with $.80$. Summing gives at most $4a_0^2-(.80-.0086)N\le2e^2$ for the two squared distances, where $N$ sums the eight offsets. This is impossible, proving the jump by compactness.
+
+On VI use $j=\sqrt{t^2-L^2}$, $c=1-j$, $(x,y)=Q_6$. Label the sites $O,Y,A,B,C,Q$ in the article's order. At $x=1-t$ the two circle equations $tx+y=(1+t^2)/2$ and $x^2+y^2=t^2$ give $2b=1-2t+3t^2$. Squaring gives the paper's cubic times $t-1$, with positive signs on both sides before squaring. At $t_0$ we have $y=b$, $c=2x$. Before it $c$ decreases and $x$ increases, so $c\ge2x$ and $x\le1-t$. These give clearance from $C,B$ respectively, while $y<1/2$ gives clearance from $Y$. The five contacts $YA,AB,BC,OQ,AQ$ follow by substitution.
+
+On $(e,t_0]$, \texttt{r6} uses the exclusion just proved and the scale interval $[175735931,178529357]$. It gives radius $.001$ at VI or, for $t\le.586$, at the reference with $Q$ transposed. At the left endpoint clip the lower radicand of $j$ to zero. The derivative bounds of \texttt{r6} apply on radius $.0012$, with an extra $.001$ to the right for $C$. They are, in site order,
+\[
+\begin{array}{c|cc}
+ &S_x&S_y\\\hline
+ O&(-4,-2.7)&(-4,-2.7)\\
+ Y&(-4,-2.9)&(2.8,3.2)\\
+ A&(0,1.1)&(3,4)\\
+ B&(3,4)&(0,1)\\
+ C&(2.1,3.1)&(-4,-2.8)\\
+ Q&(-1.1,-.67)&(-.65,-.4)
+\end{array}
+\]
+Transpose the last row at the alternate reference. On the slight right extension, $.366<x<.406$, $.435<y<.457$, $j<.191$, $L>.563$. Since $0<-y'<x'$, $L'<0$, $c'=-(t+L/b)/j<-3$, we have $J_6'<1.1-2.1\cdot3<0$. This justifies the right endpoint lower bound even on the final rounded interval.
+
+Write the actual outer sites
+$(o,f),(u,1-z),(t+v,1-p),(1-m,L-k),(1-w,q)$.
+Reflect in the diagonal and exchange $Y,C$ and $A,B$ if necessary to have $w\ge z$. Exchange is needed only when $j<.002$, hence $t-L<.000004$, so both gradient boxes and the interchange of references are valid. Put $Z=g(z)$ and $\Delta=g(w)-g(j)$. Up to $.192$ we have $g'<.35$, $g(l)\le l^2$. The gaps $YA,AB,BC$ give
+\[
+ v\ge u-Z-g(p),\quad k\ge p+\lambda(v+m),\quad
+ k\le\Delta+g(m)-q,\qquad .90\le\lambda\le1.02,
+\]
+where the middle inequality follows by the mean value theorem between $1-t$ and $1-t-v-m$. Thus
+$.998p+.90u+.899m+q\le\Delta+1.02Z$.
+If $w<j$, convexity gives $(j-w)g'(z)\le1.02Z$, and $z=0$ would contradict the last bound. Using $g(z)/g'(z)\le z/2$ gives
+\[
+ (j-w)_+\le.51z,\quad k_-\le1.02Z,\quad v_+\le1.12(\Delta_++1.02Z).
+\]
+For the last inequality use $.90v\le\Delta+g(m)$ for $v>0$ and $g(m)\le.001m$.
+
+Call the actual interior coordinates $(X,Y')$ after transposing them only for the alternate reference. Put $V=v_+$ in the first case and $V=k_-$ in the second. By separation from $O$ and $A$ (respectively $B$) and $L\le t$,
+\[
+ X^2+(Y')^2\ge t^2,\qquad (t+V-X)^2+(1-Y')^2\ge t^2 .
+\]
+For $X\ge x$ we obtain $Y'\ge y-.97(X-x)$, giving strict loss unless unchanged. For $X<x$, put $D'=x-X$. Then $.77D'\le Y'-y\le.42(D'+V)$ by the slopes of $\sqrt{t^2-s^2}$ on $[.365,.407]$ and $[0,.223]$ respectively ($t-x<.219$ by differentiation). Hence $D'\le1.2V$ and interior gain is at most $1.32V$. Relative to its reference total gain is bounded by
+\[
+\begin{aligned}
+ &2.42v_++2.32k_-+3.1(j-w)_+-2.1(w-j)_+-2.8z\\
+ &\hspace{20mm}\le-1.14(w-j)_+-1.20z ,
+\end{aligned}
+\]
+using $Z\le.001z$ and $\Delta_+\le.35(w-j)_+$. Equality forces $z=0,w=j$, then $u=p=m=q=v=k=0$ and the remaining strict derivative signs force coincidence.
+
+Finally, the advantage of VI over the alternate reference is $H(c)-H(1)+K(L)-K(t)$, where
+\[
+\begin{aligned}
+ H(l)&=\frac{2(y-x)}{\sqrt{1-2x/l+t^2/l^2}+\sqrt{1-2y/l+t^2/l^2}},\\
+ K(l)&=\sqrt{(1-x)^2+(l-y)^2}-\sqrt{(1-y)^2+(l-x)^2}.
+\end{aligned}
+\]
+The first difference is positive by $2xc>t^2(1+c)$ checked in \texttt{r6}, since $c<1$, $y>x$. The second is positive since $K$ decreases by comparing $(l-y)/(1-x)$ with $(l-x)/(1-y)$ for $l\ge L>y>x$ and $L<t$.
+
+
+\subsection{The rhombus, the terminal packing and the last crossing}
+Let $T=\sqrt{13}/6$, $x_0=1-t_0$. On $.4049\le x\le.406$ the polynomial $y=1-2x+3x^2/2$ has $.4352<y<.4362$ and $.10<t'(x)=(x+yy')/t<.12$ for $t(x)=\sqrt{x^2+y^2}$. Thus $t(x_0)=t_0$ and $.595210<t(.406)<.595216$. On $[x_0,.406]$ the quantity $p=\sqrt{t^2-(1-x)^2}$ grows from zero to less than $.039$. Label row VII in order $O,Y,A,B,C,Q$. The identity $(1-2x)^2+(1-y)^2=x^2+y^2$ makes $QABC$ a rhombus of side $t$. Also $YA=OQ=t$. For $BQ$ the squared distance is at least $.594^2+.1276^2$, for $YQ$ at least $.4049^2+.5248^2$, and the other seven pairs have a coordinate gap at least $.8$.
+
+On $[.595097,T]$ set $f(z)=\sqrt{t^2-z^2}$, $h=f(1/2)$, $v=1-2h$, $c=f(v)$, $w=f(1-c)$. Label VIII in order $Y,Z,V,W,U,Q$. By monotonicity
+$.322<h\le1/3\le v<.355$, $.477<c\le1/2$, $.285<w\le1/3$.
+We have $YQ=ZQ=VQ=UV=UW=t$ and $WQ\ge t$ since $w\le v$. Every other pair has a coordinate gap at least $2h$ or $2/3$.
+
+The following bounds are checked in \texttt{u6}. Signs denote strict derivative signs throughout the indicated products.
+\[
+\begin{array}{cc|cc|cc}
+ & & X_1&X_2&S_1&S_2\\\hline
+\mathrm{VII}& O &[0,.02]&[0,.02]&-&-\\
+&Y &[0,.02]&[.94,1]&- &>2.7\\
+&A &[.585,.605]&[.99,1]&+&+\\
+&B &[.99,1]&[.554,.575]&+&(0,.7)\\
+&C &[.80,.82]&[0,.01]&(0,2.4)&-\\
+&Q &[.395,.415]&[.426,.446]&-&(-.7,0)\\\hline
+\mathrm{VIII}&Y &[.98,1]&[0,.02]&+&-\\
+&Z &[.98,1]&[.98,1]&+&+\\
+&V &[.27,.365]&[0,.02]&(-2,0)&-\\
+&W &[.27,.365]&[.98,1]&(-2,0)&+\\
+&U &[0,.02]&[.47,.53]&-&(-.27,.27)\\
+&Q &[.65,.68]&[.49,.51]&>.77&(-.25,.25)
+\end{array}
+\]
+The cover puts every winner in VII or VIII on $[.595097,.595216]$, and in VIII on $[.595210,T]$. At $T$ even without score tests all tuples lie in VIII. The respective trees have 28510, 223502 and 472 nodes. The feasible lower bound uses VIII at the upper endpoint capped at $T$. At $T$ use exact coordinates. Otherwise rounding the radicals down successively costs at most $1,2,3,7$ units for $h,v,c,w$, since $|f'|<1$ near $v$ and $|f'|<2$ near $1-c$. Deduct $5(1+2+3+7)$ units.
+
+\paragraph{Comparison in VII.}
+Write the actual sites in order as
+\[
+ (o_1,o_2),\ (i,1-j),\ (1-x-a,1-b),\ (1-d,1-y+e),\ (2x+r,g),\ (x+u,y+z).
+\]
+Here $a,b,d,e$ denote local offsets. Subtracting $t^2$ in the five squared gaps $OQ,CQ,AQ,AB,BC$, using the origin in place of the displaced $O$, gives
+\[
+ z\ge-k_1u,\quad z\ge g+k_3(u-r),\quad z\le-b-\ell(a+u),\quad
+ e+b\le k_2(a-d),\quad r+d\le m(e-g),
+\]
+where
+\[
+\begin{aligned}
+ k_1&=(2x+u)/(2y+z), & k_2&=(2x+a-d)/(2y-b-e),\\
+ k_3&=(2x+r-u)/(2y+z-g), &\ell&=(2-4x-a-u)/(2-2y-b-z),\\
+ m&=(2-2y+e-g)/(2-4x-d-r).
+\end{aligned}
+\]
+Each ratio compares sums of ideal and actual gaps. The table gives $.88<k_i<1$, $.30<\ell<.37$, $2.8<m<3.2$. Thus
+\[
+ u\ge\frac{\ell a+b}{k_1-\ell},\quad
+ (1+\ell/k_3)u+\frac{\ell a+b+g}{k_3}
+ \le r\le mk_2a-(1+mk_2)d-m(b+g).
+\]
+After substituting for $u$, the coefficient of $a$ on the left is below $1.5$, on the right above $2.46$. All other terms give $a\ge0$. Substitution gives $0\le u\le r\le3.2a$, $0\le b,e\le a$, $-3.2a\le z\le0$. From $YA$,
+$(j-b)^2\ge p^2+(2-2x-a-i)(a+i)\ge p^2+1.1(a+i)$.
+Since $a\le.011$, $j<b$ is impossible. Then $j\ge p$ and $j+p<.1$ imply $j-p\ge11(a+i)$. Integrating gives
+\[
+ S-J_7\le .7a+2.4(3.2a)+.7(3.2a)-2.7\cdot11(a+i).
+\]
+Equality requires $a=i=0$, hence $b=d=e=g=r=u=z=0$, and the strict signs force $j=p$, $o_1=o_2=0$.
+
+\paragraph{Comparison in VIII.}
+Reflect top to bottom if necessary so that the actual height $s$ of $U$ is at most $1/2$. Write $\eta=|\widetilde Q_y-1/2|\le.01$ for the actual middle site. Since $-f'=z/f$ and $-f''=t^2/f^3$, we have $|f'|<2$, $|f''|<20$ on $[.47,.53]$, $-f'>1.24$ on $[.47,.5]$, $-f'>1.4$ on $[.49,.5]$, and $|f''|<13$ on $[.49,.51]$. Spacing from $Y,Z$, then from $U,Q$, gives
+\[
+\begin{aligned}
+ \widetilde Q_x&\le1-f(1/2-\eta)\le1-h-1.4\eta,\\
+ f(s)&\le\widetilde V_x\le1-f(1/2-\eta)-f(1/2+\eta)\le v+13\eta^2,\qquad
+ \widetilde W_x\ge f(1-s).
+\end{aligned}
+\]
+Hence $(c-s)_+\le11\eta^2$. Write $H(s)$ for the score of
+$Y,Z,(f(s),0),(f(1-s),1),(0,s),Q$ using the ideal $Y,Z,Q$.
+This comparison tuple stays in the box since $f(.53)>.27$. The outer replacements all favour the score. Restoring $Q$ gains at least $(.77\cdot1.4-.25)\eta=.828\eta$. Equality at $\eta=0$ requires all six sites already in their comparison positions.
+
+If $s<c$, increasing $V_x$ relative to its value at $c$ reduces the score and $W_x$ changes by at most $2(c-s)$. Thus $H(s)-H(c)\le4.27(c-s)\le46.97\eta^2<.828\eta$.
+For $c\le s\le1/2$, extend $H$ to $[c,1-c]$ in the same box. Its endpoint values are $J_8$. At a strict convex combination of distinct parameters both varying abscissae exceed their interpolants by strict concavity of $f$. Their derivatives in the score are negative. Joint convexity of the score now proves strict convexity of $H$. Thus the unique choice up to reflection is $s=c$, including $c=1/2$.
+
+At $T$, $h=v=w=1/3$, $c=1/2$. The two gaps from $V,W$ to $Q$ together with the two from $U$ give
+\[
+ 2/3-2420\eta^4\le2/3-20(1/2-s)^2\le f(s)+f(1-s)
+ \le\widetilde V_x+\widetilde W_x\le2/3-2.8\eta+13\eta^2 .
+\]
+Hence $\eta=0$, $s=1/2$, both outer abscissae equal $1/3$ and the inner one equals $2/3$. Equality in the gaps from $U$ fixes the remaining coordinates of $U,V,W$, then the gaps to $Q$ fix $Y,Z$. This excludes all larger spacings.
+
+Finally $p'=(1+yy')/p>16$ on $x_0<x\le.406$. Hence $dJ_7/dx\le-2.7\cdot16+.7+4.8+.7<-36$. Differentiating $h,v,c,w$ with respect to $t$ gives absolute bounds $2,4,4.2,10$ respectively. Thus $|dJ_8/dx|\le5\cdot.12(2+4+4.2+10)<13$. The sign change certified by \texttt{u6} at scale $10^{18}$ in the stated $x$ bracket isolates the unique crossing. The two tuples have different corner counts.
+
+\section{Seven sites}\label{r7}
+Write $d=d_7$, $e=e_7$, $a=1-t$, $b=\sqrt{2t-1}$ and $h=\sqrt{t^2-1/4}$. Use \texttt{seven.cpp}, scale $300000000$, with the 36 occupied cell sets of size seven in a three by three grid. We give the local arguments in the same order as the four parameter ranges in the program. In formulas $v_\pm=\max(\pm v,0)$.
+
+\subsection{Row II}
+For $0\le h\le.134$ the target $4+2\sqrt2+6(t+\sqrt{1/4+(1-h)^2})+2(1+\sqrt2)(1/2-h)$ decreases since $h<1-h$. Thus \texttt{low7} may use its right endpoint even for a slight extension beyond feasibility. Its cover gives radius $\rho=.005$. Let $N$ sum the eight absolute corner displacements. For each of the three occupied sides use inward coordinates $(u,p),(1/2+\delta,l),(1-v,q)$, and put $W=\sum(l-h)_+$, $V=\sum(h-l)_+$ and $E=\sum|\delta|$.
+
+At the target the inward corner losses are at least 3. Indeed writing $s=\sqrt{1/4+(1-h)^2}$, add to $1+1/\sqrt2$ at least $1/(2t)+1/(2s)$ horizontally and $(1-h)/s+1/(2s)$ vertically. The three inward losses equal $2(1-h)/s-2h/t$ plus either $1+1/\sqrt2$ or $\sqrt2$, hence lie in $[2.6,3.5]$. Absolute tangential derivatives are at most $1/\sqrt2$. The norm tangent bound costs at most $7\sum_i\|\Delta_i\|^2\le7\rho(N+W+V+E)$ for the actual displacements. Thus the loss is at least
+$2.965N+2.565W-3.535V-.745E$.
+
+With $J(x)=1/2-\sqrt{t^2-x^2}$, separation gives $u-\delta\le J(|l-p|)$, $v+\delta\le J(|l-q|)$. Since $J(h)=0$, $J'<.30$ up to $.139$ and $J(x)\le.006x$ up to $\rho$, we have $E\le.30W+.006N$. If $l<h$, put $D=h-l$ and $g(x)=t-\sqrt{t^2-x^2}$. Adding the two inequalities gives $2g(h)\le2g(l)+g(p)+g(q)$. Convexity gives superadditivity, so $D^2/.518\le2g(D)\le(p+q)^2/.99$. Consequently $N\ge1.3V$. Substitution leaves at least $.24N+2.34W$, with equality at zero only at the proposed tuple.
+
+\subsection{Row III and exclusion at the first jump}
+For $t>d$ suppose the bottom left, bottom right, top left, bottom middle and left middle cells contain $O,K,Y,U=(x,y),V=(z,w)$ with $O_x,Y_x\le2z$, $O_y,K_y\le2y$. The two bottom distances from $U$ are bounded above by those to the actual square vertices, and likewise for $V$ on the left. Thus, for $h_0=1-\sqrt3/2$, $c=1/2-h_0$, we have $p=y-h_0,q=z-h_0\in(0,.2)$ and
+\[
+ |x-1/2|\le1/2-\sqrt{d^2-y^2}\le.53p,\qquad |w-1/2|\le.53q
+\]
+by the chord bounds up to $1/3$. Hence
+$\|U-V\|^2\le(c-q+.53p)^2+(c-p+.53q)^2<2c^2=d^2$
+since $.2(1+.53^2)<.94c$. This exclusion in \texttt{mid7} is used only on $(d,e]$.
+
+The finite cover uses scale endpoints $155291427,158359214$ and radius $.002$. Its direct upper score bound sums the maximum rectangular pair lengths. For the lower bound at the right endpoint deduct 18 units for rounding three coordinates, using monotonicity proved below. In left-side coordinates the actual sites are
+\[
+ (u,1-v),\quad(x,a-k),\quad(b+m,z),\quad(1/2+\xi,1-h-w)
+\]
+and their reflected counterparts, counting the last site once. All offsets are at most $.002$ in absolute value. Separation gives
+\[
+ k_-\le.003(x+u),\qquad m\ge x+1.8(k_++z)-3k_-,\qquad
+ w\ge0,\quad|\xi|\le.4w.
+\]
+Indeed rationalize the first gap, then use the derivative of $\sqrt{t^2-(a-s)^2}$ between $1.8$ and 3 for $|s|\le.004$. The upper middle site's distances to the two true vertices dominate the actual distances, giving $(1/2-|\xi|)^2+(h+w)^2\ge t^2$.
+
+In these coordinates write the loss coefficient as minus the score derivative. Throughout the joining segment the lower bounds for $(u,v,x,z),m,k,w$ are respectively $.9,1.7,-1.25,.9$ and $|\partial_\xi S|<.07$. To check them, each coefficient changes by at most $6(2\sqrt2\cdot.002)/(.5-2\sqrt2\cdot.002)<.07$ by differentiation of the unit direction. At the ideal tuple the first four losses are at least 1 by the horizontal and vertical alignments and the two top corners. With $L$ the Euclidean norm the remaining checks there are
+\[
+\begin{aligned}
+ -S_m&=1-b/L(b,1)+(1-b)/L(1-b,1)-b/t\\
+ &\quad +(1-b)/L(1-b,a)+(1/2-b)/L(1/2-b,1-h)>1.85,\\
+ S_k&\le 1+.528-.472/.528-.472+1<1.17,\\
+ -S_w&=-2h/t+2(1-h)/L(1/2-b,1-h)+2(t-h)/L(1/2,t-h)>.99 .
+\end{aligned}
+\]
+For the first bound one can use
+$1-.237+.763/1.29-.237/.5176+.763+.263>1.85$.
+For the last use $-2(.171)/.5176+2(.829)/.93+2(.5176-.171)/.65>.99$.
+Here $.187<b<.237$, $.133<h<.171$, $.472<a<.483$ throughout $.5176\le t\le.5279$. Symmetry gives $S_\xi=0$. In particular the target derivative is at most $-3.4/b+2.5-.9t/h<0$ on this extended interval. Integrating and using 6 as an absolute derivative bound, each side loses at least
+\[
+ .9(u+v+x+z)+1.7[x+1.8(k_++z)]-1.25k_+-.072(x+u)
+\]
+since $24k_-\le.072(x+u)$. Vanishing forces $u=v=x=z=k=0$, then $m\ge0$ with strict loss if positive. The middle loses at least $(.9-.07\cdot.4)w$. This proves uniqueness.
+
+\subsection{Row IV and the crossing}
+Write the sites in the order in the article as $O,A,B,C,D,E,Q$. Consecutive distances including $QO$ equal $t$. On $[e,.5284]$ endpoint substitution and monotonicity give
+\[
+ \begin{gathered}.236<b<.239,\quad .763<c<.767,\quad .5258<x<.528,\\
+ 0\le j<.052,\quad .474<y\le.5,\quad .169<r<.234 .\end{gathered}
+\]
+These bounds separate all other pairs (for $AQ$ use $t(t-2r)>0$ as squared slack, for $DQ$ use gaps $.291,.5$). The \texttt{bridge7} cover gives radius $.001$ at row IV, allowing also row V on $[.5283,.5284]$. It encloses the radicals successively and uses feasible right endpoint scores. The rounded lower endpoint $158359213$ is intersected with $t\ge e$.
+
+Write the actual coordinates in order as
+\[
+ (o,z),\ (t+u,p),\ (1-m,b+v),\ (1-n,c+k),\
+ (x+\ell,1-q),\ (f,1-w),\ (R,Y).
+\]
+If $w<z$, reflect in the horizontal midline and reverse the first six labels. This requires $j<.002$. Then $0\le t-x=j^2/(t+x)<.000004$ and $0\le 2b+t-1<.00001$ by the two circle equations for $x$ and $b$. Thus the relative errors in the horizontal coordinates of $A,D$ and the vertical coordinates of $B,C$ stay below $.0011$. In either orientation $w\ge z$, $w<.053$, and $o,z,p,m,n,q,f\in[0,.001]$. The following box contains both endpoints of the joining segment even after this exchange. The last two columns are checked by \texttt{bridge7} using Sect.~\ref{rules}.
+\[
+\begin{array}{c|cc|cc}
+ &X_1&X_2&S_1&S_2\\\hline
+ O &[0,.001]&[0,.001]&(-4,-3.5)&(-4,-3.5)\\
+ A &[.524,.531]&[0,.001]&(0,1)&(-5,-3.8)\\
+ B &[.999,1]&[.232,.241]&(4,4.3)&(-2.3,0)\\
+ C &[.999,1]&[.760,.770]&(4,4.3)&(0,2.3)\\
+ D &[.523,.531]&[.999,1]&(0,1)&(3.9,4.3)\\
+ E &[0,.001]&[.945,1]&(-4,-3.4)&(3.3,3.8)\\
+ Q &[.165,.236]&[.470,.502]&(-2.7,-1.8)&(-.3,.3)
+\end{array}
+\]
+Put $g(v)=t-\sqrt{t^2-v^2}$, $Z=g(z)$, $\Delta=g(w)-g(j)$. Up to $.053$, $g(v)\le v^2$ and $g'<.11$. The first five consecutive gaps yield
+\[
+\begin{aligned}
+ u&\ge o-g(p)-Z,&v&\ge p+\lambda(u+m),& k&\ge v-.001(m+n),\\
+ \ell&\le-n-\mu(k+q),&\ell&\ge f-\Delta-g(q).
+\end{aligned}
+\]
+Here $1.85\le\lambda\le2.15$, $.45\le\mu\le.55$ by the mean value theorem applied to the horizontal gap of $AB$ and vertical gap of $CD$, respectively. Substitute successively with $U=u+g(p)+Z\ge o$. Using $.8325\le\mu\lambda<1.2$ gives
+\[
+ .83U+.83m+.999n+.44(p+q)+f\le\Delta+1.2Z.
+\]
+If $w<j$, then $(j-w)g'(z)\le1.2g(z)$ by convexity and $w\ge z$, impossible at $z=0$ by the preceding display. Since $g(z)/g'(z)\le z/2$ for $z>0$, we have $(j-w)_+\le.6z$, $H=w+z-j\ge.4z$.
+
+With $A_0=\Delta_++1.2Z$, we obtain $u_+\le1.3A_0$, $k_+\le(\Delta_++g(q))/.45\le2.24A_0$, $v_-\le2.15Z$, $k\ge-2.15Z-.001n$, hence $\ell_+\le1.2Z$. Thus the favourable outer changes apart from the two left heights contribute at most
+$u_++2.3v_-+2.3k_++\ell_+\le7A_0+7Z\le.77(w-j)_++.016z$.
+Let $K=|Y-(z+1-w)/2|$. The smaller vertical gap to the left pair is $y-H/2-K\ge.445$. The horizontal gaps are at most $R$. Hence $R\ge r+1.5(H/2+K)$ by the derivative bound on $\sqrt{t^2-v^2}$. Since $|Y-y|\le K+H/2+z$, the interior gain is at most $-2.4(H/2+K)+.3z$. Adding the height terms $-3.5z-3.3(w-j)_++3.8(j-w)_+$ leaves
+\[
+ S-S(P_4)\le-2.53(w-j)_+-.904z-2.4(H/2+K).
+\]
+Equality forces $w=j,z=K=0$, and the chained inequalities force all remaining displacements zero, using strict decrease in $R$.
+
+On the overlap, $4.1<b'<4.3$, $c'=1+b'$, $x'=-(t+(1-c)c')/(1-x)<-3.5$, so $j'=(t-xx')/j>45$, $r'>0$. Thus $S(P_4)'<1+2.3(5.3)-(3.3-.15)45<-128$. Row V has two speeds $1/b$, two unit speeds and interior coordinate speeds below $2.15,4$ by differentiation, so $|S(P_5)'|<101$. The opposite signs in \texttt{cross7} at the two rational endpoints in the paper isolate the only tie. The enclosures of $10^{17}(S(P_4)-S(P_5))$ are $[231911,232113]$ and $[-284865,-284573]$, respectively.
+
+\subsection{Rows V and VI}
+Write $R=1-b$, $u=R/2$. The interior site is $(u,\sqrt{t^2-u^2})$ up to $R=\sqrt2t$ and $(s,s)$ thereafter, $s=u+\sqrt{t^2/2-u^2}$. The first site meets the origin and $(R,0)$, the second meets $(0,R),(R,0)$, and the third constraint follows respectively from the ordinate being below or above $u$. Both coordinates are at most $a$, since $s$ increases to $a$ at $T_7$. In particular, both distances to $(1,a),(a,1)$ are at least $t$ by the coordinate bounds. For the outer sites use $b^2+a^2=t^2$ and $R\ge t$.
+
+The \texttt{high7} cover applies from $.5284$ and the following local argument from $.5283$, radius $.001$. In the cover, $D\tau_7$ lies between $159303016$ and $159303017$ and $DT_7$ between $160769515$ and $160769516$. Include the minimum abscissa at the switch. At the last rounded upper endpoint use the true endpoint, expanding $R$ by five scale units since $|R'|<5$, $a$ by one and using $s=a$. Deduct six times the sum of coordinate widths from the rounded score. The endpoint bound also follows from Theorem V2.
+
+Write the actual sites as $(o_1,o_2),(1-p,1-q),(1-w,a+\xi),(R+\eta,n)$, the transposes of the last two with primed offsets, and $(x,y)$ with $x\ge y$ by reflection. Set $N=o_1+o_2+p+q+w+w'+n+n'$, $z=\max(p,w)$ and $z'=\max(q,w')$. The first two separations from the upper right along its right and bottom neighbours give
+\[
+ \xi\le(p-w)^2-q,\qquad \eta\le b-w-\sqrt{t^2-(a+\xi-n)^2}
+ \le2.1\xi_+-1.5\xi_- .
+\]
+Use $1.5<v/\sqrt{t^2-v^2}<2.1$ for $.462\le v\le.473$. By \texttt{high7} the corner losses exceed $3.5$ and the other outer normal losses exceed $3.9$. Along $\eta,\xi$ the score derivatives are in $(1.6,2.2),(-.8,0)$, respectively, and both interior derivatives in $(-1.5,0)$. These hold throughout the joining boxes, using $R+\eta\in[.731,.764]$, $a+\xi\in[.463,.473]$, $x,y\in[.364,.466]$. Since $z^2+(z')^2\le.001 N$, the outer change is at most
+$-3.5N+\sum(2.2\eta_+-1.6\eta_-+.8\xi_-)\le-3.49N$
+with strict loss for any nonzero outer change when $N=0$.
+
+We have $x^2+y^2\ge t^2$ and $t^2\le(R-x)^2+y^2+E$ where $E=1.7z^2$ since $\eta_+\le2.1z^2$. On row V write $h'=\sqrt{t^2-u^2}$. For $x\ge u$, $(h'-y)_+\le E/(h'+y)\le2.4z^2$, costing at most $3.6z^2$. For $x<u$ use $x+y\ge u+h'$ and the symmetric segment argument of Sect.~5.2 below, applied to the distance sum from the six ideal outer sites. On row VI set $X=x-u,Y=y-u,d'=s-u$. Then
+$2(d')^2\le2Y^2-(X-Y)(2u-X-Y)+E$.
+For $Y\ge0$ drop the nonpositive term. For $Y<0$ use $2Y^2\le-2Y(X-Y)$ and $R-x+y>.6$. Both give $s-y\le\sqrt{E/2}+E/.6\le.93z$. The interior gain is at most $2.79z$. In both rows equality requires zero outer change, then the derivative signs and strict convexity on the symmetric segment force the ideal interior site.
+
+\section{Eight sites}\label{r8}
+Here $t\in[1/2,\sqrt{2-\sqrt3}]$, $h=\sqrt{t^2-1/4}$, $s=\sqrt{1/4+(1-h)^2}$ and $T(h)$ denotes the score in the second formula of the paper. Number the nine third-size cells by $3j+i$ from the lower left. Exactly one cell is empty (assign grid points arbitrarily). By symmetry its index is $0,1$ or $4$.
+
+\subsection{Excluding an occupied centre}
+For a corner hole, the score comparison of \texttt{eight\_bounds.py} uses the interval $[0,.096]$ in $h$. For a side hole the successive endpoints are $0,.052,.078,.098,.111$. In each case the rest is infeasible. To reproduce the bounds in \texttt{expected/eight\_bounds.txt}, scale by $D=300000$ and perform eight sweeps of the gap test of Sect.~\ref{rules} at the left endpoint. For the anchor upper bound take the horizontal lower endpoint except in the right column (upper endpoint) and, for hole 1, the middle column ($D/2$). Take the vertical lower endpoint except in the top row (upper endpoint). Compare with the downward rounded score at the right endpoint, valid because $T'=8(h/t-(1-h)/s)-4(1+\sqrt2)<0$. The minimum positive gap in units of $1/(2D)$ is 22515.
+
+\subsection{A sum of four side estimates}
+With the central cell empty write the three sites on each outer strip in tangential and inward coordinates as $(u,p), (1/2+\delta,b),(1-v,q)$. All unsigned offsets are between 0 and $1/3$ and $|\delta|\le1/6$. With $J(z)=1/2-\sqrt{t^2-z^2}$ and $B=\max(0,J(b))$, separation gives
+\[
+ u-\delta\le J(|b-p|),\qquad v+\delta\le J(|b-q|).
+\]
+Over the four sides, $N=\sum(p+q)=\sum(u+v)$. Since $u+v\le2J(1/3)<.255$, the adjacent sides give $p,q\le .255$. Rationalization gives $J(z)\le1.1z^2$ up to $.255$. Hence
+\[
+ N\le\sum(2B+1.1(p^2+q^2)),\qquad
+ |\delta|\le\max(B,1.1p^2,1.1q^2).
+\]
+At the proposed tuple the inward losses at a corner and a side site respectively are
+\[
+ \alpha=1+1/\sqrt2+(1/2+h)/t+(3/2-h)/s,\qquad
+ \beta=1+\sqrt2+2(1-h)/s-2h/t.
+\]
+The tangential side derivative vanishes. We have $\alpha\ge4.04+1.65h$ and $4.2-4.6h\le\beta\le4.21-3.85h$. Indeed $(3/2-h)/s\ge3/\sqrt5$, $(1/2+h)/t-1=(h-h^2/(t+1/2))/t$, and $2(1-h)/s$ starts at $4/\sqrt5$ with derivative $-1/(2s^3)$. Use $h\le.134$, $t<.518$ and $s\ge1$.
+
+The tangent bound on the square root gives a total quadratic error at most $\sum_{i<j}\|\Delta_i-\Delta_j\|^2\le8\sum_i\|\Delta_i\|^2$ for displacements $\Delta_i$ from the proposed sites. Add the nonpositive quantity $N-\sum(2B+1.1(p^2+q^2))$ to the resulting lower bound on the loss. Since $8+1.1+8(1.1)^2(.255)^2<9.74$, we get $T(h)-S(X)\ge\sum R$, where
+\[
+ f(z)=(\alpha+1)z-9.74z^2,\qquad
+ R=f(p)+f(q)+\beta(b-h)-8(b-h)^2-2B-8B^2 .
+\]
+Here $f$ increases up to $.255$. If $w=b-h>0$, put $c=1/3$. Then $B\le w(c+h)/.87$ and $(c-h)(c+h)^2\le32/729$, so
+\[
+ \frac{R-f(p)-f(q)}w\ge
+ 4.2-4.6h-8(c-h)-2(c+h)/.87-\frac{256}{729(.87)^2}>.30 .
+\]
+If $b=h$ then $R=f(p)+f(q)$.
+
+If $d=h-b>0$, put $g(z)=t-\sqrt{t^2-z^2}$. This increasing convex function is superadditive on its domain since $g(0)=0$. The two separation inequalities imply
+$2g(h)\le g(|b-p|)+g(|b-q|)\le2g(b)+g(p)+g(q)$.
+Thus $p+q\ge1.4d$, for otherwise $2g(d)\le g(p+q)<g(1.4d)\le2g(d)$, the last inequality following from $\sqrt{1-(d/t)^2}\ge49/51$. Reduce $p,q$ to sum to $1.4d$. By monotonicity and subadditivity $f(p)+f(q)\ge f(1.4d)$. Now $B=0$ and
+\[
+ R/d\ge1.4(5.04+1.65h)-(4.21-3.85h)-(9.74\cdot1.4^2+8)h>.04.
+\]
+Equality in the total comparison therefore requires $p=q=0$, $b=h$ on every side, hence $\delta=0$. The packing upper bound and its equality case follow independently from Theorem V2 in the paper.
+
+\section{Nine sites}\label{r9}
+Use $a=1-t$, $u=a/2$, $\tau=\sqrt2-1$ and the outer eight sites of the paper. Each side site has tangential coordinate $a$ in the increasing Cartesian direction. Denote the bottom one by $B$ and the bottom corners by $O,K$, from left to right. Let $W$ be the sum of distances to the ideal outer eight. Set $h=\sqrt{t^2-u^2}$ below $\tau$, $s=(a+\sqrt{2t^2-a^2})/2$ above it.
+
+\subsection{Two finite bounds and the outer sites}
+On $[1/3,.472]$, \texttt{nine.cpp} localizes all winners within $r=.001$ of the indicated tuple and checks the following derivative bounds on the entire box intersected with the square. The twelve outward derivatives exceed $3.9$, that at $B$ exceeds $4.36$, and the four increasing tangential derivatives lie in $(0,2)$. At the ninth site the derivatives lie in $(-2,0)$ and $(-4.35,0)$ respectively, the latter also in $(-2,0)$ for $t\ge\tau$.
+
+For clarity, this uses the rules of Sect.~\ref{rules} with $D=300000000$ and all $\binom{20}9$ choices in a $5\times4$ grid. At the upper spacing endpoint $b$ in scaled units let $A=D-b$. Round down $(A,\sqrt{4b^2-A^2})/2$ or $(A+\sqrt{2b^2-A^2})(1,1)/2$ according as $b\le124264068=\lfloor D\tau\rfloor$ or not. Subtract 16 from the sum of rounded-down distances since $8\sqrt2<16$. The exact endpoint configuration gives the feasible lower bound before rounding. The ordinate increases and the abscissa first decreases then increases, so include the minimum at $\tau$ on crossing boxes. The gradient test uses scale $10^7$, with a unit correction for truncation. It accepts 15 parameter intervals.
+
+Reflect about the diagonal so that the ninth site $(x,y)$ has $x\ge y$. Sorting the two coordinates preserves the box bound. Let $N$ be the sum of the twelve inward offsets, and $z_0,z_B,z_K$ the heights of the corresponding bottom sites. A side coordinate $v_i$ can overshoot $a$ by at most
+$\eta_i=(v_i-a)_+\le Z_i^2/(2t-r)\le1.51Z_i^2$
+by separation from the high-coordinate corner, where $Z_i$ is the larger normal offset of the two. These pairs of offsets are disjoint. Moving normals out and then restoring tangential coordinates costs at most $.00302N$ in adverse tangential changes. Thus, relative to ideal outer sites with the ninth site unchanged, the score excess is at most
+\[
+ -3.9(N-z_B)-4.36z_B+.00302N .
+\]
+With $N=0$ any remaining outer displacement makes this inequality strict.
+
+\subsection{The two circle contacts before the diagonal}
+Put $g(v)=t-\sqrt{t^2-v^2}$. The three horizontal gaps along $O,Q,B,K$ sum to at most one. Hence
+\[
+ 2g(h)=3t-1\le g(|y-z_0|)+g(|y-z_B|)+g(|z_B-z_K|)
+ \le 2g(y)+g(z_0)+2g(z_B)+g(z_K).
+\]
+Rationalization gives $g(3z/4)\ge g(z)/2$ for $z\le r$. Superadditivity gives
+$h\le y+3(z_0+z_K)/4+z_B$ (the combined argument is below $.297<t$).
+We claim
+\[
+ W(x,y)-W(u,h)\le4z_0^2+4.35(h-y)_+ .
+\]
+When $y\le h$ or $y<z_0/2$, separation from the actual $O$ implies $t^2\le x^2+h^2+z_0^2$, whence $(u-x)_+\le2z_0^2$. Apply the derivative bounds. Otherwise $x^2+y^2\ge t^2$. If $x\ge u$ use monotonicity. If $x<u$, then $x\ge t/\sqrt2$ and $x+y\ge x+\sqrt{t^2-x^2}\ge u+h$. Decrease $y$ to $u+h-x$, then use convexity and symmetry on the segment joining $(u,h)$ and $(h,u)$. This proves the claim. Combining the two estimates gives excess at most $-.00298N$. With $N=0$ strict convexity along the segment (the corners are noncollinear) and the strict derivative signs force the proposed site up to reflection.
+
+\subsection{The diagonal up to spacing 0.472}
+Put $X=x-u$, $Y=y-u$, $d=s-u$, so $2d^2=t^2-2u^2$. Separation from the lower left site gives $x^2+y^2\ge t^2$, hence $X\ge0$. The actual $B$ is below and to the right, so $t^2\le(a-x)^2+y^2+E$ with
+$E=(2u+\eta_B)\eta_B\le(a+r)Z_B^2/(2t-r)\le.72Z_B^2$. Expanding gives
+\[
+ 2d^2\le2Y^2-(X-Y)(2u-X-Y)+E .
+\]
+If $Y\ge0$, use $2u-X-Y\ge1.056-1.002$ to obtain $d\le Y+.60 Z_B$. Otherwise $2Y^2\le-2Y(X-Y)$, so $2d^2\le E-(X-Y)(2u-X+Y)$ with $2u-X+Y>.52$. Hence $d\le.60Z_B$ and $-Y\le2E$. In both cases $s-x\le s-y\le.61Z_B$. The gain at the ninth site is at most $2.44N$. As before equality fixes the outer sites and both coordinates of the ninth site.
+
+\subsection{The terminal range}
+For $t\ge.472>\sqrt2/3$ each cell of a three by three grid is occupied. If strip widths are at most $w_j$, successive horizontal gaps within a row and vertical gaps within a column are at least $\sqrt{t^2-w_j^2}$. Starting at $1/3$ this gives decreasing widths $w_{j+1}=1-2\sqrt{t^2-w_j^2}$, nonnegative if feasible. The fixed point below $1/3$ requires $t\le1/2$ and is
+$w=(1-2\sqrt{5t^2-1})/5\le1/15$.
+Write $\lambda=(1-w)/2\ge7/15$. The three coordinate intervals are $[0,w],[\lambda,1-\lambda],[1-w,1]$.
+
+Project the twelve outer normal coordinates to their sides, total distance $D'$. Each outward derivative is at least
+$3(1-2w)/\sqrt2+3(\lambda-w)/\sqrt2-2w/\lambda>2$
+by grouping the other sites by strip. Within a row the tangential gaps are initially at least $\lambda$ and cannot shrink during projection. Clip each side coordinate to $[t,a]$, with corrections $l_i$ of sum $L$. For instance $t-x\le(y-y_0)^2/(t+x)\le(y+y_0)/14$ for a bottom site left of $t$ and the lower left corner site of original height $y_0$. Thus $L\le D'/14$.
+
+Put $d=1/2-t$, $m=1/2-s$, $z=\|Q-(1/2,1/2)\|_\infty$ and $f(v)=(1/2-v)^2+(v+d)^2$. On $[0,w/2]$, $f'\le-4/5$ and $f(d)\ge t^2=f(m)\ge f(w/2)$, giving $d\le m\le w/2$ (equivalently solve for the root in this interval). The original site on the side nearest $Q$ has tangential gap at most $z+d+l_i\le w$. Thus $t^2\le f(z)+2wl_i$ and $(z-m)_+\le L/6$. Clipping $Q$ into $[s,1-s]^2$ costs at most $L/3$ in total movement. All corrections together lose at most $8(L+L/3)\le16D'/21$ in score, less than the projection gain if $D'>0$.
+
+In this relaxed box every maximizer is a vertex by strict convexity of the distances to the four fixed corners in each moving site. Reflect to $Q=(s,s)$ and write the bottom, top, left and right coordinates as $1/2+\sigma d$ with signs $b,e,l,r$. For $t<1/2$ each of $k$ negative signs costs at least
+\[
+ 2md/\sqrt{(1/2+m)^2+m^2+d^2}\ge4d^2
+\]
+in distance to $Q$, by the difference of squares and the root mean square bound. Indeed $d=m(1-2m-2d)$ gives $d(1/2+2m)/m=1/2-m+d\le1/2$. Corner distances have constant sum. The opposite pairs can gain at most $2kd^2$. Summing the four adjacent distances gives change
+$-K(b-e)(l-r)$ where $K=(2\sqrt{1/2+2d^2}-\sqrt2)/4\le d^2/\sqrt2$ by direct substitution. Positive gain requires $k=2$ and is at most $\sqrt2 kd^2$. Thus all signs are positive. This vertex is feasible by the paper's formulas. At $t=1/2$ the box collapses.
+
+\end{document}

@@ -1,23 +1,17 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,titlesec,tikz}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,titlesec,tikz}
 \usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
 \usepackage[hyphens]{url}
 \usepackage{xcolor,hyperref}
 \definecolor{ink}{HTML}{163653}
 \definecolor{accent}{HTML}{006B68}
 \definecolor{rust}{HTML}{A0442C}
-\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint},pdfauthor={Research manuscript}}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{ink}DISTANCE SUMS IN THE UNIT SQUARE}
-\fancyhead[R]{\footnotesize\sffamily\color{accent}DISCRETE GEOMETRY}
-\fancyfoot[R]{\sffamily\color{ink}\thepage}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research manuscript \enspace / \enspace Paper I}
-\renewcommand{\headrulewidth}{0.3pt}
-\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
-\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
-\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{.55em}{}
-\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\hypersetup{hidelinks,pdftitle={Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint},pdfauthor={Runxuan Ma}}
+\titleformat{\section}{\Large\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{.55em}{}
+\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
 \theoremstyle{geo}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -31,28 +25,32 @@
 \newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setlength{\parindent}{1.12em}
 \setlength{\parskip}{2.2pt}
-\setlength{\emergencystretch}{2em}
-\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{3em}
+\urlstyle{same}
 \allowdisplaybreaks[2]
 \raggedbottom
 \begin{document}
-\thispagestyle{plain}
-\noindent{\sffamily\small\color{accent}\bfseries PAPER I \hfill DISCRETE GEOMETRY}\par
-\vspace{5pt}\hrule\vspace{14pt}
-\noindent{\color{ink}\fontsize{21}{25}\selectfont\bfseries Maximum Sum of Pairwise Euclidean\\Distances in the Unit Square Under a\\Minimum Separation Constraint\par}
-\vspace{8pt}
-\noindent{\color{accent}\large Two through nine sites over the entire feasible interval\par}
+\begin{center}
+{\LARGE\bfseries Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint\par}
 \medskip
-\noindent\textbf{Abstract.}
-For each $2\le n\le9$ we classify the maximizing configurations of $n$ sites in the closed unit square as the minimum permitted Euclidean distance varies. The answer has 25 analytic pieces. Three transitions have a downward jump and three have two inequivalent maximizers of equal score. A corner truncation and integer half-plane counts give a common treatment of the initial intervals. The remaining comparisons combine geometric reductions with finite integer calculations. We specify the critical parameters by algebraic equations or isolated crossings, distinguish the values at breakpoints from their right limits, and give quantitative stability estimates at all eight packing limits. The accompanying proof supplements supply the longer case arguments, exact arithmetic programs and their replay data.
-\medskip
-\par\noindent\textbf{How to read the result.}
-Theorem~\ref{sq:class} gives the interval counts and exceptional parameters. The atlas on page~\pageref{sq:atlas} shows an interior example from each branch. The detailed proofs for six through nine sites form part of the paper and are available in the \href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{electronic supplement}. The general theory is developed independently in Paper II \cite{II}.
-\begingroup\small\tableofcontents\endgroup
+{\large Runxuan Ma}\\[3pt]
+Sydney, Australia \quad Correspondence to \href{mailto:1817671010@qq.com}{1817671010@qq.com}
+\end{center}
+\begin{abstract}
+How does the arrangement of points maximizing the sum of their mutual distances change as the points are forced apart? We answer this question for two through nine points in the closed unit square over the entire range of positive minimum separations. We give exact coordinates for every maximizer up to symmetry and relabelling. The classification consists of 25 analytic pieces. At three separations the maximum drops discontinuously on the right. At three others exactly two inequivalent configurations attain the same maximum. All six events occur for six or seven points. In particular, one of the eight optimal branches for six points persists over an interval of length less than $0.000082$. For small separations we reduce the problem to counts of points in half-planes by truncating the corners of the square. For larger separations, finite covers with integer bounds localize possible maximizers, and geometric inequalities determine all equality cases. We also give quantitative stability bounds at all eight packing limits.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Distance sums $\cdot$ Point packing $\cdot$ Unit square $\cdot$ Optimization $\cdot$ Exact computation\par
+\noindent\textbf{Mathematics Subject Classification (2020)}\quad 52C15, 52C17, 90C26\par
+
+\paragraph{A guide to the classification.}
+Theorem~\ref{sq:class} lists the jumps, ties and packing limits. Figure~\ref{sq:atlas} shows an interior configuration from each interval. The tables in Sections~\ref{sq:small}--\ref{sq:nine} give the coordinates, including the conventions at a transition. The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/OnlineResource1.pdf}{accompanying English supplement (Online Resource~1)} gives the longer comparisons. The final section supplies independent stability estimates and instructions for replaying the integer calculations.
+
+\paragraph{Two ways a branch can end.}
+At the first six-site jump the two points away from the corners are forced towards each other. Beyond the critical spacing an entire neighbourhood of the old optimum is infeasible. At the last six-site tie a rhombus of contacts competes with a configuration occupying two adjacent corners. Both remain feasible on an open interval around the tie. Their scores cross with distinct slopes.
 \clearpage
-\section*{The 25 optimal configurations at a glance}\label{sq:atlas}
-\addcontentsline{toc}{section}{The 25 optimal configurations at a glance}
-Each panel shows one interior spacing on the indicated branch. Teal segments join sites at the prescribed distance $t$. A panel without segments has slack. Panel coordinates are rounded for display. The exact coordinates and domains follow in the text.
+\refstepcounter{figure}\label{sq:atlas}
+\noindent{\large\bfseries Fig.~\thefigure\quad Optimal configurations at interior spacings}\par
+The segments show exactly the pairs at the prescribed distance $t$. A panel without segments has slack. Panel coordinates are rounded for display. The exact coordinates and domains follow in the text.
 
 \begin{center}
 \begin{tikzpicture}[x=2.38cm,y=2.38cm,font=\sffamily\small]
@@ -445,8 +443,7 @@ Each panel shows one interior spacing on the indicated branch. Teal segments joi
 
 \section{The square problem and the classification}\label{sq:main}
 
-The largest attainable minimum distance describes one endpoint of a separation problem. The classical packing values are recorded, for example, in Schaer \cite[Table~1]{Schaer}. It says little about the configurations that maximize
-the sum of all distances along the way to that endpoint. For example, at
+The packing problem asks how far apart one can place the closest pair. Classical values for the square are collected in Schaer \cite[Table~1]{Schaer}. Here we prescribe a lower bound on that distance and maximize the sum of all pair distances. The optimal arrangement can change several times before reaching the packing limit. For example, at
 six sites the maximizing arrangement follows eight distinct formulas. Two transitions involve a loss of value, and two others
 admit inequivalent maximizers of exactly the same value. The interval of
 one of the eight formulas has length less than $0.000082$.
@@ -462,7 +459,9 @@ We determine
 \[
  F_n(t)=\max\{S(X):X\in Q^n,\ \delta(X)\ge t\},\qquad 0<t\le T_n.
 \]
-All these maxima exist by compactness. The classification uses the score comparison on each fibre. Critical packings studied by Hinow \cite{Hi} help identify possible losses of feasibility. The proof also checks competitors whose minimum spacing admits a local improvement. Two tuples are equivalent if a
+All maxima exist by compactness. The analogous objective on a finite set of candidate sites is studied in max-sum diversification \cite{CEZ}. In the square the sites vary continuously. Work on hard spheres \cite{BBK,Hi} identifies critical spacings for feasibility, and interval methods for circle packing \cite{Markot} give rigorous bounds for the last feasible spacing. Our covers must also compare scores at intermediate spacings. In particular a configuration allowing an increase in its minimum distance can still maximize the sum at the specified spacing.
+
+Two tuples are equivalent if a
 square symmetry and a permutation take one to the other. We give a
 representative as an unordered list. For a square of side $L$ at spacing
 $\varepsilon$, multiply the coordinates and the value at
@@ -517,12 +516,7 @@ right limit. All decimal endpoints of isolating intervals are rational.
 We prove the cases $2\le n\le5$ here, including the integer inequalities
 for five sites, and give a common analytic proof of the first interval
 for every $5\le n\le9$. The remaining comparisons use the detailed
-proofs in the accompanying reports R6, R7, R8 and R9, indexed by the
-number of sites. The references below give the specific sections that
-establish coverage, strict comparison and the exceptional equality cases.
-These earlier proofs are inputs to the classification. Separate uniform
-estimates in Theorems V2 and V3 give additional checks at the packing
-limits and throughout the second six-site interval.
+proofs in Online Resource~1, Sects.~2--5. Its first section explains the interval rules used for the finite covers. Theorems V2 and V3 below are proved directly from separate certificates. In particular we use V3 for the second six-site interval and V2 for the seven- and eight-site packing limits. Neither certificate uses the classification as an assumption.
 
 There are two elementary checks on the interpretation of the table.
 First, for $s\uparrow t$ a convergent subsequence of maximizers has a
@@ -945,51 +939,31 @@ crossings are the unique solutions of
 \]
 Row VII uses a simple algebraic root. Indeed for the displayed range
 of $x$ one has $.10<dt/dx=(x+yy')/t<.12$, and the image covers
-$[t_0,\tau_6]$. For a radical evaluation set
-\[
-\begin{aligned}
- A_0&=16t^2/9-304/243,& B_0&=3584/19683-256t^2/243,\\
- D_0&=(B_0/2)^2+(A_0/3)^3,\\
- u&=\sqrt[3]{-B_0/2+\sqrt{D_0}}+
-    \sqrt[3]{-B_0/2-\sqrt{D_0}}-16/27 .
-\end{aligned}
-\]
-Then, with real cube roots,
-\[
- x=\frac23+\frac{-\sqrt u+\sqrt{-u-16/9+32/(27\sqrt u)}}2.
-\]
-The substitution $z=x-2/3$ gives a depressed quartic. The factor with
-the required root is
-$z^2+\sqrt u\,z+(u+8/9-16/(27\sqrt u))/2$.
-R6, Sections 1.3 and 6.1, give the factorization and root bounds.
+$[t_0,\tau_6]$. The quartic equation and the isolating interval above specify the root without a choice of complex branches. The bounds on the derivative and both endpoints are given in Online Resource~1, Sect.~2.5.
 
 \subsection{Global comparison and endpoint choices}
 
 Row I follows from Section~\ref{sq:first}. On row II the two
 additional sites have gap $1-2h$, giving the limiting equation
-$1-2h=t$ at $d_6$. R6, Sections 3.1--3.3, establish strict optimality
-and the loss of the old neighborhood beyond $d_6$. Theorem V3 below
-also gives a uniform score deficit on the whole row.
+$1-2h=t$ at $d_6$. Theorem V3 below gives a uniform score deficit on the entire row. Online Resource~1, Sect.~2.1, excludes the old neighbourhood beyond $d_6$.
 
 In row III the upper interior site is at distance $t$ from both
 upper corners. The additional constraint from $(1,b)$ reduces to
 $L\ge2h$. At equality the next formula takes over, using the intersection
 of the circles about $Y$ and $(1,b)$. The radicand of $r_4$ vanishes at
-the transition. R6, Sections 4.1--4.4 and 4.6, reduce every possible
+the transition. Online Resource~1, Sects.~2.2--2.3, reduces every possible
 maximizer on $(d_6,e_6]$ to the indicated three-corner or two-corner
 list, with strict inequality for all other configurations. On
-$[.582,.5822]$, Section 4.5 gives
+$[.582,.5822]$, the comparison in Sect.~2.3 gives
 $J'_{6,4}<-11$ and $|J'_{6,5}|\le8.4$. The difference has signs
 $+,-$ at the stated bracket for $\beta_6$. The unequal corner counts
 prove inequivalence at equality.
 
-At $e_6$ the fifth list remains optimal. R6, Sections 5.1--5.5,
-exclude its neighborhood for larger $t$ and prove the comparison for
+At $e_6$ the fifth list remains optimal. Online Resource~1, Sect.~2.4, excludes its neighbourhood for larger $t$ and proves the comparison for
 row VI. Here $c_6$ moves away from one with a square root. At $t_0$
 the new contact gives $Q_6=(1-t,b)$ and $p=0$ on row VII.
-The two lists agree up to symmetry. R6, Sections 6.1--6.5 and 6.7,
-give the two final local comparisons, their full cover, and the
-packing bound. In the common range, Section 6.6 proves
+The two lists agree up to symmetry. Online Resource~1, Sect.~2.5, gives the two final local comparisons, their full cover, and the
+packing bound. In the common range, the same argument gives
 \[
  \frac{d}{dx}J_{6,7}(t(x))<-36,\qquad
  \left|\frac{d}{dx}J_{6,8}(t(x))\right|<13 .
@@ -1056,8 +1030,7 @@ VI & $[\tau_7,T_7]$ & $\mathcal B\cup\{(s,s)\}$\\
 
 Section~\ref{sq:first} proves row I. On row II two adjacent inward
 sites have distance $\sqrt2(1/2-h)$, which reaches $t$ at $d_7$.
-R7, Sections 3.1--3.3 and 4.1--4.4, prove strict comparison on the two
-sides and exclude the former neighborhood above $d_7$. The two limiting
+Online Resource~1, Sects.~3.1--3.2, proves strict comparison on the two sides and excludes the former neighbourhood above $d_7$. The two limiting
 scores satisfy
 \[
  F_7(d_7)=9-2\sqrt2+\sqrt3+4\sqrt6>17.70,\qquad
@@ -1067,25 +1040,23 @@ The difference is approximately $.116955762$. The bottom sites of
 row III meet the spacing constraint with equality at $1-2b=t$, giving
 $e_7$. Then $j=0$ and row IV agrees up to symmetry.
 
-R7, Sections 5.1--5.4, follow the successive contacts in row IV and
-reduce all competitors on $[e_7,.5284]$ to a neighborhood of row IV
-or, from $.5283$ onwards, to that of row V. Sections 6.1--6.3 and
-6.5 provide the local inequality for the latter throughout the overlap
+Online Resource~1, Sect.~3.3, follows the successive contacts in row IV and reduces all competitors on $[e_7,.5284]$ to a neighbourhood of row IV
+or, from $.5283$ onwards, to that of row V. Section~3.4 of that supplement provides the local inequality for the latter throughout the overlap
 and the full comparison from $.5284$ to $T_7$. On the overlap,
-Section 5.5 gives $J'_{7,4}<-128$, $|J'_{7,5}|<101$, and opposite
+the crossing argument in its Sect.~3.3 gives $J'_{7,4}<-128$, $|J'_{7,5}|<101$, and opposite
 signs $+,-$ of $J_{7,4}-J_{7,5}$ at the ends of the isolating
 interval. Thus exactly two orbits occur at $\gamma_7$, with one and
 two corners respectively. At $\tau_7$ the two interior coordinates
 coincide, $w=u=s$. This transition preserves the maximizing orbit.
 
-R7, Section 6.4, gives the packing upper bound. At $T_7$ put
+Theorem V2 gives the packing upper bound. The free site at this endpoint also occurs in the classical disk packing \cite[Fig.~2]{Spine}. At $T_7$ put
 $\lambda=2-\sqrt3$. The six sites
 \[
  Z,\quad(0,1-\lambda),\quad(1-\lambda,0),\quad
  (1,1-2\lambda),\quad(1-2\lambda,1),\quad
  (1-2\lambda,1-2\lambda)
 \]
-are forced up to equivalence, as also proved in Theorem V2. The seventh
+are forced up to equivalence. The seventh
 site has room to move at fixed separation. Its contribution to the score
 is convex in its position, and its value at $O$ strictly exceeds its
 values at the other three corners. Hence the unique maximizing choice
@@ -1116,12 +1087,12 @@ $\sqrt2\,r=t$, exactly the transition $d_7$ for seven sites.
 
 The first formula was proved in Section~\ref{sq:first}. For the
 second, a partition into nine congruent cells leaves one cell
-unoccupied, since $\sqrt2/3<1/2$. R8, Sections 3.1--3.2, exclude
+unoccupied, since $\sqrt2/3<1/2$. Online Resource~1, Sect.~4.1, excludes
 all score competitors for which a corner or side cell is empty.
-Sections 4.1--4.4 handle the remaining configurations by distributing
+Its Sect.~4.2 handles the remaining configurations by distributing
 the loss over the four sides. These inequalities allow all four
 corner-cell sites to move. Equality fixes each of them at its corner
-and the others at the four displayed sites. Section 5 proves the
+and the others at the four displayed sites. Theorem V2 proves the
 packing limit independently of the score comparison. At equality,
 \[
  F_8(T_8)=10+2\sqrt3+6\sqrt6-4\sqrt2 .
@@ -1177,17 +1148,17 @@ feasibility throughout.
 \subsection{Global comparison and the two onsets}
 
 The first row follows from Section~\ref{sq:first}. For
-$1/3\le t\le59/125$, R9, Sections 2 and 5.1--5.4, prove the
+$1/3\le t\le59/125$, Online Resource~1, Sect.~5.1, proves the
 localization and derivative estimates. Every maximizer lies within
 $1/1000$ in every scalar coordinate of the proposed list, after a
 single symmetry and relabelling. The comparison for the eight outer
-sites is common to both adjoining rows. Sections 3.1--3.3 use the
+sites is common to both adjoining rows. Its Sect.~5.2 uses the
 three horizontal gaps along the lower side to control the ninth
-point, including the degeneracy at $1/3$. Section 4 handles the
+point, including the degeneracy at $1/3$. Section~5.3 of the supplement handles the
 change of its contact pair. In each case equality determines all
 coordinates.
 
-On $[59/125,1/2]$, R9, Sections 6.1--6.3, use all nine cells of the
+On $[59/125,1/2]$, Online Resource~1, Sect.~5.4, uses all nine cells of the
 three-by-three partition. An outward projection estimate bounds the
 score by the relaxation with the four corners fixed, the four side
 coordinates in $[t,a]$, and the last site in $[s,1-s]^2$. The
@@ -1342,15 +1313,15 @@ For the global cover, the threshold is \(S(P(h))-10^{-4}\). The reference score 
 
 
 \subsection{Reproducing the finite comparisons}
-The proof is distributed in two layers. The directory \texttt{supplement} contains the analytic details and branch-specific checks. The independent directory \texttt{certificates} supplies the data for the uniform estimates V2 and V3 and a separate check of the five-site table. The source files are plain text. The supplements R6--R9 retain the detailed Chinese arguments. The displayed definitions in the present paper fix all conventions for the English classification.
+Online Resource~1 and the article together give the analytic arguments. The directory \texttt{supplement} contains the branch calculations and their reference transcripts. The directory \texttt{certificates} supplies V2, V3 and an independent check of the five-site table.
 \begin{center}\small\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{lll}\toprule
-Proof & Detailed argument & Finite calculation\\\midrule
-Two through five & \texttt{two-to-five.md}, \texttt{five-original.md} & \texttt{verify.py}, \texttt{five\_strict.py}\\
-R6 & \texttt{six.md} & \texttt{six.cpp}\\
-R7 & \texttt{seven.md} & \texttt{seven.cpp}\\
-R8 & \texttt{eight.md} & \texttt{eight\_bounds.py}\\
-R9 & \texttt{nine.md} & \texttt{nine.cpp}\\
+Sites or result & Proof & Finite calculation\\\midrule
+Two through five & Sections~\ref{sq:small}--\ref{sq:five} & \texttt{verify.py}, \texttt{five\_strict.py}\\
+Six & Online Resource~1, Sect.~2 & \texttt{six.cpp}\\
+Seven & Online Resource~1, Sect.~3 & \texttt{seven.cpp}\\
+Eight & Online Resource~1, Sect.~4 & \texttt{eight\_bounds.py}\\
+Nine & Online Resource~1, Sect.~5 & \texttt{nine.cpp}\\
 V2 and V3 & Section~\ref{quantitative-certificates-for-packing-and-optimality} & \texttt{check.py}, \texttt{strip.py}\\
 \bottomrule\end{tabular}\end{center}
 Run these commands from \texttt{papers/square} with Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers.
@@ -1362,12 +1333,24 @@ python3 check.py
 python3 strip.py
 python3 test.py
 \end{verbatim}
-The first driver compiles three C++ programs, runs the Python comparisons and compares output with six archived transcripts. The tests that subdivide parameter and coordinate boxes start from covers of the full stated domains. Their accepted leaves provide exclusions or localizations. For example the six-, seven- and nine-site searches traverse 390,460, 4,287,090 and 3,804,308 nodes respectively in the localization and comparison trees. The nine-site derivative check visits another 29 nodes. These node counts allow a replay to be checked for completeness against the recorded runs. The validity of the covering argument and the analytic treatment of retained leaves are mathematical obligations addressed in the proofs. The separate five-slab calculation reproduces the rational tangent table. The last program tests whether the V2 and V3 verifiers reject six corrupted inputs.
+The first driver compiles three C++ programs, runs the Python comparisons and compares output with six archived transcripts. The tests that subdivide parameter and coordinate boxes start from covers of the full stated domains. Their accepted leaves provide exclusions or localizations. For example the six-, seven- and nine-site searches traverse 390,460, 4,287,090 and 3,804,308 nodes respectively in the localization and comparison trees. The nine-site derivative check visits another 29 nodes. These node counts allow a replay to be checked for completeness against the recorded runs. Online Resource~1 explains why the boxes cover the full domains and proves the comparisons on the retained boxes. The separate five-slab calculation reproduces the rational tangent table. The last program tests whether the V2 and V3 verifiers reject six corrupted inputs. For a separate transcription check, run \texttt{python3 scripts/check\_atlas.py} from the repository root. It checks the plotted coordinates, contacts and transitions with decimal arithmetic. No proof depends on this diagnostic.
 
-The classifications use ordinary computer-assisted proofs. The Lean development in Paper II covers the general geometric rate theory. It does not replace the case proofs or the integer calculations here.
-\begin{thebibliography}{9}\small
-\bibitem{Schaer} J. Schaer. The densest packing of 9 circles in a square. \emph{Canadian Mathematical Bulletin} 8 (1965). \href{https://doi.org/10.4153/CMB-1965-018-9}{doi 10.4153/CMB-1965-018-9}.
-\bibitem{Hi} P. Hinow. A nonsmooth program for jamming hard spheres. \emph{Optimization Letters} 8 (2014), 13--33. \href{https://doi.org/10.1007/s11590-012-0566-5}{doi 10.1007/s11590-012-0566-5}.
-\bibitem{II} \emph{Separation and Total Euclidean Distance in Polytopes}. Companion manuscript, Paper II.
+The classification is a computer-assisted proof. The separate manuscript \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{\emph{Dyadic Singularities in Distance Maximization under Separation Constraints}} studies local rates in general polytopes. Its Lean proofs concern that theory. The square classification here relies on the analytic comparisons and integer checks described above.
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or non-profit sectors.
+
+\noindent\textbf{Competing interests.} The author declares no relevant financial or non-financial interests.
+
+\noindent\textbf{Author contribution and use of artificial intelligence.} Runxuan Ma set the research direction and contributed the ideas for the investigation. The author used OpenAI's ChatGPT (Astra 6.3) to develop the mathematical derivations, draft the manuscript, write the code and perform the verification checks. The author is responsible for the contents of this article.
+
+\noindent\textbf{Data and code availability.} The source, Online Resource~1, programs, certificates and reference transcripts are available at \url{https://github.com/RunxuanMa/dyadic-separation}. The verification record there describes the scope of each check.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{3pt}
+\bibitem{BBK} Baryshnikov, Y., Bubenik, P., Kahle, M.: Min-type Morse theory for configuration spaces of hard spheres. Int. Math. Res. Not. \textbf{2014}, 2577--2592 (2014). \url{https://doi.org/10.1093/imrn/rnt012}
+\bibitem{CEZ} Cevallos, A., Eisenbrand, F., Zenklusen, R.: Local search for max-sum diversification. In: Proceedings of the Twenty-Eighth Annual ACM-SIAM Symposium on Discrete Algorithms, pp.~130--142. SIAM, Philadelphia (2017). \url{https://doi.org/10.1137/1.9781611974782.9}
+\bibitem{Spine} Connelly, R.: Rigidity of packings. Eur. J. Combin. \textbf{29}, 1862--1871 (2008). \url{https://doi.org/10.1016/j.ejc.2008.01.009}
+\bibitem{Hi} Hinow, P.: A nonsmooth program for jamming hard spheres. Optim. Lett. \textbf{8}, 13--33 (2014). \url{https://doi.org/10.1007/s11590-012-0566-5}
+\bibitem{Markot} Mark\'ot, M.C.: Improved interval methods for solving circle packing problems in the unit square. J. Glob. Optim. \textbf{81}, 773--803 (2021). \url{https://doi.org/10.1007/s10898-021-01086-z}
+\bibitem{Schaer} Schaer, J.: The densest packing of 9 circles in a square. Can. Math. Bull. \textbf{8}, 273--277 (1965). \url{https://doi.org/10.4153/CMB-1965-018-9}
 \end{thebibliography}
 \end{document}

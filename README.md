@@ -2,7 +2,7 @@
 
 **Paper I · 最小间距约束下单位正方形内点的最大欧氏距离和**
 
-[Read Paper I (PDF)](papers/square/UnitSquareDistances.pdf) · [LaTeX](papers/square/UnitSquareDistances.tex) · [Proof supplements](papers/square/supplement) · [Integer certificates](papers/square/certificates)
+[Read Paper I (PDF)](papers/square/UnitSquareDistances.pdf) · [LaTeX](papers/square/UnitSquareDistances.tex) · [Online Resource 1 (English proofs)](papers/square/OnlineResource1.pdf) · [Supplement source](papers/square/OnlineResource1.tex) · [Programs and transcripts](papers/square/supplement) · [Integer certificates](papers/square/certificates)
 
 For each admissible minimum separation $t$, which configurations in the unit square maximize the sum of all pairwise Euclidean distances? Paper I gives **25 analytic pieces** for two through nine sites. The atlas on page 2 shows an example from every piece. The classification distinguishes a value at a jump from the limiting value to its right.
 
@@ -17,17 +17,18 @@ For each admissible minimum separation $t$, which configurations in the unit squ
 | 8 | 2 | 0 | 0 | [R8](papers/square/supplement/eight.md) |
 | 9 | 3 | 0 | 0 | [R9](papers/square/supplement/nine.md) |
 
-The English paper is accompanied by the detailed Chinese case proofs for R6–R9. Their finite checks use Python 3.10+ and C++17 with support for signed 128-bit integers. From the repository root run
+The article and Online Resource 1 give the proofs in English. R6–R9 link to the longer original case notes in Chinese. The finite checks use Python 3.10+ and C++17 with support for signed 128-bit integers. From the repository root run
 
 ```sh
 bash scripts/square.sh
+python3 scripts/check_atlas.py
 ```
 
-To add runtime checks for undefined C++ behaviour use `bash scripts/square.sh --sanitize`. The supplement driver compares its six outputs against archived transcripts. The five-slab check and the independent terminal and six-site certificates follow. The [verification notes](VERIFICATION.md) explain the role of each test.
+The atlas check uses 70-digit decimal arithmetic to detect transcription errors in the 25 panels and the transition data. The proofs use the analytic inequalities and exact integer checks. To add runtime checks for undefined C++ behaviour use `bash scripts/square.sh --sanitize`. The supplement driver compares its six outputs against archived transcripts. The five-slab check and the independent terminal and six-site certificates follow. The [verification notes](VERIFICATION.md) explain the role of each test.
 
-## Separation and Total Euclidean Distance in Polytopes
+## Dyadic Singularities in Distance Maximization under Separation Constraints
 
-**Paper II · 多面体中的点间距与欧氏距离和**
+**Paper II · 间距约束下距离最大化问题的二进幂奇异性**
 
 [Read Paper II (PDF)](papers/polytopes/SeparationPolytopes.pdf) · [LaTeX](papers/polytopes/SeparationPolytopes.tex) · [Literature and proof audit](papers/polytopes/AUDIT.md) · [Lean theorems](Separation/EnvelopeFormula.lean)
 
@@ -67,5 +68,5 @@ The two main statements are `Separation.Geometry.right_expansion` and `Separatio
 
 ### Building the manuscripts
 
-Each manuscript has a self-contained TeX source. Run `bash scripts/papers.sh` with pdfLaTeX, Latin Modern, microtype, titlesec and TikZ installed. No data download is needed for the figures.
+The two articles and Online Resource 1 each have a self-contained TeX source. See the [proof and reference checks](REVIEW.md). Run `bash scripts/papers.sh` with pdfLaTeX, Latin Modern, microtype, titlesec and TikZ installed. No data download is needed for the figures.
 

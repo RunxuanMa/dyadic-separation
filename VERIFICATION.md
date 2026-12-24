@@ -2,7 +2,7 @@
 
 ## Paper I
 
-The [square manuscript](papers/square/UnitSquareDistances.pdf) and its [proof appendices](papers/square/supplement) form one argument. The manuscript gives the optimizing coordinates, their domains and all transitions. The appendices give longer analytic comparisons and the interpretation of finite computations.
+The [square manuscript](papers/square/UnitSquareDistances.pdf) and its [English supplement](papers/square/OnlineResource1.pdf) form one argument. The manuscript gives the optimizing coordinates, their domains and all transitions. The supplement gives the longer comparisons and explains the [finite computations](papers/square/supplement). See the [proof and reference checks](REVIEW.md) for their dependencies.
 
 Running `bash scripts/square.sh` from the repository root performed the following checks.
 
@@ -17,6 +17,8 @@ Running `bash scripts/square.sh` from the repository root performed the followin
 | Contact depth | Eleven inputs | Each depth or lock follows from exact rational cone certificates at the specified configuration. |
 
 The six-site searches report 390,460 nodes. Seven sites give 4,287,090. Nine sites give 3,804,308 localization nodes and another 29 derivative nodes. Node counts identify the replay. The analytic proofs justify how the cells cover continua and why each local comparison works. The certificate directory also retains a separate polygon arithmetic check from earlier work. It is independent of both principal theorems and is excluded from the main square command.
+
+The separate command `python3 scripts/check_atlas.py` checks each panel against the formulas up to square symmetry, compares the set of drawn contacts and tests both ends of every row, using the continuous extension at excluded endpoints. Its 70-digit calculations check the three jump sizes and the signs at both ends of each crossing bracket. These are regression tests. The proof uses the exact arithmetic checks above.
 
 ## Paper II
 

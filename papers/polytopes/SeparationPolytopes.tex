@@ -1,23 +1,17 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,titlesec,tikz}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,titlesec,tikz}
 \usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
 \usepackage[hyphens]{url}
 \usepackage{xcolor,hyperref}
 \definecolor{ink}{HTML}{163653}
 \definecolor{accent}{HTML}{006B68}
 \definecolor{rust}{HTML}{A0442C}
-\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Separation and total Euclidean distance in polytopes},pdfauthor={Research manuscript}}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{ink}SEPARATION AND TOTAL DISTANCE}
-\fancyhead[R]{\footnotesize\sffamily\color{accent}DISCRETE GEOMETRY}
-\fancyfoot[R]{\sffamily\color{ink}\thepage}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research manuscript \enspace / \enspace Paper II}
-\renewcommand{\headrulewidth}{0.3pt}
-\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
-\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
-\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{.55em}{}
-\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\hypersetup{hidelinks,pdftitle={Dyadic Singularities in Distance Maximization under Separation Constraints},pdfauthor={Runxuan Ma}}
+\titleformat{\section}{\Large\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{.55em}{}
+\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
 \theoremstyle{geo}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -31,32 +25,43 @@
 \newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setlength{\parindent}{1.12em}
 \setlength{\parskip}{2.2pt}
-\setlength{\emergencystretch}{2em}
-\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{3em}
+\urlstyle{same}
 \allowdisplaybreaks[2]
 \raggedbottom
 \begin{document}
-\thispagestyle{plain}
-\noindent{\sffamily\small\color{accent}\bfseries PAPER II \hfill GEOMETRIC OPTIMIZATION}\par
-\vspace{5pt}\hrule\vspace{14pt}
-\noindent{\color{ink}\fontsize{23}{27}\selectfont\bfseries Separation and Total Euclidean\\Distance in Polytopes\par}
-\vspace{7pt}
-\noindent{\color{accent}\large Rigid cores, sharp one-sided powers and global attainment\par}
+\begin{center}
+{\LARGE\bfseries Dyadic Singularities in Distance Maximization under Separation Constraints\par}
 \medskip
-\noindent\textbf{Abstract.}
-We maximize total pairwise distance in a polytope subject to a common minimum separation. We show that every local maximum at positive separation is sharp. A canonical contact deletion assigns each configuration either a rigid core or a depth $k$. In the latter case the largest possible increase of the minimum separation in a ball of radius $r$ has exact order $r^{2^k}$. The depth is bounded by the number of sites minus the number of initial contact components. A value jump occurs precisely when all maximizers lie on components with a nonempty core. After subtracting this jump the right loss is locally zero or asymptotic to $a h^{2^{-k_*}}$ with $a>0$, where $k_*$ is the least depth among maximizers on the surviving components. We give a finite formula for $a$. For every $d\ge2$ an explicit $d$-polytope with $d+1$ sites realizes depth $d$ and has a unique optimal orbit on an entire right neighbourhood. A direct comparison proves the optimality of its nested radical branch independently of the classification.
+{\large Runxuan Ma}\\[3pt]
+Sydney, Australia \quad Correspondence to \href{mailto:1817671010@qq.com}{1817671010@qq.com}
+\end{center}
+\begin{abstract}
+We study the maximum sum of pairwise Euclidean distances among points in a polytope as their prescribed minimum separation increases. At a positive interior separation the maximum may jump. After the jump is subtracted, the loss either vanishes locally or has leading term $a h^{2^{-k}}$ for an increment $h$, a positive coefficient $a$ and a nonnegative integer $k$. We determine the exponent by successive linear tests on the contacts. These tests distinguish configurations containing a rigid core from configurations at which the minimum distance can increase. In the latter case the number of deletion rounds gives the exact power governing the largest attainable increase in a small ball. Every local maximum of the distance sum at positive separation has a linear growth bound for the loss. This converts the opening estimate into a selection rule among maximizers on the right limit set. A finite optimization problem gives the leading coefficient. For every dimension $d\ge2$ we construct a polytope and $d+1$ points attaining the extremal depth $d$ on a unique globally optimal branch.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Distance sums $\cdot$ Sphere packing $\cdot$ Rigidity $\cdot$ Sensitivity analysis $\cdot$ Error bounds\par
+\noindent\textbf{Mathematics Subject Classification (2020)}\quad 52C17, 52C25, 90C31, 14P10\par
 
-\medskip
-\noindent\textbf{Relation to Paper I.}
-The square problem led to the question of why a square root can occur at a transition even in the absence of a jump. The results below require no classification at any particular number of points. One illustration in Section~\ref{sec:core} uses a separately certified interval from Paper I.
-\begingroup\small\tableofcontents\endgroup
 \section{The maximum and its two traces}\label{sec:traces}
+Three points in a trapezoid already exhibit a fourth root. In the trapezoid with vertices $(0,0),(1,0),(1/2,1),(0,1)$, the unique maximizing set at separation one consists of the three vertices with integer coordinates. Increase the separation to $1+h$. The point at the origin rises by $a=\sqrt{2h+h^2}$ and the upper point moves to the right by $\sqrt{2a}$. The loss in perimeter is
+\[
+ 2^{1/4}h^{1/4}+O(h^{1/2}).
+\]
+Proposition~\ref{p:trap} proves that these motions give the global maximum for all sufficiently small positive $h$. Why do two successive square roots occur, and which powers can appear for an arbitrary polytope?
+
 Let $P\subset\R^d$ be a full-dimensional compact convex polytope, $d\ge2$, with $f$ facets and $v(P)$ vertices. For $n\ge2$ and an ordered $X\in P^n$ set
 \[
  \delta(X)=\min_{i<j}\|x_i-x_j\|,\qquad
  S(X)=\sum_{i<j}\|x_i-x_j\|,\qquad T=\max_{X\in P^n}\delta(X).
 \]
 Write $K_t=\{\delta\ge t\}$ in $P^n$, $F(t)=\max_{K_t} S$ and $M_t=\argmax_{K_t} S$. Allow repetitions at $t=0$. Write $F_n$ for the unit square. When counting equivalence classes we divide by the finite group of isometries of $P$ and permutations of labels. Homology always refers to labelled configurations unless explicitly specified.
+
+\paragraph{Main results.}
+Call $K_s^+=\cl\{\delta>s\}$ the right limit set. At $0<s<T$, a jump occurs precisely when every maximizer has a rigid core (Theorem~\ref{t:component} and \eqref{eq:jump}). To find the loss after the jump, maximize $S$ on $K_s^+$. A winner with slack gives a plateau. Otherwise the least contact deletion depth $k_*$ among these winners gives
+\[
+ F(s+)-F(s+h)\sim a h^{2^{-k_*}} .
+\]
+Theorems~\ref{t:opening}, \ref{t:right} and~\ref{t:jets} give the opening estimate, selection rule and attained coefficient. Each deletion disconnects at least one pair of labels. This bounds the depth by $n-1$, and Theorem~\ref{t:family} attains the bound with dimension $n-1$ for every $n\ge3$.
 
 \begin{proposition}[Compactness and semialgebraic consequences]\label{p:standard}
 The feasible interval is $[0,T]$. The function $F$ is nonincreasing, upper semicontinuous and left continuous on $(0,T]$, and continuous at zero. Put
@@ -71,7 +76,7 @@ This formula gives the actual right limit, and
 The graphs of the value and the two optimizer correspondences are semialgebraic. A finite partition into points and open intervals makes $F$ Nash on each interval. Its bounded one-sided germs have convergent Puiseux expansions. With real algebraic input the partition can be chosen algebraic. At algebraic parameters the finite limiting values and leading coefficients are algebraic.
 \end{proposition}
 \begin{proof}
-Compactness, nesting and $\bigcap_{t<s}K_t=K_s$ give the left limit by taking limits of maximizers. To the right take the supremum over $\bigcup_{t>s}K_t$ and then its closure. Distinct tuples are dense at zero. Equation \eqref{eq:jump} follows by attainment on a compact set. To express the graphs by first-order formulae, introduce one nonnegative length variable per pair, square its defining equality, and quantify over competitors. Closure can also be written with real quantifiers. Apply quantifier elimination, one-dimensional Nash decomposition and the Puiseux theorem \cite{Coste,BCR}. Over the real algebraic field the same construction works over that field. The finite partition may be refined by simultaneous Hardt triviality \cite{Hardt} for the feasible and optimizing families. Triviality over an open interval describes its fibres. It does not specify the maps at its endpoints.
+Compactness, nesting and $\bigcap_{t<s}K_t=K_s$ give the left limit by taking limits of maximizers. To the right take the supremum over $\bigcup_{t>s}K_t$ and then its closure. Distinct tuples are dense at zero. Equation \eqref{eq:jump} follows by attainment on a compact set. To express the graphs by first-order formulae, introduce one nonnegative length variable per pair, square its defining equality, and quantify over competitors. Closure can also be written with real quantifiers. Apply quantifier elimination, one-dimensional Nash decomposition and the Puiseux theorem \cite{BCR}. See also M.~Coste, \href{https://perso.univ-rennes1.fr/michel.coste/polyens/RASroot.pdf}{\emph{Real Algebraic Sets}} (lecture notes, 2005, Chap.~1). Over the real algebraic field the same construction works over that field. The finite partition may be refined by simultaneous Hardt triviality \cite{Hardt} for the feasible and optimizing families. Triviality over an open interval describes its fibres. It does not specify the maps at its endpoints.
 \end{proof}
 
 This is the compact parametric maximum argument underlying Berge's theorem \cite{Berge}. Lower semicontinuity of the entire feasible correspondence from the right can fail. A formula for a graph in the real field does not imply expressibility by radicals. The next results use the signs of the quadratic contact constraints and the particular objective.
@@ -83,10 +88,10 @@ The problem has two different objectives. Jamming concerns improvement of the mi
 Connelly's canonical push and the proof of his Theorem~9.1 \cite{Co} already separate vertices with unequal velocities, use an extreme moving vertex and repeat on the remaining packing. His later rigid-spine formulation \cite{Spine} and the linear programming tests of Donev et al.\ \cite{Donev} explain the qualitative obstruction. The second-order strut equation in Connelly and Whiteley \cite{CW} contains the transverse quadratic term. Iterative universal rigidity \cite{CG} uses a sequence of stress restrictions for a different realization problem. The min-type Morse framework \cite{BBK} and Hinow's study of critical packings \cite{Hi} describe the geometry of hard-ball clearance. We use these results as context. In particular, a list of jammed packings is not an exhaustive search over maxima of the total distance.
 
 \paragraph{Error bounds and higher-order exponents.}
-Hoffman's theorem \cite{Ho} supplies a linear error estimate at each round. Sturm \cite{Sturm} obtains reciprocal powers of two from singularity degree for linear matrix inequalities. See also \cite{SWW}. Iterated powers are familiar for polynomial systems. Example~3.2 of Li, Mordukhovich and Pham \cite{LMP} uses $x_{j+1}=x_j^p$ followed by $x_m^p=0$, giving an obstruction at exponent $p^{-m}$, and credits the quadratic case to \cite{LP}. Parametric polynomial bounds \cite{LMNP} and the tangency exponent for a semialgebraic minimum \cite{Pham} provide related sensitivity results. Gortler, Holmes-Cerfon and Theran \cite{GHT} extract sharp rational orders from flex jets for stiff-bar energies. Li, Santangelo and Holmes-Cerfon \cite{LSH} relate constrained extrema and higher-order rigidity.
+Hoffman's theorem \cite{Ho} supplies a linear error estimate at each round. Sturm \cite{Sturm} obtains reciprocal powers of two from singularity degree for linear matrix inequalities. See also \cite{SWW}. Iterated powers are familiar for polynomial systems. Example~3.2 of Li, Mordukhovich and Pham \cite{LMP} uses $x_{j+1}=x_j^p$ followed by $x_m^p=0$, giving an obstruction at exponent $p^{-m}$, and credits the quadratic case to \cite{LP}. Parametric polynomial bounds \cite{LMNP} and the tangency exponent for a semialgebraic minimum \cite{Pham} provide related sensitivity results. Gortler, Holmes-Cerfon and Theran (\href{https://arxiv.org/abs/2506.03108}{arXiv:2506.03108}) extract sharp rational orders from flex jets for stiff-bar energies. Li, Santangelo and Holmes-Cerfon (\href{https://arxiv.org/abs/2509.23072}{arXiv:2509.23072}) relate constrained extrema and higher-order rigidity.
 
-\paragraph{Location of the claims.}
-We take the release mechanism, alternatives for linear systems, semialgebraic preparation and linear error bounds as prior tools. The component description is a deduction specialized to fixed centre constraints. The quantitative claims to compare with the literature are the equality of the two opening orders in Theorem~\ref{t:opening}, the graph bound for this specific deletion, the selection rule and recovery formula in Theorems~\ref{t:right} and~\ref{t:jets}, and the globally unique explicit branch in Theorem~\ref{t:family}. These statements concern the simultaneous \emph{positive} gain of every contact and the unweighted sum of all distances. They make no priority claim for repeated squaring, error exponents or successive rigidity tests in general.
+\paragraph{From contact motions to the optimal value.}
+The distinction that drives the proof is between two ways a contact can have zero first variation. Its endpoints may have equal velocities for every admissible motion, or they may move transversely relative to one another. In the latter case the squared distance gains a positive quadratic term. We keep the former pairs and repeat the test. A construction at successive scales and a matching bound for arbitrary feasible displacements then give the same power. The sharpness of the objective is what lets this geometric power determine the loss of the globally optimal value.
 
 \section{Sharp maxima and finite analytic branches}\label{sec:sharp}
 Fix $s>0$ and $X\in K_s$. Write $E$ for the active pairs and $W$ for active point--facet incidences. Let $\nu_f$ be an inward unit normal. For $e=ij\in E$ and $w=if\in W$ put
@@ -192,7 +197,7 @@ The projection of a connected component to any rigid subconfiguration is a conne
 
 At a locked step, each connected component of the remaining pair graph containing an edge moves by a common velocity $a$ on that cone. If $a\ne0$, pick a vertex with maximal projection onto $a$ and give just that vertex velocity $a$, all others zero. This respects the remaining walls and pair rows and gives a nonzero relative velocity on an incident edge. This contradiction proves rigidity of the terminal labels using the remaining rows alone. Any executed deletion that removes a pair increases the number of graph components, counting singletons. Endpoints of a removed pair cannot be joined by a path of retained pairs since their velocities would then coincide throughout $C_j$. The process terminates and any finite depth satisfies $k\le n-c$, where $c$ counts the initial components. More precisely $c+k\le n$. No terminal test is counted as a deletion. In particular a last deletion leading to an empty graph contributes one round.
 
-For the converse geometric statement, at each moving step choose a relative interior vector $v_j\in C_j$ avoiding all proper subspaces $D_e v_j=0$ for removed pairs. There are finitely many excluded proper subspaces of $\operatorname{span} C_j$, so one vector suffices for all tests. A nonnegative linear form nonzero somewhere on $C_j$ is positive throughout its relative interior. Thus every removable wall and every pair outside $H_j$ has strictly positive derivative. At a finite final step choose all remaining contact derivatives positive, also opening the possible walls. At a locked step omit the final motion. If the final open graph is empty one may also take the final vector to be zero and leave residual walls unchanged. In all cases the vectors vanish on the core. Combine them as
+For the converse geometric statement, at each moving step choose a relative interior vector $v_j\in C_j$ avoiding all proper subspaces $D_e v_j=0$ for removed pairs. There are finitely many excluded proper subspaces of $\operatorname{span} C_j$, so one vector suffices for all tests. A nonnegative linear form nonzero somewhere on $C_j$ is positive throughout its relative interior. Thus every removable wall and every pair outside $H_j$ has strictly positive derivative. At a finite final step with contacts, a relative interior vector makes every remaining pair derivative positive. If the graph is empty take the final vector to be zero. At a locked step omit the final motion. In all cases the vectors vanish on the core. Combine them as
 \begin{equation}\label{eq:arc}
  z(r)=\sum_j a_j r^{2^j} v_j
 \end{equation}
@@ -233,7 +238,7 @@ The pairs $ZW,WV,VQ,WQ$ and their diagonal reflections are contacts. Write veloc
  q+\xi\le0,\quad w+\eta\le\sqrt3(\xi-l),\quad
  x-\eta\le\sqrt3(y-l),\quad w+x\le0 .
 \]
-Hence $x-\sqrt3y\le-w-\sqrt3 q-2\sqrt3 l$, and likewise on interchanging axes. Adding gives $x+y\ge0$ while each is nonpositive. Equality forces all velocities to vanish. Thus a component disappears, whereas Paper I, Theorem V3 \cite{I}, gives an analytic optimum on the interval $1/2<t<(\sqrt7-1)/3$ containing this spacing. The example of a spine with a seventh free disk is classical \cite[Fig.~2]{Spine}. A seventh point can be placed anywhere sufficiently close to the origin in the square since $r>s$ and $\sqrt2 a>s$. This gives a continuum of local maxima of $\delta$ with a free point. Finiteness of critical values and finiteness of score maximizers are separate statements.
+Hence $x-\sqrt3y\le-w-\sqrt3 q-2\sqrt3 l$, and likewise on interchanging axes. Adding gives $x+y\ge0$ while each is nonpositive. Equality forces all velocities to vanish. This six-site component therefore disappears. Theorem V3 of the companion manuscript \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances.pdf}{\emph{Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint}} gives an analytic optimum on the interval $1/2<t<(\sqrt7-1)/3$ containing this spacing. The example of a spine with a seventh free disk is classical \cite[Fig.~2]{Spine}. A seventh point can be placed anywhere sufficiently close to the origin in the square since $r>s$ and $\sqrt2 a>s$. This gives a continuum of local maxima of $\delta$ with a free point. Finiteness of critical values and finiteness of score maximizers are separate statements.
 
 \section{Exact one-sided powers and coefficients}\label{sec:powers}
 \subsection{How fast can the separation increase?}
@@ -297,11 +302,11 @@ The local leading coefficient at $X$ is the attained minimum
 in the nonconstant case of Theorem~\ref{t:right}. At depth zero this is a linear program.
 \end{theorem}
 \begin{proof}
-The following argument also proves existence of the leading limit directly. Write $L(h)$ for the loss of the best point in a fixed small closed ball around $X$, measured from $S(X)$. Put $h=r^{2^k}$, choose a sequence realizing $\liminf_{h\downarrow0}L(h)/r$ and take maximizing displacements $z=O(r)$ there. Along a subsequence let $v_0=\lim z/r$. For $1\le j\le k$, project $z/r^{2^j}$ orthogonally off the common kernel of the linear map
+The following argument also proves existence of the leading limit directly. Write $L(h)$ for the loss of the best point in a fixed small closed ball around $X$, measured from $S(X)$. Put $h=r^{2^k}$, choose a sequence realizing $\liminf_{h\downarrow0}L(h)/r$ and take maximizing displacements $z=O(r)$ there. Along a subsequence let $v_0=\lim z/r$. For $1\le j\le k$, use the Euclidean product inner product to project $z/r^{2^j}$ orthogonally off the common kernel of the linear map
 \[
  L_j=(B_{W_j}, A_{H_{j-1}}, D_{E_j}).
 \]
-All these rows vanish on $C_{j-1}$. Hence \eqref{eq:scale} bounds $L_j z/r^{2^j}$, and injectivity on the orthogonal complement bounds the projections. Pass to simultaneous limits $v_j$. The projections preserve exactly the displayed rows. For $e\in E_j$ the quadratic term at scale $r^{2^j}$ vanishes after division. For $e\in H_{j-1}\setminus E_j$ it tends to $Q_e(v_{j-1})$ because the preceding projection preserves $D_e$. Dividing \eqref{eq:quad} at these scales gives \eqref{eq:jets}. Taylor expansion gives $-g\cdot v_0=\liminf L(h)/r$. Thus a feasible tuple attains this lower limit.
+All these rows vanish on $C_{j-1}$. Hence \eqref{eq:scale} bounds $L_j z/r^{2^j}$, and injectivity on the orthogonal complement bounds the projections. Equivalence of norms in finite dimension lets us use the same order estimates for the maximum of the site norms. Pass to simultaneous limits $v_j$. The projections preserve exactly the displayed rows. For $e\in E_j$ the quadratic term at scale $r^{2^j}$ vanishes after division. For $e\in H_{j-1}\setminus E_j$ it tends to $Q_e(v_{j-1})$ because the preceding projection preserves $D_e$. Dividing \eqref{eq:quad} at these scales gives \eqref{eq:jets}. Taylor expansion gives $-g\cdot v_0=\liminf L(h)/r$. Thus a feasible tuple attains this lower limit.
 
 For the reverse comparison, start with any feasible tuple and multiply all vectors by a common factor $c>1$. In the second line of \eqref{eq:jets} this creates slack at least
 \[
@@ -345,7 +350,7 @@ It is nonempty by separation. Linear programming duality gives
  \ell_X=\min_{\Lambda_X}\sum_e\lambda_e,\qquad
  a_X=\max_{\Lambda_X}\sum_e\lambda_e\quad(k=0).
 \]
-At positive depth a stress makes the second supremum infinite. For a regular right branch the linear approximation has $O(h^2)$ remainder by the same Hoffman estimate as on the left. This is a direct sensitivity calculation in the spirit of \cite{BS}, valid even when the active rows are dependent.
+At positive depth a stress makes the second supremum infinite. At depth zero a minimizing vector $v$ of the right linear program gives a feasible point $X+hv$ by the supporting plane inequality. Sharpness bounds a local optimizing displacement by $O(h)$. After division by $h$ it violates the linear program by $O(h)$, so the same Hoffman estimate as on the left gives an $O(h^2)$ remainder in the score. This is a direct sensitivity calculation in the spirit of \cite{BS}, valid even when the active rows are dependent.
 
 \begin{corollary}[A test for inequivalent optimizers]\label{c:tied}
 At an interior point of continuity, a strict upward change $F'_-(s)<F'_+(s)$ implies at least two inequivalent maximizing tuples. For a single orbit with finite slopes, their downward difference $F'_-(s)-F'_+(s)$ is the range of the total pair multiplier on $\Lambda_X$.
@@ -367,7 +372,7 @@ Let $P$ be the convex hull of $A=(-1,0)$, $B=(1,0)$, $C=(0,2)$ and $H=(0,-1/10)$
 The score gradient at $R$ is $(0,2r/t-1)$, and the gradient at $C$ points strictly up. At $A$ it is $(-1-1/\sqrt5-1/t,-2/\sqrt5-r/t)$ and has strictly negative product with both wall-cone generators $(1,-1/10)$ and $(1,2)$. Reflection deals with $B$. Equality of the total derivative to zero forces $A,B,C$ stationary and $v_{R,y}=0$, then the two contacts force $v_{R,x}=0$. These are sharp local maxima. At $r=0$ the vertical velocity of $R$ annihilates every active row and moving $R$ downward strictly increases the score. A limit of local maxima need not have a nonsingular active basis.
 
 \subsection{The collision endpoint and a square growth law}
-At $t=0$ an optimizer is a vertex multiset. Indeed if one site were a nonvertex, moving it in both directions on its face and using convexity would force its distance to every other site to be affine on that segment. All sites would be collinear, and a displacement transverse to the line as in Theorem~\ref{t:sharp} strictly improves the score. Thus $M_0$ is finite.
+At $t=0$ an optimizer is a vertex multiset. Indeed if one site were a nonvertex, moving it in both directions on its face and using convexity would force its distance to every other site to be affine on that segment. A second site at the moving point would contribute an absolute value with a kink. Every other site must therefore be distinct from it and on the line of motion. Constancy forces equal numbers on the two sides. The moving site lies between the extremes, so the transverse displacement of Theorem~\ref{t:sharp} strictly improves the score. Thus $M_0$ is finite.
 
 For $X\in M_0$ write $I_p$ for the labels at an occupied vertex $p$, $m_p=|I_p|$, and $T_pP$ for the inward tangent cone. Define
 \[
@@ -416,7 +421,8 @@ In $P=\{(x,y):x\ge0,\ 0\le y\le1,\ x+y/2\le1\}$, $F(t)=2+\sqrt2$ for three point
  &F(1)-F(1+h)=2^{1/4}h^{1/4}+O(h^{1/2}).
 \end{align*}
 \end{proposition}
-\begin{center}
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[scale=3.35,font=\small,>=stealth]
 \foreach \p in {0,1.85}{
  \begin{scope}[shift={(\p,0)}]
@@ -436,12 +442,12 @@ In $P=\{(x,y):x\ge0,\ 0\le y\le1,\ x+y/2\le1\}$, $F(t)=2+\sqrt2$ for three point
 \node[ink] at (.5,-.2){$t=1$};
 \node[ink] at (2.35,-.2){$t>1$};
 \end{tikzpicture}\par
-{\small\itshape The two unit contacts open in succession. The exact relation is $c^2=2a$.}
-\end{center}
+\caption{The two unit contacts in the trapezoid open in succession. The vertical displacement $a$ forces a horizontal displacement $c$ with $c^2=2a$. The dashed side accounts for the leading loss}\label{fig:trap}
+\end{figure}
 \begin{proof}
 Use $A=(0,0)$, $B=(1,0)$, $C=(0,1)$, $D=(1/2,1)$. Convexity reduces the unrestricted problem to vertex triples. Repetition gives at most $2\sqrt2$. The four perimeters for $ABC,ABD,ACD,BCD$ are $2+\sqrt2,1+\sqrt5,(3+\sqrt5)/2,\sqrt2+(1+\sqrt5)/2$. Thus only $ABC$ maximizes. In a product decomposition of any maximizing tuple into vertex triples every output must be a permutation of $ABC$. Independence forces all three supports to be singletons.
 
-The proposed right-hand tuple is feasible near one and tends to $ABC$. Compactness places every maximizer in a small convex neighbourhood after relabelling. Write its coordinates as $A_x,A_y,\ldots$. In that neighbourhood the partial derivatives in $A_x,A_y,B_y,C_x$ are negative, those in $B_x,C_y$ positive, by evaluation at $ABC$. The sloping wall gives
+The right-hand tuple in Fig.~\ref{fig:trap} is feasible near one and tends to $ABC$. Compactness places every maximizer in a small convex neighbourhood after relabelling. Write its coordinates as $A_x,A_y,\ldots$. In that neighbourhood the partial derivatives in $A_x,A_y,B_y,C_x$ are negative, those in $B_x,C_y$ positive, by evaluation at $ABC$. The sloping wall gives
 \[
  (A_y-B_y)^2\ge t^2-(1-B_y/2)^2=a^2+B_y-B_y^2/4>B_y^2.
 \]
@@ -526,10 +532,10 @@ Finally $a_1\sim\sqrt{2h}$ and $a_i\sim\sqrt{2a_{i-1}}$ for $i>1$. Thus $a_d\sim
 \paragraph{Depth of the example.}
 Denote contact $V_{i-1}V_i$ by $i$. Each active derivative is nonpositive under the two opposite supporting planes of $p_i$, so it vanishes in the cone. Each vertex incident to two consecutive retained pairs is fixed, because the corresponding two tangent rays intersect only at zero. The first minimum face fixes $V_0$. Initially $V_d$ alone can move, along $-u_{d-1}$. With prefix $1,\ldots,i$, all original wall rows at $V_0,\ldots,V_i$ have survived since these vertices were fixed at every earlier step. At $V_i$ the possible velocities now form the ray along $u_{i+1}$ if $i<d$. It is attained by moving along that edge. Hence exactly the last contact of the prefix is deleted. At stage $d$ the contact set is empty. The initial graph is connected and $k=d=n-1$.
 
-The construction allows dimension to grow. How large the depth of a right-trace optimum can be in a fixed square remains a separate question. Paper I gives the low-cardinality data that motivate this question.
+The construction allows dimension to grow. How large the depth of a right-trace optimum can be in a fixed square remains a separate question. The square classification cited in Section~\ref{sec:core} supplies examples for $n\le9$.
 
 \section*{Verification and scope}
-\addcontentsline{toc}{section}{Verification and scope}
+
 \noindent The \href{https://github.com/RunxuanMa/dyadic-separation}{companion repository} uses Lean 4.24.0 and Mathlib v4.24.0. For a finite set of labels the norm on tuples is the supremum of the site norms. The general theory accepts a set of ordered pairs without loops covering every unordered pair. Choosing one orientation per pair gives $S$. In the path construction we sum over both orientations and divide by two.
 
 \paragraph{Sharpness and release.}
@@ -545,33 +551,38 @@ The left classification uses the transverse second variation of each norm. It gi
 The theorem \texttt{Path.all\_depths} takes $d\ge2$ as its sole hypothesis. It includes the intrinsic dimension, extreme-point count, uniqueness up to permutations throughout $[0,1+\eta]$, the plateau and the limit for the actual supremum. The formal comparison uses an exact secant in the last coordinate and a Lipschitz estimate for the other errors. This replaces the integration step in the proof of Theorem~\ref{t:family}.
 
 \paragraph{Scope.}
-The semialgebraic preparation, the explicit B\'ezout count, the local dimension and homology arguments, the square-specific growth estimate and the separate examples retain their paper proofs. The general results use no computation from Paper~I.
+The semialgebraic preparation, the explicit B\'ezout count, the local dimension and homology arguments, the square-specific growth estimate and the separate examples retain their paper proofs. The general results use no computation from the companion square manuscript.
 
 
-\begin{thebibliography}{99}\small
-\bibitem{Ho} A. J. Hoffman. On approximate solutions of systems of linear inequalities. \emph{Journal of Research of the National Bureau of Standards} 49 (1952), 263--265. \href{https://doi.org/10.6028/jres.049.027}{doi 10.6028/jres.049.027}.
-\bibitem{Donev} A. Donev, S. Torquato, F. H. Stillinger and R. Connelly. A linear programming algorithm to test for jamming in hard-sphere packings. \emph{J. Comput. Phys.} 197 (2004), 139--166. \href{https://doi.org/10.1016/j.jcp.2003.11.022}{doi 10.1016/j.jcp.2003.11.022}.
-\bibitem{Berge} C. Berge. \emph{Topological Spaces}. Oliver and Boyd, 1963. Chapter VI.
-\bibitem{CLO} D. Cox, J. Little and D. O'Shea. \emph{Using Algebraic Geometry}, 2nd ed. Springer, 2005.
-\bibitem{LMP} G. Li, B. S. Mordukhovich and T. S. Pham. New fractional error bounds for polynomial systems with applications to H\"olderian stability in optimization and spectral theory of tensors. \emph{Math. Program.} 153 (2015), 333--362. \href{https://doi.org/10.1007/s10107-014-0806-9}{doi 10.1007/s10107-014-0806-9}.
-\bibitem{LMNP} G. Li, B. S. Mordukhovich, T. T. A. Nghia and T. S. Pham. Error bounds for parametric polynomial systems with applications to higher-order stability analysis and convergence rates. \href{https://arxiv.org/abs/1509.03742}{arXiv:1509.03742}.
-\bibitem{Sturm} J. F. Sturm. Error bounds for linear matrix inequalities. \emph{SIAM Journal on Optimization} 10 (2000), 1228--1248. \href{https://doi.org/10.1137/S1052623498338606}{doi 10.1137/S1052623498338606}.
-\bibitem{BS} J. F. Bonnans and A. Shapiro. \emph{Perturbation Analysis of Optimization Problems}. Springer, 2000. \href{https://doi.org/10.1007/978-1-4612-1394-9}{doi 10.1007/978-1-4612-1394-9}.
-\bibitem{BF} J. V. Burke and M. C. Ferris. Weak sharp minima in mathematical programming. \emph{SIAM Journal on Control and Optimization} 31 (1993), 1340--1359.
-\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy. \emph{Real Algebraic Geometry}. Springer, 1998.
-\bibitem{Coste} M. Coste. \emph{Real Algebraic Sets}. Lecture notes, 2005. \href{https://perso.univ-rennes1.fr/michel.coste/polyens/RASroot.pdf}{Chapter 1}.
-\bibitem{Hi} P. Hinow. A nonsmooth program for jamming hard spheres. \emph{Optimization Letters} 8 (2014), 13--33. \href{https://doi.org/10.1007/s11590-012-0566-5}{doi 10.1007/s11590-012-0566-5}.
-\bibitem{Co} R. Connelly. Rigid circle and sphere packings. Part I. Finite packings. \emph{Structural Topology} 14 (1988), 43--60. \href{https://www.iri.upc.edu/people/ros/StructuralTopology/WholeIssues/st14-ocr.pdf\#page=48}{Issue scan}.
-\bibitem{Hardt} R. M. Hardt. Semi-algebraic local-triviality in semi-algebraic mappings. \emph{American Journal of Mathematics} 102 (1980), 291--302.
-\bibitem{CG} R. Connelly and S. J. Gortler. Iterative universal rigidity. \emph{Discrete Comput. Geom.} 53 (2015), 847--877. \href{https://doi.org/10.1007/s00454-015-9670-5}{doi 10.1007/s00454-015-9670-5}.
-\bibitem{CW} R. Connelly and W. Whiteley. Second-order rigidity and prestress stability for tensegrity frameworks. \emph{SIAM J. Discrete Math.} 9 (1996), 453--491. \href{https://doi.org/10.1137/S0895480192229236}{doi 10.1137/S0895480192229236}.
-\bibitem{Spine} R. Connelly. Rigidity of packings. \emph{Eur. J. Combin.} 29 (2008), 1862--1871. \href{https://doi.org/10.1016/j.ejc.2008.01.009}{doi 10.1016/j.ejc.2008.01.009}.
-\bibitem{GHT} S. J. Gortler, M. Holmes-Cerfon and L. Theran. Higher order rigidity and energy. \href{https://arxiv.org/abs/2506.03108}{arXiv:2506.03108}.
-\bibitem{SWW} S. Sremac, H. J. Woerdeman and H. Wolkowicz. Error bounds and singularity degree in semidefinite programming. \href{https://arxiv.org/abs/1908.04357}{arXiv:1908.04357}.
-\bibitem{Pham} T. S. Pham. Local minimizers of semi-algebraic functions from the viewpoint of tangencies. \emph{SIAM J. Optim.} 30 (2020). \href{https://doi.org/10.1137/19M1237466}{doi 10.1137/19M1237466}.
-\bibitem{LSH} X. Li, C. D. Santangelo and M. Holmes-Cerfon. Constrained optimization and higher-order rigidity of bar frameworks. \href{https://arxiv.org/abs/2509.23072}{arXiv:2509.23072}.
-\bibitem{BBK} Y. Baryshnikov, P. Bubenik and M. Kahle. Min-type Morse theory for configuration spaces of hard spheres. \emph{International Mathematics Research Notices} 2014 (2014), 2577--2592. \href{https://doi.org/10.1093/imrn/rnt012}{doi 10.1093/imrn/rnt012}.
-\bibitem{LP} Z.-Q. Luo and J.-S. Pang. Error bounds for analytic systems and their applications. \emph{Math. Program.} 67 (1994), 1--28.
-\bibitem{I} \emph{Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint}. Companion manuscript, Paper I, Theorem V3.
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or non-profit sectors.
+
+\noindent\textbf{Competing interests.} The author declares no relevant financial or non-financial interests.
+
+\noindent\textbf{Author contribution and use of artificial intelligence.} Runxuan Ma set the research direction and contributed the ideas for the investigation. The author used OpenAI's ChatGPT (Astra 6.3) to develop the mathematical derivations, draft the manuscript, write the code and perform the verification checks. The author is responsible for the contents of this article.
+
+\noindent\textbf{Data and code availability.} The manuscript source, Lean development, audit scripts and replay logs are available at \url{https://github.com/RunxuanMa/dyadic-separation}. The verification record there describes the scope of each check.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BBK} Baryshnikov, Y., Bubenik, P., Kahle, M.: Min-type Morse theory for configuration spaces of hard spheres. Int. Math. Res. Not. \textbf{2014}, 2577--2592 (2014). \url{https://doi.org/10.1093/imrn/rnt012}
+\bibitem{Berge} Berge, C.: Topological Spaces. Translated by E.M. Patterson, Chap.~VI. Oliver and Boyd, Edinburgh (1963).
+\bibitem{BCR} Bochnak, J., Coste, M., Roy, M.-F.: Real Algebraic Geometry. Springer, Berlin (1998). \url{https://doi.org/10.1007/978-3-662-03718-8}
+\bibitem{BS} Bonnans, J.F., Shapiro, A.: Perturbation Analysis of Optimization Problems. Springer, New York (2000). \url{https://doi.org/10.1007/978-1-4612-1394-9}
+\bibitem{BF} Burke, J.V., Ferris, M.C.: Weak sharp minima in mathematical programming. SIAM J. Control Optim. \textbf{31}, 1340--1359 (1993). \url{https://doi.org/10.1137/0331063}
+\bibitem{Co} Connelly, R.: Rigid circle and sphere packings. Part I. Finite packings. Struct. Topol. \textbf{14}, 43--60 (1988). \href{https://www.iri.upc.edu/people/ros/StructuralTopology/WholeIssues/st14-ocr.pdf\#page=48}{Issue scan}.
+\bibitem{Spine} Connelly, R.: Rigidity of packings. Eur. J. Combin. \textbf{29}, 1862--1871 (2008). \url{https://doi.org/10.1016/j.ejc.2008.01.009}
+\bibitem{CG} Connelly, R., Gortler, S.J.: Iterative universal rigidity. Discrete Comput. Geom. \textbf{53}, 847--877 (2015). \url{https://doi.org/10.1007/s00454-015-9670-5}
+\bibitem{CW} Connelly, R., Whiteley, W.: Second-order rigidity and prestress stability for tensegrity frameworks. SIAM J. Discrete Math. \textbf{9}, 453--491 (1996). \url{https://doi.org/10.1137/S0895480192229236}
+\bibitem{CLO} Cox, D.A., Little, J., O'Shea, D.: Using Algebraic Geometry, 2nd edn. Springer, New York (2005). \url{https://doi.org/10.1007/b138611}
+\bibitem{Donev} Donev, A., Torquato, S., Stillinger, F.H., Connelly, R.: A linear programming algorithm to test for jamming in hard-sphere packings. J. Comput. Phys. \textbf{197}, 139--166 (2004). \url{https://doi.org/10.1016/j.jcp.2003.11.022}
+\bibitem{Hardt} Hardt, R.M.: Semi-algebraic local-triviality in semi-algebraic mappings. Am. J. Math. \textbf{102}, 291--302 (1980). \url{https://doi.org/10.2307/2374240}
+\bibitem{Hi} Hinow, P.: A nonsmooth program for jamming hard spheres. Optim. Lett. \textbf{8}, 13--33 (2014). \url{https://doi.org/10.1007/s11590-012-0566-5}
+\bibitem{Ho} Hoffman, A.J.: On approximate solutions of systems of linear inequalities. J. Res. Natl. Bur. Stand. \textbf{49}, 263--265 (1952). \url{https://doi.org/10.6028/jres.049.027}
+\bibitem{LMNP} Li, G., Mordukhovich, B.S., Nghia, T.T.A., Pham, T.S.: Error bounds for parametric polynomial systems with applications to higher-order stability analysis and convergence rates. Math. Program. \textbf{168}, 313--346 (2018). \url{https://doi.org/10.1007/s10107-016-1014-6}
+\bibitem{LMP} Li, G., Mordukhovich, B.S., Pham, T.S.: New fractional error bounds for polynomial systems with applications to H\"olderian stability in optimization and spectral theory of tensors. Math. Program. \textbf{153}, 333--362 (2015). \url{https://doi.org/10.1007/s10107-014-0806-9}
+\bibitem{LP} Luo, Z.-Q., Pang, J.-S.: Error bounds for analytic systems and their applications. Math. Program. \textbf{67}, 1--28 (1994). \url{https://doi.org/10.1007/BF01582210}
+\bibitem{Pham} Pham, T.S.: Local minimizers of semi-algebraic functions from the viewpoint of tangencies. SIAM J. Optim. \textbf{30}, 1777--1794 (2020). \url{https://doi.org/10.1137/19M1237466}
+\bibitem{SWW} Sremac, S., Woerdeman, H.J., Wolkowicz, H.: Error bounds and singularity degree in semidefinite programming. SIAM J. Optim. \textbf{31}, 812--836 (2021). \url{https://doi.org/10.1137/19M1289327}
+\bibitem{Sturm} Sturm, J.F.: Error bounds for linear matrix inequalities. SIAM J. Optim. \textbf{10}, 1228--1248 (2000). \url{https://doi.org/10.1137/S1052623498338606}
 \end{thebibliography}
 \end{document}

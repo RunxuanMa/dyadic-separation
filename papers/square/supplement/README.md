@@ -1,6 +1,6 @@
 # Square classifications for two through nine sites
 
-These research appendices accompany the square paper. Each unordered pair contributes its Euclidean distance once. The parameter $t$ is the minimum permitted **distance** in a closed unit square. Some proofs use another coordinate, such as $h=\sqrt{t^2-1/4}$, on part of the admissible interval. The tables identify configurations up to reordering and square symmetries.
+The [article](../UnitSquareDistances.pdf) and [Online Resource 1](../OnlineResource1.pdf) present the proofs in English. This directory contains their finite checks, transcripts and the original research appendices. Section numbers in source comments refer to the original notes below. Each unordered pair contributes its Euclidean distance once. The parameter $t$ is the minimum permitted **distance** in a closed unit square. Some proofs use another coordinate, such as $h=\sqrt{t^2-1/4}$, on part of the admissible interval. The tables identify configurations up to reordering and square symmetries.
 
 ## Reading guide
 
