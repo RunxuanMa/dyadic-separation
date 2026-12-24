@@ -1,0 +1,48 @@
+Interpreter    CPython 3.12.16
+System         Linux x86_64
+Started UTC    2026-12-24T16:15:07.445700+00:00
+
+$ python3 -B -S check.py
+n  sites  rows  duals  permille  roots  impossible  fit  splits
+2  2  5  8  4  36  34  2  0
+3  3  7  12  21  84  80  4  0
+4  4  12  16  4  126  125  1  0
+5  5  12  20  16  126  129  2  5
+6  6  13  24  72  84  492  33  441
+7  6  14  24  59  36  58  16  38
+8  8  20  32  41  9  36  1  28
+9  9  24  36  16  1  0  1  0
+PASS
+exit 0, elapsed 177857107 ns
+
+$ python3 -B -S strip.py
+slabs  permille  roots  spacing  score  fit  h-cuts  coordinate-cuts
+5  907  84  2517  1309  973  1438  3277
+PASS
+exit 0, elapsed 3866296548 ns
+
+$ python3 -B -S test.py
+PASS: six corrupted proofs rejected
+exit 0, elapsed 94894240 ns
+
+$ python3 -B -S depth.py
+square-2-diameter locked
+square-2-horizontal 1
+square-3 1
+square-4 locked
+square-5-regular 0
+square-5 1
+square-6 1
+square-7 1
+square-8 1
+square-9 1
+trapezoid-3 2
+PASS: all deletion witnesses
+exit 0, elapsed 46007809 ns
+
+$ python3 -B -S polygon.py
+PASS: strict subadditivity for 7 through 20
+exit 0, elapsed 140231629 ns
+
+Ended UTC      2026-12-24T16:15:11.771127+00:00
+Total wall     4325319132 ns

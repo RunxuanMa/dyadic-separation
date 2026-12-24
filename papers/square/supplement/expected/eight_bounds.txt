@@ -1,0 +1,9 @@
+hole 0 range 0 96 upper 13558178 lower 13840384
+hole 0 from 96 infeasible
+hole 1 range 0 52 upper 14226132 lower 14250272
+hole 1 range 52 78 upper 13983141 lower 14005656
+hole 1 range 78 98 upper 13769198 lower 13822240
+hole 1 range 98 111 upper 13627387 lower 13705184
+hole 1 from 111 infeasible
+hole 4 from 133, with an inward offset >= 1/4, infeasible
+PASS

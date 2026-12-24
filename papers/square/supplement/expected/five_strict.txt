@@ -1,0 +1,8 @@
+corner tangent 5 strict margin x Q >= 18923538049/8
+corner tangent 6 strict margin x Q >= 6503413945/2
+corner tangent 7 strict margin x Q >= 16094236311/4
+corner tangent 8 strict margin x Q >= 2996165473
+case 0 comparisons 72000 ties at zero 0 positive-end margin x Q >= 30295409
+case 1 comparisons 64000 ties at zero 2 positive-end margin x Q >= 1698092
+case 2 comparisons 64000 ties at zero 2 positive-end margin x Q >= 15759589
+case 3 comparisons 112000 ties at zero 4 positive-end margin x Q >= 15372264

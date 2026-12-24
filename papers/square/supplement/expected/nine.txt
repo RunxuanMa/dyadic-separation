@@ -1,0 +1,5 @@
+G: nodes=29 certified intervals=15
+L: roots=167960 nodes=3804308 depth=75
+spacing=1547347 score=358294 localized=80493
+split parameter=340421 split coordinate=1477753
+PASS

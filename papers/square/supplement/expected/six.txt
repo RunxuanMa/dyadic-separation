@@ -1,0 +1,29 @@
+L: roots=84 nodes=11586 depth=33
+spacing=3012 score=1571 localized=1252
+split parameter=1811 split coordinate=3940
+PASS
+t * 1e17 = 58212344885573000, M6 score difference * 1e17 in [35482,35571]
+t * 1e17 = 58212344885575000, M6 score difference * 1e17 in [-33913,-33824]
+M6: roots=84 nodes=8860 depth=22 spacing=1889 score=1000 localized=1581 excluded=2 split parameter=2149 split coordinate=2239 PASS
+R6: roots=84 nodes=117530 depth=26
+spacing=19941 score=21647 localized=17217 excluded=2
+split parameter=33517 split coordinate=25206
+PASS
+u6-crossing and G: pass
+u6-2: roots=84 nodes=472 depth=16
+spacing=245 score=0 localized=33
+split parameter=0 split coordinate=194
+PASS
+u6-0: roots=84 nodes=28510 depth=46
+spacing=2161 score=11572 localized=564
+split parameter=28 split coordinate=14185
+PASS
+u6-1: roots=84 nodes=223502 depth=53
+spacing=15064 score=90333 localized=6396
+split parameter=12809 split coordinate=98900
+PASS
+Hinow 1: gap x 1e18 in [214412717363835698,214412717363835839]
+Hinow 2: gap x 1e18 in [2404935227465476259,2404935227465476367]
+Hinow 4: gap x 1e18 in [1077110704947680493,1077110704992454138]
+All six transformations and three strict score gaps passed.
+All six localization checks and both crossing tests passed.

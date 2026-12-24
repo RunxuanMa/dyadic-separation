@@ -1,0 +1,29 @@
+[low7]
+L: roots=36 nodes=59666 depth=37
+spacing=21105 score=4906 localized=3840
+split parameter=7054 split coordinate=22761
+PASS
+[mid7]
+L: roots=36 nodes=3118568 depth=58
+spacing=29555 score=1495505 corners=141 localized=34101
+split parameter=141551 split coordinate=1417715
+PASS
+[bridge7]
+L: roots=36 nodes=18594 depth=25
+spacing=2925 score=1741 localized=4649
+split parameter=5946 split coordinate=3333
+PASS
+[cross7]
+t * 1e17 = 52835846058470000, score difference * 1e17 in [231911,232113]
+t * 1e17 = 52835846058472000, score difference * 1e17 in [-284865,-284573]
+[high7]
+G: pass
+E: roots=36 nodes=112 depth=3
+spacing=58 score=0 localized=16
+split parameter=0 split coordinate=38
+PASS
+L: roots=36 nodes=1090150 depth=41
+spacing=258988 score=262044 localized=24061
+split parameter=300763 split coordinate=244294
+PASS
+ALL CHECKS PASSED

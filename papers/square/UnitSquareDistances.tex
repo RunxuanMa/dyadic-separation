@@ -1,0 +1,1373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,titlesec,tikz}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint},pdfauthor={Research manuscript}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}DISTANCE SUMS IN THE UNIT SQUARE}
+\fancyhead[R]{\footnotesize\sffamily\color{accent}DISCRETE GEOMETRY}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research manuscript \enspace / \enspace Paper I}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{.55em}{}
+\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}\bfseries PAPER I \hfill DISCRETE GEOMETRY}\par
+\vspace{5pt}\hrule\vspace{14pt}
+\noindent{\color{ink}\fontsize{21}{25}\selectfont\bfseries Maximum Sum of Pairwise Euclidean\\Distances in the Unit Square Under a\\Minimum Separation Constraint\par}
+\vspace{8pt}
+\noindent{\color{accent}\large Two through nine sites over the entire feasible interval\par}
+\medskip
+\noindent\textbf{Abstract.}
+For each $2\le n\le9$ we classify the maximizing configurations of $n$ sites in the closed unit square as the minimum permitted Euclidean distance varies. The answer has 25 analytic pieces. Three transitions have a downward jump and three have two inequivalent maximizers of equal score. A corner truncation and integer half-plane counts give a common treatment of the initial intervals. The remaining comparisons combine geometric reductions with finite integer calculations. We specify the critical parameters by algebraic equations or isolated crossings, distinguish the values at breakpoints from their right limits, and give quantitative stability estimates at all eight packing limits. The accompanying proof supplements supply the longer case arguments, exact arithmetic programs and their replay data.
+\medskip
+\par\noindent\textbf{How to read the result.}
+Theorem~\ref{sq:class} gives the interval counts and exceptional parameters. The atlas on page~\pageref{sq:atlas} shows an interior example from each branch. The detailed proofs for six through nine sites form part of the paper and are available in the \href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{electronic supplement}. The general theory is developed independently in Paper II \cite{II}.
+\begingroup\small\tableofcontents\endgroup
+\clearpage
+\section*{The 25 optimal configurations at a glance}\label{sq:atlas}
+\addcontentsline{toc}{section}{The 25 optimal configurations at a glance}
+Each panel shows one interior spacing on the indicated branch. Teal segments join sites at the prescribed distance $t$. A panel without segments has slack. Panel coordinates are rounded for display. The exact coordinates and domains follow in the text.
+
+\begin{center}
+\begin{tikzpicture}[x=2.38cm,y=2.38cm,font=\sffamily\small]
+\begin{scope}[shift={(0.0000,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {2\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=1.2$};
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {3\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.8$};
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {3\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=1.02$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.20099751,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(1.00000000,0.20099751);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.20099751,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.20099751) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {4\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.75$};
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {5\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.3$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.30000000,0.00000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,0.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(0.0000,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {5\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.6$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.50000000,0.33166248);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.50000000,0.33166248);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.33166248) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.3$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.30000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.70000000,1.00000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.70000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.53$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.50000000,0.17578396);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.82421604);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.82421604);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.50000000,0.17578396);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.17578396) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.82421604) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{III}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.57$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.57000000,0.00000000);
+\draw[accent,line width=1.05pt] (0.57000000,0.00000000)--(1.00000000,0.37416574);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.72632136);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.72632136);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.57000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.37416574) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.72632136) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{IV}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.582$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.58200000,0.00000000);
+\draw[accent,line width=1.05pt] (0.58200000,0.00000000)--(1.00000000,0.40496913);
+\draw[accent,line width=1.05pt] (1.00000000,0.40496913)--(0.49261512,0.69007365);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.49261512,0.69007365);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.58200000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.40496913) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.49261512,0.69007365) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(0.0000,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{V}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.584$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.58400000,0.00000000);
+\draw[accent,line width=1.05pt] (0.58400000,0.00000000)--(1.00000000,0.40987803);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.41600000,1.00000000);
+\draw[accent,line width=1.05pt] (0.41600000,1.00000000)--(0.00000000,0.59012197);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.58400000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.40987803) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.41600000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.59012197) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{VI}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.59$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.38563810,0.44652352);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.59000000,1.00000000);
+\draw[accent,line width=1.05pt] (0.59000000,1.00000000)--(1.00000000,0.57573593);
+\draw[accent,line width=1.05pt] (0.59000000,1.00000000)--(0.38563810,0.44652352);
+\draw[accent,line width=1.05pt] (1.00000000,0.57573593)--(0.87104986,0.00000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.59000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.57573593) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.87104986,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.38563810,0.44652352) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{VII}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.59514$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.40530023,0.43580196);
+\draw[accent,line width=1.05pt] (0.00000000,0.97711336)--(0.59469977,1.00000000);
+\draw[accent,line width=1.05pt] (0.59469977,1.00000000)--(1.00000000,0.56419804);
+\draw[accent,line width=1.05pt] (0.59469977,1.00000000)--(0.40530023,0.43580196);
+\draw[accent,line width=1.05pt] (1.00000000,0.56419804)--(0.81060045,0.00000000);
+\draw[accent,line width=1.05pt] (0.81060045,0.00000000)--(0.40530023,0.43580196);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.97711336) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.59469977,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.56419804) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.81060045,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.40530023,0.43580196) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{VIII}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.598$};
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.67196951,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.67196951,0.50000000);
+\draw[accent,line width=1.05pt] (0.34393903,0.00000000)--(0.00000000,0.48919316);
+\draw[accent,line width=1.05pt] (0.34393903,0.00000000)--(0.67196951,0.50000000);
+\draw[accent,line width=1.05pt] (0.31093467,1.00000000)--(0.00000000,0.48919316);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.34393903,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.31093467,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.48919316) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.67196951,0.50000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.3$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.30000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(1.00000000,0.30000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.30000000,1.00000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.30000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(0.0000,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.51$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.50000000,0.10049876);
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.10049876,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.50000000,0.10049876);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.89950124);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.10049876,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.89950124);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.10049876) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.89950124) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.10049876,0.50000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{III}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.523$};
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.47700000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.84660834);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.47700000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.84660834);
+\draw[accent,line width=1.05pt] (0.21447611,0.00000000)--(0.00000000,0.47700000);
+\draw[accent,line width=1.05pt] (0.78552389,0.00000000)--(1.00000000,0.47700000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.21447611,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.78552389,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.47700000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.47700000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.84660834) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{IV}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.528$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.52800000,0.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.20405109,0.48697757);
+\draw[accent,line width=1.05pt] (0.52800000,0.00000000)--(1.00000000,0.23664319);
+\draw[accent,line width=1.05pt] (1.00000000,0.23664319)--(1.00000000,0.76464319);
+\draw[accent,line width=1.05pt] (1.00000000,0.76464319)--(0.52735725,1.00000000);
+\draw[accent,line width=1.05pt] (0.52735725,1.00000000)--(0.00000000,0.97395514);
+\draw[accent,line width=1.05pt] (0.00000000,0.97395514)--(0.20405109,0.48697757);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.52800000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.23664319) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.76464319) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.52735725,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.97395514) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.20405109,0.48697757) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{V}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.529$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.37958405,0.36845209);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.47100000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.47100000,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.75916811)--(0.47100000,1.00000000);
+\draw[accent,line width=1.05pt] (0.75916811,0.00000000)--(1.00000000,0.47100000);
+\draw[accent,line width=1.05pt] (0.75916811,0.00000000)--(0.37958405,0.36845209);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.75916811) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.75916811,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.47100000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.47100000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.37958405,0.36845209) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{VI}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.533$};
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.46700000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.46700000,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.74309535)--(0.46700000,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.74309535)--(0.43476813,0.43476813);
+\draw[accent,line width=1.05pt] (0.74309535,0.00000000)--(1.00000000,0.46700000);
+\draw[accent,line width=1.05pt] (0.74309535,0.00000000)--(0.43476813,0.43476813);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.74309535) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.74309535,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.46700000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.46700000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.43476813,0.43476813) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(0.0000,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {8\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.3$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.30000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(1.00000000,0.30000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.70000000,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.70000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.30000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.70000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.70000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {8\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.51$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.50000000,0.10049876);
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.10049876,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.50000000,0.10049876);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.89950124,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.89950124,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.89950124);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.89950124);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.10049876,0.50000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.10049876) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.89950124,0.50000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.89950124) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.10049876,0.50000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {9\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.25$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.25000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.75000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.75000000,1.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.75000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.75000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.75000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.75000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.75000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.75000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.25000000,0.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {9\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.38$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.31000000,0.21977261);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.62000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.62000000,1.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.62000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.62000000);
+\draw[accent,line width=1.05pt] (0.62000000,0.00000000)--(0.31000000,0.21977261);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.62000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.62000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.62000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.62000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.31000000,0.21977261) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {9\enspace\textcolor{accent}{III}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.46$};
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.54000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.54000000,1.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.54000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.54000000);
+\draw[accent,line width=1.05pt] (0.54000000,0.00000000)--(0.45138357,0.45138357);
+\draw[accent,line width=1.05pt] (0.00000000,0.54000000)--(0.45138357,0.45138357);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.54000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.54000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.54000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.54000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.45138357,0.45138357) circle (2.15pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent The labels give the number of sites and the branch in order of increasing spacing. The three jumps occur at the transitions from 6 II to 6 III, from 6 V to 6 VI and from 7 II to 7 III. At a jump the endpoint belongs to the earlier branch.
+\clearpage
+
+\section{The square problem and the classification}\label{sq:main}
+
+The largest attainable minimum distance describes one endpoint of a separation problem. The classical packing values are recorded, for example, in Schaer \cite[Table~1]{Schaer}. It says little about the configurations that maximize
+the sum of all distances along the way to that endpoint. For example, at
+six sites the maximizing arrangement follows eight distinct formulas. Two transitions involve a loss of value, and two others
+admit inequivalent maximizers of exactly the same value. The interval of
+one of the eight formulas has length less than $0.000082$.
+
+Write $Q=[0,1]^2$ and use the Euclidean norm throughout. For an ordered
+tuple $X=(p_1,\dots,p_n)$ in $Q^n$ put
+\[
+ \delta(X)=\min_{i<j}\|p_i-p_j\|,\qquad
+ S(X)=\sum_{i<j}\|p_i-p_j\|,\qquad
+ T_n=\max_{X\in Q^n}\delta(X).
+\]
+We determine
+\[
+ F_n(t)=\max\{S(X):X\in Q^n,\ \delta(X)\ge t\},\qquad 0<t\le T_n.
+\]
+All these maxima exist by compactness. The classification uses the score comparison on each fibre. Critical packings studied by Hinow \cite{Hi} help identify possible losses of feasibility. The proof also checks competitors whose minimum spacing admits a local improvement. Two tuples are equivalent if a
+square symmetry and a permutation take one to the other. We give a
+representative as an unordered list. For a square of side $L$ at spacing
+$\varepsilon$, multiply the coordinates and the value at
+$t=\varepsilon/L$ by $L$.
+
+\begin{theorem}[Classification for two through nine sites]\label{sq:class}
+The table gives the packing limit, the number of formulas on intervals
+with nonempty interior, all interior discontinuities, and all levels
+with more than one maximizing orbit. Each listed discontinuity is a
+downward jump on the right. At each listed tie there are exactly two
+orbits. At every other positive feasible spacing there is exactly one.
+The formulas and isolating intervals in
+Sections~\ref{sq:small}--\ref{sq:nine} specify the values and all
+maximizing configurations.
+\[
+\begin{array}{cclll}
+\toprule
+ n & \text{Formulas} & T_n & \text{Jumps} & \text{Ties}\\
+\midrule
+ 2&1&\sqrt2 & - & -\\
+ 3&2&\sqrt6-\sqrt2 & - & -\\
+ 4&1&1 & - & -\\
+ 5&2&1/\sqrt2 & - & -\\
+ 6&8&\sqrt{13}/6 & d_6,e_6 & \beta_6,\tau_6\\
+ 7&6&4-2\sqrt3 & d_7 & \gamma_7\\
+ 8&2&\sqrt{2-\sqrt3} & - & -\\
+ 9&3&1/2 & - & -\\
+\bottomrule
+\end{array}
+\]
+For $5\le n\le9$ the function $F_n$ is strictly decreasing. For three
+sites it is constant through $t=1$ and strictly decreasing thereafter.
+For two and four sites it is constant throughout the feasible range.
+\end{theorem}
+
+\paragraph{Interpretation of the formulas.}
+The score of a displayed $n$-point list $P_{n,i}(t)$ means the explicit
+sum of its $\binom n2$ pair radicals,
+\[
+ J_{n,i}(t)=
+ \sum_{j<k}\sqrt{(x_j(t)-x_k(t))^2+(y_j(t)-y_k(t))^2}.
+ \tag{1}\label{sq:score}
+\]
+The answer on row $i$ is $F_n(t)=J_{n,i}(t)$. In particular the tables
+require no optimization over the remaining coordinates. Two closed rows
+meeting at an endpoint give the same configuration up to equivalence
+except at the specified ties. At a jump the row just to the right has an
+open left endpoint. Its continuous extension is used to compute the
+right limit. All decimal endpoints of isolating intervals are rational.
+
+\paragraph{Proof structure.}
+We prove the cases $2\le n\le5$ here, including the integer inequalities
+for five sites, and give a common analytic proof of the first interval
+for every $5\le n\le9$. The remaining comparisons use the detailed
+proofs in the accompanying reports R6, R7, R8 and R9, indexed by the
+number of sites. The references below give the specific sections that
+establish coverage, strict comparison and the exceptional equality cases.
+These earlier proofs are inputs to the classification. Separate uniform
+estimates in Theorems V2 and V3 give additional checks at the packing
+limits and throughout the second six-site interval.
+
+There are two elementary checks on the interpretation of the table.
+First, for $s\uparrow t$ a convergent subsequence of maximizers has a
+feasible limit at $t$. Monotonicity then gives $F_n(t-)=F_n(t)$.
+Second, whenever all maximizers at $s$ have an active pair, equality
+$F_n(t)=F_n(s)$ for $t>s$ would make a maximizer at $t$ an optimizer at
+$s$ with no such pair. Every row for $n\ge5$ and the second row for
+$n=3$ have an active pair at every included spacing. This proves the
+strict monotonicity assertions once the equality cases have been
+established.
+
+\section{Two, three and four sites}\label{sq:small}
+
+Let $O=(0,0)$, $K=(1,0)$, $Y=(0,1)$, $Z=(1,1)$,
+$\mathcal C=\{O,K,Y,Z\}$, and $B=4+2\sqrt2$. The formulas are
+\[
+\begin{array}{ccll}
+\toprule
+n & t & \text{Maximizing sites} & F_n(t)\\
+\midrule
+2 &(0,\sqrt2] & O,Z & \sqrt2\\
+3 &(0,1] & O,K,Y & 2+\sqrt2\\
+3 &(1,\sqrt6-\sqrt2] & O,(1,u),(u,1) & 2t+\sqrt2(1-u)\\
+4 &(0,1] & \mathcal C & B\\
+\bottomrule
+\end{array}
+\qquad u=\sqrt{t^2-1}.
+\]
+
+We will repeatedly relax a feasible tuple to a convex combination of
+ordered lists. The score is jointly convex, since each summand is a norm
+of a linear image. Here is the equality rule used in these arguments.
+
+\begin{lemma}[Equality in a tuple decomposition]\label{sq:equality}
+Suppose $X=\sum_\ell\lambda_\ell X^\ell$ with positive weights of sum
+one, and every $S(X^\ell)\le M=S(X)$. If one list contains a
+noncollinear triangle, all lists are translates of that list.
+\end{lemma}
+\begin{proof}
+Every list has score $M$, with equality in convexity for each pair
+separately. The corresponding pair vectors therefore lie on a common
+closed ray, allowing zero. On a noncollinear triangle the three scale
+factors must agree, by adding the directed sides and using independence
+of two of them. For any additional site, two independent directions to
+the triangle fix its image under the same scaling and translation.
+Equality of the positive scores makes the scale one.
+\end{proof}
+
+\begin{proof}[Proof of the formulas]
+The diameter gives the two-site assertion. With no separation imposed,
+decompose every point independently into corners. If the multiplicities
+at $O,K,Z,Y$ are $a,b,c,d$, their score is
+\[
+ (a+c)(b+d)+\sqrt2(ac+bd).
+\]
+For fixed $k=a+c$, the two products are maximized by splitting $k$ and
+$n-k$ as evenly as possible. Substitution of $k=0,\ldots,n$ for $n=3,4$
+gives respectively three distinct corners and all four corners.
+Lemma~\ref{sq:equality} gives uniqueness, since each optimal list spans
+the full width and height. These solutions apply through $t=1$.
+
+Four sites cannot have all distances greater than one. If a site lies
+in the convex hull of the other three, write it as their weighted mean.
+The weighted average of the squared distances to it is the sum of two
+coordinate variances, hence at most $1/2$. Otherwise the four sites form
+a convex quadrilateral. Its perimeter is at most four because the total
+variation of each coordinate around its boundary is at most two.
+
+Now let $n=3$ and $t>1$. Both coordinate orders are strict. If the
+same site were middle in both, the extreme-to-extreme vector would be
+the sum of two vectors with nonnegative scalar product, giving squared
+length at least $2t^2>2$. Thus one site is extreme in both coordinates.
+Reflect it to be minimal in both. Move it to $O$, the rightmost to
+$(1,v)$ and the highest to $(w,1)$ by changing only their extreme
+coordinates. Every affected distance increases weakly, with strict
+gain in the sum for any nonzero move.
+
+We have $v,w\ge u$ and $(1-v)^2+(1-w)^2\ge1+u^2$. Hence
+$v,w\le U=1-\sqrt{2u}$, and $u\le U$ gives $u\le2-\sqrt3$.
+The perimeter is convex on $[u,U]^2$. On its diagonal
+$2\sqrt{1+v^2}+\sqrt2(1-v)$ is strictly decreasing for $v<1$.
+At a mixed corner the third distance is $t$, and
+$\sqrt{1+U^2}\le\sqrt2(1-u)$ is equivalent to
+$\sqrt{2u}\ge3u-u^2$. This follows because $u(3-u)^2$ increases to
+$2$ on $[0,2-\sqrt3]$. The inequality is strict in the interior.
+Thus $(u,u)$ is the unique maximizing parameter pair and is feasible
+precisely up to the stated limit.
+\end{proof}
+
+\section{The common first interval}\label{sq:first}
+
+Put $a=1-t$ and
+\[
+ G=1+\sqrt{1+t^2}+\sqrt{1+a^2},\qquad C=\sqrt{t^2+a^2}.
+\]
+Throughout this section $0<t\le1/2$. Mark the two points at distance
+$t$ from the ends of each side, identifying coincidences. In boundary
+order the list before identification is
+\[
+ (t,0),(a,0),(1,t),(1,a),(a,1),(t,1),(0,a),(0,t).
+\]
+Use indices $0,\ldots,7$. The maximizing lists consist of
+$\mathcal C$ and the following marks.
+\[
+\begin{array}{ccll}
+\toprule
+ n& t &\text{Indices} &F_n(t)\\
+\midrule
+ 5 &(0,1/2]&0 & B+G\\
+ 6 &(0,1/2]&0,4 & B+2G+\sqrt2 C\\
+ 7 &(0,1/2]&0,2,5 & B+3G+C+1+\sqrt2 a\\
+ 8 &(0,1/2]&0,2,4,6 & B(1+C)+4G\\
+ 9 &(0,1/3]&0,1,3,4,6 & J_{9,1}(t)\\
+\bottomrule
+\end{array}
+\]
+For nine sites Section~\ref{sq:nine} separates the same list into
+eight outer sites and one moving site. At $t=1/2$ the indices select different midpoints
+whenever the row applies.
+
+\begin{proof}
+At a corner truncate the open cap $x+y<t$ in local edge coordinates.
+The caps are disjoint. Each half of a cap cut by its bisector has
+diameter at most $t$, with equality in its closure only between the
+corner and an excluded mark. Thus a cap contains at most two sites.
+A single site is a convex combination of the three cap vertices.
+For two, put $s_i=x_i+y_i$. The triangle inequality implies
+$s_1+s_2\ge t$. At fixed $s_i$ first decompose each site into its two
+axis endpoints. Once the axes are chosen the pair depends affinely on
+$(s_1,s_2)$, in the triangle with vertices $(0,t),(t,0),(t,t)$.
+Consequently no resulting list uses the given corner twice.
+The remaining polygon is the convex hull of the marks. We obtain a
+convex decomposition into ordered corner-and-mark lists with unit
+corner capacities and unrestricted mark multiplicities.
+
+To bound these lists consider half-planes
+$H=\{x:x\cdot u_\theta\le p\}$ with
+$u_\theta=(\cos\theta,\sin\theta)$ and measure
+$d\mu=dp\,d\theta/4$ for $0\le\theta<2\pi$. The measure of the cuts
+separating two sites is their distance, by integration of the absolute
+projection. Thus if $N(H)$ counts sites with multiplicity,
+\[
+ S=\int N(H)(n-N(H))\,d\mu.
+\]
+Let $f$ interpolate $j(n-j)$ linearly between consecutive integers.
+It is concave, with a strict drop of slope at each internal integer.
+Apply a uniformly random square symmetry to a list with $k$ corners.
+If $\nu$ and $\omega$ are uniform probability measures on the corners
+and the distinct marks, the mean count is
+$z_k(H)=k\nu(H)+(n-k)\omega(H)$. Hence
+\[
+ S\le J(k):=\int f(z_k(H))\,d\mu.
+\]
+Equality holds precisely when for almost every cut the counts under
+all symmetries are the floor or ceiling of the mean.
+
+We show $J(k)$ strictly increases up to $k=4$. For a generic direction
+write $A(p)=\nu(H)$ and $D(p)=\omega(H)$. The function
+\[
+ L(r)=\int_{-\infty}^r(A-D)(p)\,dp
+ =\int(r-x\cdot u_\theta)_+\,d(\nu-\omega)(x)
+\]
+is positive between the extreme projections and zero outside. Indeed
+replace a uniformly chosen mark by one of its side endpoints with
+barycentric probabilities. This gives a uniform corner, preserving the
+conditional mean, and the hinge inequality is strict on a side whose
+endpoints straddle $r$. Such a side exists also at an intermediate
+vertex projection by using the opposite boundary chain.
+
+For $0\le k_1<k_2<4$ let $w(p)$ be the right slope of $f$ at
+$z_{k_2}(H)$, using the final left slope at $n$. Concavity and
+integration by parts for step functions give
+\[
+ \int [f(z_{k_2})-f(z_{k_1})]\,dp
+ \ \ge\ (k_2-k_1)\int w(A-D)\,dp
+ \ =\ (k_2-k_1)\int L\,d(-w)>0 .
+\]
+The slope drops in the interior since the first cumulative mass is
+$k_2/4<1$ and the penultimate exceeds $n-1$. Integrating over
+directions and taking the continuous limit at four proves the claim.
+
+At four corners the variable part is the occupancy of the cocircular
+marks. If there are $m$ distinct marks and $q=n-4$ additional sites,
+a cut selects a cyclic block of marks. Every proper nonempty block
+occurs for an open family of cuts. The equality condition is therefore
+that every block of length $\ell$ contains either
+$\lfloor\ell q/m\rfloor$ or $\lceil\ell q/m\rceil$ additional sites.
+For eight marks, one additional site is arbitrary, two must be
+opposite, three have cyclic gaps $2,3,3$, and four alternate. For
+five take the complement of a three-site choice. These statements
+follow by checking the blocks of lengths one through four, since
+longer ones are complements. Each pattern is unique up to even shifts
+and the reversal $i\mapsto7-i$, which are square symmetries.
+For four distinct midpoints the corresponding patterns are one
+midpoint, two opposite, three distinct or all four.
+
+The listed patterns attain the cut bound. Marks on incident sides
+are at least $\sqrt2\,t$ apart, and the only same-side pair in the
+table has distance $1-2t\ge t$. All claimed scores follow by adding
+the corner contribution $B$, the $q$ contributions $G$, and the
+distances among the marks. Finally Lemma~\ref{sq:equality} makes any
+optimal convex decomposition trivial because every optimal list
+contains all four corners.
+\end{proof}
+
+\section{Five sites beyond the midpoint}\label{sq:five}
+
+Put $H=1/2$, $h=\sqrt{t^2-H^2}$ and $D(z)=\sqrt{H^2+z^2}$.
+The second row for five sites is
+\[
+ \boxed{\quad
+ P_{5,2}(t)=\mathcal C\cup\{(H,h)\},\qquad
+ F_5(t)=B+2D(h)+2D(1-h),\quad H\le t\le1/\sqrt2 .
+ \quad}
+\]
+The packing limit follows immediately by placing two of the five sites
+in a common quadrant of side $H$. The displayed configuration attains
+the indicated spacing. Write $T(h)=B+2D(h)+2D(1-h)$.
+
+\subsection{The central diamond}
+Suppose a site lies in the diamond
+\[
+ |x-H|+|y-H|\le H-h .
+\]
+Relax this site to the four vertices of the diamond and the other four
+sites to arbitrary corners, allowing repetitions. By symmetry use the
+diamond vertex $(H,h)$. Its near and far distances differ by less than
+one. If the other four sites occupy exactly three corners, transferring
+the repeated entry to the empty corner raises their internal sum by at
+least one. Two doubled opposite corners give the same contribution to
+the diamond site as all four corners but a smaller internal sum. In
+every other case with at most two occupied corners, the whole sum is at
+most $3\sqrt2+2\sqrt5<T(H)\le T(h)$, the last inequality following
+from convexity and symmetry about $H$. The unique optimal discrete
+choice is therefore all four corners and a diamond vertex. The equality
+rule of Lemma~\ref{sq:equality} applies again.
+
+\subsection{The crowded quadrant}
+
+Take $0<h\le H$. By symmetry place a pair of sites in $[0,H]^2$.
+Their absolute coordinate gaps $x\ge y$ satisfy
+\[
+ x^2+y^2\ge H^2+h^2,\qquad x+y\ge H+h.
+\]
+Indeed at a fixed sum in $[H,2H]$ the squared norm is largest when one
+entry is $H$. If the coordinates have the same order, the northeast
+site belongs to the diamond. Otherwise the pair has the form
+\[
+ (u,v+y),\ (u+x,v),\qquad
+ 0\le u\le H-x,\qquad 0\le v\le H-y.
+\]
+We bound this second case strictly below $T(h)$ by four relaxations.
+The details of the finite comparisons are included to make the
+argument reproducible using integer square roots alone.
+
+In class 0 use $.2\le h\le H$, $x,y\le H$, $x+y\ge H+h$.
+In classes 1--3 use $0<h\le.2$ and
+\[
+ 1/4\le x\le H,\qquad H+k-x\le y\le H-d,\qquad d\le v\le H-y.
+\]
+The common lower bound for $x$ follows from $x\ge t/\sqrt2$.
+In every class drop $x\ge y$. The following table specifies $k,d$ and
+the polygon for each of the other three sites.
+\[
+\begin{array}{clccl}
+\toprule
+\text{Class} & \text{Condition} & k&d&\text{Polygon}\\
+\midrule
+ 1 & x\le H-h^2/2 &11h/10&0& Q\\
+ 2 & v\ge h/4 &h&h/4& Q\\
+ 3 & x>H-h^2/2,\ v<h/4 &h&0& Q\cap\{(X,Y):1-X+Y\ge h/2\}\\
+\bottomrule
+\end{array}
+\]
+Class 0 uses $Q$ as well. In class 1, the function
+$x+\sqrt{t^2-x^2}$ is decreasing for $x\ge t/\sqrt2$. At the indicated
+upper bound it equals
+$H-h^2/2+h\sqrt{3/2-h^2/4}\ge H+11h/10$.
+In class 3 a site in the removed corner triangle would be within
+squared distance $(H+h^2/2)^2+(h/2)^2<t^2$ of $(u+x,v)$.
+These observations justify all the relaxations.
+
+\subsection{Five rational comparisons}
+
+For fixed $h$, maximize over the two endpoints of each of the $u,v$
+intervals, then over the vertices of the $(x,y)$ polygon. In class 0
+the vertices are $(H,h),(h,H),(H,H)$. In classes 1--3 use
+$x\in\{1/4,H\}$ and $y\in\{H+k-x,H-d\}$. In all cases $u$ uses
+$0,H-x$ and $v$ uses $d,H-y$ with $d=0$ in class 0.
+For the three remaining sites take every multiset of three polygon
+vertices. Class 3 replaces $K$ by $(1-h/2,0),(1,h/2)$.
+The reductions follow from convexity at each step. Each resulting
+ordered list has coordinates affine in $h$, so its score is convex in
+$h$ as well. There are $12\binom63=240$ tests in class 0 and
+$16(2\binom63+\binom73)=1200$ tests in classes 1--3 combined,
+counting repeated endpoint choices.
+
+The tangent to $T$ at $p$ evaluated at $h$ is
+\[
+ L_p(h)=B+2\frac{H^2+ph}{D(p)}+
+             2\frac{H^2+(1-p)(1-h)}{D(1-p)} .
+\]
+For each slab $[l,r]$ compare all lists at its two endpoints with this
+same affine function. The last two columns are integer lower bounds
+for $10^8$ times the gap between the tangent and the largest list
+score, after the outward rounding specified below. At zero the eight
+lists with the target squared-distance multiset are excluded from the
+gap column and counted as exact equalities.
+\[
+\begin{array}{ccccrr}
+\toprule
+\text{Classes}&l&r&p&\text{Gap at }l&\text{Gap at }r\\
+\midrule
+1,2,3&0&.04&0&23517522&30873\\
+1,2,3&.04&.13&.07&185149&641448\\
+1,2,3&.13&.2&.16&1226012&2043123\\
+0&.2&.32&.235&77592&802942\\
+0&.32&.5&.38&1507258&4238168\\
+\bottomrule
+\end{array}
+\]
+Here are complete integer instructions for the table. Let
+$N=10^4$, $M=10^8$, and $U(z)=1+\lfloor\sqrt{z(M/N)^2}\rfloor$.
+Multiply all coordinates by $N$. For every list sum $U(z)$ over the
+ten integer squared distances $z$, retaining the largest sum after the
+zero-endpoint check just described. Subtract this largest sum from
+\[
+ 4M+2\big(U(2N^2)-1\big)+
+ \sum_{(i,j)}
+ \left\lfloor
+ \frac{2((N/2)^2+ij)(M/N)^2}{U((N/2)^2+i^2)}
+ \right\rfloor ,
+\]
+where $(i,j)=(Np,Nh)$ and $(N(1-p),N(1-h))$. All numerators are
+positive, so this expression rounds the tangent down while each list
+score rounds up. The accompanying program \texttt{five\_slabs.py}
+checks all $8160$ endpoint lists, counting the two ends of each slab
+separately. Convex interpolation gives strict inequality at every
+positive $h$ in these classes, even on the first slab where equality
+was allowed at zero. Together with the diamond case this proves the
+formula and all equality cases.
+
+The approach to the five-site packing limit is quadratic. Direct
+expansion at the centre gives
+\[
+ F_5(1/\sqrt2-\eta)-F_5(1/\sqrt2)
+ =2\sqrt2\,\eta^2+O(\eta^3).
+\]
+
+\section{Six sites}\label{sq:six}
+
+This case has two discontinuities and two crossings. The difference
+is visible in the coordinates. At a discontinuity the old maximizer
+loses its entire feasible neighborhood as the spacing increases. At a
+crossing both competitors continue as feasible configurations on an
+open interval containing the crossing.
+
+\subsection{The eight formulas}
+
+Use $a=1-t$, $h=\sqrt{t^2-1/4}$, $b=\sqrt{2t-1}$ and $L=1-b$.
+All auxiliary quantities in the tables are used only on the rows
+requiring them. Put
+\[
+\begin{aligned}
+ \mathcal A&=\{O,(t,0),(1,b),Z\},\\
+ r_4&=\sqrt{t^2/(1+L^2)-1/4},&
+ Q_4&=(1/2-Lr_4,(1+b)/2-r_4),\\
+ r_6&=\sqrt{t^2/(1+t^2)-1/4},&
+ Q_6&=(t/2+r_6,1/2-tr_6),\\
+ c_6&=1-\sqrt{t^2-L^2}.
+\end{aligned}
+\]
+For row VII take the unique $x\in(.4049,.406)$ satisfying
+\[
+ y=1-2x+\tfrac32 x^2,\qquad x^2+y^2=t^2,
+ \qquad p=\sqrt{t^2-(1-x)^2}.
+\]
+For row VIII write
+\[
+ v=1-2h,\qquad c_8=\sqrt{t^2-v^2},\qquad
+ w=\sqrt{t^2-(1-c_8)^2}.
+\]
+With $P_{6,i}$ denoting row $i$, the answer is $S(P_{6,i})$.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{cll}
+\toprule
+ & Spacing & $P_{6,i}(t)$\\
+\midrule
+I & $(0,1/2]$ & $\mathcal C\cup\{(t,0),(a,1)\}$\\
+II & $[1/2,d_6]$ & $\mathcal C\cup\{(1/2,h),(1/2,1-h)\}$\\
+III & $(d_6,\alpha_6]$ & $\mathcal A\cup\{Y,(1/2,1-h)\}$\\
+IV & $[\alpha_6,\beta_6]$ & $\mathcal A\cup\{Y,Q_4\}$\\
+V & $[\beta_6,e_6]$ & $\mathcal A\cup\{(a,1),(0,L)\}$\\
+VI & $(e_6,t_0]$ & $\{O,Y,(t,1),(1,L),(c_6,0),Q_6\}$\\
+VII & $[t_0,\tau_6]$ & $\{O,(0,1-p),(1-x,1),(1,1-y),(2x,0),(x,y)\}$\\
+VIII & $[\tau_6,T_6]$ & $\{K,Z,(v,0),(w,1),(0,c_8),(1-h,1/2)\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The non-crossing parameters are
+\[
+\begin{aligned}
+ d_6&=(\sqrt7-1)/3,& e_6&=2-\sqrt2,& T_6&=\sqrt{13}/6,\\
+ 2\sqrt{\alpha_6^2-1/4}&=1-\sqrt{2\alpha_6-1},&&
+ &\alpha_6&\in(.581,.582),\\
+ 9t_0^3-3t_0^2+7t_0-5&=0,&&&t_0&\in(.595,.5951).
+\end{aligned}
+\]
+The two sides of the $\alpha_6$ equation vary strictly in opposite
+directions. The cubic has everywhere positive derivative. The two
+crossings are the unique solutions of
+\[
+\begin{array}{cll}
+ \beta_6 &J_{6,4}=J_{6,5}&(.58212344885573,\ .58212344885575),\\
+ \tau_6 &J_{6,7}=J_{6,8}&(.595179839740737,\ .595179839740739).
+\end{array}
+\]
+Row VII uses a simple algebraic root. Indeed for the displayed range
+of $x$ one has $.10<dt/dx=(x+yy')/t<.12$, and the image covers
+$[t_0,\tau_6]$. For a radical evaluation set
+\[
+\begin{aligned}
+ A_0&=16t^2/9-304/243,& B_0&=3584/19683-256t^2/243,\\
+ D_0&=(B_0/2)^2+(A_0/3)^3,\\
+ u&=\sqrt[3]{-B_0/2+\sqrt{D_0}}+
+    \sqrt[3]{-B_0/2-\sqrt{D_0}}-16/27 .
+\end{aligned}
+\]
+Then, with real cube roots,
+\[
+ x=\frac23+\frac{-\sqrt u+\sqrt{-u-16/9+32/(27\sqrt u)}}2.
+\]
+The substitution $z=x-2/3$ gives a depressed quartic. The factor with
+the required root is
+$z^2+\sqrt u\,z+(u+8/9-16/(27\sqrt u))/2$.
+R6, Sections 1.3 and 6.1, give the factorization and root bounds.
+
+\subsection{Global comparison and endpoint choices}
+
+Row I follows from Section~\ref{sq:first}. On row II the two
+additional sites have gap $1-2h$, giving the limiting equation
+$1-2h=t$ at $d_6$. R6, Sections 3.1--3.3, establish strict optimality
+and the loss of the old neighborhood beyond $d_6$. Theorem V3 below
+also gives a uniform score deficit on the whole row.
+
+In row III the upper interior site is at distance $t$ from both
+upper corners. The additional constraint from $(1,b)$ reduces to
+$L\ge2h$. At equality the next formula takes over, using the intersection
+of the circles about $Y$ and $(1,b)$. The radicand of $r_4$ vanishes at
+the transition. R6, Sections 4.1--4.4 and 4.6, reduce every possible
+maximizer on $(d_6,e_6]$ to the indicated three-corner or two-corner
+list, with strict inequality for all other configurations. On
+$[.582,.5822]$, Section 4.5 gives
+$J'_{6,4}<-11$ and $|J'_{6,5}|\le8.4$. The difference has signs
+$+,-$ at the stated bracket for $\beta_6$. The unequal corner counts
+prove inequivalence at equality.
+
+At $e_6$ the fifth list remains optimal. R6, Sections 5.1--5.5,
+exclude its neighborhood for larger $t$ and prove the comparison for
+row VI. Here $c_6$ moves away from one with a square root. At $t_0$
+the new contact gives $Q_6=(1-t,b)$ and $p=0$ on row VII.
+The two lists agree up to symmetry. R6, Sections 6.1--6.5 and 6.7,
+give the two final local comparisons, their full cover, and the
+packing bound. In the common range, Section 6.6 proves
+\[
+ \frac{d}{dx}J_{6,7}(t(x))<-36,\qquad
+ \left|\frac{d}{dx}J_{6,8}(t(x))\right|<13 .
+\]
+The difference changes from positive to negative between
+$x=.405669969432831$ and $.405669969432834$, giving the stated
+$\tau_6$ bracket. Here one corner competes with two adjacent corners.
+
+In particular the exact drops at $d_6,e_6$ are respectively
+\[
+ J_{6,2}(d_6)-J_{6,3}(d_6)\simeq .083448759,\qquad
+ J_{6,5}(e_6)-J_{6,6}(e_6)\simeq .036411699 .
+\]
+At the packing limit the last row simplifies to
+\[
+ \{K,Z,(1/3,0),(1/3,1),(0,1/2),(2/3,1/2)\},\qquad
+ F_6(T_6)=4+\sqrt5+5\sqrt{13}/3 .
+\]
+
+\section{Seven sites}\label{sq:seven}
+
+\subsection{The six formulas}
+
+Use $a,h,b$ as in the preceding section. The transition parameters are
+\[
+\begin{aligned}
+ d_7&=\sqrt{2-\sqrt3}, &e_7&=5-2\sqrt5,\\
+ \tau_7&=(1+\sqrt2-\sqrt{2\sqrt2-1})/2,& T_7&=4-2\sqrt3 .
+\end{aligned}
+\]
+The sole crossing $\gamma_7$ is the unique root of $J_{7,4}=J_{7,5}$
+in $(.52835846058470,.52835846058472)$. For row IV put
+\[
+ c=t+b,\quad x=1-\sqrt{t^2-(1-c)^2},\quad j=\sqrt{t^2-x^2},
+ \quad y=(1-j)/2,\quad r=\sqrt{t^2-y^2}.
+\]
+For rows V and VI put
+\[
+\begin{aligned}
+ R&=1-b,\quad u=R/2,\quad w=\sqrt{t^2-u^2},\quad
+ s=u+\sqrt{t^2/2-u^2},\\
+ \mathcal B&=\{O,Z,(0,R),(R,0),(1,a),(a,1)\}.
+\end{aligned}
+\]
+The answer is $S(P_{7,i})$ with the following lists.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{cll}
+\toprule
+ & Spacing & $P_{7,i}(t)$\\
+\midrule
+I & $(0,1/2]$ & $\mathcal C\cup\{(t,0),(1,t),(t,1)\}$\\
+II & $[1/2,d_7]$ & $\mathcal C\cup\{(1/2,h),(1/2,1-h),(h,1/2)\}$\\
+III & $(d_7,e_7]$ & $\{Y,Z,(b,0),(1-b,0),(0,a),(1,a),(1/2,1-h)\}$\\
+IV & $[e_7,\gamma_7]$ & $\{O,(t,0),(1,b),(1,c),(x,1),(0,1-j),(r,y)\}$\\
+V & $[\gamma_7,\tau_7]$ & $\mathcal B\cup\{(u,w)\}$\\
+VI & $[\tau_7,T_7]$ & $\mathcal B\cup\{(s,s)\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Comparison, crossing and the free site at the limit}
+
+Section~\ref{sq:first} proves row I. On row II two adjacent inward
+sites have distance $\sqrt2(1/2-h)$, which reaches $t$ at $d_7$.
+R7, Sections 3.1--3.3 and 4.1--4.4, prove strict comparison on the two
+sides and exclude the former neighborhood above $d_7$. The two limiting
+scores satisfy
+\[
+ F_7(d_7)=9-2\sqrt2+\sqrt3+4\sqrt6>17.70,\qquad
+ F_7(d_7+)=J_{7,3}(d_7)<17.59.
+\]
+The difference is approximately $.116955762$. The bottom sites of
+row III meet the spacing constraint with equality at $1-2b=t$, giving
+$e_7$. Then $j=0$ and row IV agrees up to symmetry.
+
+R7, Sections 5.1--5.4, follow the successive contacts in row IV and
+reduce all competitors on $[e_7,.5284]$ to a neighborhood of row IV
+or, from $.5283$ onwards, to that of row V. Sections 6.1--6.3 and
+6.5 provide the local inequality for the latter throughout the overlap
+and the full comparison from $.5284$ to $T_7$. On the overlap,
+Section 5.5 gives $J'_{7,4}<-128$, $|J'_{7,5}|<101$, and opposite
+signs $+,-$ of $J_{7,4}-J_{7,5}$ at the ends of the isolating
+interval. Thus exactly two orbits occur at $\gamma_7$, with one and
+two corners respectively. At $\tau_7$ the two interior coordinates
+coincide, $w=u=s$. This transition preserves the maximizing orbit.
+
+R7, Section 6.4, gives the packing upper bound. At $T_7$ put
+$\lambda=2-\sqrt3$. The six sites
+\[
+ Z,\quad(0,1-\lambda),\quad(1-\lambda,0),\quad
+ (1,1-2\lambda),\quad(1-2\lambda,1),\quad
+ (1-2\lambda,1-2\lambda)
+\]
+are forced up to equivalence, as also proved in Theorem V2. The seventh
+site has room to move at fixed separation. Its contribution to the score
+is convex in its position, and its value at $O$ strictly exceeds its
+values at the other three corners. Hence the unique maximizing choice
+is $O$. This is the one packing endpoint in the table where the
+separation condition alone leaves a free site.
+
+\section{Eight sites}\label{sq:eight}
+
+Both maximizing configurations consist of $\mathcal C$ and a second
+square. On $(0,1/2]$ the four additional sites are
+\[
+ (t,0),\ (1,t),\ (1-t,1),\ (0,1-t),\qquad
+ F_8(t)=B(1+C)+4G .
+\]
+Here $C,G$ are as in Section~\ref{sq:first}. For
+$1/2\le t\le T_8=\sqrt{2-\sqrt3}$ put
+$h=\sqrt{t^2-1/4}$, $r=1/2-h$ and $s=\sqrt{1/4+(1-h)^2}$.
+The additional sites and total score are
+\[
+\begin{gathered}
+ (1/2,h),\quad(1-h,1/2),\quad(1/2,1-h),\quad(h,1/2),\\
+ F_8(t)=B+8(t+s)+4(1+\sqrt2)r .
+\end{gathered}
+\]
+Each additional site has distances $t,t,s,s$ to the corners and the
+inner square has side $\sqrt2\,r$. Thus feasibility ends at
+$\sqrt2\,r=t$, exactly the transition $d_7$ for seven sites.
+
+The first formula was proved in Section~\ref{sq:first}. For the
+second, a partition into nine congruent cells leaves one cell
+unoccupied, since $\sqrt2/3<1/2$. R8, Sections 3.1--3.2, exclude
+all score competitors for which a corner or side cell is empty.
+Sections 4.1--4.4 handle the remaining configurations by distributing
+the loss over the four sides. These inequalities allow all four
+corner-cell sites to move. Equality fixes each of them at its corner
+and the others at the four displayed sites. Section 5 proves the
+packing limit independently of the score comparison. At equality,
+\[
+ F_8(T_8)=10+2\sqrt3+6\sqrt6-4\sqrt2 .
+\]
+At $t=1/2$ the outer-side motion ends with zero left derivative.
+The next formula instead gives
+\[
+ F_8(1/2+\eta)=F_8(1/2)-
+ \left(4+4\sqrt2+\frac{16}{\sqrt5}\right)\sqrt\eta+O(\eta).
+\]
+
+\section{Nine sites}\label{sq:nine}
+
+\subsection{The three formulas}
+
+All three rows have the same eight outer sites. With $a=1-t$,
+$u=a/2$ and $\tau_9=\sqrt2-1$, put
+\[
+ A_t=\mathcal C\cup\{(a,0),(a,1),(0,a),(1,a)\},\qquad
+ W_t(q)=\sum_{p\in A_t}\|q-p\|.
+\]
+The ninth site $q_t$ and its contacts on the interiors of the rows are
+\[
+\begin{array}{clll}
+\toprule
+ &t&q_t&\text{Contacts of }q_t\\
+\midrule
+ \mathrm I&(0,1/3]&(t,0)&O\\
+ \mathrm {II}&[1/3,\tau_9]&(u,\sqrt{t^2-u^2})&O,(a,0)\\
+ \mathrm {III}&[\tau_9,1/2]&(s,s),\quad s=(a+\sqrt{2t^2-a^2})/2
+   &(a,0),(0,a)\\
+\bottomrule
+\end{array}
+\]
+Thus $P_{9,i}=A_t\cup\{q_t\}$. Using $G,C$ from
+Section~\ref{sq:first}, the three values are given by
+\[
+ F_9(t)= B+4G+2+\sqrt2+2C+W_t(q_t).
+\]
+Here the first five terms sum the $28$ pairs among the outer sites.
+
+In row I the gap $1-2t$ to $(a,0)$ reaches $t$ at $1/3$. The
+two contacts of row II then force the abscissa $u$ and the height
+$z=\sqrt{t^2-u^2}$. The squared-distance slack to $(0,a)$ is
+$a(a-2z)$. It vanishes at $z=u$, equivalently $t=\tau_9$.
+For larger $t$, solving $s^2+(a-s)^2=t^2$ gives two intersections
+on the diagonal. The smaller root violates the distance to $O$,
+whereas the larger satisfies $u\le s\le1/2$ and
+$2s^2-t^2=a(2s-a)\ge0$. The other five outer sites differ from the
+ninth in at least one coordinate by $1/2$ or more. This verifies
+feasibility throughout.
+
+\subsection{Global comparison and the two onsets}
+
+The first row follows from Section~\ref{sq:first}. For
+$1/3\le t\le59/125$, R9, Sections 2 and 5.1--5.4, prove the
+localization and derivative estimates. Every maximizer lies within
+$1/1000$ in every scalar coordinate of the proposed list, after a
+single symmetry and relabelling. The comparison for the eight outer
+sites is common to both adjoining rows. Sections 3.1--3.3 use the
+three horizontal gaps along the lower side to control the ninth
+point, including the degeneracy at $1/3$. Section 4 handles the
+change of its contact pair. In each case equality determines all
+coordinates.
+
+On $[59/125,1/2]$, R9, Sections 6.1--6.3, use all nine cells of the
+three-by-three partition. An outward projection estimate bounds the
+score by the relaxation with the four corners fixed, the four side
+coordinates in $[t,a]$, and the last site in $[s,1-s]^2$. The
+vertex comparison gives precisely row III. This argument also rules
+out $t>1/2$. The terminal list is $\{0,1/2,1\}^2$, with
+\[
+ F_9(1/2)=12+6\sqrt2+4\sqrt5 .
+\]
+The radical formulas show exactly how the ninth site leaves a boundary
+segment and then joins the diagonal. For $c=1/3,\tau_9$ we obtain
+\[
+ F_9(c+\eta)=F_9(c)-k_c\sqrt\eta+O(\eta),\quad
+ \begin{cases}
+ k_{1/3}=3/\sqrt{13}+6/\sqrt{10}+2/\sqrt5+1/\sqrt2,\\
+ k_{\tau_9}=2^{3/4}(1+\tau_9)/\sqrt{2-\sqrt2}.
+ \end{cases}
+\]
+Indeed the first height is $\sqrt{\eta+3\eta^2/4}$, while at the
+second transition $s-u=2^{-1/4}\sqrt\eta+O(\eta^{3/2})$.
+Differentiating $W_t$ in those displacement directions gives the
+displayed constants. The outer sites contribute changes of order
+$\eta$.
+
+\paragraph{The zero-spacing convention.}
+If coincidences are allowed at zero, convex decomposition into corners
+and the diagonal multiplicity formula in Section~\ref{sq:small} give
+\[
+ F_n(0)=\max_{0\le k\le n,\ k\in\mathbb Z}
+ \left\{k(n-k)+\sqrt2\left(
+ \left\lfloor\frac{k^2}{4}\right\rfloor+
+ \left\lfloor\frac{(n-k)^2}{4}\right\rfloor\right)\right\}.
+\]
+This is the right limit at zero, since coincident sites can be
+approximated by distinct sites. If all sites must be distinct even at
+zero, the same expression gives a supremum. For $n\ge5$ in the present
+range it is unattained, since a distinct tuple has some positive
+spacing and $F_n$ is strictly decreasing. This completes the endpoint
+conventions of Theorem~\ref{sq:class}.
+
+\section{Quantitative certificates for packing and optimality}\label{quantitative-certificates-for-packing-and-optimality}
+
+This section gives one sufficient condition for controlling a whole family of nearby configurations. It yields two quantitative results for the square. The first controls the approach to the packing limit for every \(2\le n\le9\). The second bounds the loss in the objective on an entire six-point branch, including its singular left endpoint. The integer witnesses for these results are separate from the programs used for the original classifications.
+
+\subsection{A local inequality with a checkable error budget}\label{a-local-inequality-with-a-checkable-error-budget}
+
+In this section alone let \(P\) denote a reference configuration, \(u=X-P\), \(M=\|u\|_\infty\) in scalar coordinates and \(M\le\rho\). We allow \(P\) to contain just a specified subset of the sites when the assertion concerns that subset. Suppose each available row \(a_i\) satisfies \[
+ a_i\cdot u\le c_iM^2+b_i,\qquad c_i\ge0,\quad b_i\ge0.
+\]
+
+\textbf{\color{ink}Proposition V1 (residual bound).} For each signed coordinate vector \(v\in\{\pm e_j\}\) choose a nonnegative rational vector \(\lambda^v\). Put \[
+ q=\max_v\left(\left\|v-\sum_i\lambda^v_i a_i\right\|_1+
+                  \rho\sum_i\lambda^v_i c_i\right).
+\] If \(q<1\), then \[
+ (1-q)M\le\max_v\sum_i\lambda_i^v b_i. \tag{V1}
+\]
+
+\textbf{Proof.} Choose \(v\) with \(v\cdot u=M\). The residual contributes at most its \(\ell^1\) norm times \(M\). Multiply the row bounds by their weights, add, and use \(M^2\le\rho M\). \(\square\)
+
+At a wall, use the outward unit normal with zero cost and zero error. At a contact of length \(t\), the row has \(p_j-p_i\) in slot \(i\), its negative in slot \(j\), and zeros elsewhere. Expanding squared distances gives \(c_i=4\) in the plane and \(b_i=(t^2-\delta(X)^2)_+/2\). For a score comparison on all \(n\) sites, use the additional row \(-\nabla S(P)\) with \[
+ c_i=\frac{n^2}{\delta(P)},\qquad b_i=(S(P)-S(X))_+ .
+\] Indeed, for \(z\ne0\), \[
+ \|z+w\|\le\|z\|+z\cdot w/\|z\|+\|w\|^2/(2\|z\|).
+\] The sum of squared displacement differences is \(n\sum_i\|u_i\|^2-\|\sum_i u_i\|^2\le 2n^2 M^2\). Other proved inequalities can be added as rows. A row whose coefficient varies with a parameter can be enclosed by a rational interval in every coordinate before testing (V1). A numerical linear program can propose the multipliers. Only the integer weights and residual bounds enter the verification.
+
+\textbf{Scope of the criterion.} At a single parameter, positive spanning gives such a certificate for some \(\rho>0\). Express every signed coordinate as a nonnegative combination, approximate the finitely many multipliers by nonnegative rationals, and then choose \(\rho\) small enough. The converse follows by testing a nonzero vector in the polar cone against its largest signed coordinate. On a compact parameter interval, if continuous rows remain valid and positively span pointwise with locally bounded costs, finitely many such certificates suffice by strictness and compactness. In applying this argument across an endpoint one must check validity of the rows on the whole slab. A contact present at the endpoint alone cannot be used throughout a neighboring interval.
+
+\subsection{Certifying coverage of a continuum}\label{certifying-coverage-of-a-continuum}
+
+For a candidate score \(J(t)\) and margin \(\sigma\ge0\), cover all pairs \((t,X)\) satisfying the spacing constraints and \(S(X)\ge J(t)-\sigma\). A feasibility proof omits the score test. Begin with a partition into cells of diameter less than the smallest required spacing. Enumerate all occupied cell sets, retaining closed cells along partition lines. This covers all configurations up to relabelling. For a parameter with spacing squared at least \(m\) on the current interval, a maximum possible vertical gap \(v\) forces an absolute horizontal gap at least \(\sqrt{(m-v^2)_+}\). Round this down, test both horizontal orders and intersect the surviving bounds. Interchange the axes as well.
+
+For a score test, take fixed anchor points \(z_i\) and set \[
+ G_i(x)=\sum_{j\ne i}\|2x-z_i-z_j\|.
+\] By the triangle inequality \(2S(X)\le\sum_i G_i(x_i)\). Convexity gives a bound \(U_i\) by evaluating the four corners of the current rectangle. With \(L\) a lower bound for \(J-\sigma\), discard if \(E=\sum_i U_i-2L<0\). If the bound on one side is \(U_i-p\) with \(p>E\ge0\), convex interpolation limits the fraction of the width traversed from the opposite side to at most \(E/p\). Round the retained width upwards. These tests preserve every point under consideration.
+
+An accepted leaf is an exclusion or a verified inclusion in the domain of a local theorem. For inclusion, one square symmetry and one injective assignment must work for the entire box. For an enclosed target coordinate \([a,b]\) the box coordinate must lie in \([b-\rho,a+\rho]\). An internal node covers both closed halves of one coordinate or parameter interval. Induction on the tree proves coverage.
+
+\textbf{Finite termination under strict cover hypotheses.} On a compact initial domain, suppose the parameterized constraints and score threshold are continuous. Suppose every surviving point lies strictly inside some valid local domain relative to the initial domain. Use convergent interval tests for violations and interior inclusion, with precision increasing under refinement. Then there exists a finite accepting tree. Otherwise repeated longest-side bisection gives an infinite path with nested boxes shrinking to a single point. At the limit a strict violation or a strict inclusion holds, which its interval test must eventually recognize. This argument requires separate treatment of open branch endpoints and ties if the strict cover hypothesis fails. It gives no guarantee for a preassigned finite precision.
+
+\subsection{A common estimate at all eight packing limits}\label{a-common-estimate-at-all-eight-packing-limits}
+
+Write \(T_n=\max_X\delta(X)\). For a list \(P\) of \(m\le n\) sites define \(d_\infty(X,P)\) by minimizing the maximum scalar coordinate difference over a square symmetry and an injection of the \(m\) sites into \(X\). In the following table \(\mathcal C\) consists of the four corners. Set \(a=2-\sqrt3\), \(s=1-2a\), \(r=1-a\) and \(h=a/2\).
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l l l}\toprule
+$n$ & $T_n^2$ & Reference sites $P_n$ \\
+\midrule
+2 & $2$ & $(0,0),(1,1)$ \\
+3 & $8-4\sqrt3$ & $(0,0),(1,a),(a,1)$ \\
+4 & $1$ & $\mathcal C$ \\
+5 & $1/2$ & $\mathcal C,(1/2,1/2)$ \\
+6 & $13/36$ & $(1,0),(1,1),(1/3,0),(1/3,1),(0,1/2),(2/3,1/2)$ \\
+7 & $28-16\sqrt3$ & $(1,1),(0,r),(r,0),(1,s),(s,1),(s,s)$ \\
+8 & $2-\sqrt3$ & $\mathcal C,(1/2,h),(1-h,1/2),(1/2,1-h),(h,1/2)$ \\
+9 & $1/4$ & $\{0,1/2,1\}^2$ \\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{\color{ink}Theorem V2 (quantitative endpoint rigidity).} For \(2\le n\le9\), the table gives the exact packing limits. Every configuration with \(\delta(X)^2\ge T_n^2-10^{-5}\) satisfies \[
+ d_\infty(X,P_n)\le 10\big(T_n^2-\delta(X)^2\big). \tag{V2}
+\] For \(n=7\) the six listed sites are forced at equality in the packing problem. The remaining point may be any feasible point, and the unique score maximizer places it at \((0,0)\) in the displayed orientation. For the other values of \(n\), all sites are forced at the limit. In particular, for \(0\le T_n^2-t^2\le10^{-5}\), \[
+ 0\le F_n(t)-F_n(T_n)\le 10\sqrt2\,n(n-1)(T_n^2-t^2). \tag{V3}
+\]
+
+\textbf{Proof.} Temporarily take \(T_n\) to mean the listed number. Direct substitution verifies feasibility, adding the origin for \(n=7\). The integer certificate below proves coverage at \(\rho=1/1000\) and \(q\le0.072\) using just contact and wall rows. For every signed coordinate the sum of the contact multipliers is at most \(q/(4\rho)\le18\). Consequently (V1) gives \(M\le9(T_n^2-\delta(X)^2)_+/(1-0.072)\). If \(\delta(X)>T_n\) this forces the listed sites exactly, contradicting any one of their contacts. This proves the limit and (V2).
+
+At seven sites the score contribution of the last point is convex in that point. Its value at the origin exceeds its value at each other corner by more than \(9/10\), checked by enclosing the six distances at each corner. Convex interpolation in the square proves the unique choice. For (V3), move the matched points to the listed positions while keeping the free point, if present, fixed. Each pair distance changes by at most \(2\sqrt2 M\). The resulting score is at most \(F_n(T_n)\) by the corner comparison even if the free point would violate separation after the move. Monotonicity gives the lower bound. \(\square\)
+
+\textbf{Replay data.} Each coordinate lies in \((\mathbb Z+\mathbb Z\sqrt3)/6\), and squared lengths have denominator \(36\) in this representation. Products and equality tests at the reference positions use integer pairs. For inequalities enclose \(\sqrt3\) between \(k/10^9\) and \((k+1)/10^9\), where \(k^2\le3\cdot10^{18}<(k+1)^2\). Use length scale \(D=60\,000\,000\). The squared spacing threshold used for exclusions is the lower enclosure of \(D^2T_n^2\) rounded down, minus \(D^2/10^5\). The positive multipliers have common denominator \(10^4\). The table lists the maximum residual including the quadratic term, rounded upwards. No score was used for localization.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{r r r r r r r r}\toprule
+$n$ & Rows & Tests & $q$ bound & Cell sets & Splits & Exclusions & Inclusions \\
+\midrule
+2 & 5 & 8 & .004 & 36 & 0 & 34 & 2 \\
+3 & 7 & 12 & .021 & 84 & 0 & 80 & 4 \\
+4 & 12 & 16 & .004 & 126 & 0 & 125 & 1 \\
+5 & 12 & 20 & .016 & 126 & 5 & 129 & 2 \\
+6 & 13 & 24 & .072 & 84 & 441 & 492 & 33 \\
+7 & 14 & 24 & .059 & 36 & 38 & 58 & 16 \\
+8 & 20 & 32 & .041 & 9 & 28 & 36 & 1 \\
+9 & 24 & 36 & .016 & 1 & 0 & 0 & 1 \\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{A uniform score bound through a singular endpoint}\label{a-uniform-score-bound-through-a-singular-endpoint}
+
+\textbf{\color{ink}Theorem V3 (six sites).} For \(1/2\le t\le(\sqrt7-1)/3\), put \(h=\sqrt{t^2-1/4}\) and \[
+ P(h)=\mathcal C\cup\{(1/2,h),(1/2,1-h)\}.
+\] For every feasible \(X\), \[
+ S(P(h))-S(X)\ \ge\ 10^{-4}d_\infty(X,P(h)). \tag{V4}
+\] Thus the maximizer is unique up to the stated symmetries throughout this interval.
+
+\textbf{Proof.} Feasibility follows from \(1-2h\ge t\). Use \(\rho=1/200\). The ordinary contact rows of the two middle points lose their normal components as \(h\to0\). To obtain a uniform certificate, add a valid inequality at each of the two opposite edges.
+
+In local coordinates let the normal distances of the two nearby corners be \(p,q\) and that of the middle point be \(b\). Let \(g(z)=t-\sqrt{t^2-z^2}\). The two tangential gaps sum to at most one. Hence \[
+ 2g(h)\le g(|b-p|)+g(|b-q|)\le 2g(b)+g(p)+g(q).
+\] If \(b<h\), convexity and \(g(0)=0\) imply \(g(h)\ge g(b)+g(h-b)\). Rationalization gives \((h-b)^2/t\le2g(h-b)\le(p+q)^2/0.99\), since \(p,q\le\rho\), \(t\ge1/2\). As \(t\le0.55\), the following bound holds in both cases. \[
+ -(b-h)-\tfrac34(p+q)\le0 .
+\] This is a linear row of zero cost. Use the eight corner walls, four adjacent contacts, both derived rows, and the score row with cost \(72\).
+
+To describe the gradient verification set \(s=\sqrt{1/4+(1-h)^2}\). At a corner the magnitudes of the horizontal and vertical derivatives are respectively \[
+ 1+1/\sqrt2+1/(2t)+1/(2s),\qquad
+ 1+1/\sqrt2+h/t+(1-h)/s .
+\] At a middle point the tangential derivative vanishes and the inward derivative is \(-1-2(1-h)/s+2h/t\). Enclose each term by monotonicity of \((1/4+z^2)^{-1/2}\) and \(z(1/4+z^2)^{-1/2}\) for \(z\ge0\). For the five consecutive intervals in \(h\) with endpoints \[
+ 0,\quad .014125,\quad .02825,\quad .0565,\quad .113,\quad .226,
+\] the 120 signed tests give \(q\le.907\). The last interval extends slightly beyond the required range. The reference score and derivative bounds remain defined there, and the distance between the middle points remains greater than \(1/2\). For the required range, (V1) yields \[
+ (1-.907) M\le\frac{.907}{72\rho}\,(S(P(h))-S(X))_+ .
+\] Thus the score deficit is at least \(.036M\) within a matched box, including equality at \(M=0\).
+
+For the global cover, the threshold is \(S(P(h))-10^{-4}\). The reference score \[
+ 4+2\sqrt2+4(t+s)+1-2h
+\] decreases on \([0,.226]\), by monotonicity of \(z/\sqrt{1/4+z^2}\). Use the right endpoint for a lower bound on each score threshold and the left endpoint for the spacing constraint. The same integer scale and a \(3\times3\) partition give 84 roots, 1,438 parameter splits, 3,277 coordinate splits, 2,517 spacing exclusions, 1,309 score exclusions and 973 inclusions. The local bound applies to every retained configuration. Outside the retained boxes the loss exceeds \(10^{-4}\), and \(d_\infty\le1\). This proves (V4). \(\square\)
+
+
+
+\subsection{Reproducing the finite comparisons}
+The proof is distributed in two layers. The directory \texttt{supplement} contains the analytic details and branch-specific checks. The independent directory \texttt{certificates} supplies the data for the uniform estimates V2 and V3 and a separate check of the five-site table. The source files are plain text. The supplements R6--R9 retain the detailed Chinese arguments. The displayed definitions in the present paper fix all conventions for the English classification.
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}\toprule
+Proof & Detailed argument & Finite calculation\\\midrule
+Two through five & \texttt{two-to-five.md}, \texttt{five-original.md} & \texttt{verify.py}, \texttt{five\_strict.py}\\
+R6 & \texttt{six.md} & \texttt{six.cpp}\\
+R7 & \texttt{seven.md} & \texttt{seven.cpp}\\
+R8 & \texttt{eight.md} & \texttt{eight\_bounds.py}\\
+R9 & \texttt{nine.md} & \texttt{nine.cpp}\\
+V2 and V3 & Section~\ref{quantitative-certificates-for-packing-and-optimality} & \texttt{check.py}, \texttt{strip.py}\\
+\bottomrule\end{tabular}\end{center}
+Run these commands from \texttt{papers/square} with Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers.
+\begin{verbatim}
+python3 supplement/replay.py
+cd certificates
+python3 five_slabs.py
+python3 check.py
+python3 strip.py
+python3 test.py
+\end{verbatim}
+The first driver compiles three C++ programs, runs the Python comparisons and compares output with six archived transcripts. The tests that subdivide parameter and coordinate boxes start from covers of the full stated domains. Their accepted leaves provide exclusions or localizations. For example the six-, seven- and nine-site searches traverse 390,460, 4,287,090 and 3,804,308 nodes respectively in the localization and comparison trees. The nine-site derivative check visits another 29 nodes. These node counts allow a replay to be checked for completeness against the recorded runs. The validity of the covering argument and the analytic treatment of retained leaves are mathematical obligations addressed in the proofs. The separate five-slab calculation reproduces the rational tangent table. The last program tests whether the V2 and V3 verifiers reject six corrupted inputs.
+
+The classifications use ordinary computer-assisted proofs. The Lean development in Paper II covers the general geometric rate theory. It does not replace the case proofs or the integer calculations here.
+\begin{thebibliography}{9}\small
+\bibitem{Schaer} J. Schaer. The densest packing of 9 circles in a square. \emph{Canadian Mathematical Bulletin} 8 (1965). \href{https://doi.org/10.4153/CMB-1965-018-9}{doi 10.4153/CMB-1965-018-9}.
+\bibitem{Hi} P. Hinow. A nonsmooth program for jamming hard spheres. \emph{Optimization Letters} 8 (2014), 13--33. \href{https://doi.org/10.1007/s11590-012-0566-5}{doi 10.1007/s11590-012-0566-5}.
+\bibitem{II} \emph{Separation and Total Euclidean Distance in Polytopes}. Companion manuscript, Paper II.
+\end{thebibliography}
+\end{document}
