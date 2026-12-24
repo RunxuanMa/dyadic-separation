@@ -4,6 +4,12 @@
 
 [Read Paper I (PDF)](papers/square/UnitSquareDistances.pdf) · [LaTeX](papers/square/UnitSquareDistances.tex) · [Online Resource 1 (English proofs)](papers/square/OnlineResource1.pdf) · [Supplement source](papers/square/OnlineResource1.tex) · [Programs and transcripts](papers/square/supplement) · [Integer certificates](papers/square/certificates)
 
+[中文全文 PDF](papers/square/UnitSquareDistances-zh.pdf) · [中文 LaTeX](papers/square/UnitSquareDistances-zh.tex) · [交互图谱 HTML](docs/index.html) · [下载单文件网页](https://github.com/RunxuanMa/dyadic-separation/raw/refs/heads/main/docs/index.html)
+
+下载 HTML 后直接用浏览器打开，无需安装依赖。选择 2–9 个点，拖动间距滑块或输入数值，查看最优构型、距离和曲线和接触边。点击分支编号后可放大该段。六点的第 VII 段很短，适合用这个功能观察。点击“跳跃”可比较端点和右极限，点击“并列”可切换两个等值构型。支持导出 CSV 坐标和 SVG 图形。
+
+The [interactive atlas](docs/index.html) runs offline in a browser. Its 25 branches use the formulas in Sections 2–8. Run `node scripts/square-atlas.mjs` with Node.js 18+ to check the manuscript examples, transitions and sampled feasibility. These numerical checks exercise the visualization. The proof checks are described below.
+
 For each admissible minimum separation $t$, which configurations in the unit square maximize the sum of all pairwise Euclidean distances? Paper I gives **25 analytic pieces** for two through nine sites. The atlas on page 2 shows an example from every piece. The classification distinguishes a value at a jump from the limiting value to its right.
 
 | Sites | Pieces | Right jumps | Ties between inequivalent maximizers | Proof |
@@ -70,3 +76,10 @@ The two main statements are `Separation.Geometry.right_expansion` and `Separatio
 
 The two articles and Online Resource 1 each have a self-contained TeX source. See the [proof and reference checks](REVIEW.md). Run `bash scripts/papers.sh` with pdfLaTeX, Latin Modern, microtype, titlesec and TikZ installed. No data download is needed for the figures.
 
+
+For the Chinese edition, install XeLaTeX, fontspec, Noto Serif CJK SC and Noto Sans CJK SC in addition to the LaTeX packages above. Compile twice from `papers/square` to resolve the contents and references.
+
+```sh
+xelatex -halt-on-error UnitSquareDistances-zh.tex
+xelatex -halt-on-error UnitSquareDistances-zh.tex
+```

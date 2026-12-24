@@ -1,0 +1,1067 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,titlesec,tikz}
+\setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\linespread{1.16}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={最小间距约束下单位正方形内点的最大欧氏距离和},pdfauthor={Paper I}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}单位正方形内的欧氏距离和}
+\fancyhead[R]{\footnotesize\sffamily\color{accent}离散几何 \enspace / \enspace DISCRETE GEOMETRY}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}论文 I \enspace / \enspace 中文版}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{.55em}{}
+\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}\bfseries PAPER I \enspace / \enspace 中文版 \hfill 离散几何}\par
+\vspace{5pt}\hrule\vspace{14pt}
+\noindent{\color{ink}\fontsize{22}{32}\selectfont\bfseries 最小间距约束下单位正方形内点的\\最大欧氏距离和\par}
+\vspace{8pt}
+\noindent{\color{accent}\large 二至九点在整个可行区间上的最优构型分类\par}
+\medskip
+\noindent\textbf{摘要}\quad 在闭单位正方形内放置 $n$ 个点，要求任意两点之间的欧氏距离不小于给定值。对每个 $2\le n\le9$，我们随间距下限的变化，给出使所有点对距离之和最大的全部构型。答案由 25 个解析分支组成。三处转折出现向下跳跃，另有三处各有两个不等价的构型同时达到最大值。我们用截角和半平面内的整数计数统一处理起始区间，再结合几何化简与有限次整数运算完成其余比较。临界参数由代数方程或隔离区间内的唯一交点确定。我们区分断点处的函数值与右极限，并在八个装填极限处给出定量稳定性估计。配套证明补充材料收录了较长的分类论证、精确算术程序及复核数据。
+\medskip
+\par\noindent\textbf{阅读指引}\quad 定理~\ref{sq:class} 列出各情形的分支数和例外参数。第~\pageref{sq:atlas} 页图谱展示每个分支内部的一个实例。六至九点的详细论证是本文证明的一部分，见\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{电子补充材料}。论文 II \cite{II} 独立建立一般理论。
+\par\smallskip\noindent\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances.pdf}{英文原文}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/docs/index.html}{交互图谱（下载后用浏览器打开）}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/certificates}{整数证书}
+\begingroup\small\tableofcontents\endgroup
+\clearpage
+\section*{25 个最优构型一览}\label{sq:atlas}
+\addcontentsline{toc}{section}{25 个最优构型一览}
+每幅图取相应分支内部的一个间距。青色线段连接距离恰为 $t$ 的点对。没有连线表示所有点对的距离都大于 $t$。绘图坐标经过舍入，精确坐标及定义域见正文。
+
+\begin{center}
+\begin{tikzpicture}[x=2.38cm,y=2.38cm,font=\sffamily\small]
+\begin{scope}[shift={(0.0000,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {2\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=1.2$};
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {3\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.8$};
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {3\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=1.02$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.20099751,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(1.00000000,0.20099751);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.20099751,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.20099751) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {4\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.75$};
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-0.0000)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {5\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.3$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.30000000,0.00000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,0.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(0.0000,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {5\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.6$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.50000000,0.33166248);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.50000000,0.33166248);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.33166248) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.3$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.30000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.70000000,1.00000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.70000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.53$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.50000000,0.17578396);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.82421604);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.82421604);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.50000000,0.17578396);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.17578396) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.82421604) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{III}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.57$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.57000000,0.00000000);
+\draw[accent,line width=1.05pt] (0.57000000,0.00000000)--(1.00000000,0.37416574);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.72632136);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.72632136);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.57000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.37416574) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.72632136) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-1.6600)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{IV}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.582$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.58200000,0.00000000);
+\draw[accent,line width=1.05pt] (0.58200000,0.00000000)--(1.00000000,0.40496913);
+\draw[accent,line width=1.05pt] (1.00000000,0.40496913)--(0.49261512,0.69007365);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.49261512,0.69007365);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.58200000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.40496913) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.49261512,0.69007365) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(0.0000,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{V}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.584$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.58400000,0.00000000);
+\draw[accent,line width=1.05pt] (0.58400000,0.00000000)--(1.00000000,0.40987803);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.41600000,1.00000000);
+\draw[accent,line width=1.05pt] (0.41600000,1.00000000)--(0.00000000,0.59012197);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.58400000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.40987803) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.41600000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.59012197) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{VI}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.59$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.38563810,0.44652352);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.59000000,1.00000000);
+\draw[accent,line width=1.05pt] (0.59000000,1.00000000)--(1.00000000,0.57573593);
+\draw[accent,line width=1.05pt] (0.59000000,1.00000000)--(0.38563810,0.44652352);
+\draw[accent,line width=1.05pt] (1.00000000,0.57573593)--(0.87104986,0.00000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.59000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.57573593) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.87104986,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.38563810,0.44652352) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{VII}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.59514$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.40530023,0.43580196);
+\draw[accent,line width=1.05pt] (0.00000000,0.97711336)--(0.59469977,1.00000000);
+\draw[accent,line width=1.05pt] (0.59469977,1.00000000)--(1.00000000,0.56419804);
+\draw[accent,line width=1.05pt] (0.59469977,1.00000000)--(0.40530023,0.43580196);
+\draw[accent,line width=1.05pt] (1.00000000,0.56419804)--(0.81060045,0.00000000);
+\draw[accent,line width=1.05pt] (0.81060045,0.00000000)--(0.40530023,0.43580196);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.97711336) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.59469977,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.56419804) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.81060045,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.40530023,0.43580196) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {6\enspace\textcolor{accent}{VIII}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.598$};
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.67196951,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.67196951,0.50000000);
+\draw[accent,line width=1.05pt] (0.34393903,0.00000000)--(0.00000000,0.48919316);
+\draw[accent,line width=1.05pt] (0.34393903,0.00000000)--(0.67196951,0.50000000);
+\draw[accent,line width=1.05pt] (0.31093467,1.00000000)--(0.00000000,0.48919316);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.34393903,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.31093467,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.48919316) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.67196951,0.50000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-3.3200)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.3$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.30000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(1.00000000,0.30000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.30000000,1.00000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.30000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,1.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(0.0000,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.51$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.50000000,0.10049876);
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.10049876,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.50000000,0.10049876);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.89950124);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.10049876,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.89950124);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.10049876) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.89950124) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.10049876,0.50000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{III}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.523$};
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.47700000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.84660834);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.47700000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.84660834);
+\draw[accent,line width=1.05pt] (0.21447611,0.00000000)--(0.00000000,0.47700000);
+\draw[accent,line width=1.05pt] (0.78552389,0.00000000)--(1.00000000,0.47700000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.21447611,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.78552389,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.47700000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.47700000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.84660834) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{IV}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.528$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.52800000,0.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.20405109,0.48697757);
+\draw[accent,line width=1.05pt] (0.52800000,0.00000000)--(1.00000000,0.23664319);
+\draw[accent,line width=1.05pt] (1.00000000,0.23664319)--(1.00000000,0.76464319);
+\draw[accent,line width=1.05pt] (1.00000000,0.76464319)--(0.52735725,1.00000000);
+\draw[accent,line width=1.05pt] (0.52735725,1.00000000)--(0.00000000,0.97395514);
+\draw[accent,line width=1.05pt] (0.00000000,0.97395514)--(0.20405109,0.48697757);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.52800000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.23664319) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.76464319) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.52735725,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.97395514) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.20405109,0.48697757) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{V}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.529$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.37958405,0.36845209);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.47100000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.47100000,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.75916811)--(0.47100000,1.00000000);
+\draw[accent,line width=1.05pt] (0.75916811,0.00000000)--(1.00000000,0.47100000);
+\draw[accent,line width=1.05pt] (0.75916811,0.00000000)--(0.37958405,0.36845209);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.75916811) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.75916811,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.47100000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.47100000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.37958405,0.36845209) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-4.9800)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {7\enspace\textcolor{accent}{VI}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.533$};
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.46700000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.46700000,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.74309535)--(0.46700000,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,0.74309535)--(0.43476813,0.43476813);
+\draw[accent,line width=1.05pt] (0.74309535,0.00000000)--(1.00000000,0.46700000);
+\draw[accent,line width=1.05pt] (0.74309535,0.00000000)--(0.43476813,0.43476813);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.74309535) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.74309535,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.46700000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.46700000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.43476813,0.43476813) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(0.0000,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {8\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.3$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.30000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(1.00000000,0.30000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.70000000,1.00000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.70000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.30000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.30000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.70000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.70000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(1.3250,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {8\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.51$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.50000000,0.10049876);
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.10049876,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.50000000,0.10049876);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.89950124,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.89950124,0.50000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.50000000,0.89950124);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.50000000,0.89950124);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.10049876,0.50000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.10049876) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.89950124,0.50000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.50000000,0.89950124) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.10049876,0.50000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(2.6500,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {9\enspace\textcolor{accent}{I}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.25$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.25000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.75000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.75000000,1.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.75000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.75000000);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.75000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.75000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.75000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.75000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.25000000,0.00000000) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(3.9750,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {9\enspace\textcolor{accent}{II}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.38$};
+\draw[accent,line width=1.05pt] (0.00000000,0.00000000)--(0.31000000,0.21977261);
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.62000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.62000000,1.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.62000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.62000000);
+\draw[accent,line width=1.05pt] (0.62000000,0.00000000)--(0.31000000,0.21977261);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.62000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.62000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.62000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.62000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.31000000,0.21977261) circle (2.15pt);
+\end{scope}
+\begin{scope}[shift={(5.3000,-6.6400)}]
+\draw[fill=ink!3,draw=ink!60,line width=.56pt] (0,0) rectangle (1,1);
+\node[ink,font=\sffamily\bfseries\small] at (.5,1.16) {9\enspace\textcolor{accent}{III}};
+\node[ink,font=\small] at (.5,-.166) {$t=0.46$};
+\draw[accent,line width=1.05pt] (1.00000000,0.00000000)--(0.54000000,0.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(0.54000000,1.00000000);
+\draw[accent,line width=1.05pt] (1.00000000,1.00000000)--(1.00000000,0.54000000);
+\draw[accent,line width=1.05pt] (0.00000000,1.00000000)--(0.00000000,0.54000000);
+\draw[accent,line width=1.05pt] (0.54000000,0.00000000)--(0.45138357,0.45138357);
+\draw[accent,line width=1.05pt] (0.00000000,0.54000000)--(0.45138357,0.45138357);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.54000000,0.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.54000000,1.00000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.00000000,0.54000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (1.00000000,0.54000000) circle (2.15pt);
+\filldraw[fill=ink,draw=white,line width=.38pt] (0.45138357,0.45138357) circle (2.15pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent 图上方的数字表示点数，罗马数字按间距递增顺序标记分支。三处跳跃分别发生在六点的 II 到 III、V 到 VI 以及七点的 II 到 III 之间。跳点本身归入前一分支。
+\clearpage
+
+\section{正方形内的问题与分类定理}\label{sq:main}
+
+最小间距所能达到的最大值给出了间距问题的一个端点。经典装填极限可见 Schaer \cite[表~1]{Schaer}。在到达这个端点之前，哪些构型使距离和最大？以六点为例，最优构型依次遵循八个不同的公式。两次转折伴随最优值下降，另有两次转折各有两个不等价的构型取得完全相同的最优值。其中一个公式的适用区间长度小于 $0.000082$。
+
+记 $Q=[0,1]^2$，全文采用欧氏范数。对 $Q^n$ 中的有序点列 $X=(p_1,\dots,p_n)$，记
+\[
+ \delta(X)=\min_{i<j}\|p_i-p_j\|,\qquad
+ S(X)=\sum_{i<j}\|p_i-p_j\|,\qquad
+ T_n=\max_{X\in Q^n}\delta(X).
+\]
+本文求解
+\[
+ F_n(t)=\max\{S(X):X\in Q^n,\ \delta(X)\ge t\},\qquad 0<t\le T_n.
+\]
+由紧致性，上述最大值均可达到。分类的关键是在每个固定间距的可行集上比较距离和。Hinow \cite{Hi} 研究的临界装填有助于识别可能丧失可行性的构型。证明也须考察那些还能在局部增大最小间距的竞争构型。若两个点列可通过正方形的对称变换与点的置换互相得到，就称它们等价。下文用无序点集给出轨道代表。对于边长为 $L$、间距下限为 $\varepsilon$ 的正方形，把 $t=\varepsilon/L$ 时的坐标与最优值同时乘以 $L$ 即可。
+\begin{theorem}[二至九点的完整分类]\label{sq:class}
+下表给出装填极限、定义域具有非空内部的公式数、全部内部不连续点和全部有多个最优轨道的参数。每处不连续均为向右的向下跳跃。每个并列点恰有两个最优轨道，其余每个正的可行间距恰有一个。第~\ref{sq:small} 至~\ref{sq:nine} 节的公式与隔离区间确定了最优值和所有最优构型。
+\[
+\begin{array}{cclll}
+\toprule
+ n & \text{公式数} & T_n & \text{跳点} & \text{并列点}\\
+\midrule
+ 2&1&\sqrt2 & - & -\\
+ 3&2&\sqrt6-\sqrt2 & - & -\\
+ 4&1&1 & - & -\\
+ 5&2&1/\sqrt2 & - & -\\
+ 6&8&\sqrt{13}/6 & d_6,e_6 & \beta_6,\tau_6\\
+ 7&6&4-2\sqrt3 & d_7 & \gamma_7\\
+ 8&2&\sqrt{2-\sqrt3} & - & -\\
+ 9&3&1/2 & - & -\\
+\bottomrule
+\end{array}
+\]
+当 $5\le n\le9$ 时，$F_n$ 严格递减。三点时，$F_3$ 在 $t\le1$ 时为常数，此后严格递减。二点与四点时，最优值在整个可行区间上恒定。
+\end{theorem}
+
+\paragraph{如何使用公式}第 $i$ 行所列的 $n$ 点构型 $P_{n,i}(t)$ 的距离和是以下 $\binom n2$ 个根式之和，
+\[
+ J_{n,i}(t)=
+ \sum_{j<k}\sqrt{(x_j(t)-x_k(t))^2+(y_j(t)-y_k(t))^2}.
+ \tag{1}\label{sq:score}
+\]
+第 $i$ 行上的答案为 $F_n(t)=J_{n,i}(t)$，无需再对坐标做优化。若相邻两行均含公共端点，除指定的并列点外，两行在此给出等价构型。跳点右侧分支的左端点是开的，其连续延拓值给出右极限。隔离区间端点的小数均表示精确有理数。
+
+\paragraph{证明结构}本文给出 $2\le n\le5$ 的证明，包括五点时的整数不等式，并为 $5\le n\le9$ 的首个区间给出统一的解析证明。其余比较引用按点数编号的配套报告 R6、R7、R8 和 R9。下文逐一指出证明覆盖性、严格比较与例外等号情形的章节。这些证明构成分类的依据。定理 V2、V3 另以一致估计复核各装填极限和六点的整个第二分支。
+
+还有两个基本事实有助于读表。首先，令 $s\uparrow t$，在相应最优构型中取收敛子列，极限在 $t$ 处可行。结合单调性，得到 $F_n(t-)=F_n(t)$。其次，若 $s$ 处每个最优构型都有距离恰为 $s$ 的点对，而某个 $t>s$ 满足 $F_n(t)=F_n(s)$，则 $t$ 处的最优构型在 $s$ 处也最优，却没有这样的点对，产生矛盾。对 $n\ge5$ 的每一行及 $n=3$ 的第二行，每个所含间距都有接触点对。因此一旦确定所有等号情形，严格单调性即得证。
+
+\section{二点、三点与四点}\label{sq:small}
+
+记 $O=(0,0)$、$K=(1,0)$、$Y=(0,1)$、$Z=(1,1)$，令 $\mathcal C=\{O,K,Y,Z\}$，$B=4+2\sqrt2$。各情形的公式如下。
+\[
+\begin{array}{ccll}
+\toprule
+n & t & \text{最优点集} & F_n(t)\\
+\midrule
+2 &(0,\sqrt2] & O,Z & \sqrt2\\
+3 &(0,1] & O,K,Y & 2+\sqrt2\\
+3 &(1,\sqrt6-\sqrt2] & O,(1,u),(u,1) & 2t+\sqrt2(1-u)\\
+4 &(0,1] & \mathcal C & B\\
+\bottomrule
+\end{array}
+\qquad u=\sqrt{t^2-1}.
+\]
+
+下文将多次把可行点列放宽为一些有序点列的凸组合。由于每个求和项都是线性映射的范数，距离和关于全部坐标联合凸。以下引理给出等号条件。
+
+\begin{lemma}[点列分解中的等号条件]\label{sq:equality}
+设 $X=\sum_\ell\lambda_\ell X^\ell$，各权重为正且和为一，每个 $S(X^\ell)\le M=S(X)$。若其中一个点列含有不共线的三点，则所有点列都是该点列的平移。
+\end{lemma}
+\begin{proof}
+每个点列的距离和均为 $M$，每一对点的凸性不等式也都取等号。因此相应的点对向量落在同一条闭射线上，允许出现零向量。对非退化三角形，将有向边相加，利用两条边线性无关，可知三条边的伸缩因子相同。对于任意其余点，它到三角形顶点的两个独立方向确定了它在同一伸缩和平移下的像。各距离和相等且为正，故伸缩因子为一。
+\end{proof}
+
+\begin{proof}[各公式的证明]
+二点结论直接来自正方形的直径。暂去掉间距约束，把每个点独立分解为角点的凸组合。设 $O,K,Z,Y$ 处的重数依次为 $a,b,c,d$，则距离和为
+\[
+ (a+c)(b+d)+\sqrt2(ac+bd).
+\]
+固定 $k=a+c$ 时，将 $k$ 和 $n-k$ 各自尽量均分，就能同时最大化两个乘积。对 $n=3,4$ 逐一代入 $k=0,\ldots,n$，最优选择分别为三个不同角点和全部四个角点。由于最优点列在横纵两个方向都跨越整个正方形，引理~\ref{sq:equality} 给出唯一性。这些解适用于 $t\le1$。
+
+四个点之间的距离不可能全部大于一。若一点位于另外三点的凸包内，将它写成三点的加权平均。这三点到它的距离平方的加权平均等于两个坐标方差之和，至多为 $1/2$。否则四点组成凸四边形。沿边界每个坐标的总变差至多为二，故周长至多为四。
+
+现设 $n=3$ 且 $t>1$。两个坐标都严格有序。若同一点在两个次序中均居中，则连接两端点的向量可写成两个内积非负的向量之和，其长度平方至少为 $2t^2>2$，矛盾。因此有一点在两个坐标上都取极值。经反射使它在两个坐标上均为最小。只改变各点的极值坐标，将此点移到 $O$，最右点移到 $(1,v)$，最高点移到 $(w,1)$。受影响的距离均不减，只要发生非零移动，距离和就严格增加。
+
+此时 $v,w\ge u$ 且 $(1-v)^2+(1-w)^2\ge1+u^2$。故 $v,w\le U=1-\sqrt{2u}$，由 $u\le U$ 得 $u\le2-\sqrt3$。周长在 $[u,U]^2$ 上为凸函数。在对角线上，$2\sqrt{1+v^2}+\sqrt2(1-v)$ 在 $v<1$ 时严格递减。在混合顶点处，第三条边长为 $t$，且 $\sqrt{1+U^2}\le\sqrt2(1-u)$ 等价于 $\sqrt{2u}\ge3u-u^2$。后者成立，因为 $u(3-u)^2$ 在 $[0,2-\sqrt3]$ 上递增至 $2$，在区间内部不等式严格成立。因此 $(u,u)$ 是唯一最优参数对，且其可行范围恰好止于表中极限。
+\end{proof}
+
+\section{五至九点的共同起始区间}\label{sq:first}
+
+令 $a=1-t$，并记
+\[
+ G=1+\sqrt{1+t^2}+\sqrt{1+a^2},\qquad C=\sqrt{t^2+a^2}.
+\]
+本节设 $0<t\le1/2$。在正方形每条边上标出距两端各 $t$ 的点，重合时视为同一点。合并前按沿边界的次序排列为
+\[
+ (t,0),(a,0),(1,t),(1,a),(a,1),(t,1),(0,a),(0,t).
+\]
+依次编号 $0,\ldots,7$。最优点列由 $\mathcal C$ 与下表所列标记点组成。
+\[
+\begin{array}{ccll}
+\toprule
+ n& t &\text{Indices} &F_n(t)\\
+ n& t &\text{标记点编号} &F_n(t)\\
+ 5 &(0,1/2]&0 & B+G\\
+ 6 &(0,1/2]&0,4 & B+2G+\sqrt2 C\\
+ 7 &(0,1/2]&0,2,5 & B+3G+C+1+\sqrt2 a\\
+ 8 &(0,1/2]&0,2,4,6 & B(1+C)+4G\\
+ 9 &(0,1/3]&0,1,3,4,6 & J_{9,1}(t)\\
+\bottomrule
+\end{array}
+\]
+对于九点，第~\ref{sq:nine} 节将同一构型写成八个外围点和一个动点。当 $t=1/2$ 时，表中适用的各行均选取互不相同的边中点。
+
+\begin{proof}
+在每个角点附近，以两条邻边为局部坐标轴，截去开角区 $x+y<t$。四个角区互不相交。以角平分线将每个角区分成两半，每半的直径至多为 $t$，在其闭包中也只有角点与被排除的标记点之间才能取等号。因此一个角区至多含两个点。若有一个点，可将它写成角区三个顶点的凸组合。若有两个点，令 $s_i=x_i+y_i$。由三角不等式，$s_1+s_2\ge t$。固定 $s_i$，先把各点分解到相应线段与两坐标轴的交点上。选定坐标轴后，点对仿射依赖于 $(s_1,s_2)$，而后者位于以 $(0,t),(t,0),(t,t)$ 为顶点的三角形中。因此分解所得的点列不会重复使用该角点。剩余多边形是标记点的凸包。由此得到由角点和标记点组成的有序点列的凸分解，每个角点至多用一次，标记点的重数不限。
+
+为估计这些点列的距离和，考虑半平面 $H=\{x:x\cdot u_\theta\le p\}$，其中 $u_\theta=(\cos\theta,\sin\theta)$，在 $0\le\theta<2\pi$ 上取测度 $d\mu=dp\,d\theta/4$。对投影长度的绝对值积分可知，将两点分开的所有切割的测度等于两点之间的距离。若 $N(H)$ 按重数计入半平面中的点，则
+\[
+ S=\int N(H)(n-N(H))\,d\mu.
+\]
+令 $f$ 在相邻整数间线性插值整数点上的函数值 $j(n-j)$。它是凹函数，且在每个内部整数处斜率严格下降。对含 $k$ 个角点的点列等概率地施加正方形的对称变换。设 $\nu,\omega$ 分别为角点与不同标记点上的均匀概率测度，则平均计数为 $z_k(H)=k\nu(H)+(n-k)\omega(H)$。从而
+\[
+ S\le J(k):=\int f(z_k(H))\,d\mu.
+\]
+等号成立当且仅当对几乎所有切割，各对称变换下的计数均等于均值向下或向上取整的结果。
+
+下面证明 $J(k)$ 在 $k$ 增至 $4$ 的过程中严格递增。对一般方向，记 $A(p)=\nu(H)$，$D(p)=\omega(H)$。函数
+\[
+ L(r)=\int_{-\infty}^r(A-D)(p)\,dp
+ =\int(r-x\cdot u_\theta)_+\,d(\nu-\omega)(x)
+\]
+在两端的极值投影之间为正，在外部为零。事实上，均匀选取标记点，再按其重心坐标对应的概率将它替换为所在边的一个端点。所得角点均匀分布，且条件均值保持不变。若某条边两端的投影分居 $r$ 两侧，正部函数的凸性不等式就严格成立。即使 $r$ 恰为某个中间顶点的投影，沿另一侧的边界链也能找到这样的边。
+
+对 $0\le k_1<k_2<4$，令 $w(p)$ 为 $f$ 在 $z_{k_2}(H)$ 处的右斜率，在 $n$ 处则取最后一段的左斜率。由凹性和阶梯函数的分部积分，
+\[
+ \int [f(z_{k_2})-f(z_{k_1})]\,dp
+ \ \ge\ (k_2-k_1)\int w(A-D)\,dp
+ \ =\ (k_2-k_1)\int L\,d(-w)>0 .
+\]
+由于第一次累积的质量为 $k_2/4<1$，倒数第二次累积的质量超过 $n-1$，斜率必在内部下降。再对方向积分，并在 $k=4$ 处取连续极限，即得结论。
+
+四个角点全被占用时，变量只剩共圆标记点的占用情况。设不同标记点有 $m$ 个，额外点有 $q=n-4$ 个。每个切割选出一段循环连续的标记点。每个非空且非全体的连续段都对应一个切割开集。故等号条件为每个长度为 $\ell$ 的连续段中恰有 $\lfloor\ell q/m\rfloor$ 或 $\lceil\ell q/m\rceil$ 个额外点。
+
+对八个标记点，一个额外点可任选，两个必须相对，三个的循环间隔为 $2,3,3$，四个须交替选取，五个则取某个三点选择的补集。检查长度一至四的连续段即可得到这些结论，更长的段可用补集处理。在偶数步循环移位和反向映射 $i\mapsto7-i$ 下，每种图案均唯一，这些变换都是正方形的对称变换。当标记点为四个不同的边中点时，对应图案依次为一个中点、两个相对中点、三个不同中点和全部四个中点。
+
+表中图案都达到切割上界。相邻边上的标记点相距至少 $\sqrt2\,t$，表中唯一的同边点对间距为 $1-2t\ge t$。把角点贡献 $B$、$q$ 份贡献 $G$ 和各标记点之间的距离相加，即得所列距离和。每个最优点列都含全部四个角点，故由引理~\ref{sq:equality}，任何最优凸分解都是平凡的。
+\end{proof}
+
+\section{五点情形下越过边中点后的构型}\label{sq:five}
+
+令 $H=1/2$，$h=\sqrt{t^2-H^2}$，$D(z)=\sqrt{H^2+z^2}$。五点的第二个分支为
+\[
+ \boxed{\quad
+ P_{5,2}(t)=\mathcal C\cup\{(H,h)\},\qquad
+ F_5(t)=B+2D(h)+2D(1-h),\quad H\le t\le1/\sqrt2 .
+ \quad}
+\]
+五点中必有两点落在同一个边长为 $H$ 的小正方形内，由此立即得到装填上界。所列构型实现了相应间距。记 $T(h)=B+2D(h)+2D(1-h)$。
+
+\subsection{中心菱形}
+假设有一点落在如下菱形内，
+\[
+ |x-H|+|y-H|\le H-h .
+\]
+将该点放宽到菱形的四个顶点，将其余四点放宽到任意角点，允许重复。由对称性，可取菱形顶点 $(H,h)$。它到远、近角点的距离之差小于一。若其余四点恰占三个角点，将重复的点移至空角点，四点内部的距离和至少增加一。若两个相对角点各占两次，它们对菱形顶点的距离贡献与四个角点各取一次相同，但内部距离和更小。其余至多占用两个角点的情形，总距离和至多为 $3\sqrt2+2\sqrt5<T(H)\le T(h)$，最后一步来自凸性和关于 $H$ 的对称性。因此唯一的最优离散选择是四个角点与一个菱形顶点。再用引理~\ref{sq:equality} 即得等号条件。
+
+\subsection{含有两个点的象限}
+取 $0<h\le H$。由对称性，可设有两点位于 $[0,H]^2$。交换坐标轴后，设两个坐标差的绝对值为 $x\ge y$，则
+\[
+ x^2+y^2\ge H^2+h^2,\qquad x+y\ge H+h.
+\]
+事实上，固定两者之和于 $[H,2H]$ 中时，一个分量等于 $H$ 时平方范数最大。若两个点的横、纵坐标次序相同，东北侧的点就在菱形内。否则这两个点可写成
+\[
+ (u,v+y),\ (u+x,v),\qquad
+ 0\le u\le H-x,\qquad 0\le v\le H-y.
+\]
+以下用四种放宽证明第二种情形的距离和严格小于 $T(h)$。我们列出有限比较的细节，使整个论证可用整数平方根复核。
+
+第 0 类取 $.2\le h\le H$、$x,y\le H$、$x+y\ge H+h$。第 1 至 3 类取 $0<h\le.2$，并令
+\[
+ 1/4\le x\le H,\qquad H+k-x\le y\le H-d,\qquad d\le v\le H-y.
+\]
+$x$ 的公共下界来自 $x\ge t/\sqrt2$。各类都舍去约束 $x\ge y$。下表给出 $k,d$ 及其余三个点各自所在的多边形。
+\[
+\begin{array}{clccl}
+\toprule
+\text{类别} & \text{条件} & k&d&\text{多边形}\\
+\midrule
+ 1 & x\le H-h^2/2 &11h/10&0& Q\\
+ 2 & v\ge h/4 &h&h/4& Q\\
+ 3 & x>H-h^2/2,\ v<h/4 &h&0& Q\cap\{(X,Y):1-X+Y\ge h/2\}\\
+\bottomrule
+\end{array}
+\]
+第 0 类也取 $Q$。在第 1 类中，函数 $x+\sqrt{t^2-x^2}$ 在 $x\ge t/\sqrt2$ 时递减，在表中所给上界处等于 $H-h^2/2+h\sqrt{3/2-h^2/4}\ge H+11h/10$。在第 3 类中，若有点落在切去的角部三角形内，它到 $(u+x,v)$ 的距离平方至多为 $(H+h^2/2)^2+(h/2)^2<t^2$。这就验证了各项放宽。
+
+\subsection{五段有理数比较}
+固定 $h$，先在 $u,v$ 各自区间的两个端点上求最大值，再在 $(x,y)$ 多边形的顶点上求最大值。第 0 类的顶点为 $(H,h),(h,H),(H,H)$。第 1 至 3 类取 $x\in\{1/4,H\}$，$y\in\{H+k-x,H-d\}$。各类中 $u$ 取 $0,H-x$，$v$ 取 $d,H-y$，第 0 类令 $d=0$。
+
+对其余三点，枚举由多边形顶点组成的所有三元多重集。第 3 类把 $K$ 替换为 $(1-h/2,0),(1,h/2)$。每一步化简均由凸性保证。所得有序点列的各坐标都是 $h$ 的仿射函数，故其距离和关于 $h$ 也凸。计入重复的端点选择，第 0 类有 $12\binom63=240$ 项测试，第 1 至 3 类合计 $16(2\binom63+\binom73)=1200$ 项测试。
+
+$T$ 在 $p$ 处的切线在 $h$ 处的值为
+\[
+ L_p(h)=B+2\frac{H^2+ph}{D(p)}+
+             2\frac{H^2+(1-p)(1-h)}{D(1-p)} .
+\]
+对每个子区间 $[l,r]$，在两个端点处都将所有点列与同一仿射函数比较。按下述方式向外舍入后，末两列给出切线值与最大距离和之差乘以 $10^8$ 后的整数下界。在零端点，具有目标距离平方多重集的八个点列不计入差值列，另计为精确取等。
+\[
+\begin{array}{ccccrr}
+\toprule
+\text{类别}&l&r&p&\text{左端差值}&\text{右端差值}\\
+\midrule
+1,2,3&0&.04&0&23517522&30873\\
+1,2,3&.04&.13&.07&185149&641448\\
+1,2,3&.13&.2&.16&1226012&2043123\\
+0&.2&.32&.235&77592&802942\\
+0&.32&.5&.38&1507258&4238168\\
+\bottomrule
+\end{array}
+\]
+下述整数算法可完整复现此表。令 $N=10^4$，$M=10^8$，$U(z)=1+\lfloor\sqrt{z(M/N)^2}\rfloor$。所有坐标乘以 $N$。对每个点列的十个整数距离平方 $z$ 求 $U(z)$ 之和，完成上述零端点检查后保留最大和。从下式中减去该最大和，
+\[
+ 4M+2\big(U(2N^2)-1\big)+
+ \sum_{(i,j)}
+ \left\lfloor
+ \frac{2((N/2)^2+ij)(M/N)^2}{U((N/2)^2+i^2)}
+ \right\rfloor ,
+\]
+其中 $(i,j)$ 分别取 $(Np,Nh)$ 与 $(N(1-p),N(1-h))$。分子均为正，故此式将切线值向下舍入，而各点列的距离和向上舍入。配套程序 \texttt{five\_slabs.py} 对每个子区间的两端分别计数，共检查 $8160$ 个端点点列。由凸插值，每一类在所有正的 $h$ 处均有严格不等式，包括允许在零处取等的首个区间。结合中心菱形情形，即证公式及全部等号情形。
+
+五点的最优值以二次速度趋近装填极限处的值。在中心直接展开可得
+\[
+ F_5(1/\sqrt2-\eta)-F_5(1/\sqrt2)
+ =2\sqrt2\,\eta^2+O(\eta^3).
+\]
+
+\section{六点}\label{sq:six}
+本例有两处不连续和两次交叉。两者的差别可以直接从坐标看出。在不连续点处，间距一旦增大，原最优构型的整个邻域就失去可行性。在交叉点处，两个竞争构型在包含交点的一个开区间内都保持可行。
+
+\subsection{八个分支的公式}
+记 $a=1-t$，$h=\sqrt{t^2-1/4}$，$b=\sqrt{2t-1}$，$L=1-b$。表中辅助量均在用到它们的行上定义。令
+\[
+\begin{aligned}
+ \mathcal A&=\{O,(t,0),(1,b),Z\},\\
+ r_4&=\sqrt{t^2/(1+L^2)-1/4},&
+ Q_4&=(1/2-Lr_4,(1+b)/2-r_4),\\
+ r_6&=\sqrt{t^2/(1+t^2)-1/4},&
+ Q_6&=(t/2+r_6,1/2-tr_6),\\
+ c_6&=1-\sqrt{t^2-L^2}.
+\end{aligned}
+\]
+第 VII 行取 $(.4049,.406)$ 内满足下式的唯一 $x$，
+\[
+ y=1-2x+\tfrac32 x^2,\qquad x^2+y^2=t^2,
+ \qquad p=\sqrt{t^2-(1-x)^2}.
+\]
+第 VIII 行记
+\[
+ v=1-2h,\qquad c_8=\sqrt{t^2-v^2},\qquad
+ w=\sqrt{t^2-(1-c_8)^2}.
+\]
+以 $P_{6,i}$ 表示第 $i$ 行，则答案为 $S(P_{6,i})$。
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{cll}
+\toprule
+ & 间距 & $P_{6,i}(t)$\\
+\midrule
+I & $(0,1/2]$ & $\mathcal C\cup\{(t,0),(a,1)\}$\\
+II & $[1/2,d_6]$ & $\mathcal C\cup\{(1/2,h),(1/2,1-h)\}$\\
+III & $(d_6,\alpha_6]$ & $\mathcal A\cup\{Y,(1/2,1-h)\}$\\
+IV & $[\alpha_6,\beta_6]$ & $\mathcal A\cup\{Y,Q_4\}$\\
+V & $[\beta_6,e_6]$ & $\mathcal A\cup\{(a,1),(0,L)\}$\\
+VI & $(e_6,t_0]$ & $\{O,Y,(t,1),(1,L),(c_6,0),Q_6\}$\\
+VII & $[t_0,\tau_6]$ & $\{O,(0,1-p),(1-x,1),(1,1-y),(2x,0),(x,y)\}$\\
+VIII & $[\tau_6,T_6]$ & $\{K,Z,(v,0),(w,1),(0,c_8),(1-h,1/2)\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+除两个交叉点外，各临界参数如下。
+\[
+\begin{aligned}
+ d_6&=(\sqrt7-1)/3,& e_6&=2-\sqrt2,& T_6&=\sqrt{13}/6,\\
+ 2\sqrt{\alpha_6^2-1/4}&=1-\sqrt{2\alpha_6-1},&&
+ &\alpha_6&\in(.581,.582),\\
+ 9t_0^3-3t_0^2+7t_0-5&=0,&&&t_0&\in(.595,.5951).
+\end{aligned}
+\]
+在 $\alpha_6$ 的方程中，等式两边沿相反方向严格单调变化。三次多项式的导数处处为正。两个交叉点分别是下列方程在所给区间中的唯一解，
+\[
+\begin{array}{cll}
+ \beta_6 &J_{6,4}=J_{6,5}&(.58212344885573,\ .58212344885575),\\
+ \tau_6 &J_{6,7}=J_{6,8}&(.595179839740737,\ .595179839740739).
+\end{array}
+\]
+第 VII 行采用一个单代数根。事实上，在给定的 $x$ 范围内，$.10<dt/dx=(x+yy')/t<.12$，且像集覆盖 $[t_0,\tau_6]$。为写出根式表达式，令
+\[
+\begin{aligned}
+ A_0&=16t^2/9-304/243,& B_0&=3584/19683-256t^2/243,\\
+ D_0&=(B_0/2)^2+(A_0/3)^3,\\
+ u&=\sqrt[3]{-B_0/2+\sqrt{D_0}}+
+    \sqrt[3]{-B_0/2-\sqrt{D_0}}-16/27 .
+\end{aligned}
+\]
+取实立方根，则
+\[
+ x=\frac23+\frac{-\sqrt u+\sqrt{-u-16/9+32/(27\sqrt u)}}2.
+\]
+令 $z=x-2/3$ 可得一个消去三次项的四次方程。含所需根的因式为 $z^2+\sqrt u\,z+(u+8/9-16/(27\sqrt u))/2$。因式分解及根的界见 R6 第 1.3 和 6.1 节。
+
+\subsection{全局比较与端点归属}
+第 I 行由第~\ref{sq:first} 节得出。第 II 行中两附加点的间距为 $1-2h$，由极限方程 $1-2h=t$ 得到 $d_6$。R6 第 3.1 至 3.3 节证明了严格最优性，并证明越过 $d_6$ 后原构型的邻域不再可行。下文定理 V3 还给出了这一行上距离和亏损的一致下界。
+
+第 III 行中，上方内点到两个上角点的距离均为 $t$。来自 $(1,b)$ 的附加约束化为 $L\ge2h$。等号成立时，下一公式开始适用，它取以 $Y$ 与 $(1,b)$ 为圆心的两圆交点。转折处 $r_4$ 的被开方数为零。R6 第 4.1 至 4.4 节及第 4.6 节将 $(d_6,e_6]$ 上所有可能的最优构型归结为表中的三角点或两角点构型，其余构型的距离和严格较小。在 $[.582,.5822]$ 上，R6 第 4.5 节给出 $J'_{6,4}<-11$ 及 $|J'_{6,5}|\le8.4$。两者之差 $J_{6,4}-J_{6,5}$ 在 $\beta_6$ 的隔离区间两端依次为正、负。取等时两个构型所含角点数不同，故不等价。
+
+在 $e_6$ 处，第 V 行仍为最优。R6 第 5.1 至 5.5 节排除了更大 $t$ 下该构型的邻域，并证明了第 VI 行的比较结论。此时 $c_6$ 以平方根量级离开一。在 $t_0$ 处，新接触使 $Q_6=(1-t,b)$，而第 VII 行中 $p=0$。两点列在对称变换下相同。R6 第 6.1 至 6.5 节及第 6.7 节给出最后两项局部比较、完整覆盖及装填界。在公共范围内，R6 第 6.6 节证明
+\[
+ \frac{d}{dx}J_{6,7}(t(x))<-36,\qquad
+ \left|\frac{d}{dx}J_{6,8}(t(x))\right|<13 .
+\]
+从 $x=.405669969432831$ 到 $.405669969432834$，距离和之差由正变负，从而得到上述 $\tau_6$ 的隔离区间。这里参与竞争的两个构型分别含一个角点和两个相邻角点。
+
+特别地，$d_6,e_6$ 处的跳跃量分别为
+\[
+ J_{6,2}(d_6)-J_{6,3}(d_6)\simeq .083448759,\qquad
+ J_{6,5}(e_6)-J_{6,6}(e_6)\simeq .036411699 .
+\]
+在装填极限处，最后一行化简为
+\[
+ \{K,Z,(1/3,0),(1/3,1),(0,1/2),(2/3,1/2)\},\qquad
+ F_6(T_6)=4+\sqrt5+5\sqrt{13}/3 .
+\]
+
+\section{七点}\label{sq:seven}
+\subsection{六个分支的公式}
+沿用上一节的 $a,h,b$。各转折参数为
+\[
+\begin{aligned}
+ d_7&=\sqrt{2-\sqrt3}, &e_7&=5-2\sqrt5,\\
+ \tau_7&=(1+\sqrt2-\sqrt{2\sqrt2-1})/2,& T_7&=4-2\sqrt3 .
+\end{aligned}
+\]
+唯一的交叉点 $\gamma_7$ 是 $J_{7,4}=J_{7,5}$ 在 $(.52835846058470,.52835846058472)$ 中的唯一根。第 IV 行令
+\[
+ c=t+b,\quad x=1-\sqrt{t^2-(1-c)^2},\quad j=\sqrt{t^2-x^2},
+ \quad y=(1-j)/2,\quad r=\sqrt{t^2-y^2}.
+\]
+第 V、VI 行令
+\[
+\begin{aligned}
+ R&=1-b,\quad u=R/2,\quad w=\sqrt{t^2-u^2},\quad
+ s=u+\sqrt{t^2/2-u^2},\\
+ \mathcal B&=\{O,Z,(0,R),(R,0),(1,a),(a,1)\}.
+\end{aligned}
+\]
+答案为 $S(P_{7,i})$，其中各点列如下。
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{cll}
+\toprule
+ & 间距 & $P_{7,i}(t)$\\
+\midrule
+I & $(0,1/2]$ & $\mathcal C\cup\{(t,0),(1,t),(t,1)\}$\\
+II & $[1/2,d_7]$ & $\mathcal C\cup\{(1/2,h),(1/2,1-h),(h,1/2)\}$\\
+III & $(d_7,e_7]$ & $\{Y,Z,(b,0),(1-b,0),(0,a),(1,a),(1/2,1-h)\}$\\
+IV & $[e_7,\gamma_7]$ & $\{O,(t,0),(1,b),(1,c),(x,1),(0,1-j),(r,y)\}$\\
+V & $[\gamma_7,\tau_7]$ & $\mathcal B\cup\{(u,w)\}$\\
+VI & $[\tau_7,T_7]$ & $\mathcal B\cup\{(s,s)\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{比较、交叉与装填极限处的自由点}
+第~\ref{sq:first} 节证明了第 I 行。第 II 行的两个相邻内移点间距为 $\sqrt2(1/2-h)$，在 $d_7$ 处达到 $t$。R7 第 3.1 至 3.3 节及第 4.1 至 4.4 节证明了两侧的严格比较，并排除 $d_7$ 以上原构型的邻域。两侧的极限值满足
+\[
+ F_7(d_7)=9-2\sqrt2+\sqrt3+4\sqrt6>17.70,\qquad
+ F_7(d_7+)=J_{7,3}(d_7)<17.59.
+\]
+差约为 $.116955762$。第 III 行的底边两点在 $1-2b=t$ 时恰好达到间距下限，由此得到 $e_7$。此时 $j=0$，第 IV 行与之等价。
+
+R7 第 5.1 至 5.4 节追踪第 IV 行中依次出现的接触，将 $[e_7,.5284]$ 上的所有竞争构型限制在第 IV 行构型的邻域内，或从 $.5283$ 起也可能落在第 V 行构型的邻域内。第 6.1 至 6.3 节及第 6.5 节给出后者在重叠区间上的局部不等式，以及从 $.5284$ 到 $T_7$ 的完整比较。在重叠部分，第 5.5 节给出 $J'_{7,4}<-128$、$|J'_{7,5}|<101$，且 $J_{7,4}-J_{7,5}$ 在隔离区间两端分别为正、负。因此 $\gamma_7$ 处恰有两个最优轨道，分别含一个和两个角点。在 $\tau_7$ 处，内点的两个坐标相等，$w=u=s$。这一转折保持最优轨道不变。
+
+R7 第 6.4 节给出装填上界。在 $T_7$ 处令 $\lambda=2-\sqrt3$。以下六点
+\[
+ Z,\quad(0,1-\lambda),\quad(1-\lambda,0),\quad
+ (1,1-2\lambda),\quad(1-2\lambda,1),\quad
+ (1-2\lambda,1-2\lambda)
+\]
+在等价意义下由间距约束唯一确定，定理 V2 也证明了这一点。第七点在保持间距不变的条件下仍能移动。它对距离和的贡献关于位置为凸函数，且在 $O$ 处的值严格大于其余三个角点处的值。故唯一最优选择是 $O$。这是分类表中唯一一个单凭间距条件还留下自由点的装填端点。
+
+\section{八点}\label{sq:eight}
+两种最优构型都由 $\mathcal C$ 和另一个正方形的四个顶点组成。当 $0<t\le1/2$ 时，四个附加点及最优值为
+\[
+ (t,0),\ (1,t),\ (1-t,1),\ (0,1-t),\qquad
+ F_8(t)=B(1+C)+4G .
+\]
+这里 $C,G$ 的定义见第~\ref{sq:first} 节。对 $1/2\le t\le T_8=\sqrt{2-\sqrt3}$，记 $h=\sqrt{t^2-1/4}$，$r=1/2-h$，$s=\sqrt{1/4+(1-h)^2}$。附加点和距离和为
+\[
+\begin{gathered}
+ (1/2,h),\quad(1-h,1/2),\quad(1/2,1-h),\quad(h,1/2),\\
+ F_8(t)=B+8(t+s)+4(1+\sqrt2)r .
+\end{gathered}
+\]
+每个附加点到四个角点的距离为 $t,t,s,s$，内正方形的边长为 $\sqrt2\,r$。故可行区间止于 $\sqrt2\,r=t$，这恰是七点的转折参数 $d_7$。
+
+第一个公式已在第~\ref{sq:first} 节证明。对于第二个公式，将正方形等分为九格。由于 $\sqrt2/3<1/2$，恰有一格为空。R8 第 3.1 至 3.2 节排除空格位于角部或边上的所有竞争构型。第 4.1 至 4.4 节将损失分配到四条边上，处理剩余构型。这些不等式允许四个角格中的点同时移动。取等时，各角格中的点都固定在相应角点，其余各点固定在上述四个位置。第 5 节独立于距离和比较证明了装填极限。达到极限时，
+\[
+ F_8(T_8)=10+2\sqrt3+6\sqrt6-4\sqrt2 .
+\]
+在 $t=1/2$ 处，沿外边的运动结束，最优值的左导数为零。下一公式则给出
+\[
+ F_8(1/2+\eta)=F_8(1/2)-
+ \left(4+4\sqrt2+\frac{16}{\sqrt5}\right)\sqrt\eta+O(\eta).
+\]
+
+\section{九点}\label{sq:nine}
+\subsection{三个分支的公式}
+三个分支共有相同的八个外围点。令 $a=1-t$，$u=a/2$，$\tau_9=\sqrt2-1$，并记
+\[
+ A_t=\mathcal C\cup\{(a,0),(a,1),(0,a),(1,a)\},\qquad
+ W_t(q)=\sum_{p\in A_t}\|q-p\|.
+\]
+第九点 $q_t$ 及各分支内部与它接触的点如下。
+\[
+\begin{array}{clll}
+\toprule
+ &t&q_t&\text{与 }q_t\text{ 接触的点}\\
+\midrule
+ \mathrm I&(0,1/3]&(t,0)&O\\
+ \mathrm {II}&[1/3,\tau_9]&(u,\sqrt{t^2-u^2})&O,(a,0)\\
+ \mathrm {III}&[\tau_9,1/2]&(s,s),\quad s=(a+\sqrt{2t^2-a^2})/2
+   &(a,0),(0,a)\\
+\bottomrule
+\end{array}
+\]
+于是 $P_{9,i}=A_t\cup\{q_t\}$。沿用第~\ref{sq:first} 节的 $G,C$，三个分支的最优值都可写成
+\[
+ F_9(t)= B+4G+2+\sqrt2+2C+W_t(q_t).
+\]
+前五项是外围八点之间 $28$ 个点对的距离之和。
+
+第 I 行中，第九点到 $(a,0)$ 的间距 $1-2t$ 在 $1/3$ 处达到 $t$。随后第 II 行中的两个接触将横坐标确定为 $u$，高度确定为 $z=\sqrt{t^2-u^2}$。到 $(0,a)$ 的距离平方与 $t^2$ 之差为 $a(a-2z)$，在 $z=u$ 即 $t=\tau_9$ 时消失。对更大的 $t$，解 $s^2+(a-s)^2=t^2$ 得到对角线上的两个交点。较小根违反到 $O$ 的距离约束，较大根满足 $u\le s\le1/2$ 且 $2s^2-t^2=a(2s-a)\ge0$。其余五个外围点与第九点至少有一个坐标相差不小于 $1/2$。由此验证了整个区间上的可行性。
+
+\subsection{全局比较与两处平方根起始行为}
+第 I 行由第~\ref{sq:first} 节得出。对 $1/3\le t\le59/125$，R9 第 2 节及第 5.1 至 5.4 节证明了定位结论和导数估计。对每个最优构型，统一施加一次对称变换和重编号后，每个标量坐标与候选点列的相应坐标相差至多 $1/1000$。两个相邻分支共用对八个外围点的比较。第 3.1 至 3.3 节利用沿底边的三个水平间隔控制第九点，同时处理 $1/3$ 处的退化。第 4 节处理其接触点对的变化。每种情形下等号都能确定全部坐标。
+
+在 $[59/125,1/2]$ 上，R9 第 6.1 至 6.3 节用到三等分网格中的全部九格。利用向外投影估计，可用如下放宽问题的最优值控制距离和的上界。固定四个角点，将四个边点沿边的坐标限制在 $[t,a]$ 中，并将最后一点限制在 $[s,1-s]^2$ 中。比较各顶点恰好得到第 III 行。这一论证也排除了 $t>1/2$。终端点集为 $\{0,1/2,1\}^2$，且
+\[
+ F_9(1/2)=12+6\sqrt2+4\sqrt5 .
+\]
+根式公式精确刻画了第九点如何先离开边界线段，再进入对角线。对 $c=1/3,\tau_9$，有
+\[
+ F_9(c+\eta)=F_9(c)-k_c\sqrt\eta+O(\eta),\quad
+ \begin{cases}
+ k_{1/3}=3/\sqrt{13}+6/\sqrt{10}+2/\sqrt5+1/\sqrt2,\\
+ k_{\tau_9}=2^{3/4}(1+\tau_9)/\sqrt{2-\sqrt2}.
+ \end{cases}
+\]
+事实上，第一次转折后的高度为 $\sqrt{\eta+3\eta^2/4}$，第二次转折处则有 $s-u=2^{-1/4}\sqrt\eta+O(\eta^{3/2})$。沿这些位移方向对 $W_t$ 求导，即得所列常数。外围点的变化贡献为 $\eta$ 阶。
+
+\paragraph{零间距的约定}若在零处允许点重合，将各点凸分解到角点，再利用第~\ref{sq:small} 节的对角线重数公式，得到
+\[
+ F_n(0)=\max_{0\le k\le n,\ k\in\mathbb Z}
+ \left\{k(n-k)+\sqrt2\left(
+ \left\lfloor\frac{k^2}{4}\right\rfloor+
+ \left\lfloor\frac{(n-k)^2}{4}\right\rfloor\right)\right\}.
+\]
+由于重合点可由互异点逼近，上式也是零处的右极限。若在零处仍要求各点互异，则同一表达式给出上确界。在本文考察的范围内，当 $n\ge5$ 时该上确界无法达到，因为互异点列具有正间距，而 $F_n$ 严格递减。至此，定理~\ref{sq:class} 的端点约定全部确定。
+
+\section{装填与最优性的定量证书}\label{quantitative-certificates-for-packing-and-optimality}
+本节给出一个能控制整族邻近构型的充分条件，并由此得到正方形上的两项定量结果。第一项控制 $2\le n\le9$ 时构型趋近装填极限的行为。第二项给出六点的一个完整分支上目标函数损失的下界，包含其奇异左端点。这些结果的整数证书独立于原分类证明所用的程序。
+
+\subsection{带有可核验误差界的局部不等式}\label{a-local-inequality-with-a-checkable-error-budget}
+本节用 $P$ 表示参考构型，令 $u=X-P$，以标量坐标定义 $M=\|u\|_\infty$，并设 $M\le\rho$。若结论针对指定的点子集，则允许 $P$ 只含这些点。设每个可用的行向量 $a_i$ 满足 \[
+ a_i\cdot u\le c_iM^2+b_i,\qquad c_i\ge0,\quad b_i\ge0.
+\]
+
+\textbf{\color{ink}命题 V1（残差界）}\quad 对每个带符号的坐标向量 $v\in\{\pm e_j\}$，选取非负有理向量 $\lambda^v$。令 \[
+ q=\max_v\left(\left\|v-\sum_i\lambda^v_i a_i\right\|_1+
+                  \rho\sum_i\lambda^v_i c_i\right).
+\] 若 $q<1$，则 \[
+ (1-q)M\le\max_v\sum_i\lambda_i^v b_i. \tag{V1}
+\]
+
+\textbf{证明}\quad 取 $v$ 使 $v\cdot u=M$。残差的贡献至多为其 $\ell^1$ 范数乘以 $M$。将各行不等式乘以相应权重再相加，利用 $M^2\le\rho M$ 即得。\hfill$\square$
+
+对边界约束，取外单位法向量，代价和误差均为零。对长度为 $t$ 的接触，在第 $i$ 个点的位置填入 $p_j-p_i$，第 $j$ 个点的位置填入其相反向量，其余位置填零。展开距离平方，得平面上的代价 $c_i=4$，误差 $b_i=(t^2-\delta(X)^2)_+/2$。比较全部 $n$ 个点的距离和时，再加入一行 $-\nabla S(P)$，取 \[
+ c_i=\frac{n^2}{\delta(P)},\qquad b_i=(S(P)-S(X))_+ .
+\] 这是因为对 $z\ne0$ 有 \[
+ \|z+w\|\le\|z\|+z\cdot w/\|z\|+\|w\|^2/(2\|z\|).
+\] 各点对位移差的平方和为 $n\sum_i\|u_i\|^2-\|\sum_i u_i\|^2\le 2n^2 M^2$。也可将其他已证不等式作为新行。若行系数随参数变化，可先用有理区间逐坐标包围，再检验 (V1)。数值线性规划可用于提出候选乘子。验证过程只使用整数权重和残差界。
+
+\textbf{判据的适用范围}\quad 对固定参数，若各行正生成全空间，就存在某个 $\rho>0$ 使上述证书成立。将每个带符号坐标向量写成各行的非负组合，用非负有理数逼近有限多个乘子，再取充分小的 $\rho$ 即可。反过来，若极锥含有非零向量，用使其带符号坐标最大的方向检验即可得矛盾。在紧参数区间上，若连续变化的各行始终有效、逐点正生成全空间且代价局部有界，则由严格不等式和紧致性，有限份此类证书就足够。跨端点使用此论证时，必须检查各行在整个子区间上是否有效。只在端点出现的接触不能用于整个相邻区间。
+
+\subsection{如何验证连续域的覆盖}\label{certifying-coverage-of-a-continuum}
+
+给定候选距离和 $J(t)$ 与裕量 $\sigma\ge0$，要覆盖满足间距约束和 $S(X)\ge J(t)-\sigma$ 的所有 $(t,X)$。若只证明可行性，则省略距离和检验。先将区域划分为直径小于所需最小间距的网格，枚举所有可能的占用格集合，分界线两侧都取闭格。模去重编号后，这就覆盖了全部构型。若当前参数区间上间距平方至少为 $m$，可能的最大纵向差为 $v$，则横向差的绝对值至少为 $\sqrt{(m-v^2)_+}$。将此界向下舍入，检查两种横向次序，并用保留下来的界收紧区间。交换两轴后再做一次。
+
+检验距离和时，固定锚点 $z_i$，记 \[
+ G_i(x)=\sum_{j\ne i}\|2x-z_i-z_j\|.
+\] 由三角不等式，$2S(X)\le\sum_i G_i(x_i)$。由凸性，在当前矩形的四个顶点求值可得上界 $U_i$。设 $L$ 是 $J-\sigma$ 的下界，若 $E=\sum_i U_i-2L<0$，则排除该盒。若某一边上的上界为 $U_i-p$ 且 $p>E\ge0$，由凸插值，从对边向这条边移动的距离至多占宽度的 $E/p$。将保留宽度向上舍入。以上检验保留所有待考察的点。
+
+被接受的叶节点必须已被排除，或已验证包含于某个局部定理的适用域内。后一种情形要求同一个正方形对称变换和同一个单射匹配对整个盒都有效。若目标坐标被包围在 $[a,b]$ 内，则盒的对应坐标区间须包含在 $[b-\rho,a+\rho]$ 中。每个内部节点覆盖某一坐标或参数区间的两个闭半区间。对树归纳即证覆盖性。
+
+\textbf{严格覆盖假设下的有限终止性}\quad 设初始域紧，参数化约束与距离和阈值连续，且每个保留点都严格位于某个有效局部域相对于初始域的内部。对违反约束和包含于内部这两种情况采用收敛的区间检验，随细分提高精度。则存在一棵有限的、所有叶节点均被接受的树。否则，反复对分最长边会得到一条无限路径，沿途嵌套盒收缩到一点。该极限点处存在严格违反或严格包含，相应区间检验终将识别它。若严格覆盖假设失效，须另行处理分支开端点和并列点。这个论证不保证预先指定的有限精度足够。
+
+\subsection{八个装填极限处的统一估计}\label{a-common-estimate-at-all-eight-packing-limits}
+
+记 $T_n=\max_X\delta(X)$。给定含 $m\le n$ 个点的点列 $P$，遍历正方形的对称变换以及从这 $m$ 个点到 $X$ 的单射，取对应标量坐标最大绝对差的最小值，记为 $d_\infty(X,P)$。下表中 $\mathcal C$ 表示四个角点。令 $a=2-\sqrt3$，$s=1-2a$，$r=1-a$，$h=a/2$。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l l l}\toprule
+$n$ & $T_n^2$ & 参考点列 $P_n$ \\
+\midrule
+2 & $2$ & $(0,0),(1,1)$ \\
+3 & $8-4\sqrt3$ & $(0,0),(1,a),(a,1)$ \\
+4 & $1$ & $\mathcal C$ \\
+5 & $1/2$ & $\mathcal C,(1/2,1/2)$ \\
+6 & $13/36$ & $(1,0),(1,1),(1/3,0),(1/3,1),(0,1/2),(2/3,1/2)$ \\
+7 & $28-16\sqrt3$ & $(1,1),(0,r),(r,0),(1,s),(s,1),(s,s)$ \\
+8 & $2-\sqrt3$ & $\mathcal C,(1/2,h),(1-h,1/2),(1/2,1-h),(h,1/2)$ \\
+9 & $1/4$ & $\{0,1/2,1\}^2$ \\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{\color{ink}定理 V2（端点的定量刚性）}\quad 对 $2\le n\le9$，表中给出了精确装填极限。每个满足 $\delta(X)^2\ge T_n^2-10^{-5}$ 的构型都满足 \[
+ d_\infty(X,P_n)\le 10\big(T_n^2-\delta(X)^2\big). \tag{V2}
+\] 当 $n=7$ 时，装填达到极限便确定了所列六个点。余下一点可放在任何可行位置，在所示取向下，使距离和最大的唯一选择是 $(0,0)$。对其余 $n$，装填达到极限便确定全部点。特别地，当 $0\le T_n^2-t^2\le10^{-5}$ 时，\[
+ 0\le F_n(t)-F_n(T_n)\le 10\sqrt2\,n(n-1)(T_n^2-t^2). \tag{V3}
+\]
+
+\textbf{证明}\quad 暂以 $T_n$ 表示所列数值。直接代入可验证可行性，$n=7$ 时加上原点。下述整数证书使用接触行与边界行，在 $\rho=1/1000$、$q\le0.072$ 下证明覆盖。对每个带符号坐标，接触乘子之和至多为 $q/(4\rho)\le18$。由 (V1) 得 $M\le9(T_n^2-\delta(X)^2)_+/(1-0.072)$。若 $\delta(X)>T_n$，就迫使所列各点精确就位，这与其中任一接触矛盾。故装填极限与 (V2) 均得证。
+
+七点时，最后一点对距离和的贡献关于其位置为凸函数。分别包围各角点到六个固定点的距离，可验证原点处的贡献比其他任一角点处的贡献都大 $9/10$ 以上。由正方形内的凸插值即得唯一性。为证 (V3)，将已匹配的点移至表中位置，自由点若存在则保持不动。每个点对的距离变化至多为 $2\sqrt2 M$。即使移动后自由点违反间距约束，由角点比较，所得距离和也至多为 $F_n(T_n)$。下界由单调性得到。\hfill$\square$
+
+\textbf{复核数据}\quad 每个坐标都属于 $(\mathbb Z+\mathbb Z\sqrt3)/6$，在此表示下距离平方的分母为 $36$。参考位置上的乘法和等式检验使用整数对。检验不等式时，将 $\sqrt3$ 夹在 $k/10^9$ 和 $(k+1)/10^9$ 之间，其中 $k^2\le3\cdot10^{18}<(k+1)^2$。取长度缩放系数 $D=60\,000\,000$。排除所用的间距平方阈值为 $D^2T_n^2$ 的下包络向下取整后减去 $D^2/10^5$。正乘子的公分母为 $10^4$。下表给出含二次项在内的最大残差，向上舍入。定位过程未使用距离和。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{r r r r r r r r}\toprule
+$n$ & 行数 & 检验数 & $q$ 上界 & 占用格集合数 & 分裂数 & 排除数 & 包含数 \\
+\midrule
+2 & 5 & 8 & .004 & 36 & 0 & 34 & 2 \\
+3 & 7 & 12 & .021 & 84 & 0 & 80 & 4 \\
+4 & 12 & 16 & .004 & 126 & 0 & 125 & 1 \\
+5 & 12 & 20 & .016 & 126 & 5 & 129 & 2 \\
+6 & 13 & 24 & .072 & 84 & 441 & 492 & 33 \\
+7 & 14 & 24 & .059 & 36 & 38 & 58 & 16 \\
+8 & 20 & 32 & .041 & 9 & 28 & 36 & 1 \\
+9 & 24 & 36 & .016 & 1 & 0 & 0 & 1 \\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{跨越奇异端点的距离和一致估计}\label{a-uniform-score-bound-through-a-singular-endpoint}
+
+\textbf{\color{ink}定理 V3（六点）}\quad 当 $1/2\le t\le(\sqrt7-1)/3$ 时，取 $h=\sqrt{t^2-1/4}$，并令 \[
+ P(h)=\mathcal C\cup\{(1/2,h),(1/2,1-h)\}.
+\] 对每个可行构型 $X$ 都有 \[
+ S(P(h))-S(X)\ \ge\ 10^{-4}d_\infty(X,P(h)). \tag{V4}
+\] 因此在整个区间上，模去前述对称变换和重编号后，最优构型唯一。
+
+\textbf{证明}\quad 由 $1-2h\ge t$ 得可行性。取 $\rho=1/200$。当 $h\to0$ 时，两个中间点的常规接触行失去法向分量。为得到一致证书，在两条相对边上各补充一个有效不等式。
+
+在局部坐标中，设靠近两个角点的点到该边的法向距离为 $p,q$，中间点的法向距离为 $b$。令 $g(z)=t-\sqrt{t^2-z^2}$。两个切向间隔之和至多为一，故 \[
+ 2g(h)\le g(|b-p|)+g(|b-q|)\le 2g(b)+g(p)+g(q).
+\] 若 $b<h$，由凸性与 $g(0)=0$ 得 $g(h)\ge g(b)+g(h-b)$。由于 $p,q\le\rho$，$t\ge1/2$，分母有理化可得 $(h-b)^2/t\le2g(h-b)\le(p+q)^2/0.99$。再由 $t\le0.55$，以下估计在两种情况下都成立，\[
+ -(b-h)-\tfrac34(p+q)\le0 .
+\] 这是代价为零的线性行。采用八个角点边界行、四个相邻接触行、两个导出行以及代价为 $72$ 的距离和行。
+
+为说明梯度核验，令 $s=\sqrt{1/4+(1-h)^2}$。在角点处，水平与竖直偏导数的绝对值分别为 \[
+ 1+1/\sqrt2+1/(2t)+1/(2s),\qquad
+ 1+1/\sqrt2+h/t+(1-h)/s .
+\] 在中间点处，切向导数为零，向内导数为 $-1-2(1-h)/s+2h/t$。利用 $(1/4+z^2)^{-1/2}$ 和 $z(1/4+z^2)^{-1/2}$ 在 $z\ge0$ 上的单调性逐项包围。将 $h$ 划分为五个连续区间，端点依次为 \[
+ 0,\quad .014125,\quad .02825,\quad .0565,\quad .113,\quad .226,
+\] 共 120 次带符号检验给出 $q\le.907$。最后一个区间略超所需范围。在扩展部分，参考距离和与导数界仍有定义，两个中间点的距离也仍大于 $1/2$。在所需范围内，由 (V1) 得 \[
+ (1-.907) M\le\frac{.907}{72\rho}\,(S(P(h))-S(X))_+ .
+\] 因此，在匹配成功的盒内，距离和亏损至少为 $.036M$，当 $M=0$ 时取等号。
+
+全局覆盖采用阈值 $S(P(h))-10^{-4}$。参考距离和为 \[
+ 4+2\sqrt2+4(t+s)+1-2h
+\] 由 $z/\sqrt{1/4+z^2}$ 的单调性知，它在 $[0,.226]$ 上递减。对每个子区间，用右端点给出距离和阈值的下界，用左端点检验间距约束。采用同一整数尺度和 $3\times3$ 网格，共有 84 个根节点、1,438 次参数分裂、3,277 次坐标分裂、2,517 次间距排除、1,309 次距离和排除及 973 次包含。每个保留构型都适用局部估计。在保留盒之外，亏损超过 $10^{-4}$，且 $d_\infty\le1$。这就证明了 (V4)。\hfill$\square$
+
+
+
+\subsection{复现有限比较}
+证明材料分为两部分。\texttt{supplement} 目录给出解析细节和各分支的专门检验。独立的 \texttt{certificates} 目录给出一致估计 V2、V3 所需的数据，并另行复核五点表格。源文件均为纯文本。补充材料 R6 至 R9 保留中文详细论证。本文各公式的定义与英文分类的约定一致。
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}\toprule
+证明 & 详细论证 & 有限计算\\\midrule
+二至五点 & \texttt{two-to-five.md}, \texttt{five-original.md} & \texttt{verify.py}, \texttt{five\_strict.py}\\
+R6 & \texttt{six.md} & \texttt{six.cpp}\\
+R7 & \texttt{seven.md} & \texttt{seven.cpp}\\
+R8 & \texttt{eight.md} & \texttt{eight\_bounds.py}\\
+R9 & \texttt{nine.md} & \texttt{nine.cpp}\\
+V2 与 V3 & 第~\ref{quantitative-certificates-for-packing-and-optimality} 节 & \texttt{check.py}, \texttt{strip.py}\\
+\bottomrule\end{tabular}\end{center}
+在 \texttt{papers/square} 目录中运行以下命令。需要 Python 3.10 或更高版本和支持有符号 128 位整数的 C++17 编译器。
+\begin{verbatim}
+python3 supplement/replay.py
+cd certificates
+python3 five_slabs.py
+python3 check.py
+python3 strip.py
+python3 test.py
+\end{verbatim}
+第一个程序编译三个 C++ 程序，运行 Python 比较，并将输出与六份归档记录核对。细分参数盒和坐标盒的检验从覆盖所述完整定义域的初始集合出发，接受的叶节点给出排除或定位结论。例如，六、七、九点搜索分别在定位树与比较树中遍历 390,460、4,287,090 和 3,804,308 个节点。九点的导数检验另访问 29 个节点。根据这些节点数可以对照归档运行记录检查复核的完整性。覆盖论证的有效性以及保留叶节点的解析处理由数学证明保证。独立的五区间计算复现有理切线表。最后一个程序测试 V2 与 V3 的验证器能否拒绝六份被篡改的输入。
+
+本文分类采用计算机辅助证明。论文 II 的 Lean 形式化覆盖一般几何阶数理论。本文的分类证明与整数计算仍由上述论证及程序承担。
+\begin{thebibliography}{9}\small
+\bibitem{Schaer} J. Schaer. The densest packing of 9 circles in a square. \emph{Canadian Mathematical Bulletin} 8 (1965). \href{https://doi.org/10.4153/CMB-1965-018-9}{doi 10.4153/CMB-1965-018-9}.
+\bibitem{Hi} P. Hinow. A nonsmooth program for jamming hard spheres. \emph{Optimization Letters} 8 (2014), 13--33. \href{https://doi.org/10.1007/s11590-012-0566-5}{doi 10.1007/s11590-012-0566-5}.
+\bibitem{II} \emph{Separation and Total Euclidean Distance in Polytopes}. 配套论文 II。
+\end{thebibliography}
+\end{document}

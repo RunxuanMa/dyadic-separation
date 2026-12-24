@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最优构型图谱 · 单位正方形内的最大欧氏距离和</title>
+<style>
+:root{--ink:#15263a;--muted:#53667c;--line:#dce4ed;--blue:#2555da;--tint:#edf3ff;--teal:#007e78;--red:#b34228;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:var(--ink);font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:white}
+main,nav{width:min(1180px,94%);margin:auto}
+nav, .row, .group, .legend, .bar, .brand, a{display:flex;align-items:center;gap:10px}
+nav,.row{justify-content:space-between}
+nav{height:62px} .brand{font-weight:700;font-size:16px}.brand span{font:13px var(--mono);border-left:1px solid var(--line);padding-left:13px;color:var(--muted)}
+a{color:inherit;text-decoration:none;font-size:14px;gap:6px}a:hover{color:var(--blue)}
+nav .group{gap:24px}
+svg{display:block}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px;padding:6px 12px;line-height:1.5;white-space:nowrap}
+button:hover{background:var(--tint);color:var(--blue)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8cb4ff;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.intro{margin:30px 0 23px;gap:20px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(24px,2.28vw,33px);letter-spacing:-.04em;font-weight:750}h2{font-size:17px;letter-spacing:-.02em}
+.intro p{color:var(--muted);margin-top:4px;font-size:14px}
+#count{gap:4px;background:white;border:1px solid var(--line);padding:5px;border-radius:12px}
+#count button{font:600 17px/40px var(--mono);padding:0;width:42px;border:none}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:17px;background:white;box-shadow:0 3px 7px #172f5504;min-width:0}
+.left{display:flex;flex-direction:column;padding:20px 23px 15px}
+.bar{gap:5px;flex-wrap:wrap}
+.bar button,.small{font-size:13px;padding:5px 10px}
+.bar button[aria-pressed=true],.small[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:#bdceff}
+#board{width:100%;max-height:465px;aspect-ratio:1;margin:auto;overflow:visible}
+.legend{justify-content:center;flex-wrap:wrap;gap:17px;color:var(--muted);font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend b{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.legend .dash{height:3px;width:17px;background:var(--teal);border-radius:1px}
+.legend .disc{background:#deeaff;border:1px solid #98b6fb;width:14px;height:14px}
+#hint{font-size:13px;color:var(--muted);text-align:center;min-height:22px;margin-top:9px;font-family:var(--mono)}
+.right{display:flex;flex-direction:column;padding:22px 25px;gap:17px}
+.stats{display:grid;grid-template-columns:1.6fr 1.15fr auto;gap:12px;align-items:start}
+.stats label,.muted,.ends,footer{font-size:13px;color:var(--muted)}
+.stats strong{display:block;font:600 clamp(17px,2vw,27px)/1.4 var(--mono);letter-spacing:-.055em}
+#score{color:var(--blue);font-size:clamp(22px,2.48vw,34px)}
+.section{border-top:1px solid var(--line);padding-top:16px}
+#num{width:184px;text-align:right;font:16px/1.6 var(--mono);padding:4px 9px;border-radius:7px;border:1px solid #cdd8e4;background:#f8faff}
+#slide{width:100%;accent-color:var(--blue);margin:11px 0 0;cursor:pointer;display:block}
+#play{min-width:36px;height:35px;display:grid;place-items:center;padding:0;color:var(--blue)}
+.ends button{border:none;color:var(--muted);padding:2px 0;background:none;font:13px var(--mono)}
+.ends button:hover{text-decoration:underline;color:var(--blue)}
+#branches{display:flex;gap:5px;margin:10px 0}
+#branches button{font:600 14px/1.5 var(--mono);padding:5px 0;flex:1}
+#desc{font-size:14px;line-height:1.65;margin:0;color:#334e69}
+#interval{font:13px var(--mono);margin:0 0 5px;color:var(--blue)}
+#graph{width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.plot{margin-top:auto}
+#events{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#events button{font-size:13px;padding:4px 9px}
+.jump{color:var(--red)}.tie{color:var(--teal)}
+#compare{background:#f2f6ff;border-radius:10px;padding:12px;margin-top:10px;font-size:14px}#compare .group{margin-top:8px}
+#compare button{font-size:13px;padding:4px 9px}
+.more{padding:18px 24px;margin-top:20px}
+.more h2{font-size:16px}
+table{border-collapse:collapse;font:14px/1.6 var(--mono);text-align:right;width:100%;margin-top:12px}
+th,td{border-top:1px solid #e6ebf1;padding:8px 12px}th{color:var(--muted);font-weight:400}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover,tr.hot{background:var(--tint)}
+footer{padding:22px 0 36px}footer p{max-width:890px}
+[hidden]{display:none!important}
+@media(max-width:970px){.grid{gap:12px}.left,.right{padding:16px}.intro{margin:20px 0;gap:12px}#count button{width:36px}.stats{gap:6px}.legend{gap:9px}.bar button{padding:4px 7px}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main,nav{width:min(94%,590px)}nav{height:54px}nav .group{gap:12px}.brand span{display:none}.brand{font-size:15px}a{font-size:13px}.intro{margin:15px 0}.intro p{font-size:13px}.choose{width:100%}#count{flex:1;gap:2px}#count button{flex:1;line-height:32px;width:auto;min-width:0}#board{max-height:350px}#hint{display:none}.left{padding:13px}.legend{font-size:12px}.right{gap:12px}.section{padding-top:12px}.stats strong{font-size:19px}#score{font-size:23px}.more{padding:14px}th,td{padding:6px 3px;font-size:12px}.small{padding:5px 7px}.more .group{gap:4px}h2{font-size:16px}#num{font-size:13px;width:147px}}
+@media(max-width:390px){.stats strong{font-size:16px}#score{font-size:20px}.stats label{font-size:12px}nav a svg{display:none}.bar button{font-size:12px}.more .row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4H28V28H4Z M16 4 28 16 16 28 4 16Z" fill="#eaf1ff" stroke="#2555da" stroke-width="2"/><g fill="#2555da"><circle cx="4" cy="4" r="3"/><circle cx="28" cy="4" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><circle cx="16" cy="16" r="3"/></g></svg>离散几何<span>PAPER I</span></div>
+<div class="group"><a href="https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances-zh.pdf" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M5 2H14L19 7V22H5ZM14 2V8H19M8 12H16M8 16H15"/></svg>中文论文</a>
+<a href="https://github.com/RunxuanMa/dyadic-separation" target="_blank" rel="noopener">GitHub ↗</a></div>
+</nav></header>
+<main>
+<div class="row intro"><div><h1>单位正方形内的最优构型</h1><p>任意两点间距不小于 <i>t</i> 时，怎样摆放能让所有点对的距离之和最大？</p></div>
+<div class="group choose"><strong>点数 <i>n</i></strong><div class="group" id="count" role="group" aria-label="节点数"></div></div></div>
+<div class="grid">
+<section class="card left">
+<div class="row"><h2 id="title">最优构型</h2><div class="bar"><button id="disks" aria-pressed="true">间距圆</button><button id="lines" aria-pressed="false">全部连线</button><button id="labels" aria-pressed="false">编号</button></div></div>
+<svg id="board" viewBox="0 0 460 460" role="img" aria-label="单位正方形内的点与接触边"></svg>
+<div class="legend"><span><b></b>节点</span><span><b class="dash"></b>接触边 · 长度 t</span><span id="diskKey"><b class="disc"></b>半径 t/2</span></div>
+<p id="hint"></p>
+</section>
+<section class="card right">
+<div class="stats"><div><label id="scoreName">最大距离和 Fₙ(t)</label><strong id="score"></strong></div><div><label>实际最短距离 δ</label><strong id="min"></strong></div><div><label>接触边数</label><strong id="contacts"></strong></div></div>
+<div class="section">
+<div class="row"><h2><label for="num">间距下限 <i>t</i></label></h2><div class="group"><input id="num" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><button id="play" aria-label="播放间距变化" title="播放间距变化"></button></div></div>
+<input type="range" id="slide" min="0" max="100000" step="1" aria-label="调整间距下限">
+<div class="row ends"><button id="low"></button><span id="rangeName"></span><button id="high"></button></div>
+<div id="error" role="alert" class="jump" hidden></div>
+</div>
+<div class="section">
+<div class="row"><h2>解析分支</h2><button id="zoom" class="small" aria-pressed="false">放大当前分支</button></div>
+<div id="branches" role="group" aria-label="选择解析分支"></div><p id="interval"></p><p id="desc"></p>
+<div id="compare" hidden></div>
+</div>
+<div class="section plot">
+<div class="row"><h2>最优值曲线</h2><span class="muted">点击曲线定位间距</span></div>
+<svg viewBox="0 0 460 130" role="img" aria-label="最大距离和随间距变化的曲线" id="graph"></svg>
+<div id="events" aria-label="临界间距"></div>
+</div>
+</section>
+</div>
+<section class="card more"><div class="row"><h2>节点坐标</h2><div class="group"><button class="small" id="csv">导出 CSV</button><button class="small" id="svg">下载构型 SVG</button></div></div>
+<table><thead><tr><th>节点</th><th>x</th><th>y</th><th>接触数</th></tr></thead><tbody id="coords"></tbody></table></section>
+<footer><p>依据论文 I 第 2–8 节的 25 段公式绘制。正方形的旋转、反射和节点重编号视为等价。临界点按论文公式或隔离区间内的数值近似定位，接触边按距离与 t 之差小于 10⁻¹⁰ 标记。t = 0 采用允许重合的极限约定。</p></footer>
+</main>
+<script>
+// Paper I, §§2–8. cuts[n][i] is the upper endpoint of branch i (zero-based).
+const R=Math.sqrt, D=R(2), H=.5, alpha=.58189016795076452, t0=.59509785446842721,
+  d7=R(2-R(3)), e7=5-2*R(5), tau7=(1+D-R(2*D-1))/2;
+const cuts={
+  2:[D],3:[1,R(6)-D],4:[1],5:[H,1/D],
+  6:[H,(R(7)-1)/3,alpha,.58212344885574,2-D,t0,.595179839740738,R(13)/6],
+  7:[H,d7,e7,.52835846058471,tau7,4-2*R(3)],8:[H,d7],9:[1/3,D-1,H]
+};
+const symbols={2:[],3:['1'],4:[],5:['½'],6:['½','d₆','α₆','β₆','e₆','t₀','τ₆'],
+  7:['½','d₇','e₇','γ₇','τ₇'],8:['½'],9:['⅓','τ₉']};
+const special={'6:1':'跳跃','6:3':'并列','6:4':'跳跃','6:6':'并列','7:1':'跳跃','7:3':'并列'};
+const roman=['I','II','III','IV','V','VI','VII','VIII'];
+function root(x){
+  if(x < -1e-13) throw Error('根式超出定义域');
+  return R(Math.max(0,x));
+}
+function points(n,i,t){
+  const O=[0,0],K=[1,0],Y=[0,1],Z=[1,1],C=[O,K,Y,Z],a=1-t,T=t*t;
+  const leg=x=>root((t-x)*(t+x));
+  if(n===2) return [O,Z];
+  if(n===3){const u=i?leg(1):0;return [O,[1,u],[u,1]]}
+  if(n===4) return C;
+  if(n===9){
+    const u=a/2,s=i===2&&t!==cuts[9][1]?u+root((t-D*u)*(t+D*u)/2):u;
+    const q=i===0?[t,0]:i===1?[u,t===1/3?0:leg(u)]:[s,s];
+    return [...C,[a,0],[a,1],[0,a],[1,a],q];
+  }
+  if(!i){
+    if(n===5)return [...C,[t,0]];
+    if(n===6)return [...C,[t,0],[a,1]];
+    if(n===7)return [...C,[t,0],[1,t],[t,1]];
+    return [...C,[t,0],[1,t],[a,1],[0,a]];
+  }
+  const h=leg(H),b=root(2*t-1),L=1-b;
+  if(i===1){
+    const inner=[[H,h],[H,1-h],[h,H],[1-h,H]];
+    return [...C,...inner.slice(0,n-4)];
+  }
+  if(n===6){
+    const A=[O,[t,0],[1,b],Z];
+    if(i===2)return [...A,Y,[H,1-h]];
+    if(i===3){
+      const r=t===alpha?0:root(T/(1+L*L)-.25);
+      return [...A,Y,[H-L*r,(1+b)/2-r]];
+    }
+    if(i===4)return [...A,[a,1],[0,L]];
+    if(i===5){
+      const r=root(T/(1+T)-.25),c=t===cuts[6][4]?1:1-leg(L);
+      return [O,Y,[t,1],[1,L],[c,0],[t/2+r,H-t*r]];
+    }
+    if(i===6){
+      // x² + (1−2x+3x²/2)² increases on the paper's isolating interval.
+      let lo=.4049, hi=.406;
+      const f=x=>1-2*x+1.5*x*x;
+      for(let k=0;k<48;k++){
+        const x=(lo+hi)/2;
+        if(x*x+f(x)**2<T)lo=x;else hi=x;
+      }
+      const x=(lo+hi)/2,y=f(x),p=t===t0?0:leg(1-x);
+      return [O,[0,1-p],[1-x,1],[1,1-y],[2*x,0],[x,y]];
+    }
+    const v=1-2*h,c=leg(v),w=leg(1-c);
+    return [K,Z,[v,0],[w,1],[0,c],[1-h,H]];
+  }
+  if(i===2)return [Y,Z,[b,0],[L,0],[0,a],[1,a],[H,1-h]];
+  if(i===3){
+    const c=t+b,x=1-leg(1-c),j=t===e7?0:leg(x),y=(1-j)/2;
+    return [O,[t,0],[1,b],[1,c],[x,1],[0,1-j],[leg(y),y]];
+  }
+  const u=L/2,s=i===5&&t!==tau7?u+root(T/2-u*u):u;
+  return [O,Z,[0,L],[L,0],[1,a],[a,1],i===4?[u,leg(u)]:[s,s]];
+}
+function measure(P,t){
+  let score=0,delta=Infinity,contacts=0,edges=[];
+  P.forEach(([x,y],i)=>{
+    for(let j=0;j<i;j++){
+      const d=Math.hypot(x-P[j][0],y-P[j][1]),active=Math.abs(d-t)<1e-10;
+      score+=d;delta=Math.min(delta,d);contacts+=Number(active);edges.push({i,j,d,active});
+    }
+  });
+  return {score,delta,contacts,edges};
+}
+function value(n,i,t){return measure(points(n,i,t),t).score}
+
+const descriptions={
+2:['取任意一条对角线的两个端点，距离和始终为 √2。'],
+3:['三个不同的角点组成等腰直角三角形，直到 t = 1。','保留原点，另两点沿右边和上边同步滑动，最终形成等边三角形。'],
+4:['四个角点给出最大距离和 4 + 2√2。只有达到装填极限时，边长才等于 t。'],
+5:['保留四角，第五点沿底边移动，直到边的中点。','第五点沿中垂线向中心移动，与下方两个角点等距。'],
+6:['四角固定，另外两点分别沿上下两边反向移动。','两个内点沿中线相向移动。到 d₆ 时，两点之间的距离也降至 t。','保留三个角点。上方内点与两个上角点接触，直到右边的点也与它接触。','内点由左上角和右边节点的两个半径为 t 的圆相交确定。','保留一对相对的角点，其余四点沿边移动。越过 e₆ 后，这个构型附近没有可行解。','左侧两角固定，底边的点以平方根速度离开右下角。','最短的分支，宽度约 0.000081985。内点由四次方程的指定实根确定。','右侧两角固定。达到装填极限时，上、下边上的两个活动点横坐标都为 1/3。'],
+7:['保留四角，另外三点分别位于底边、右边和顶边。','三个内点从边中点向内移动。到 d₇ 时，相邻内点间距达到 t。','保留上方两角，底边的两个节点逐渐靠近，直至相距 t。','从原点出发，沿边界依次形成接触，内点位置随之确定。','保留一对相对的角点，内点移向主对角线。','内点沿主对角线移动。装填极限处有六个点固定，第七点取原点才能使距离和最大。'],
+8:['四角固定，另四点沿边界同步移动，形成一个旋转的正方形。','四个边中点向内移动，形成内正方形。每个内点都与两个相邻角点相距 t。'],
+9:['八个外围点和一个底边动点组成最优构型。到 t = 1/3 时，动点与右邻点接触。','第九点离开底边，同时与原点和底边上的另一个点接触。','第九点沿主对角线向中心移动，最终形成等间距的 3 × 3 网格。']
+};
+const $=id=>document.getElementById(id),fmt=(x,d=6)=>x.toFixed(d),
+  press=(el,yes)=>el.setAttribute('aria-pressed',String(yes)),
+  on=id=>$(id).getAttribute('aria-pressed')==='true';
+let n=8,t=.51,zoom=-1,forced=-1,alternate=false,timer=0,P,data,graphKey='',scale;
+const limits=()=>cuts[n], max=()=>limits().at(-1), left=i=>i?limits()[i-1]:0,
+  branch=()=>limits().findIndex(v=>t<=v), type=i=>special[n+':'+i],
+  range=()=>zoom<0?[0,max()]:[left(zoom),limits()[zoom]],
+  mark=i=>symbols[n][i]||('T'+'₀₁₂₃₄₅₆₇₈₉'[n]);
+function buttons(parent,labels,handler){
+  $(parent).replaceChildren(...labels.map((s,i)=>{
+    let b=document.createElement('button');b.textContent=s;b.onclick=()=>handler(i);return b;
+  }));
+}
+function select(k){
+  stop();n=k;zoom=forced=-1;alternate=false;
+  buttons('branches',roman.slice(0,limits().length),i=>{
+    if(zoom>=0)zoom=i;
+    move((left(i)+limits()[i])/2);
+  });
+  buttons('events',limits().map((v,i)=>mark(i)+' '+(type(i)||(i===limits().length-1?'极限':'转折'))),i=>{
+    if(zoom>=0&&i!==zoom&&i!==zoom-1)zoom=-1;
+    move(limits()[i]);
+  });
+  [...$('events').children].forEach((b,i)=>{
+    b.className=type(i)==='跳跃'?'jump':type(i)?'tie':'';
+    b.title='t ≈ '+fmt(limits()[i],14);
+  });
+  [...$('count').children].forEach((b,i)=>press(b,i+2===n));
+  $('zoom').hidden=limits().length===1;
+  move([0,0,1.2,1.02,.8,.6,.57,.51,.51,.38][n]);
+}
+function move(x,playing=false){
+  if(!playing)stop();
+  $('error').hidden=true;
+  let [a,b]=range();
+  t=Math.max(a,Math.min(b,x));
+  forced=n!==3&&zoom>=0&&t===a&&!type(zoom-1)?zoom:-1;
+  alternate=false;render();
+}
+function render(){
+  const i=branch(),ev=limits().indexOf(t),kind=type(ev),
+    j=alternate?i+1:forced>=0?forced:i,right=alternate&&kind==='跳跃';
+  P=points(n,j,t);data=measure(P,t);
+  $('title').textContent=n+' 点 · '+roman[j]+(right?' 右极限':'');
+  $('scoreName').textContent=right?'右极限 Fₙ(t+)':'最大距离和 Fₙ(t)';
+  $('score').textContent=fmt(data.score);
+  $('min').textContent=fmt(data.delta);
+  $('contacts').textContent=data.contacts;
+  const [a,b]=range();
+  $('slide').value=Math.round((t-a)/(b-a)*100000);
+  $('slide').setAttribute('aria-valuetext','t = '+fmt(t,10));
+  if(document.activeElement!==$('num'))$('num').value=String(+fmt(t,14));
+  $('low').textContent=a?fmt(a,7):'0';
+  $('high').textContent=fmt(b,7);
+  $('rangeName').textContent=zoom<0?'全区间':'分支 '+roman[zoom]+' · 局部';
+  press($('zoom'),zoom>=0);$('zoom').textContent=zoom>=0?'返回全区间':'放大当前分支';
+  [...$('branches').children].forEach((el,k)=>press(el,k===j));
+  [...$('events').children].forEach((el,k)=>press(el,k===ev));
+  const open=!j||type(j-1)==='跳跃'||(n===3&&j===1);
+  $('interval').textContent='t ∈ '+(open?'(':'[')+(j?mark(j-1):'0')+', '+mark(j)+']'+(right?' · 左端延拓':'');
+  $('desc').textContent=t===0?'这里允许节点重合，图中可能有多个点位于同一角。':descriptions[n][j];
+  $('compare').hidden=!kind;
+  if(kind){
+    const drop=kind==='跳跃',s=value(n,i,t),r=value(n,i+1,t);
+    $('compare').innerHTML=(drop?
+      '跳点属于分支 '+roman[i]+'。最优值从 '+fmt(s)+' 跳至右极限 '+fmt(r)+'，相差 '+fmt(s-r,9)+'。右极限构型在跳点处不最优。':
+      '两个不等价的构型同时最优，距离和均为 '+fmt(s,9)+'。')+
+      '<div class="group"><button>分支 '+roman[i]+(drop?' · 端点':'')+'</button><button>分支 '+roman[i+1]+(drop?' · 右极限':'')+'</button></div>';
+    $('compare').querySelectorAll('button').forEach((el,k)=>{press(el,!!k===alternate);el.onclick=()=>{stop();alternate=!!k;render()}});
+  }
+  draw();plot();coords();
+}
+function draw(){
+  const X=x=>42+384*x,Y=y=>416-384*y;
+  let s='<defs><clipPath id="clip"><rect x="42" y="32" width="384" height="384"/></clipPath></defs><rect x="42" y="32" width="384" height="384" fill="#fbfdff"/>';
+  for(let k=0;k<=10;k++){
+    const u=k/10;
+    s+='<path d="M'+X(u)+' 32v384M42 '+Y(u)+'h384" fill="none" stroke="#dfe6f1" stroke-width="0.9"/>';
+    if(k%2===0)s+='<g font-size="12" fill="#62778f" font-family="monospace"><text x="'+X(u)+'" y="442" text-anchor="middle">'+u+'</text><text x="25" y="'+(Y(u)+4)+'" text-anchor="end">'+u+'</text></g>';
+  }
+  s+='<g clip-path="url(#clip)">';
+  if(on('disks'))for(const [x,y] of P)s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+192*t+'" fill="#3269fa" fill-opacity=".095" stroke="#92b2fa" stroke-width="1.2"/>';
+  $('diskKey').hidden=!on('disks');
+  s+='</g><rect x="42" y="32" width="384" height="384" fill="none" stroke="#778ba3" stroke-width="1.6"/>';
+  for(const active of [false,true])for(const e of data.edges){
+    if(e.active!==active||(!active&&!on('lines')))continue;
+    let [x,y]=P[e.i],[u,v]=P[e.j];
+    s+='<line x1="'+X(x)+'" y1="'+Y(y)+'" x2="'+X(u)+'" y2="'+Y(v)+'" stroke="'+(active?'#008b80':'#758ba5')+'" stroke-width="'+(active?2.8:1.1)+'" opacity="'+(active?1:.55)+'"><title>P'+(e.i+1)+' — P'+(e.j+1)+' · '+fmt(e.d,8)+'</title></line>';
+  }
+  P.forEach(([x,y],k)=>{
+    s+='<g data-k="'+k+'" transform="translate('+X(x)+' '+Y(y)+')"><circle r="'+(on('labels')?12:7.7)+'" fill="#2555da" stroke="white" stroke-width="2.5"/>';
+    if(on('labels'))s+='<text fill="white" text-anchor="middle" y="4" font-size="12" font-family="sans-serif">'+(k+1)+'</text>';
+    s+='<title>P'+(k+1)+' ('+fmt(x)+', '+fmt(y)+')</title></g>';
+  });
+  $('board').innerHTML=s;highlight(-1);
+  $('board').querySelectorAll('[data-k]').forEach(g=>{
+    g.onpointerenter=()=>highlight(+g.dataset.k);g.onpointerleave=()=>highlight(-1);
+  });
+}
+function highlight(k){
+  $('board').querySelectorAll('[data-k] circle').forEach((c,i)=>c.setAttribute('fill',i===k?'#cf4d20':'#2555da'));
+  [...$('coords').children].forEach((tr,i)=>tr.classList.toggle('hot',i===k));
+  $('hint').textContent=k>=0?'P'+(k+1)+'  ('+P[k].map(x=>fmt(x,8)).join(', ')+')':'悬停节点查看坐标';
+}
+function coords(){
+  $('coords').innerHTML=P.map(([x,y],i)=>'<tr><td>P'+(i+1)+'</td><td>'+fmt(x,8)+'</td><td>'+fmt(y,8)+'</td><td>'+data.edges.filter(e=>e.active&&(e.i===i||e.j===i)).length+'</td></tr>').join('');
+  [...$('coords').children].forEach((tr,i)=>{tr.onpointerenter=()=>highlight(i);tr.onpointerleave=()=>highlight(-1)});
+}
+function plot(){
+  const [a,b]=range(),key=n+':'+zoom;
+  if(key!==graphKey){
+    graphKey=key;
+    const top=value(n,zoom<0?0:zoom,a),bottom=value(n,zoom<0?limits().length-1:zoom,b);
+    const flat=Math.abs(top-bottom)<1e-11;
+    const X=x=>58+389*(x-a)/(b-a),Y=y=>flat?58:13+87*(top-y)/(top-bottom);
+    scale={X,Y};
+    const ticks=(x,y,txt,anchor='end')=>'<text fill="#58708a" font-family="monospace" font-size="12" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+txt+'</text>';
+    let s='';
+    for(let f of flat?[.5]:[0,.5,1]){
+      const y=13+87*f;
+      s+='<path d="M58 '+y+'H447" stroke="#dfe6f1" stroke-dasharray="4 3"/>'+ticks(50,y+4,fmt(top-(top-bottom)*f,3));
+    }
+    s+=ticks(58,124,a?fmt(a,7):'0','start')+ticks(447,124,fmt(b,7));
+    limits().forEach((end,i)=>{
+      if(zoom>=0&&zoom!==i)return;
+      const start=left(i);
+      let d='';
+      for(let k=0;k<=180;k++){
+        const x=k===180?end:start+(end-start)*(k/180)**2;
+        d+=(k?'L':'M')+X(x)+' '+Y(value(n,i,x));
+      }
+      s+='<path d="'+d+'V105H'+X(start)+'Z" fill="#edf3ff"/><path d="'+d+'" fill="none" stroke="#2555da" stroke-width="2.2"/>';
+    });
+    if(zoom<0)limits().slice(0,-1).forEach((x,i)=>{
+      const y=Y(value(n,i,x)),jump=type(i)==='跳跃';
+      s+='<circle cx="'+X(x)+'" cy="'+y+'" r="3.2" fill="'+(jump?'#c54a26':type(i)?'#008678':'#2555da')+'"/>';
+      if(jump)s+='<circle cx="'+X(x)+'" cy="'+Y(value(n,i+1,x))+'" r="2.6" fill="white" stroke="#c54a26" stroke-width="1.5"/>';
+    });
+    $('graph').innerHTML=s+'<g id="cursor"></g>';
+  }
+  let x=scale.X(t),y=scale.Y(data.score);
+  $('cursor').innerHTML=y<0||y>106?'':'<path d="M'+x+' 7V106" stroke="#2555da" stroke-dasharray="4 3"/><circle cx="'+x+'" cy="'+y+'" r="5.3" fill="#2555da" stroke="white" stroke-width="2"/>';
+}
+function stop(){
+  cancelAnimationFrame(timer);timer=0;
+  $('play').innerHTML='<svg width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1L14 8 3 15Z"/></svg>';
+  $('play').setAttribute('aria-label',$('play').title='播放间距变化');
+}
+$('play').onclick=()=>{
+  if(timer){stop();return}
+  const [a,b]=range(),x=t===b?a:t,start=performance.now();
+  $('play').textContent='Ⅱ';$('play').setAttribute('aria-label',$('play').title='暂停');
+  function frame(now){
+    const v=x+(b-a)*(now-start)/15000;
+    move(v,true);
+    if(v>=b)stop();else timer=requestAnimationFrame(frame);
+  }
+  timer=requestAnimationFrame(frame);
+};
+$('num').onfocus=()=>{stop();$('num').select()};
+$('num').onkeydown=e=>{if(e.key==='Enter')$('num').blur();if(e.key==='Escape'){$('num').value=String(t);$('num').blur()}};
+$('num').onblur=()=>{
+  const str=$('num').value.trim(),v=Number(str);
+  if(str===String(+fmt(t,14)))return;
+  if(!str||!Number.isFinite(v)||v<0||v>max()+5e-15){
+    $('error').textContent='请输入 0 至 '+max()+' 之间的数值。';$('error').hidden=false;$('num').value=String(+fmt(t,14));return;
+  }
+  if(v<range()[0]||v>range()[1])zoom=-1;
+  move(limits().find(x=>v===+fmt(x,14))??v);
+};
+$('slide').oninput=e=>{
+  const [a,b]=range(),k=+e.target.value;
+  move(k===100000?b:a+(b-a)*k/100000);
+};
+$('graph').onclick=e=>{
+  const rect=$('graph').getBoundingClientRect(),[a,b]=range();
+  const x=((e.clientX-rect.left)*460/rect.width-58)/389;
+  move(a+(b-a)*x);
+};
+$('low').onclick=()=>move(range()[0]);$('high').onclick=()=>move(range()[1]);
+$('zoom').onclick=()=>{
+  stop();zoom=zoom<0?(alternate?branch()+1:forced>=0?forced:branch()):-1;render();
+};
+for(const id of ['disks','lines','labels'])$(id).onclick=()=>{press($(id),!on(id));draw()};
+function save(str,ext,mime){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:mime}));
+  a.download='square-'+n+'-'+fmt(t,9)+(alternate?'-B':'')+'.'+ext;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('csv').onclick=()=>save('node,x,y,t,sum,view\r\n'+P.map(([x,y],i)=>[i+1,x,y,t,data.score,alternate&&type(branch())==='跳跃'?'right_limit':'optimal'].join(',')).join('\r\n'),'csv','text/csv');
+$('svg').onclick=()=>save('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" width="920" height="920"><title>'+ $('title').textContent+' · t = '+t+'</title>'+$('board').innerHTML+'</svg>','svg','image/svg+xml');
+buttons('count',[2,3,4,5,6,7,8,9],i=>select(i+2));
+select(8);
+</script>
+</body>
+</html>
