@@ -3,6 +3,7 @@
 This is a consistency test. Matching names do not certify that two mathematical
 statements have the same meaning. Run the Lean checks separately.
 """
+import argparse
 import re
 from pathlib import Path
 
@@ -52,20 +53,38 @@ def check_index(names):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", type=Path, help="combined output of recheck.sh --kernel")
+    args = parser.parse_args()
     commands = (ROOT / "Audit.lean").read_text(encoding="utf-8")
     names = re.findall(r"^#print axioms (\S+)$", commands, re.M)
     require(len(names) == len(set(names)), "Duplicate audit declaration")
     rows, count = check_index(names)
     log = (ROOT / "verification" / "lean.txt").read_text(encoding="utf-8")
+    kernel = (ROOT / "verification" / "kernel.txt").read_text(encoding="utf-8")
+    if args.live:
+        output = args.live.read_text(encoding="utf-8")
+        end = f"Passed {len(names)} declaration audits."
+        before, found, after = output.partition(end)
+        require(found and end not in after, "Missing or duplicate live audit summary")
+        log = before + found
+        # The kernel may collect the same axioms in a different order.
+        def counts(text):
+            return re.findall(r"^Logical constants: (\d+) including (\d+) theorem declarations$", text, re.M)
+        require(counts(after) == counts(kernel) and len(counts(kernel)) == 1,
+                "Live logical constant or theorem count differs from the record")
+        kernel = after
     modules = re.findall(r"^Checking Separation\.(\w+)$", log, re.M)
     expected = sorted(p.stem for p in (ROOT / "Separation").glob("*.lean"))
     require(sorted(modules) == expected, "Module list differs from the replay record")
     recorded = re.findall(r"^'Separation\.([^']+)' depends on axioms:", log, re.M)
     require(recorded == names, "Declarations differ from the replay record")
     require(log.rstrip().endswith(f"Passed {len(names)} declaration audits."), "Incomplete replay")
-    kernel = (ROOT / "verification" / "kernel.txt").read_text(encoding="utf-8")
     require(f"Project modules: {len(modules)} plus the root module\n" in kernel, "Kernel count mismatch")
     require("Kernel replay passed." in kernel, "Kernel replay incomplete")
+    unions = re.findall(r"^Axiom union across all logical declarations: #\[([^\]]*)\]$", kernel, re.M)
+    require(len(unions) == 1 and set(map(str.strip, unions[0].split(","))) ==
+            {"propext", "Classical.choice", "Quot.sound"}, "Missing or unexpected kernel axiom union")
     print(f"{rows} numbered results. {count} distinct references to {len(names)} audited declarations.")
     print(f"The replay records cover all {len(modules)} modules and the root.")
 
