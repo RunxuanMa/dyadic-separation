@@ -1,6 +1,7 @@
-"""Check the displayed atlas and score transitions independently of the cover.
+"""Check the atlas, right-hand rates and three worked jet coefficients.
 Uses Python's standard library. Decimal tests detect transcription errors.
-The rigorous sign tests are in the supplement programs.
+The rigorous sign tests are in the supplement programs. These finite
+differences are regression tests, not proofs of the asymptotic orders.
 """
 from decimal import Decimal as D, getcontext
 from itertools import combinations, product
@@ -109,6 +110,101 @@ def equivalent(A, B, tol):
     return False
 
 
+def six_jump_coefficient():
+    """Twice the horizontal cost at K in the second six-site jump."""
+    v = root(D(2))
+    s = 2-v
+    z = root(s*s/(1+s*s)-HALF**2)
+    Q = (s/2+z, HALF-s*z)
+    common = 1+1/v+(1-s)/root(1+(1-s)**2)
+    return 2*(common+(1-Q[0])/dist(K,Q))
+
+
+def check_tables(linear, radical, ties, drops):
+    """Match both editions of Theorem 9.1 and the depth table in Corollary 5.3."""
+    papers = Path(__file__).resolve().parents[1]/'papers'
+
+    def table(path, label):
+        text = (papers/path).read_text(encoding='utf-8')
+        body = text.split(r'\label{'+label+'}', 1)[1].split(r'\midrule', 1)[1].split(r'\bottomrule', 1)[0]
+        return [[cell.strip() for cell in row.split('&')] for row in body.split(r'\\') if row.strip()]
+
+    en = table('square/UnitSquareDistances.tex', 'sq:orders')
+    zh = table('square/UnitSquareDistances-zh.tex', 'sq:orders')
+    events = {'tie': '并列', 'jump': '跳跃', 'continuous': '衔接'}
+    romans = ('', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII')
+    keys = sorted(linear | radical)
+    assert len(en) == len(zh) == len(keys)
+    depths = set()
+    for (n, i), left, right in zip(keys, en, zh):
+        assert left[:-1] == right[:-1]
+        number, start, row, power, witness, event = left
+        assert int(number) == n and row == r'\mathrm{'+romans[i]+'}' and witness
+        kind = 'jump' if (n,i-1) in drops else 'tie' if (n,i-1) in ties else 'continuous'
+        assert event == r'\text{'+kind+'}' and right[-1] == r'\text{'+events[kind]+'}'
+        assert power == ('1' if (n,i) in linear else '1/2')
+        depths.add((n, start, int((n,i) in radical)))
+    actual = []
+    covered = []
+    for counts, ones, zeros in table('polytopes/SeparationPolytopes.tex', 'c:squaredepth'):
+        for n in map(int, counts.split(',')):
+            covered.append(n)
+            for k, entries in enumerate((zeros, ones)):
+                if entries != r'\varnothing':
+                    actual.extend((n, item.strip(), k) for item in entries.replace(r'\ ', '').split(','))
+    assert sorted(covered) == list(range(2,10))
+    assert len(depths) == len(keys) and sorted(depths) == sorted(actual)
+    print('Both editions of Theorem 9.1 agree with the depths in Corollary 5.3')
+
+
+def check_rates(ends, ties, drops):
+    # Keys use the row entered on the right, even when the endpoint
+    # itself belongs to the preceding row.
+    linear = {(6,3), (6,5), (6,8), (7,3), (7,5)}
+    radical = {(3,2), (5,2), (6,2), (6,4), (6,6), (6,7),
+               (7,2), (7,4), (7,6), (8,2), (9,2), (9,3)}
+    assert len(linear) == 5 and len(radical) == 12 and linear.isdisjoint(radical)
+    assert linear | radical == {(n,i) for n,limits in ends.items()
+                                for i in range(2,len(limits)+1)}
+    check_tables(linear, radical, ties, drops)
+    coefficients = {(5,2): 4/root(D(5)), (6,6): six_jump_coefficient()}
+    steps = (D('1e-14'), D('1e-22'))
+    for n,i in sorted(linear | radical):
+        s = ends[n][i-2]
+        # Evaluate both terms with the same labels and the same formula.
+        # Taking the left score here would include a nonvanishing jump.
+        base = sites(n,i,s)
+        base_score = score(base)
+        samples = []
+        for h in steps:
+            assert s < s+h < ends[n][i-1]
+            Yh = sites(n,i,s+h)
+            scale = h if (n,i) in linear else root(h)
+            displacement = max(dist(p,q) for p,q in zip(base,Yh))/scale
+            loss = (base_score-score(Yh))/scale
+            assert displacement > 0 and loss > 0, (n,i,h,displacement,loss)
+            samples.append((displacement,loss))
+            if (n,i) in coefficients:
+                # An O(h) remainder contributes O(sqrt(h)) after division.
+                assert abs(loss-coefficients[n,i]) < 5*scale, (n,i,h,loss)
+        tol = D('1e-10') if (n,i) in linear else D('2e-6')
+        for coarse,fine in zip(*samples):
+            assert abs(coarse/fine-1) < tol, (n,i,coarse,fine)
+    print('17 right-hand rates checked at 1e-14 and 1e-22 (12 square roots, 5 linear)')
+
+    # Proposition 5.1 gives an explicit perimeter and an error at most
+    # 4 sqrt(h) after subtracting the leading fourth-root term.
+    coefficient = root(root(D(2)))
+    for h in steps:
+        t = 1+h
+        rise = root(t*t-1)
+        slide = root(2*rise)
+        perimeter = 2*t+root(1+(1-slide)**2)
+        loss = 2+root(D(2))-perimeter
+        assert loss > 0 and abs(loss-coefficient*root(root(h))) <= 4*root(h), (h,loss)
+    print('Three coefficient checks passed (five sites, six sites after a jump, trapezoid)')
+
+
 def main():
     panels = (Path(__file__).resolve().parents[1]/'papers/square/UnitSquareDistances.tex').read_text().split(r'\begin{scope}')[1:]
     assert len(panels) == 25
@@ -154,6 +250,7 @@ def main():
                 assert equivalent(A,B,EPS) == ((n,i) not in drops and (n,i) not in ties), (n,i)
             left = right
         print(f'{n} sites, {len(limits)} panels checked')
+    check_rates(ends, ties, drops)
     print('PASS. All 25 panels, all transitions, three jumps and three crossing brackets.')
 
 

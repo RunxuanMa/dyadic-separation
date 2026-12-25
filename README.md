@@ -23,6 +23,8 @@ For each admissible minimum separation $t$, which configurations in the unit squ
 | 8 | 2 | 0 | 0 | [R8](papers/square/supplement/eight.md) |
 | 9 | 3 | 0 | 0 | [R9](papers/square/supplement/nine.md) |
 
+Paper I, Theorem 9.1 classifies the **17 interior transitions** by the displacement and the score loss from the right limit. Twelve have square-root order and five have linear order. The second six-site jump, at $2-\sqrt2$, is followed by a square-root loss. The first six-site jump and the seven-site jump are followed by linear losses.
+
 The article and Online Resource 1 give the proofs in English. R6–R9 link to the longer original case notes in Chinese. The finite checks use Python 3.10+ and C++17 with support for signed 128-bit integers. From the repository root run
 
 ```sh
@@ -40,6 +42,10 @@ The atlas check uses 70-digit decimal arithmetic to detect transcription errors 
 
 The companion paper treats a compact full-dimensional polytope in dimension at least two. For a positive interior spacing $s$, let $D(h)=F(s+)-F(s+h)$. Either $D$ vanishes locally, or its leading exponent is $2^{-k_*}$, with $k_*$ the least deletion depth among all maximizers on the right trace. The bound $k_*\le n-1$ is attained by a unique global orbit in dimension $n-1$ for every $n\ge3$. This construction varies the dimension. The general rate proof is independent of the square computations.
 
+**Application to the square.** Corollary 5.3 gives $k_*\le1$ for $2\le n\le9$ at every positive interior separation. Equality occurs at exactly the twelve square-root transitions. A fourth root in the optimal right-hand loss in the square would require at least ten sites. This bound concerns the minimum on the right trace and limits of global right-hand optimizers. Section 5.2 solves the coefficient problem for five sites, six sites after a jump and three sites in a trapezoid.
+
+The [formal proof](Separation/SquareDepth.lean) uses the winning branch and its regularity from Paper I. Lean verifies the chart estimates, the positive normalized limits and the deletion-depth implication. The global comparisons in Paper I use analytic arguments and integer certificates. The three geometric reductions are given in Paper II and Lean checks the [reduced minima](Separation/WorkedJets.lean).
+
 ### Checking the Lean proofs
 
 With elan installed, run
@@ -53,7 +59,7 @@ lake env bash scripts/recheck.sh
 lake env lean -DwarningAsError=true --run scripts/KernelReplay.lean
 ```
 
-The shell script recompiles the project into a temporary directory with warnings as errors. It checks the module list against the source directory and audits 196 declarations. The last command reconstructs the logical declarations in a fresh environment using Lean’s kernel and checks the union of their axiom dependencies. Lean and Mathlib are pinned to v4.24.0.
+The shell script recompiles the project into a temporary directory with warnings as errors. It checks the module list against the source directory and audits 217 declarations. The last command reconstructs the logical declarations in a fresh environment using Lean’s kernel and checks the union of their axiom dependencies. Lean and Mathlib are pinned to v4.24.0.
 
 | Result | Main file |
 |---|---|
@@ -72,6 +78,8 @@ The shell script recompiles the project into a temporary directory with warnings
 | Multiplier range and inequivalence at an upward change of slope | [Multipliers](Separation/Multipliers.lean) and [Coexistence](Separation/Coexistence.lean) |
 | Analytic crossing parity, continuation and loss of rank | [Continuation](Separation/Continuation.lean) and [RankLoss](Separation/RankLoss.lean) |
 | Explicit square growth constants and the three-site fourth root | [SquareGrowth](Separation/SquareGrowth.lean) and [Trapezoid](Separation/Trapezoid.lean) |
+| All 17 transition charts, post-jump loss and depth transfer | [SquareRadicals](Separation/SquareRadicals.lean), [SquareReadout](Separation/SquareReadout.lean), [SquareLinear](Separation/SquareLinear.lean), [SquareDepth](Separation/SquareDepth.lean) |
+| Three solved coefficient programs | [WorkedJets](Separation/WorkedJets.lean) |
 | Finite wall representation and every contact deletion of the extremal family | [PathWalls](Separation/PathWalls.lean) and [PathDepth](Separation/PathDepth.lean) |
 | Limiting depth, optimal displacement scale and residual stress test | [Localization](Separation/Localization.lean) and [ResidualStress](Separation/ResidualStress.lean) |
 | Sharpness from a weak local maximum | [Exclusion](Separation/Exclusion.lean) |
@@ -89,7 +97,7 @@ The shell script recompiles the project into a temporary directory with warnings
 
 The two main statements are `Separation.Geometry.right_expansion` and `Separation.Path.all_depths`. The former includes the jump, the attained minimum over jets and the conversion to ordinary spacing. The latter takes the single assumption $d\ge 2$ and proves the global result on the full convex hull. The companion theorem `Separation.Path.realized_depth` starts from the same vertices and verifies every deletion round. The appendix explains the independent Lean proofs of the real algebraic steps, including convergence after an integer power substitution. The verification record gives the [hypotheses, proof boundaries and replay log](VERIFICATION.md#paper-ii).
 
-The [proof index](papers/polytopes/AUDIT.md#numbered-results-in-sections-15) covers all 16 numbered results of Paper II. Run `python3 scripts/check_paper_ii.py` to compare the index with the manuscript, the declarations in `Audit.lean` and the archived replay records. This checks references. The Lean commands above check the proofs.
+The [proof index](papers/polytopes/AUDIT.md#numbered-results-in-sections-15) covers all 17 numbered results of Paper II. Run `python3 scripts/check_paper_ii.py` to compare the index with the manuscript, the declarations in `Audit.lean` and the archived replay records. This checks references. The Lean commands above check the proofs.
 
 ### Building the manuscripts
 

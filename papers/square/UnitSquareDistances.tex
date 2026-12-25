@@ -37,13 +37,13 @@
 Sydney, Australia \quad Correspondence to \href{mailto:1817671010@qq.com}{1817671010@qq.com}
 \end{center}
 \begin{abstract}
-How does the arrangement of points maximizing the sum of their mutual distances change as the points are forced apart? We answer this question for two through nine points in the closed unit square over the entire range of positive minimum separations. We give exact coordinates for every maximizer up to symmetry and relabelling. The classification consists of 25 analytic pieces. At three separations the maximum drops discontinuously on the right. At three others exactly two inequivalent configurations attain the same maximum. All six events occur for six or seven points. In particular, one of the eight optimal branches for six points persists over an interval of length less than $0.000082$. For small separations we reduce the problem to counts of points in half-planes by truncating the corners of the square. For larger separations, finite covers with integer bounds localize possible maximizers, and geometric inequalities determine all equality cases. We also give quantitative stability bounds at all eight packing limits.
+How does the arrangement of points maximizing the sum of their mutual distances change as the points are forced apart? We answer this question for two through nine points in the closed unit square over the entire range of positive minimum separations. We give exact coordinates for every maximizer up to symmetry and relabelling. The classification consists of 25 analytic pieces. At three separations the maximum drops discontinuously on the right. At three others exactly two inequivalent configurations attain the same maximum. All six events occur for six or seven points. Measured from the right limit, the loss at the 17 interior boundaries is of square-root order in twelve cases and linear in five. In particular, one of the eight optimal branches for six points persists over an interval of length less than $0.000082$. For small separations we reduce the problem to counts of points in half-planes by truncating the corners of the square. For larger separations, finite covers with integer bounds localize possible maximizers, and geometric inequalities determine all equality cases. We also give quantitative stability bounds at all eight packing limits.
 \end{abstract}
 \noindent\textbf{Keywords}\quad Distance sums $\cdot$ Point packing $\cdot$ Unit square $\cdot$ Optimization $\cdot$ Exact computation\par
 \noindent\textbf{Mathematics Subject Classification (2020)}\quad 52C15, 52C17, 90C26\par
 
 \paragraph{A guide to the classification.}
-Theorem~\ref{sq:class} lists the jumps, ties and packing limits. Figure~\ref{sq:atlas} shows an interior configuration from each interval. The tables in Sections~\ref{sq:small}--\ref{sq:nine} give the coordinates, including the conventions at a transition. The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/OnlineResource1.pdf}{accompanying English supplement (Online Resource~1)} gives the longer comparisons. The final section supplies independent stability estimates and instructions for replaying the integer calculations.
+Theorem~\ref{sq:class} lists the jumps, ties and packing limits. Figure~\ref{sq:atlas} shows an interior configuration from each interval. The tables in Sections~\ref{sq:small}--\ref{sq:nine} give the coordinates, including the conventions at a transition. The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/OnlineResource1.pdf}{accompanying English supplement (Online Resource~1)} gives the longer comparisons. Section~\ref{sq:transitions} determines the order of motion at each transition. The final section supplies independent stability estimates and instructions for replaying the integer calculations.
 
 \paragraph{Two ways a branch can end.}
 At the first six-site jump the two points away from the corners are forced towards each other. Beyond the critical spacing an entire neighbourhood of the old optimum is infeasible. At the last six-site tie a rhombus of contacts competes with a configuration occupying two adjacent corners. Both remain feasible on an open interval around the tie. Their scores cross with distinct slopes.
@@ -1244,6 +1244,141 @@ range it is unattained, since a distinct tuple has some positive
 spacing and $F_n$ is strictly decreasing. This completes the endpoint
 conventions of Theorem~\ref{sq:class}.
 
+\section{Orders of motion at the transitions}\label{sq:transitions}
+
+A change of maximizing orbit and the speed of the incoming optimum
+describe different features of a transition. To separate them, fix
+$0<\sigma<T_n$ and take the row valid immediately to the right of
+$\sigma$, with any fixed ordering of its sites. Write $P(t)$ for that
+list, $X=P(\sigma+)$ for its limit and $F_n(\sigma+)=S(X)$. Thus a tie
+selects the orbit on the right, and at a jump the reference score is
+the lower of the two limiting scores.
+
+\begin{theorem}[Right-hand orders in the square]\label{sq:orders}
+On each open row the sites and score are real analytic. If the row
+to the right is nonconstant, there is an exponent $\rho$ such that,
+as $\eta\downarrow0$,
+\[
+ \begin{aligned}
+ P(\sigma+\eta)&=X+\eta^\rho V+O(\eta^{2\rho}), & V&\ne0,\\
+ F_n(\sigma+)-F_n(\sigma+\eta)&=A\eta^\rho+O(\eta^{2\rho}), & A&>0 .
+ \end{aligned}
+\]
+In the interior of a nonconstant row $\rho=1$. At the $25-8=17$
+interior boundaries, counted as pairs $(n,\sigma)$, twelve have
+$\rho=1/2$ and five have $\rho=1$. The table uses the notation of the
+respective site formulas. The witness is a scalar read from the
+coordinates whose change has order $\eta^\rho$.
+\[
+\begin{array}{cclcll}
+\toprule
+ n & \sigma & \text{Right row} & \rho & \text{Witness} & \text{Event}\\
+\midrule
+ 3 & 1       & \mathrm{II}   & 1/2 & u                  & \text{continuous}\\
+ 5 & 1/2     & \mathrm{II}   & 1/2 & h                  & \text{continuous}\\
+ 6 & 1/2     & \mathrm{II}   & 1/2 & h                  & \text{continuous}\\
+ 6 & d_6     & \mathrm{III}  & 1   & t                  & \text{jump}\\
+ 6 & \alpha_6& \mathrm{IV}   & 1/2 & r_4                & \text{continuous}\\
+ 6 & \beta_6 & \mathrm{V}    & 1   & t                  & \text{tie}\\
+ 6 & e_6     & \mathrm{VI}   & 1/2 & 1-c_6              & \text{jump}\\
+ 6 & t_0     & \mathrm{VII}  & 1/2 & p                  & \text{continuous}\\
+ 6 & \tau_6  & \mathrm{VIII} & 1   & v                  & \text{tie}\\
+ 7 & 1/2     & \mathrm{II}   & 1/2 & h                  & \text{continuous}\\
+ 7 & d_7     & \mathrm{III}  & 1   & b                  & \text{jump}\\
+ 7 & e_7     & \mathrm{IV}   & 1/2 & j                  & \text{continuous}\\
+ 7 & \gamma_7& \mathrm{V}    & 1   & a                  & \text{tie}\\
+ 7 & \tau_7  & \mathrm{VI}   & 1/2 & s-u                & \text{continuous}\\
+ 8 & 1/2     & \mathrm{II}   & 1/2 & h                  & \text{continuous}\\
+ 9 & 1/3     & \mathrm{II}   & 1/2 & z                  & \text{continuous}\\
+ 9 & \tau_9  & \mathrm{III}  & 1/2 & s-u                & \text{continuous}\\
+\bottomrule
+\end{array}
+\]
+Here \emph{continuous} means the two rows agree up to equivalence.
+In particular the second jump for six sites is followed by a
+square-root loss.
+\end{theorem}
+
+\begin{proof}
+A positive analytic radicand has an analytic square root. At a
+simple zero with positive derivative, the square root is analytic in
+$\sqrt\eta$ with nonzero linear term. We check that subsequent
+operations preserve this regularity, including at the nested radicals.
+
+\emph{Three, five, eight and nine sites.}
+The radicands $t^2-1$ and $t^2-1/4$ have simple zeros at the indicated
+onsets, the latter also for six and seven sites. For nine sites the
+quantities $z^2=t^2-u^2$ and $4(s-u)^2=2t^2-a^2$ each vanish at the
+left end of the corresponding row and have positive derivative.
+All other coordinate operations in these cases are affine.
+
+\emph{Six sites.}
+Beyond $1/2$, $h,b$ are analytic and increasing and $L>0$ is decreasing.
+At $\alpha_6$ the relation $2h=L$ gives $r_4^2=0$, and
+$t^2/(1+L^2)$ has positive derivative. The second coordinate of
+$Q_4$ therefore has a nonzero square-root term. At $e_6$, $t=L$,
+so $t^2-L^2$ has a simple zero there. In row VI, $r_6^2>0$ because
+$e_6>1/\sqrt3$.
+
+In row VII the derivative bound in Section~\ref{sq:six} gives an
+analytic $x(t)$ with $x'(t)>0$, including both ends. Substitution of
+$x=1-t$ gives
+\[
+ 4(x^2+y^2-t^2)=(t-1)(9t^3-3t^2+7t-5).
+\]
+Since $1-t_0$ is in the isolating interval for $x$, we have
+$x(t_0)=1-t_0$. Thus $p^2$ starts at zero and has derivative
+$2t+2(1-x)x'(t)>0$. Both radicals in row VIII are regular even at
+$\tau_6$. Indeed $.595<t<.61$ gives $0<v<.36$,
+$.47<c_8<t$ and $0<1-c_8<.53<t$.
+
+\emph{Seven sites.}
+In row IV, $c=t+b<1$ since $t<.529$. At $e_7$ one has
+$1-c=b$, hence $t^2-(1-c)^2=(1-t)^2>0$ and $x=t$.
+This radicand increases with positive derivative, so $x'<0$ while
+$x>0$. Consequently $j^2$ starts at zero with positive derivative
+and increases. Since $0\le j\le t<1$, $0<y\le1/2<t$ keeps the
+radical defining $r$ regular as a function of $\sqrt{t-e_7}$.
+In rows V and VI, $0<u<1/2<t$ and $u'<0$. Thus $w$ is regular,
+and $t^2/2-u^2$ vanishes at $\tau_7$ with positive derivative.
+
+These checks prove the coordinate expansions in the table. In each
+linear case the witness has nonzero derivative. On every nonconstant open row $\delta(P(t))=t$,
+since slack would give a right plateau, contrary to
+Theorem~\ref{sq:class}. Thus the Lipschitz property of $\delta$
+precludes zero velocity.
+Passing to the distance between orbits preserves the displacement
+order, since the symmetry and permutation group is finite and any
+image of $X$ different from $X$ stays a positive distance away.
+
+\emph{The leading term of the score.}
+We prove that the first displacement term cannot cancel in the sum,
+including at jumps. Put $D=\cl\{Y\in Q^n:\delta(Y)>\sigma\}$.
+By the definition of $F_n(\sigma+)$, $X$ maximizes $S$ on $D$.
+For every sufficiently small fixed $\lambda>0$ we have
+$X+\lambda V\in D$. Indeed $V$ points inward or along every active
+wall. At every active pair its first length derivative is nonnegative.
+If the relative velocity is nonzero, the positive quadratic term in
+the squared length makes the pair strictly longer at $X+\lambda V$.
+Otherwise its distance in $P(\sigma+\eta)+\lambda V$ is unchanged
+from $P(\sigma+\eta)$. Hence for small enough $\eta>0$ this latter
+tuple lies in the square with all distances strictly above $\sigma$.
+Taking $\eta\downarrow0$ proves the assertion.
+
+Convexity gives $\nabla S(X)\cdot V\le0$. Equality would force
+$S(X+\lambda V)$ to be constant on a short segment. Each pair norm
+would then be affine, forcing its relative velocity to be parallel to
+its difference vector. The limiting lists here are noncollinear and
+meet all four sides, as seen from the formulas. A noncollinear
+triangle forces the same scalar of proportionality on its three
+edges by summing around it. Joining each remaining site to two
+vertices forming a noncollinear triangle with it gives
+$V_i=q+\mu X_i$ with common $q,\mu$. Constancy of the score forces
+$\mu=0$, and the four sides force $q=0$. This contradicts $V\ne0$.
+Since $\sigma>0$, the sum is analytic at $X$, and Taylor expansion
+gives the result with $A=-\nabla S(X)\cdot V>0$.
+\end{proof}
+
 \section{Quantitative certificates for packing and optimality}\label{quantitative-certificates-for-packing-and-optimality}
 
 This section gives one sufficient condition for controlling a whole family of nearby configurations. It yields two quantitative results for the square. The first controls the approach to the packing limit for every \(2\le n\le9\). The second bounds the loss in the objective on an entire six-point branch, including its singular left endpoint. The integer witnesses for these results are separate from the programs used for the original classifications.
@@ -1381,7 +1516,7 @@ python3 test.py
 \end{verbatim}
 The first driver compiles three C++ programs, runs the Python comparisons and compares output with six archived transcripts. The tests that subdivide parameter and coordinate boxes start from covers of the full stated domains. Their accepted leaves provide exclusions or localizations. For example the six-, seven- and nine-site searches traverse 390,460, 4,287,090 and 3,804,308 nodes respectively in the localization and comparison trees. The nine-site derivative check visits another 29 nodes. These node counts allow a replay to be checked for completeness against the recorded runs. Online Resource~1 explains why the boxes cover the full domains and proves the comparisons on the retained boxes. The separate five-slab calculation reproduces the rational tangent table. The last program tests whether the V2 and V3 verifiers reject six corrupted inputs. For a separate transcription check, run \texttt{python3 scripts/check\_atlas.py} from the repository root. It checks the plotted coordinates, contacts and transitions with decimal arithmetic. No proof depends on this diagnostic.
 
-The classification is a computer-assisted proof. The separate manuscript \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{\emph{Dyadic Singularities in Distance Maximization under Separation Constraints}} studies local rates in general polytopes. Its Lean proofs concern that theory. The square classification here relies on the analytic comparisons and integer checks described above.
+The classification is a computer-assisted proof. The separate manuscript \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{\emph{Dyadic Singularities in Distance Maximization under Separation Constraints}} studies local rates in general polytopes. Its Lean development checks the 17 right-hand coordinate charts. Given the winning rows and their regularity, it deduces the leading powers with positive coefficients and the deletion-depth bound. Section~\ref{sq:transitions} gives an independent proof of the orders, including the positive leading term in the score. The square classification here relies on the analytic comparisons and integer checks described above.
 \section*{Statements and Declarations}
 \noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or non-profit sectors.
 

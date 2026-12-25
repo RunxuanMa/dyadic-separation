@@ -11,7 +11,7 @@ The [article](papers/square/UnitSquareDistances.pdf) and [Online Resource 1](pap
 | Two to four sites, including the packing endpoints | Article §2 | Corner decompositions, coordinate variation and the convex perimeter bound on the two remaining coordinates |
 | First rows for five to nine | Article §3 | Corner capacity, half-plane counts, equality for cyclic blocks and equality in convex combinations |
 | Five sites above the midpoint | Article §4 and [five slabs](papers/square/certificates/five_slabs.py) | Diamond case, four relaxations of the crowded quadrant, 8,160 endpoint lists, eight exact ties at zero |
-| Six II | Article §9, Theorem V3 and [strip](papers/square/certificates/strip.py) | Two additional rows compensate for degenerating contact gradients. The global score threshold is uniform. |
+| Six II | Article §10, Theorem V3 and [strip](papers/square/certificates/strip.py) | Two additional rows compensate for degenerating contact gradients. The global score threshold is uniform. |
 | Six III–V | Resource §§2.1–2.3 and [six.cpp](papers/square/supplement/six.cpp), m6 | Exclude the old neighbourhood, bound the two circle contacts, compare equal and mixed endpoints, isolate the first crossing |
 | Six VI | Resource §2.4, r6 | Exclude the second old neighbourhood. Compare with both orientations of the interior site after the diagonal exchange. |
 | Six VII–VIII | Resource §2.5, u6 | Two closed boxes, a separate score-free packing test, strict local losses and a derivative separation in the rhombus parameter |
@@ -19,7 +19,8 @@ The [article](papers/square/UnitSquareDistances.pdf) and [Online Resource 1](pap
 | Seven IV–VI | Resource §§3.3–3.4, bridge7, cross7 and high7 | The parameter covers overlap. Opposite signs and strict derivative bounds isolate the crossing. The terminal packing leaves one free site. |
 | Eight II | Resource §4 and [eight_bounds.py](papers/square/supplement/eight_bounds.py) | Bound the two types of noncentral holes, then sum the four side estimates including corner movement |
 | Nine II–III | Resource §5 and [nine.cpp](papers/square/supplement/nine.cpp) | Three-gap estimate, diagonal switch and strip contraction with a strictly optimal vertex of the relaxation |
-| All packing limits | Article §9, V1–V2 and [check.py](papers/square/certificates/check.py) | Signed residual bounds and full coverage. The seven-site certificate matches six prescribed labels. The last site is fixed by the score. |
+| All 17 interior transitions | Article §9, Theorem 9.1 and [chart checks](Separation/SquareDepth.lean) | Take the right row even at a tie or jump. Check the simple zero or regular coordinate, then use the feasible ray and convexity to exclude cancellation of the first variation. |
+| All packing limits | Article §10, V1–V2 and [check.py](papers/square/certificates/check.py) | Signed residual bounds and full coverage. The seven-site certificate matches six prescribed labels. The last site is fixed by the score. |
 
 The proofs of V2 and V3 take the candidate coordinates as input and verify their bounds independently of the classification. The supplementary comparisons may therefore invoke them. The [verification record](VERIFICATION.md) gives replay counts and the negative tests. The [atlas check](scripts/check_atlas.py) independently evaluates the candidates at both endpoints and at the plotted spacing, compares the 25 drawings and tests the 17 transitions. Its decimal arithmetic has no role in the proof.
 
@@ -36,6 +37,8 @@ See the [manuscript](papers/polytopes/SeparationPolytopes.pdf), [proof audit](pa
 | §4, coefficient | Project off the row kernels to extract an attaining tuple. Repair zero-gain transitions in increasing order. The manuscript explains the conversion from squared spacing in Lean. |
 | §4, other limits | Test the linear face for the left derivative and its Hessian for a flat contact. At collisions separate coincident pairs before scaling. Lean checks the square growth estimate for the sequence of derivatives at zero. |
 | §5, examples | The trapezoid proof compares signed coordinates. The higher-dimensional family compares the entire convex hull using the terminal displacement. Lean checks the global optima in both constructions and counts the deletion rounds. The dimension increases with the depth. |
+| §5.2, coefficients | Compare the three reduced programs with the surviving walls and pairs, then check [attainment](Separation/WorkedJets.lean). The ordinary spacing increment and the unordered score are used throughout these examples. |
+| §5.5, unit square | Compare the power from Article I, Theorem 9.1 with Theorem 4.2 after subtracting any jump. Constant right rows have no contacts at the base spacing. The [Lean proof](Separation/SquareDepth.lean) takes the classification in Article I as input. |
 
 ## Scope of the literature comparison
 

@@ -1,4 +1,3 @@
-warning: manifest out of date: source kind (git/path) of dependency 'mathlib' changed; use `lake update mathlib` to update it
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Checking Separation.Hoffman
 Checking Separation.Chain
@@ -120,6 +119,13 @@ Checking Separation.BranchShape
 Checking Separation.LocalLength
 Checking Separation.OrdinaryOpening
 Checking Separation.Characterizations
+Checking Separation.SquareRates
+Checking Separation.SquareRadicals
+Checking Separation.SquareReadout
+Checking Separation.SquareLinear
+Checking Separation.SquareBranch
+Checking Separation.SquareDepth
+Checking Separation.WorkedJets
 'Separation.cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_add_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_le_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -316,4 +322,25 @@ Checking Separation.Characterizations
 'Separation.Geometry.right_trace_value' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Geometry.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Geometry.component_open' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 196 declaration audits.
+'Separation.Square.six_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.chart_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.chart_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.linear_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.regular_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.root_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.branch_analysis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.branch_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.root_row_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.linear_row_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.root_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.linear_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.atlas_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.depth_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.WorkedJets.five_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.WorkedJets.trapezoid_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.WorkedJets.six_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.WorkedJets.six_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.WorkedJets.six_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.WorkedJets.six_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 217 declaration audits.

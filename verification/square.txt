@@ -1,15 +1,15 @@
 Running verify.py
-  PASS  verify.py  (1.2 s)
+  PASS  verify.py  (1.4 s)
 Running five_strict.py
-  PASS  five_strict.py  (1.1 s)
+  PASS  five_strict.py  (1.4 s)
 Running six.cpp
-  PASS  six.cpp  (6.9 s)
+  PASS  six.cpp  (8.0 s)
 Running seven.cpp
-  PASS  seven.cpp  (38.4 s)
+  PASS  seven.cpp  (40.9 s)
 Running eight_bounds.py
-  PASS  eight_bounds.py  (0.0 s)
+  PASS  eight_bounds.py  (0.1 s)
 Running nine.cpp
-  PASS  nine.cpp  (70.2 s)
+  PASS  nine.cpp  (71.8 s)
 All selected finite checks passed and matched the transcripts.
 left right tangent gap_left gap_right
 0 .04 0 23517522 30873

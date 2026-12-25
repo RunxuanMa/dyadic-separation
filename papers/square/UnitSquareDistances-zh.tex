@@ -51,7 +51,7 @@
 \vspace{8pt}
 \noindent{\color{accent}\large 二至九点在整个可行区间上的最优构型分类\par}
 \medskip
-\noindent\textbf{摘要}\quad 在闭单位正方形内放置 $n$ 个点，要求任意两点之间的欧氏距离不小于给定值。对每个 $2\le n\le9$，我们随间距下限的变化，给出使所有点对距离之和最大的全部构型。答案由 25 个解析分支组成。三处转折出现向下跳跃，另有三处各有两个不等价的构型同时达到最大值。我们用截角和半平面内的整数计数统一处理起始区间，再结合几何化简与有限次整数运算完成其余比较。临界参数由代数方程或隔离区间内的唯一交点确定。我们区分断点处的函数值与右极限，并在八个装填极限处给出定量稳定性估计。配套证明补充材料收录了较长的分类论证、精确算术程序及复核数据。
+\noindent\textbf{摘要}\quad 在闭单位正方形内放置 $n$ 个点，要求任意两点之间的欧氏距离不小于给定值。对每个 $2\le n\le9$，我们随间距下限的变化，给出使所有点对距离之和最大的全部构型。答案由 25 个解析分支组成。三处转折出现向下跳跃，另有三处各有两个不等价的构型同时达到最大值。我们用截角和半平面内的整数计数统一处理起始区间，再结合几何化简与有限次整数运算完成其余比较。临界参数由代数方程或隔离区间内的唯一交点确定。从各分界点的右极限算起，17 个内部分界点中有 12 处的构型位移与最优值损失均为平方根阶，另 5 处均为线性阶。文中还给出八个装填极限处的定量稳定性估计。配套证明补充材料收录了较长的分类论证、精确算术程序及复核数据。
 \medskip
 \par\noindent\textbf{阅读指引}\quad 定理~\ref{sq:class} 列出各情形的分支数和例外参数。第~\pageref{sq:atlas} 页图谱展示每个分支内部的一个实例。六至九点的详细论证是本文证明的一部分，见\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{电子补充材料}。\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{论文 II} 独立建立一般理论。
 \par\smallskip\noindent\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances.pdf}{英文原文}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/docs/index.html}{交互图谱（下载后用浏览器打开）}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/certificates}{整数证书}
@@ -966,6 +966,68 @@ R7 第 6.4 节给出装填上界。这一端点处的自由点也见于经典圆
 \]
 由于重合点可由互异点逼近，上式也是零处的右极限。若在零处仍要求各点互异，则同一表达式给出上确界。在本文考察的范围内，当 $n\ge5$ 时该上确界无法达到，因为互异点列具有正间距，而 $F_n$ 严格递减。至此，定理~\ref{sq:class} 的端点约定全部确定。
 
+\section{分界点右侧的变化阶}\label{sq:transitions}
+越过分界点时，最优构型可能突然改变。要描述此后构型随间距变化的快慢，须先选定参照构型。固定 $0<\sigma<T_n$，取紧邻 $\sigma$ 右侧的分支，按固定顺序排列各点，记所得点列为 $P(t)$。取 $X=P(\sigma+)$，则 $F_n(\sigma+)=S(X)$。这样，在并列点处选取右侧分支趋向的轨道，在跳点处则从跳跃后的较低极限值算起。
+
+\begin{theorem}[单位正方形中的右侧变化阶]\label{sq:orders}
+在每个分支内部，各点坐标与最优值均为实解析函数。若右侧分支上的最优值随间距变化，则存在指数 $\rho$，使得当 $\eta\downarrow0$ 时，
+\[
+ \begin{aligned}
+ P(\sigma+\eta)&=X+\eta^\rho V+O(\eta^{2\rho}), & V&\ne0,\\
+ F_n(\sigma+)-F_n(\sigma+\eta)&=A\eta^\rho+O(\eta^{2\rho}), & A&>0 .
+ \end{aligned}
+\]
+在每个非常值分支内部，处处有 $\rho=1$。按 $(n,\sigma)$ 计，共有 $25-8=17$ 个内部分界点，其中 12 处 $\rho=1/2$，5 处 $\rho=1$。下表沿用各节的点列公式中的记号。判别量由坐标公式给出，其变化量的绝对值与 $\eta^\rho$ 同阶。
+\[
+\begin{array}{cclcll}
+\toprule
+ n & \sigma & \text{右侧分支} & \rho & \text{判别量} & \text{类型}\\
+\midrule
+ 3 & 1       & \mathrm{II}   & 1/2 & u                  & \text{衔接}\\
+ 5 & 1/2     & \mathrm{II}   & 1/2 & h                  & \text{衔接}\\
+ 6 & 1/2     & \mathrm{II}   & 1/2 & h                  & \text{衔接}\\
+ 6 & d_6     & \mathrm{III}  & 1   & t                  & \text{跳跃}\\
+ 6 & \alpha_6& \mathrm{IV}   & 1/2 & r_4                & \text{衔接}\\
+ 6 & \beta_6 & \mathrm{V}    & 1   & t                  & \text{并列}\\
+ 6 & e_6     & \mathrm{VI}   & 1/2 & 1-c_6              & \text{跳跃}\\
+ 6 & t_0     & \mathrm{VII}  & 1/2 & p                  & \text{衔接}\\
+ 6 & \tau_6  & \mathrm{VIII} & 1   & v                  & \text{并列}\\
+ 7 & 1/2     & \mathrm{II}   & 1/2 & h                  & \text{衔接}\\
+ 7 & d_7     & \mathrm{III}  & 1   & b                  & \text{跳跃}\\
+ 7 & e_7     & \mathrm{IV}   & 1/2 & j                  & \text{衔接}\\
+ 7 & \gamma_7& \mathrm{V}    & 1   & a                  & \text{并列}\\
+ 7 & \tau_7  & \mathrm{VI}   & 1/2 & s-u                & \text{衔接}\\
+ 8 & 1/2     & \mathrm{II}   & 1/2 & h                  & \text{衔接}\\
+ 9 & 1/3     & \mathrm{II}   & 1/2 & z                  & \text{衔接}\\
+ 9 & \tau_9  & \mathrm{III}  & 1/2 & s-u                & \text{衔接}\\
+\bottomrule
+\end{array}
+\]
+表中“衔接”表示两侧分支的极限构型等价。六点情形的第二次跳跃之后，最优值以平方根阶继续下降。
+\end{theorem}
+
+\begin{proof}
+正的解析函数开平方后仍为解析函数。若被开方数在 $\sigma$ 处为零且导数为正，则平方根是 $\sqrt\eta$ 的解析函数，且一次项系数非零。以下逐项核查，特别注意多重根式中后续的开方运算。
+
+\textbf{三点、五点、八点和九点。}在相应的分界点处，$t^2-1$ 和 $t^2-1/4$ 均有单零点，后者也出现在六点和七点情形中。九点时，$z^2=t^2-u^2$ 与 $4(s-u)^2=2t^2-a^2$ 在各自分支的左端点为零，且导数为正。这几种情形的坐标公式中其余运算均为仿射运算。
+
+\textbf{六点。}当 $t>1/2$ 时，$h,b$ 解析且递增，$L>0$ 且递减。在 $\alpha_6$ 处，由 $2h=L$ 得 $r_4^2=0$。因 $t^2/(1+L^2)$ 的导数为正，$Q_4$ 的纵坐标有非零的平方根项。在 $e_6$ 处，$t=L$，故 $t^2-L^2$ 在此有单零点。第 VI 行中，由 $e_6>1/\sqrt3$ 得 $r_6^2>0$。
+
+第 VII 行中，第~\ref{sq:six} 节给出的导数界保证 $x(t)$ 在包括两个端点的区间上解析，且 $x'(t)>0$。代入 $x=1-t$ 得
+\[
+ 4(x^2+y^2-t^2)=(t-1)(9t^3-3t^2+7t-5).
+\]
+因 $1-t_0$ 落在 $x$ 的隔离区间内，故 $x(t_0)=1-t_0$。由此 $p^2$ 在左端点为零，且导数为 $2t+2(1-x)x'(t)>0$。第 VIII 行的两个根式在 $\tau_6$ 处及其后均解析。事实上，$.595<t<.61$ 蕴含 $0<v<.36$，从而 $.47<c_8<t$ 且 $0<1-c_8<.53<t$。
+
+\textbf{七点。}第 IV 行中，$t<.529$ 保证 $c=t+b<1$。在 $e_7$ 处有 $1-c=b$，于是 $t^2-(1-c)^2=(1-t)^2>0$，且 $x=t$。此被开方数的导数为正，故 $x'<0$，而 $x$ 始终为正。因而 $j^2$ 在左端点为零，且在整个区间上导数为正。由 $0\le j\le t<1$ 得 $0<y\le1/2<t$，故 $r$ 在左端点附近是 $\sqrt{t-e_7}$ 的解析函数。第 V、VI 行中，$0<u<1/2<t$ 且 $u'<0$。因此 $w$ 解析，而 $t^2/2-u^2$ 在 $\tau_7$ 处为零且导数为正。
+
+以上核查给出了表中各处的坐标展开。在线性阶的五种情形下，判别量的导数均非零。每个非常值分支内部均有 $\delta(P(t))=t$，否则最优值在右侧某个小区间上恒定，与定理~\ref{sq:class} 矛盾。由于 $\delta$ 是 Lipschitz 连续的，$P'(t)$ 不可能为零。考虑轨道之间的最小距离时，位移阶也不变，因为对称变换和置换构成有限群，$X$ 的各个不同像之间有正的最小距离。
+
+\textbf{距离和的首项。}下面证明，即使在跳点处，位移首项对各对距离的贡献也不会全部抵消。记 $D=\cl\{Y\in Q^n:\delta(Y)>\sigma\}$。由 $F_n(\sigma+)$ 的定义，$X$ 在 $D$ 上使 $S$ 最大。对每个充分小的固定 $\lambda>0$，有 $X+\lambda V\in D$。事实上，对每个落在边界上的点，$V$ 的相应分量沿边或指向相应边的内侧。在每个接触点对上，沿 $V$ 的距离方向导数非负。若相对速度非零，距离平方中的正二次项使该点对在 $X+\lambda V$ 中的距离严格大于 $\sigma$。若相对速度为零，则该点对在 $P(\sigma+\eta)+\lambda V$ 中的距离与在 $P(\sigma+\eta)$ 中相同。故对充分小的 $\eta>0$，$P(\sigma+\eta)+\lambda V$ 中各点均在正方形内，全部点对的距离均严格大于 $\sigma$。令 $\eta\downarrow0$ 即得所述结论。
+
+由凸性得 $\nabla S(X)\cdot V\le0$。若取等，则 $S(X+\lambda V)$ 在一段短线段上恒定。各点对的距离均为凸函数，故在此线段上各自为仿射函数，从而每对点的相对速度均与两点的差向量平行。由点列公式可见，这里的极限构型均不共线，且四条边上都有点。取一个非退化三角形，沿三条有向边求和即知三边的比例系数相同。对其余每个点，从原三角形中选出两个顶点与之组成非退化三角形，便得 $V_i=q+\mu X_i$，其中 $X_i,V_i$ 为相应的点与速度，$q,\mu$ 与 $i$ 无关。距离和恒定迫使 $\mu=0$，四边的约束再迫使 $q=0$，与 $V\ne0$ 矛盾。因 $\sigma>0$，$S$ 在 $X$ 处解析，泰勒展开即给出所求结论，其中 $A=-\nabla S(X)\cdot V>0$。
+\end{proof}
+
 \section{装填与最优性的定量证书}\label{quantitative-certificates-for-packing-and-optimality}
 本节给出一个能控制整族邻近构型的充分条件，并由此得到正方形上的两项定量结果。第一项控制 $2\le n\le9$ 时构型趋近装填极限的行为。第二项给出六点的一个完整分支上目标函数损失的下界，包含其奇异左端点。这些结果的整数证书独立于原分类证明所用的程序。
 
@@ -1101,7 +1163,7 @@ python3 test.py
 \end{verbatim}
 第一个程序编译三个 C++ 程序，运行 Python 比较，并将输出与六份归档记录核对。细分参数盒和坐标盒的检验从覆盖所述完整定义域的初始集合出发，接受的叶节点给出排除或定位结论。例如，六、七、九点搜索分别在定位树与比较树中遍历 390,460、4,287,090 和 3,804,308 个节点。九点的导数检验另访问 29 个节点。根据这些节点数可以对照归档运行记录检查复核的完整性。覆盖论证的有效性以及保留叶节点的解析处理由数学证明保证。独立的五区间计算复现有理切线表。最后一个程序测试 V2 与 V3 的验证器能否拒绝六份被篡改的输入。
 
-本文分类采用计算机辅助证明。论文 II 的 Lean 形式化覆盖一般几何阶数理论。本文的分类证明与整数计算仍由上述论证及程序承担。
+本文对正方形中最优分支的穷尽性与全局最优性采用解析比较和整数计算相结合的证明。第~\ref{sq:transitions} 节从这些分支的坐标公式直接推出右侧变化阶。论文 II 的 Lean 形式化核验了 17 个分界点的右侧坐标公式，并在给定最优分支及其正则性的条件下证明了损失的首项幂次、系数的正性和删除深度上界。核验范围见\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/VERIFICATION.md}{验证记录}。本文的全局最优性分类没有在 Lean 中逐项形式化。
 \begin{thebibliography}{99}\small\setlength{\itemsep}{3pt}
 \bibitem{Alex} Alexander, R.: Generalized sums of distances. Pac. J. Math. \textbf{56}, 297--304 (1975). \url{https://doi.org/10.2140/pjm.1975.56.297}
 \bibitem{AS} Alexander, R., Stolarsky, K.B.: Extremal problems of distance geometry related to energy integrals. Trans. Am. Math. Soc. \textbf{193}, 1--31 (1974). \url{https://doi.org/10.1090/S0002-9947-1974-0350629-3}

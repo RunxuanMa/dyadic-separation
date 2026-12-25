@@ -37,7 +37,7 @@
 Sydney, Australia \quad Correspondence to \href{mailto:1817671010@qq.com}{1817671010@qq.com}
 \end{center}
 \begin{abstract}
-We study the maximum sum of pairwise Euclidean distances among points in a polytope as their prescribed minimum separation increases. At a positive interior separation the maximum may jump. After the jump is subtracted, the loss either vanishes locally or has leading term $a h^{2^{-k}}$ for an increment $h$, a positive coefficient $a$ and a nonnegative integer $k$. We determine the exponent by successive linear tests on the contacts. These tests distinguish configurations containing a rigid core from configurations at which the minimum distance can increase. In the latter case the number of deletion rounds gives the exact power governing the largest attainable increase in a small ball. Every local maximum of the distance sum at positive separation has a linear growth bound for the loss. This converts the opening estimate into a selection rule among maximizers on the right limit set. A finite optimization problem gives the leading coefficient. For every dimension $d\ge2$ we construct a polytope and $d+1$ points attaining the extremal depth $d$ on a unique globally optimal branch.
+We study the maximum sum of pairwise Euclidean distances among points in a polytope as their prescribed minimum separation increases. At a positive interior separation the maximum may jump. After the jump is subtracted, the loss either vanishes locally or has leading term $a h^{2^{-k}}$ for an increment $h$, a positive coefficient $a$ and a nonnegative integer $k$. We determine the exponent by successive linear tests on the contacts. These tests distinguish configurations containing a rigid core from configurations at which the minimum distance can increase. In the latter case the number of deletion rounds gives the exact power governing the largest attainable increase in a small ball. Every local maximum of the distance sum at positive separation has a linear growth bound for the loss. This converts the opening estimate into a selection rule among maximizers on the right limit set. A finite optimization problem gives the leading coefficient, which we compute in three examples. In the unit square with two through nine sites the selected depth never exceeds one. For every dimension $d\ge2$ we construct a polytope and $d+1$ points attaining the extremal depth $d$ on a unique globally optimal branch.
 \end{abstract}
 \noindent\textbf{Keywords}\quad Distance sums $\cdot$ Sphere packing $\cdot$ Rigidity $\cdot$ Sensitivity analysis $\cdot$ Error bounds\par
 \noindent\textbf{Mathematics Subject Classification (2020)}\quad 52C17, 52C25, 90C31, 14P10\par
@@ -61,7 +61,7 @@ Call $K_s^+=\cl\{\delta>s\}$ the right limit set. At $0<s<T$, a jump occurs prec
 \[
  F(s+)-F(s+h)\sim a h^{2^{-k_*}} .
 \]
-Theorems~\ref{t:opening}, \ref{t:right} and~\ref{t:jets} give the opening estimate, selection rule and attained coefficient. Each deletion disconnects at least one pair of labels. This bounds the depth by $n-1$, and Theorem~\ref{t:family} attains the bound with dimension $n-1$ for every $n\ge3$.
+Theorems~\ref{t:opening}, \ref{t:right} and~\ref{t:jets} give the opening estimate, selection rule and attained coefficient. Each deletion disconnects at least one pair of labels. This bounds the depth by $n-1$, and Theorem~\ref{t:family} attains the bound with dimension $n-1$ for every $n\ge3$. Section~\ref{sec:workedjets} solves the coefficient problem in three examples. For the fixed unit square, Corollary~\ref{c:squaredepth} identifies all twelve depth-one transitions through nine sites.
 
 \begin{proposition}[Compactness and semialgebraic consequences]\label{p:standard}
 The feasible interval is $[0,T]$. The function $F$ is nonincreasing, upper semicontinuous and left continuous on $(0,T]$, and continuous at zero. Put
@@ -553,6 +553,48 @@ The formal comparison uses squared lengths in a coordinate neighbourhood of radi
 \]
 Indeed $\sqrt{2h}\le a\le\sqrt{2h}+h$ and $a\le2\sqrt h$. Thus $0\le\sqrt a-(2h)^{1/4}\le\sqrt h$. Write $d=\sqrt{1+(1-c)^2}$ and $m=\sqrt2-\sqrt a$. Then $d^2-m^2=a$ and $d+m\ge1$, so $0\le d-m\le a$. Substitution gives the bound.
 
+\subsection{Solving three coefficient problems}\label{sec:workedjets}
+We solve \eqref{eq:jets} in ordinary spacing units. The two square examples use the optimal orbits from the companion classification (five sites, row II, and six sites, row VI). In each case the orbit is the limit of global right-hand optimizers, so its local coefficient equals the global one by Theorems~\ref{t:right} and~\ref{t:jets}. We write $v_j(P)$ for the velocity of the site $P$ at level $j$.
+
+\paragraph{Five sites in the square.}
+At $s=1/2$ the four corners and $M=(1/2,0)$ have two contacts, both along the bottom edge. Their linear rows and the side walls force all three horizontal speeds there to vanish. Both contacts admit relative vertical motion, so $k=1$. Let $u,m,w\ge0$ be the three upward speeds from left to right. The top corners may be held fixed, since moving them costs a nonnegative amount by Theorem~\ref{t:sharp} and does not affect any pair constraint. The two level-one rows reduce to
+\[
+ a+(m-u)^2\ge1,\qquad -a+(m-w)^2\ge1,
+\]
+where $a$ is the horizontal speed of $M$ at level one. Indeed the bottom corners' level-one horizontal speeds can only tighten these rows, so we set both to zero. The objective is
+\[
+ \frac4{\sqrt5}m+\left(1+\frac1{\sqrt2}\right)(u+w).
+\]
+Adding the rows gives $1\le m^2+(u^2+w^2)/2\le(m+3(u+w)/4)^2$. Since $1+1/\sqrt2>3/\sqrt5$, the minimum is $4/\sqrt5$, attained at $m=1$ with $u=w=a=0$.
+
+\paragraph{Six sites after a jump.}
+At $s=2-\sqrt2$ take the right limit
+\[
+ O=(0,0),\quad Y=(0,1),\quad T=(s,1),\quad R=(1,s),\quad K=(1,0),\quad Q=(q,r),
+\]
+where $z=\sqrt{s^2/(1+s^2)-1/4}$ and $(q,r)=(s/2+z,1/2-sz)$. Direct substitution gives the contacts $YT,TR,RK,OQ,TQ$ and $0.36<q<0.37$, $0.45<r<0.46$. The first three rows and the walls force $v_0(T)=v_0(R)=0$, $v_0(Y)=(0,-y)$ and $v_0(K)=(-p,0)$ with $y,p\ge0$. Indeed $T$ can move only right and down, $R$ only left and up, and $TR$ forbids all four motions. Moving $Q$ by $(1,-3/5)$ makes both remaining rows strict. The only retained contact is $TR$, which opens linearly at the next level. Thus $k=1$.
+
+Setting the velocities at $O,Q$ to zero minimizes their independent contribution by Theorem~\ref{t:sharp}. Write $a=v_1(T)_x$, $b=v_1(R)_y$. Setting $v_1(Y)_x,v_1(T)_y,v_1(R)_x,v_1(K)_y$ to zero relaxes the three rows as much as their walls permit. The resulting constraints are
+\[
+ a+\frac{y^2}{2s}\ge1,\qquad b+\frac{p^2}{2s}\ge1,\qquad -a-b\ge\sqrt2 .
+\]
+Taking $a=1-y^2/(2s)$ and $b=1-p^2/(2s)$ maximizes $-a-b$. Thus the three inequalities are feasible exactly when $y^2+p^2\ge 2s(2+\sqrt2)=4$. The cost is $w_Y y+w_K p$ with
+\[
+ w_Y=C+\frac{1-r}{\|Y-Q\|},\qquad
+ w_K=C+\frac{1-q}{\|K-Q\|},\qquad
+ C=1+\frac1{\sqrt2}+\frac{1-s}{\sqrt{1+(1-s)^2}} .
+\]
+Here $w_Y>w_K>0$ since $r(1-r)>q(1-q)$. The minimum $2w_K$ is attained at $(y,p,a,b)=(0,2,1,-1-\sqrt2)$. This coefficient describes the square-root loss after subtracting the jump.
+
+The two square coefficients can be checked directly against the coordinates. The five-site midpoint rises by $\sqrt{h+h^2}$. In row VI, $(1-c_6)^2=t^2-(1-\sqrt{2t-1})^2$ has derivative $2s(1+1/(1-s))=4$ at $t=s$. Thus $K$ moves left by $2\sqrt h+O(h^{3/2})$, while all other sites change by $O(h)$. Numerically $2w_K\approx5.801655$.
+
+\paragraph{The trapezoid.}
+At $ABC$ of Proposition~\ref{p:trap}, the walls and $AB,AC$ force $v_0(A)=v_0(B)=0$ and $v_0(C)=(x,0)$ with $x\ge0$. Only $AB$ survives. Its linear row and the remaining walls force $v_1(A)=(0,y)$ with $y\ge0$ and $v_1(B)=0$, so $AB$ is released transversely and $k=2$. The $AC$ transition at level one and the $AB$ transition at level two require
+\[
+ x^2/2\ge y,\qquad y^2/2\ge1 .
+\]
+Indeed $v_1(C)_y\le0$ and $v_2(B)_x-v_2(A)_x\le0$. Setting all unspecified coordinates to zero realizes these reduced constraints. Taking $y=\sqrt2$ and $x=\sqrt{2\sqrt2}$ minimizes $x/\sqrt2$, giving $2^{1/4}$ as in Proposition~\ref{p:trap}.
+
 \subsection{A sharp family for all depths}
 \begin{theorem}[Global attainment in dimension $n-1$]\label{t:family}
 For every $d\ge2$ there is a $d$-polytope with $d+2$ vertices for which the $n=d+1$ site problem has a unique maximizing orbit on $[0,1+\eta]$ for some $\eta>0$. The value is constant on $[0,1]$. At spacing one the maximizing tuple has deletion depth $d$. The branch to the right is given by $d$ successive square roots, with
@@ -631,8 +673,6 @@ The calculation applies to any finite halfspace description of this hull, includ
 
 For the formal existence of such a description, homogenize the vertices as $(V_i,1)$ and $(W,1)$, where here $W$ denotes the extra vertex. Start with the zero cone. If a cone has inequalities $f(x)\ge0$ and a new generator $v$ is adjoined, eliminate $t$ from $t\ge0$ and $tf(v)\le f(x)$. Keep $f(x)\ge0$ for $f(v)\ge0$, and compare each lower bound $g(x)/g(v)$, $g(v)<0$, with each upper bound $f(x)/f(v)$, $f(v)>0$. The maximum of zero and all lower bounds witnesses sufficiency. This gives a finite system at each step. Slice the final cone at height one. Thus the depth calculation and the global comparison refer to the same convex hull.
 
-The construction allows dimension to grow. How large the depth of a right-trace optimum can be in a fixed square remains a separate question. The square classification cited in Section~\ref{sec:core} supplies examples for $n\le9$.
-
 \subsection{An exact convex error bound from the contacts}\label{sec:chain}
 Take the edge directions $e_i$ in the proof of Theorem~\ref{t:family}. Keep $V_0$ fixed and write the other sites as $V_i+x_i e_i$. Put $x_0=0$ and
 \[
@@ -671,6 +711,35 @@ At round $j$ apply \cite[Definition~3.1]{YLP} to the linear system $-A_{E_j}z\le
 
 In fact, a single finite system $\ell_i(z)\ge0$ of nonzero homogeneous linear forms has $v=0$ if no row is singular and $v=1$ otherwise. For a singular row $i$, Farkas' lemma expresses $-\ell_i$ as a nonnegative combination of the rows. Choose a nonnegative dependence with positive coefficient at $i$ and minimal support among such dependences. Its support $J^i$ has at least two elements, and every row in this subsystem is singular. After removing $i$ there is no nonzero nonnegative dependence: subtracting a suitable multiple would shrink the support while retaining $i$. Gordan's alternative gives strict feasibility for the remaining rows. Thus all singular rows fit into one $J_1$ with witnesses $J^i$, and all other rows belong to $\mathcal I$ in \cite[Lemma~3.1]{YLP}. The initial cone of Theorem~\ref{t:family} has singular contacts, hence $v=1$ there. The equality $v=k=d$ above concerns the quadratic chain. Which other contact systems admit such a convex representation of the optimal opening displacement?
 
+The construction allows dimension to grow. We next keep the domain fixed and use the complete list of optimal branches for the first eight values of $n$.
+
+\subsection{The unit square through nine sites}\label{sec:squaredepth}
+We use the transition names of the companion square classification cited in Section~\ref{sec:core}. In particular, $e_6=2-\sqrt2$ is the second jump for six sites. Write $k_*(s)=\min_{X\in M_s^+} k(X)$ also in the locally constant case, where a slack configuration has depth zero by \eqref{eq:delete}.
+
+\begin{corollary}[Deletion depth in the unit square]\label{c:squaredepth}
+For $2\le n\le9$ and every $0<s<T$ in the unit square, $k_*(s)\le1$. The table gives all the cases of equality. The last column records the other interior boundaries between consecutive rows of the classification.
+\[
+\begin{array}{cll}
+\toprule
+n & s\text{ with }k_*(s)=1 & \text{Boundaries with }k_*(s)=0\\
+\midrule
+2,4 & \varnothing & \varnothing\\
+3 & 1 & \varnothing\\
+5,8 & 1/2 & \varnothing\\
+6 & 1/2,\ \alpha_6,\ e_6,\ t_0 & d_6,\ \beta_6,\ \tau_6\\
+7 & 1/2,\ e_7,\ \tau_7 & d_7,\ \gamma_7\\
+9 & 1/3,\ \tau_9 & \varnothing\\
+\bottomrule
+\end{array}
+\]
+Every limit of global optimizers from the right has the indicated depth. In particular a fourth root or a smaller positive leading exponent for the global loss at an interior spacing in the square would require at least ten sites.
+\end{corollary}
+\begin{proof}
+Theorems 1.1 and 9.1 of the companion classification give the global maximizing rows and the order of the loss measured from $F_n(s+)$. On a nonconstant incoming row that loss is $A h^\rho+O(h^{2\rho})$ with $A>0$. This rules out slack. Comparing with \eqref{eq:right}, two different powers with positive coefficients cannot be asymptotic to the same function. Thus $\rho=2^{-k_*(s)}$. The twelve square-root onsets give depth one and the five regular onsets give depth zero. Every interior point of a nonconstant open row has $\rho=1$. Theorem~\ref{t:right} also identifies the depth of each limit along global optimizers. On a constant right row (two or four sites, or three below one), its fixed orbit is feasible at a strictly larger spacing, hence has no contacts at $s$.
+\end{proof}
+
+At a tie the conclusion concerns the incoming orbit. At a jump it concerns the lower right limit. In particular $d_6$ and $d_7$ have depth zero, while $e_6$ has depth one. The bound leaves open how large the depth selected by global maximization can be in a fixed square as $n$ increases.
+
 \section*{Verification and scope}
 \begingroup\small
 \noindent The \href{https://github.com/RunxuanMa/dyadic-separation}{companion repository} uses Lean 4.24.0 and Mathlib v4.24.0. For a finite set of labels the norm on tuples is the supremum of the site norms. The general theory accepts a set of ordered pairs without loops covering every unordered pair. Choosing one orientation per pair gives $S$. In the path construction we sum over both orientations and divide by two.
@@ -690,8 +759,11 @@ Lean checks the left classification through the double-zero case, the forward qu
 \paragraph{Sharp family.}
 With $d\ge2$ as its sole hypothesis, \texttt{Path.all\_depths} gives the dimension, vertex count, plateau, unique orbit on $[0,1+\eta]$ and asymptotic coefficient. It uses an exact secant in the last coordinate. For the same hull \texttt{Path.realized\_depth} gives finite walls and every contact prefix. The calculation works for any exact finite halfspace representation.
 
+\paragraph{Square application and worked coefficients.}
+For Corollary~\ref{c:squaredepth}, \texttt{Square.atlas\_depth} checks the deletion count at a limiting tuple and the minimum on the trace. The formal input is the right-hand optimality of a listed chart or a differentiable branch, including the regularity data for the implicit six-site parameter. The square paper supplies this input by analytic comparisons and integer certificates. Lean uses the joint displacement of separation and sites to include constant rows. For all 17 boundary charts, \texttt{Square.root\_loss} and \texttt{Square.linear\_loss} give positive limits for the normalized loss. Both use the sum over unordered pairs. For Section~\ref{sec:workedjets}, \texttt{WorkedJets} verifies the minima and attaining vectors of the three reduced programs. The geometric reductions are given in the text. Lean also checks the nontrivial pair distances, the motion opening $OQ,TQ$ and the projection onto $(y,p)$ for six sites.
+
 \paragraph{Scope.}
-The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/AUDIT.md}{proof index} matches the sixteen numbered results to the Lean declarations. The appendix describes the proofs of the real algebraic assertions in Proposition~\ref{p:standard} and Corollary~\ref{c:curve}. The optional refinement by Hardt triviality is a reference to \cite{Hardt} and is unused in the verification. The illustrative counterexamples in Sections~\ref{sec:core} and~\ref{sec:powers} retain paper proofs. The equality and arc comparisons following Theorem~\ref{t:opening} and the convex comparison in Section~\ref{sec:chain} are paper arguments outside the Lean index. The general proofs use no data from the companion square manuscript.
+The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/AUDIT.md}{proof index} matches the seventeen numbered results to the Lean declarations. The appendix describes the proofs of the real algebraic assertions in Proposition~\ref{p:standard} and Corollary~\ref{c:curve}. The optional refinement by Hardt triviality is a reference to \cite{Hardt} and is unused in the verification. The illustrative counterexamples in Sections~\ref{sec:core} and~\ref{sec:powers} retain paper proofs. The equality and arc comparisons following Theorem~\ref{t:opening} and the convex comparison in Section~\ref{sec:chain} are paper arguments outside the Lean index. The general results through Theorem~\ref{t:family} are independent of the square classification.
 \endgroup
 
 \section*{Appendix. Real algebraic steps in the verification}\phantomsection
