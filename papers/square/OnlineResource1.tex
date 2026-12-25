@@ -50,11 +50,32 @@ A feasible tuple at the largest spacing gives a lower bound $L$ throughout the p
 Indeed insert $(a_i+a_j)/2$ between each pair. Each $U_i$ is convex, so vertex tests bound it on a rectangle and on each edge. Let $M_i$ be the largest rounded upper bound at a vertex and $\sigma=\sum M_i-2L$. A negative $\sigma$ excludes the box. If the upper bound on one edge is $M_i-p$ with $p>\sigma\ge0$, interpolation across width $w$ confines the point to distance at most $\lceil w\sigma/p\rceil$ from the opposite edge. These cuts preserve all ties.
 
 \paragraph{Containment and subdivision.}
-For a candidate coordinate enclosed by $[c^-,c^+]$, a sufficient test for radius $\rho$ is inclusion of the entire scaled competitor interval in $[c^+-D\rho,c^-+D\rho]$. Require a single square symmetry and a one-to-one assignment for all sites. The fixed boxes in Sect.~\ref{r6} are tested directly. Unless a stated local exclusion applies, every undecided node is split into two closed boxes covering the parent. In a completed tree each leaf has a proved exclusion or inclusion. For $b$ initial boxes and $m$ splits the total node count is $b+2m$.
+For a candidate coordinate enclosed by $[c^-,c^+]$, a sufficient test for radius $\rho$ is inclusion of the entire scaled competitor interval in $[c^+-D\rho,c^-+D\rho]$. Require a single square symmetry and a one-to-one assignment for all prescribed sites. At the seven-site packing endpoint only the six prescribed labels are matched. The fixed boxes in Sect.~\ref{r6} are tested directly. Unless a stated local exclusion applies, every undecided node is split into two closed boxes covering the parent. In a completed tree each leaf has a proved exclusion or inclusion. For $b$ initial boxes and $m$ splits the total node count is $b+2m$.
 
 \paragraph{Rounding and derivatives.}
 For integer $N\ge0$ a lower radical bound $k$ satisfies $k^2\le N<(k+1)^2$ and $k+1$ is an upper bound. For a derivative term $d/\sqrt{d^2+v^2}$ take the lower endpoint of $d$ and then the largest $|v|$ if $d\ge0$, the smallest otherwise. Round the denominator up in the first case and down in the second. Allow a unit for integer division and negate the lower bound for the reversed numerator to obtain an upper bound. All boxes used for derivatives separate the sites. We integrate these bounds along segments in the product of rectangles, which need not stay feasible. The C++ searches use signed 64-bit integer bounds and wider arithmetic for the fine isolations. The Python computations use arbitrary precision integers. The short comparisons of algebraic constants below can also be checked by squaring positive quantities.
 
+
+\paragraph{Independent verification of the forests.}
+The \href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/search}{checker and binary trees} use the same scale $D=300000000$ throughout. For each parameter range the checker specifies the grid, the endpoint formulas and the available local comparisons. The file gives an occupancy mask at each root, followed by a tree in preorder. An internal node supplies a coordinate index or a parameter cut. A leaf claims a spacing contradiction, a strict score exclusion, a localization or an exclusion by a designated local lemma. No bound computed by the search is read from the file.
+
+Here is the induction justifying acceptance. At a node retain every tuple in the box and parameter interval satisfying the spacing constraint whose score reaches the applicable candidate bound. In a terminal packing test impose no score bound. The projection and interpolation operations above preserve every such tuple. In particular, if the two edge caps differ by $p$ and the total slack above $2L$ is $s<p$, the discarded width from the weaker edge of an interval of width $w$ is rounded down to $\lfloor w(p-s)/p\rfloor$. Replacing an open discarded endpoint by a retained closed endpoint preserves inclusion. After contraction the checker either establishes the claimed leaf predicate on the remaining box or requires a strictly interior cut and checks both closed children. Each child recomputes its own valid bounds. Thus every possible global optimizer passes to a local comparison or to the separately proved exclusion appropriate to that leaf. In the packing tests the same argument covers every feasible tuple.
+
+There are six searches for six sites and five for seven sites. For each search the checker requires respectively $\binom96$ and $\binom97$ distinct valid masks. For nine sites it requires $\binom{20}9$. Consequently the accepted roots exhaust the grids without symmetry reduction. The numbers below are obtained by traversal.
+\begin{center}\small
+\begin{tabular}{crrrr}
+\toprule
+Sites & Roots & Splits & Leaves & Total nodes\\
+\midrule
+6 & 504 & 194,978 & 195,482 & 390,460\\
+7 & 180 & 2,143,455 & 2,143,635 & 4,287,090\\
+9 & 167,960 & 1,818,174 & 1,986,134 & 3,804,308\\
+\midrule
+All & 168,644 & 4,156,607 & 4,325,251 & 8,481,858\\
+\bottomrule
+\end{tabular}
+\end{center}
+A separate nine-site derivative tree has 15 interval leaves and 14 splits. For a derivative component the checker bounds $10^7|d|/\sqrt{d^2+v^2}$ by integer square comparisons, using the extremal arguments described above. The command \texttt{bash scripts/check\_search.sh} checks the saved files, including exhaustion of each input stream. The option \texttt{--regenerate} additionally compares the uncompressed files byte for byte with fresh output from the searches. The scalar crossing checks in the original programs are separate.
 
 \section{Six sites}\label{r6}
 Write $d=d_6$, $e=e_6$, $\alpha=\alpha_6$, $a=1-t$, $b=\sqrt{2t-1}$, $L=1-b$, $h=\sqrt{t^2-1/4}$ and $J_i=S(P_{6,i})$. Use \texttt{six.cpp} with scale $D=300000000$ and the 84 choices of six cells in a three by three grid. All comparisons allow moving corners. Let $g(z)=t-\sqrt{t^2-z^2}$ and $v_\pm=\max(\pm v,0)$.
@@ -234,7 +255,7 @@ Reflect top to bottom if necessary so that the actual height $s$ of $U$ is at mo
 \]
 Hence $(c-s)_+\le11\eta^2$. Write $H(s)$ for the score of
 $Y,Z,(f(s),0),(f(1-s),1),(0,s),Q$ using the ideal $Y,Z,Q$.
-This comparison tuple stays in the box since $f(.53)>.27$. The outer replacements all favour the score. Restoring $Q$ gains at least $(.77\cdot1.4-.25)\eta=.828\eta$. Equality at $\eta=0$ requires all six sites already in their comparison positions.
+This comparison tuple stays in the box. Indeed $f(.53)>.27$ bounds both abscissae from below, while $f(s)\le\widetilde V_x\le.365$ and $f(1-s)\le f(1/2)=h\le1/3$. The outer replacements all favour the score. Restoring $Q$ gains at least $(.77\cdot1.4-.25)\eta=.828\eta$. Equality at $\eta=0$ requires all six sites already in their comparison positions.
 
 If $s<c$, increasing $V_x$ relative to its value at $c$ reduces the score and $W_x$ changes by at most $2(c-s)$. Thus $H(s)-H(c)\le4.27(c-s)\le46.97\eta^2<.828\eta$.
 For $c\le s\le1/2$, extend $H$ to $[c,1-c]$ in the same box. Its endpoint values are $J_8$. At a strict convex combination of distinct parameters both varying abscissae exceed their interpolants by strict concavity of $f$. Their derivatives in the score are negative. Joint convexity of the score now proves strict convexity of $H$. Thus the unique choice up to reflection is $s=c$, including $c=1/2$.

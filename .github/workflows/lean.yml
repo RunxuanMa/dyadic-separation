@@ -1,0 +1,64 @@
+name: Paper II · clean Lean verification
+on:
+  push:
+    branches: [main, 'verify/lean-*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-ii-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Rebuild, audit and replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: '3'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install the pinned Linux toolchain
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.24.0'
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 --retry-all-errors -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo 'b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  lean.tar.zst' | sha256sum -c -
+          mkdir lean
+          tar --zstd -xf lean.tar.zst --strip-components=1 -C lean
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Resolve external dependencies and fetch only imported Mathlib modules
+        run: |
+          set -euo pipefail
+          test ! -e .lake
+          test -z "$(find . -name '*.olean' -print -quit)"
+          lean --version
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+          mapfile -t roots < <(awk '$1=="import" && $2~/^Mathlib\./ {print $2}' Separation/*.lean | LC_ALL=C sort -u)
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+      - name: Build all sources, audit declarations and replay the new objects
+        run: |
+          set -euo pipefail
+          test ! -e .lake/build/lib/lean/Separation
+          test ! -e .lake/build/lib/lean/Separation.olean
+          lake env bash scripts/recheck.sh --kernel | tee "$RUNNER_TEMP/lean-replay.log"
+      - name: Check the manuscript index and compare the live and recorded results
+        run: |
+          set -euo pipefail
+          python3 -I scripts/check_paper_ii.py
+          python3 -I scripts/check_paper_ii.py --live "$RUNNER_TEMP/lean-replay.log"
+          grep -E '^(Passed |Project modules:|Logical constants:|Kernel replay passed|Axiom union)' \
+            "$RUNNER_TEMP/lean-replay.log" >> "$GITHUB_STEP_SUMMARY"

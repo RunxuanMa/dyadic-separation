@@ -1,12 +1,23 @@
 #!/usr/bin/env bash
-# After lake build run lake env bash scripts/recheck.sh.
+# After resolving dependencies, --kernel replays these exact fresh objects.
 # Also works with lean on PATH and the matching mathlib on LEAN_PATH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if (( $# > 1 )) || [[ $# == 1 && $1 != --kernel ]]; then
+  echo "usage: bash scripts/recheck.sh [--kernel]" >&2
+  exit 2
+fi
 target=$(mktemp -d)
 trap 'rm -rf "$target"' EXIT
 mkdir -p "$target/Separation"
-export LEAN_PATH="$target:${LEAN_PATH:-}"
+# A stale project object must never fill a gap in this build.
+IFS=: read -ra paths <<< "${LEAN_PATH:-}"
+export LEAN_PATH="$target"
+for dir in "${paths[@]}"; do
+  [[ -n "$dir" ]] || continue
+  if [[ -e "$dir/Separation.olean" || -d "$dir/Separation" ]]; then continue; fi
+  LEAN_PATH="$LEAN_PATH:$dir"
+done
 lean --version
 if grep -nE '(^|[^a-zA-Z_])(sorry|admit|axiom|native_decide)([^a-zA-Z_]|$)' Separation/*.lean Separation.lean; then
   echo 'Unexpected declaration or proof shortcut' >&2
@@ -21,13 +32,20 @@ for name in "${modules[@]}"; do
 done
 lean -DwarningAsError=true -o "$target/Separation.olean" Separation.lean
 lean -DwarningAsError=true Audit.lean | tee "$target/audit"
-python3 - "$target/audit" <<'PY'
+python3 -I - "$target/audit" <<'PY'
 import re, sys
 from pathlib import Path
 log = Path(sys.argv[1]).read_text()
 deps = re.findall(r'depends on axioms:\s*\[([^\]]+)\]', log)
-assert len(deps) == Path("Audit.lean").read_text().count("#print axioms")
+names = re.findall(r"^#print axioms (\S+)$", Path("Audit.lean").read_text(), re.M)
+reported = re.findall(r"^'Separation\.([^']+)' depends on axioms:", log, re.M)
+if not names or len(set(names)) != len(names) or names != reported or len(deps) != len(names):
+    raise SystemExit("Audit output does not match the requested declarations")
 for row in deps:
-    assert set(map(str.strip, row.split(','))) <= {'propext', 'Classical.choice', 'Quot.sound'}, row
+    if not set(map(str.strip, row.split(','))) <= {'propext', 'Classical.choice', 'Quot.sound'}:
+        raise SystemExit(f'Unexpected axiom dependency: {row}')
 print(f'Passed {len(deps)} declaration audits.')
 PY
+if [[ ${1:-} == --kernel ]]; then
+  lean -DwarningAsError=true --run scripts/KernelReplay.lean
+fi

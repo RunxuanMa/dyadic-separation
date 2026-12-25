@@ -51,7 +51,7 @@
 \vspace{8pt}
 \noindent{\color{accent}\large 二至九点在整个可行区间上的最优构型分类\par}
 \medskip
-\noindent\textbf{摘要}\quad 在闭单位正方形内放置 $n$ 个点，要求任意两点之间的欧氏距离不小于给定值。对每个 $2\le n\le9$，我们随间距下限的变化，给出使所有点对距离之和最大的全部构型。答案由 25 个解析分支组成。三处转折出现向下跳跃，另有三处各有两个不等价的构型同时达到最大值。我们用截角和半平面内的整数计数统一处理起始区间，再结合几何化简与有限次整数运算完成其余比较。临界参数由代数方程或隔离区间内的唯一交点确定。从各分界点的右极限算起，17 个内部分界点中有 12 处的构型位移与最优值损失均为平方根阶，另 5 处均为线性阶。文中还给出八个装填极限处的定量稳定性估计。配套证明补充材料收录了较长的分类论证、精确算术程序及复核数据。
+\noindent\textbf{摘要}\quad 在闭单位正方形内放置 $n$ 个点，要求任意两点之间的欧氏距离不小于给定值。对每个 $2\le n\le9$，我们随间距下限的变化，给出使所有点对距离之和最大的全部构型。答案由 25 个解析分支组成。三处转折出现向下跳跃，另有三处各有两个不等价的构型同时达到最大值。我们用截角和半平面内的整数计数统一处理起始区间，再结合几何化简与有限次整数运算完成其余比较。六、七、九点的搜索树均附有可独立核验的证书。临界参数由代数方程或隔离区间内的唯一交点确定。从各分界点的右极限算起，17 个内部分界点中有 12 处的构型位移与最优值损失均为平方根阶，另 5 处均为线性阶。文中还给出八个装填极限处的定量稳定性估计。配套证明补充材料收录了较长的分类论证、精确算术程序及复核数据。
 \medskip
 \par\noindent\textbf{阅读指引}\quad 定理~\ref{sq:class} 列出各情形的分支数和例外参数。第~\pageref{sq:atlas} 页图谱展示每个分支内部的一个实例。六至九点的详细论证是本文证明的一部分，见\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{电子补充材料}。\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{论文 II} 独立建立一般理论。十二点分类见文末补篇。
 \par\smallskip\noindent\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances.pdf}{英文原文}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/docs/index.html}{交互图谱（下载后用浏览器打开）}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/certificates}{整数证书}
@@ -1141,7 +1141,7 @@ $n$ & 行数 & 检验数 & $q$ 上界 & 占用格集合数 & 分裂数 & 排除�
 
 
 \subsection{复现有限比较}
-证明材料分为两部分。\texttt{supplement} 目录给出解析细节和各分支的专门检验。独立的 \texttt{certificates} 目录给出一致估计 V2、V3 所需的数据，并另行复核五点表格。源文件均为纯文本。补充材料 R6 至 R9 保留中文详细论证。本文各公式的定义与英文分类的约定一致。
+\texttt{supplement} 目录给出解析细节和各分支的专门检验。\texttt{certificates} 目录给出一致估计 V2、V3 所需的数据，并另行复核五点表格。\texttt{search} 目录提供压缩的二进制搜索树和独立验证器。补充材料 R6 至 R9 保留中文详细论证。本文各公式的定义与英文分类的约定一致。
 \begin{center}\small\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{lll}\toprule
 证明 & 详细论证 & 有限计算\\\midrule
@@ -1161,7 +1161,16 @@ python3 check.py
 python3 strip.py
 python3 test.py
 \end{verbatim}
-第一个程序编译三个 C++ 程序，运行 Python 比较，并将输出与六份归档记录核对。细分参数盒和坐标盒的检验从覆盖所述完整定义域的初始集合出发，接受的叶节点给出排除或定位结论。例如，六、七、九点搜索分别在定位树与比较树中遍历 390,460、4,287,090 和 3,804,308 个节点。九点的导数检验另访问 29 个节点。根据这些节点数可以对照归档运行记录检查复核的完整性。覆盖论证的有效性以及保留叶节点的解析处理由数学证明保证。独立的五区间计算复现有理切线表。最后一个程序测试 V2 与 V3 的验证器能否拒绝六份被篡改的输入。
+第一个程序编译三个 C++ 程序，运行 Python 比较，并将输出与六份归档记录核对。五区间计算复现有理切线表。最后一个程序测试 V2 与 V3 的验证器能否拒绝六份被篡改的输入。
+
+\paragraph{独立核验搜索证书}
+六、七、九点的有限覆盖各有一份压缩的\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/search}{搜索树证书}。在仓库根目录运行下列命令，另需安装 \texttt{xz}。
+\begin{verbatim}
+bash scripts/check_search.sh --test
+\end{verbatim}
+验证器独立于搜索程序。它先检查所有占用格组合是否恰好各出现一次，再从根盒开始，按证书记载的切分重建两个闭子盒，重新计算间距约束、距离和上界与候选下界。每个叶节点都必须能排除竞争构型，或把整个剩余盒定位到已有解析证明覆盖的区域。删掉一个子树、重复一个根或给出无法验证的叶结论都会导致拒绝。
+
+六、七、九点的定位与比较树分别含 390,460、4,287,090 和 3,804,308 个节点，合计 168,644 个根和 4,325,251 个叶节点。九点的导数界另有一棵含 29 个节点、15 个叶节点的树。英文补充材料第 1 节给出覆盖证明。候选下界的适用性、保留区域内的解析比较以及交点隔离另行论证。
 
 本文对正方形中最优分支的穷尽性与全局最优性采用解析比较和整数计算相结合的证明。第~\ref{sq:transitions} 节从这些分支的坐标公式直接推出右侧变化阶。论文 II 的 Lean 形式化核验了 17 个分界点的右侧坐标公式，并在给定最优分支及其正则性的条件下证明了损失的首项幂次、系数的正性和删除深度上界。核验范围见\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/VERIFICATION.md}{验证记录}。本文的全局最优性分类没有在 Lean 中逐项形式化。
 \clearpage

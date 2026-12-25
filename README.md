@@ -22,16 +22,18 @@ For each admissible minimum separation $t$, which configurations in the unit squ
 | 7 | 6 | 1 | 1 | [R7](papers/square/supplement/seven.md) |
 | 8 | 2 | 0 | 0 | [R8](papers/square/supplement/eight.md) |
 | 9 | 3 | 0 | 0 | [R9](papers/square/supplement/nine.md) |
-| 12 | 12 | 0 | 5 | [Twelve sites](papers/square/TwelveSites.pdf) |
+| 12 | 12 | 0 | 5 | [Separate twelve-site addendum](papers/square/TwelveSites.pdf) |
 
 For two through nine sites, Paper I, Theorem 9.1 classifies the **17 interior transitions** by the displacement and the score loss from the right limit. Twelve have square-root order and five have linear order. The second six-site jump, at $2-\sqrt2$, is followed by a square-root loss. The first six-site jump and the seven-site jump are followed by linear losses.
 
-The article and Online Resource 1 give the proofs in English. R6–R9 link to the longer original case notes in Chinese. The finite checks use Python 3.10+ and C++17 with support for signed 128-bit integers. From the repository root run
+For two through nine sites, the article and Online Resource 1 give the proofs in English. R6–R9 link to the longer original case notes in Chinese. The full checks use Python 3.10+, XZ Utils and C++17 with support for signed 128-bit integers. From the repository root run
 
 ```sh
 bash scripts/square.sh
 python3 scripts/check_atlas.py
 ```
+
+**Check the saved proofs directly.** Run `bash scripts/check_search.sh --test` to verify the 12 [subdivision forests](papers/square/search) for six, seven and nine sites and the separate nine-site gradient cover without building or running any search program. The checker reconstructs both children at every cut and verifies 4,325,251 leaf claims in the forests and 15 in the gradient cover. It also tests 15 damaged inputs and one valid reordering. The [report](verification/search.txt) lists all groups. For an additional byte-for-byte comparison with fresh searches, run `bash scripts/check_search.sh --regenerate`.
 
 The atlas check uses 70-digit decimal arithmetic to detect transcription errors in the 25 panels and the transition data. The proofs use the analytic inequalities and exact integer checks. To add runtime checks for undefined C++ behaviour use `bash scripts/square.sh --sanitize`. The supplement driver compares its six outputs against archived transcripts. The five-slab check and the independent terminal and six-site certificates follow. The [verification notes](VERIFICATION.md) explain the role of each test.
 
@@ -69,18 +71,20 @@ The [formal proof](Separation/SquareDepth.lean) uses the winning branch and its 
 
 ### Checking the Lean proofs
 
-With elan installed, run
+[GitHub Actions runs](https://github.com/RunxuanMa/dyadic-separation/actions/workflows/lean.yml) · [Workflow](.github/workflows/lean.yml) · [Verification record](VERIFICATION.md#paper-ii)
+
+With elan installed, the following commands reproduce the source build, audit, kernel replay and index checks locally.
 
 ```sh
+set -euo pipefail
 lake update
 lake exe cache get
-lake build
-lake env lean Audit.lean
-lake env bash scripts/recheck.sh
-lake env lean -DwarningAsError=true --run scripts/KernelReplay.lean
+lake env bash scripts/recheck.sh --kernel | tee /tmp/dyadic-lean.log
+python3 -I scripts/check_paper_ii.py
+python3 -I scripts/check_paper_ii.py --live /tmp/dyadic-lean.log
 ```
 
-The shell script recompiles the project into a temporary directory with warnings as errors. It checks the module list against the source directory and audits 217 declarations. The last command reconstructs the logical declarations in a fresh environment using Lean’s kernel and checks the union of their axiom dependencies. Lean and Mathlib are pinned to v4.24.0.
+The workflow uses an Ubuntu runner with a fresh checkout and read-only repository access. It verifies the Lean 4.24.0 distribution digest and Mathlib v4.24.0 revision, then retrieves only the imported external modules and their dependencies. Project objects are built from source. The script uses an empty temporary directory, treats warnings as errors, audits 217 declarations and runs the kernel on the objects just built. The optional `--live` input to the index checker connects this run to the paper and the saved counts.
 
 | Result | Main file |
 |---|---|

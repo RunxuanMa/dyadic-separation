@@ -1,0 +1,17 @@
+six II roots=84 nodes=11586 spacing=3012 score=1571 localized=1252 excluded=0 parameter=1811 axis=3940
+six III-V roots=84 nodes=8860 spacing=1889 score=1000 localized=1581 excluded=2 parameter=2149 axis=2239
+six VI roots=84 nodes=117530 spacing=19941 score=21647 localized=17217 excluded=2 parameter=33517 axis=25206
+six endpoint roots=84 nodes=472 spacing=245 score=0 localized=33 excluded=0 parameter=0 axis=194
+six VII-VIII roots=84 nodes=28510 spacing=2161 score=11572 localized=564 excluded=0 parameter=28 axis=14185
+six VIII roots=84 nodes=223502 spacing=15064 score=90333 localized=6396 excluded=0 parameter=12809 axis=98900
+PASS six 392220 bytes
+seven II roots=36 nodes=59666 spacing=21105 score=4906 localized=3840 excluded=0 parameter=7054 axis=22761
+seven III roots=36 nodes=3118568 spacing=29555 score=1495505 localized=34101 excluded=141 parameter=141551 axis=1417715
+seven IV roots=36 nodes=18594 spacing=2925 score=1741 localized=4649 excluded=0 parameter=5946 axis=3333
+seven endpoint roots=36 nodes=112 spacing=58 score=0 localized=16 excluded=0 parameter=0 axis=38
+seven V-VI roots=36 nodes=1090150 spacing=258988 score=262044 localized=24061 excluded=0 parameter=300763 axis=244294
+PASS seven 4287686 bytes
+G9: 15 derivative intervals
+l9 roots=167960 nodes=3804308 spacing=1547347 score=358294 localized=80493 excluded=0 parameter=340421 axis=1477753
+PASS nine 4308217 bytes
+PASS reordered roots accepted and 15 damaged proofs rejected

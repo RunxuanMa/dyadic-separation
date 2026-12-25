@@ -8,6 +8,7 @@ Running `bash scripts/square.sh` from the repository root performed the followin
 
 | Check | Result | Meaning |
 |---|---|---|
+| Independent search proof reader | [12 forests and one derivative tree](verification/search.txt) | The reader checks root coverage, performs all contractions and validates every terminal predicate without access to the search sources. |
 | Original finite comparisons | [Six transcript matches](verification/square.txt) | The five original programs and the additional five-site strict comparison reproduced the archived outputs. The three C++ programs used integer roots and no initial symmetry reduction. |
 | C++ runtime instrumentation | [Matched again](verification/sanitize.txt) | The same six comparisons passed with undefined-behaviour instrumentation on the C++ computations. This is an implementation check. |
 | Five-site tangent slabs | 8,160 endpoint lists | Both endpoints are counted on every slab. The eight ties occur at zero. |
@@ -16,7 +17,13 @@ Running `bash scripts/square.sh` from the repository root performed the followin
 | Rejection tests | Six corruptions rejected | The tests modify cover and multiplier data. |
 | Contact depth | Eleven inputs | Each depth or lock follows from exact rational cone certificates at the specified configuration. |
 
-The six-site searches report 390,460 nodes. Seven sites give 4,287,090. Nine sites give 3,804,308 localization nodes and another 29 derivative nodes. Node counts identify the replay. The analytic proofs justify how the cells cover continua and why each local comparison works. The certificate directory also retains a separate polygon arithmetic check from earlier work. It is independent of both principal theorems and is excluded from the main square command.
+### Independent search certificates
+
+Run `bash scripts/check_search.sh --test` for the archived data alone. [The format and arithmetic](papers/square/search/README.md) describe the three compressed streams, the checker and the separate exporter. The six-, seven- and nine-site searches have 390,460, 4,287,090 and 3,804,308 nodes respectively, plus 29 nodes for a separate nine-site derivative proof. There are 168,644 valid root masks across all forests. A root must occur exactly once per relevant search. Every internal node must have two complete subtrees and every leaf must pass the appropriate mathematical test. The reader consumes all bytes.
+
+The [record](verification/search.txt) is from the independent checker with undefined-behaviour instrumentation. The test suite accepts a permutation of two complete root proofs and rejects 15 corruptions, including a false localization, an invalid derivative claim and a repeated root. The separate command `bash scripts/check_search.sh --regenerate --test` also reproduced the uncompressed bytes of all three files from the original integer searches. It is possible to check the supplied proofs without this regeneration.
+
+The proof of coverage is in Online Resource 1, §1. The analytic lemmas justify the score thresholds, endpoint extensions and the implications of inclusion in each local box. The detailed crossing isolations, Hinow comparison and the five- and eight-site calculations remain separate. The certificate directory also retains a separate polygon arithmetic check from earlier work. It is independent of both principal theorems and is excluded from the main square command.
 
 The separate command `python3 scripts/check_atlas.py` checks each panel against the formulas up to square symmetry, compares the set of drawn contacts and tests both ends of every row, using the continuous extension at excluded endpoints. Its 70-digit calculations check the three jump sizes and the signs at both ends of each crossing bracket. At increments $10^{-14}$ and $10^{-22}$ it also checks the normalized displacement and loss at each of the 17 transitions, using the same incoming formula at both arguments. It compares the two square coefficients with the distance sums and the trapezoid coefficient with the exact perimeter formula. The same script compares the two editions of the transition table and checks their powers against the depth table in Paper II. These are regression tests. The proof uses the exact arithmetic checks above.
 
@@ -24,7 +31,7 @@ The separate command `python3 scripts/check_atlas.py` checks each panel against 
 
 [English proof](papers/square/TwelveSites.pdf) · [Chinese proof](papers/square/TwelveSites-zh.pdf) · [Sources](papers/square/twelve) · [Transcript](verification/twelve.txt)
 
-Run `bash scripts/twelve.sh` from the repository root with Python 3.10+ and a C++17 compiler with signed 128-bit integers. All proof programs are self-contained in `papers/square/twelve`. The driver compiles into a temporary directory. Adding `--sanitize` enables undefined-behaviour and floating-to-integer conversion checks. Both runs produced identical transcripts on the reference system.
+The twelve-site addendum has its own proof programs and is outside the scope of `scripts/check_search.sh`. Run `bash scripts/twelve.sh` from the repository root with Python 3.10+ and a C++17 compiler with signed 128-bit integers. All proof programs are self-contained in `papers/square/twelve`. The driver compiles into a temporary directory. Adding `--sanitize` enables undefined-behaviour and floating-to-integer conversion checks. Both runs produced identical transcripts on the reference system.
 
 | Source | Verification |
 |---|---|
@@ -43,7 +50,13 @@ Run `node scripts/test12.mjs` with Node.js 18+ for the new visualization and `no
 
 The development has 127 Lean modules under [Separation](Separation), with 217 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.
 
-The run used Lean 4.24.0 and local copies of Mathlib v4.24.0 and its dependencies. The checks used the pinned Lean executable directly with these dependencies on `LEAN_PATH`. The replay compiled every module into a temporary directory with warnings as errors. It compared the module list with the files on disk, checked for proof placeholders and audited the selected declarations against the allowlist of `propext`, `Classical.choice` and `Quot.sound`.
+### Clean build
+
+The [first clean run](https://github.com/RunxuanMa/dyadic-separation/actions/runs/51748678555) passed on commit [ecc9d2a](https://github.com/RunxuanMa/dyadic-separation/commit/ecc9d2a32df3dd6e5c95e1fe4d325290ab116303), including the audit of 217 declarations and kernel replay of 2,223 logical constants.
+
+The [workflow](.github/workflows/lean.yml) runs on pushes to main or a Lean verification branch, on pull requests and on manual dispatch. [Run history](https://github.com/RunxuanMa/dyadic-separation/actions/workflows/lean.yml) shows the result for each tested commit. It checks out the source without persisted credentials and rejects an existing Lake build directory or project object files. The Linux Lean 4.24.0 release is checked by SHA-256. Mathlib v4.24.0 must resolve to `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Its external compiled dependencies are obtained with the Mathlib cache tool. The workflow neither restores nor publishes a cache of project objects.
+
+The [build script](scripts/recheck.sh) also runs locally with Lean and the matching external packages on `LEAN_PATH`. It excludes project object paths and builds the 127 modules and root in a new temporary directory with warnings as errors. It checks for proof placeholders and compares the names, order and axiom dependencies of the audited declarations. With `--kernel`, it replays these same objects before removing the temporary directory. The live index check compares the actual declarations with the proof index, verifies the kernel counts against the saved record and checks the axiom union. An archived log alone cannot satisfy this workflow.
 
 ### Kernel replay
 

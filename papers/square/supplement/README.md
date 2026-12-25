@@ -15,6 +15,10 @@ The [article](../UnitSquareDistances.pdf) and [Online Resource 1](../OnlineResou
 
 The two-through-five account is in English. The five-through-nine source appendices retain the original Chinese mathematical text. Each larger case starts with the answer and the definitions of its parameters. Symbols are local to that appendix, and sometimes to the section identified in the proof. The original shared small-spacing proof in [five-original.md](five-original.md) also treats six through eight. Each of those cases has an independent analytic small-spacing proof in its dedicated file.
 
+## Independent search proofs
+
+For the six-, seven- and nine-site search trees, the [standalone reader](../search) verifies the saved proofs without this directory. From the repository root, run `bash scripts/check_search.sh --test`. The optional `--regenerate` flag adds a byte comparison against a fresh traversal of each producer. The crossing isolations and the other scalar comparisons are still checked by the original programs below.
+
 ## Replay
 
 The full replay requires Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers. The Python programs use the standard library. No external data, network service, numerical optimizer or Lean installation is required. Run from this directory.

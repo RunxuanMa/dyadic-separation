@@ -19,6 +19,7 @@ The [article](papers/square/UnitSquareDistances.pdf) and [Online Resource 1](pap
 | Seven IV–VI | Resource §§3.3–3.4, bridge7, cross7 and high7 | The parameter covers overlap. Opposite signs and strict derivative bounds isolate the crossing. The terminal packing leaves one free site. |
 | Eight II | Resource §4 and [eight_bounds.py](papers/square/supplement/eight_bounds.py) | Bound the two types of noncentral holes, then sum the four side estimates including corner movement |
 | Nine II–III | Resource §5 and [nine.cpp](papers/square/supplement/nine.cpp) | Three-gap estimate, diagonal switch and strip contraction with a strictly optimal vertex of the relaxation |
+| Search coverage for six, seven and nine sites | Online Resource 1, §1 and [independent checker](papers/square/search) | Count distinct root masks, recompute the contractions, follow both closed children and verify the prescribed inequality or matching at every leaf. |
 | All 17 interior transitions | Article §9, Theorem 9.1 and [chart checks](Separation/SquareDepth.lean) | Take the right row even at a tie or jump. Check the simple zero or regular coordinate, then use the feasible ray and convexity to exclude cancellation of the first variation. |
 | All packing limits | Article §10, V1–V2 and [check.py](papers/square/certificates/check.py) | Signed residual bounds and full coverage. The seven-site certificate matches six prescribed labels. The last site is fixed by the score. |
 
@@ -26,7 +27,7 @@ The proofs of V2 and V3 take the candidate coordinates as input and verify their
 
 ## Paper II
 
-See the [manuscript](papers/polytopes/SeparationPolytopes.pdf), [proof audit](papers/polytopes/AUDIT.md) and [Lean statement map](VERIFICATION.md#theorem-map).
+See the [manuscript](papers/polytopes/SeparationPolytopes.pdf), [proof audit](papers/polytopes/AUDIT.md) and [Lean statement map](VERIFICATION.md#theorem-map). The [clean workflow](.github/workflows/lean.yml) tests the build, the kernel and the index on the same commit.
 
 | Claim | Check |
 |---|---|
