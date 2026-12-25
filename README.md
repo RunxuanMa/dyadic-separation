@@ -6,9 +6,9 @@
 
 [中文全文 PDF](papers/square/UnitSquareDistances-zh.pdf) · [中文 LaTeX](papers/square/UnitSquareDistances-zh.tex) · [交互图谱 HTML](docs/index.html) · [下载单文件网页](https://github.com/RunxuanMa/dyadic-separation/raw/refs/heads/main/docs/index.html)
 
-下载 HTML 后直接用浏览器打开，无需安装依赖。选择 2–9 个点，拖动间距滑块或输入数值，查看最优构型、距离和曲线和接触边。点击分支编号后可放大该段。六点的第 VII 段很短，适合用这个功能观察。点击“跳跃”可比较端点和右极限，点击“并列”可切换两个等值构型。支持导出 CSV 坐标和 SVG 图形。
+下载 HTML 后直接用浏览器打开，无需安装依赖。选择 2–9 或 12 个点，拖动间距滑块或输入数值，查看最优构型、距离和曲线和接触边。点击分支编号后可放大该段。十二点的第 VI 段宽约 0.00000010415，点击 VI 自动放大。点击“跳跃”可比较端点和右极限，点击“并列”可切换两个等值构型。支持导出 CSV 坐标和 SVG 图形。
 
-The [interactive atlas](docs/index.html) runs offline in a browser. Its 25 branches use the formulas in Sections 2–8. Run `node scripts/square-atlas.mjs` with Node.js 18+ to check the manuscript examples, transitions and sampled feasibility. These numerical checks exercise the visualization. The proof checks are described below.
+The [interactive atlas](docs/index.html) runs offline in a browser. The 25 pieces for two through nine sites use Sections 2–8. The 12 additional pieces use the twelve-site addendum. Append `#12` to the local HTML address to open the twelve-site view directly. Run `node scripts/square-atlas.mjs` with Node.js 18+ to check the manuscript examples, transitions and sampled feasibility. These numerical checks exercise the visualization. The proof checks are described below.
 
 For each admissible minimum separation $t$, which configurations in the unit square maximize the sum of all pairwise Euclidean distances? Paper I gives **25 analytic pieces** for two through nine sites. The atlas on page 2 shows an example from every piece. The classification distinguishes a value at a jump from the limiting value to its right.
 
@@ -22,8 +22,9 @@ For each admissible minimum separation $t$, which configurations in the unit squ
 | 7 | 6 | 1 | 1 | [R7](papers/square/supplement/seven.md) |
 | 8 | 2 | 0 | 0 | [R8](papers/square/supplement/eight.md) |
 | 9 | 3 | 0 | 0 | [R9](papers/square/supplement/nine.md) |
+| 12 | 12 | 0 | 5 | [Twelve sites](papers/square/TwelveSites.pdf) |
 
-Paper I, Theorem 9.1 classifies the **17 interior transitions** by the displacement and the score loss from the right limit. Twelve have square-root order and five have linear order. The second six-site jump, at $2-\sqrt2$, is followed by a square-root loss. The first six-site jump and the seven-site jump are followed by linear losses.
+For two through nine sites, Paper I, Theorem 9.1 classifies the **17 interior transitions** by the displacement and the score loss from the right limit. Twelve have square-root order and five have linear order. The second six-site jump, at $2-\sqrt2$, is followed by a square-root loss. The first six-site jump and the seven-site jump are followed by linear losses.
 
 The article and Online Resource 1 give the proofs in English. R6–R9 link to the longer original case notes in Chinese. The finite checks use Python 3.10+ and C++17 with support for signed 128-bit integers. From the repository root run
 
@@ -33,6 +34,26 @@ python3 scripts/check_atlas.py
 ```
 
 The atlas check uses 70-digit decimal arithmetic to detect transcription errors in the 25 panels and the transition data. The proofs use the analytic inequalities and exact integer checks. To add runtime checks for undefined C++ behaviour use `bash scripts/square.sh --sanitize`. The supplement driver compares its six outputs against archived transcripts. The five-slab check and the independent terminal and six-site certificates follow. The [verification notes](VERIFICATION.md) explain the role of each test.
+
+## Twelve sites · 十二点全区间解析解
+
+[English PDF](papers/square/TwelveSites.pdf) · [LaTeX](papers/square/TwelveSites.tex) · [中文证明](papers/square/TwelveSites-zh.pdf) · [中文源码](papers/square/TwelveSites-zh.tex) · [Proof programs](papers/square/twelve) · [Replay log](verification/twelve.txt)
+
+For $0\le t\le\sqrt{34}/15$, the twelve-site maximum is continuous and strictly decreasing. The **12 analytic pieces** use 11 coordinate formulas. The half-turn solution in III returns in VII. The three intervening pieces have no nonidentity symmetry in their interiors. Page 2 of the addendum shows the contact graphs.
+
+| Interior transition | Maximizing orbits | Leading loss to the right |
+|---|---:|---|
+| $s_1,s_2,s_5,s_7$ | 1 | Square root |
+| $s_3,s_6,s_8,s_9,s_{10}$ | 2 | Linear |
+| $s_4,s_{11}$ | 1 | Linear, with a change of slope |
+
+The supplementary section in Paper II computes the four leading coefficients and contrasts two selection mechanisms. At $1/3$ the first term agrees for sixteen choices. At $s_5$ the first term distinguishes the two continuations. The winning continuation lasts for $1.04153\times10^{-7}$ in $t$, approximately. The twelve-site result uses analytic arguments and integer interval computations. It is separate from the Lean audit and leaves ten and eleven sites open in this project.
+
+```sh
+bash scripts/twelve.sh
+bash scripts/twelve.sh --sanitize
+node scripts/test12.mjs
+```
 
 ## Dyadic Singularities in Distance Maximization under Separation Constraints
 

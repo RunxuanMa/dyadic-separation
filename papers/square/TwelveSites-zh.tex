@@ -1,0 +1,1008 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,titlesec,tikz}
+\setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\linespread{1.16}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={单位正方形内十二点的最大距离和},pdfauthor={Runxuan Ma}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}单位正方形内的十二点}
+\fancyhead[R]{\footnotesize\sffamily\color{accent}离散几何 \enspace / \enspace DISCRETE GEOMETRY}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}论文 I \enspace / \enspace 十二点补篇}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{.55em}{}
+\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{accent} 论文 I \quad / \quad 十二点补篇\par}
+\medskip
+{\LARGE\bfseries\color{ink} 单位正方形内十二点的最大距离和\par}
+\medskip
+{\large Runxuan Ma}\quad 澳大利亚悉尼
+\end{center}
+\noindent 在单位正方形中放置十二个点，逐渐增大任意两点之间的间距下限，最优排法如何变化？一个具有半转对称性的构型失去最优性，经历三段无对称构型后又重新胜出。其中第三段的长度小于 $1.05\cdot10^{-7}$。本文结合几何论证和整数区间核验，给出整个可行区间的分类及全部等号情形。
+\section{分类定理}
+设 $X=(X_0,\ldots,X_{11})$ 为闭单位正方形内的十二点列，定义
+\[
+ S(X)=\sum_{i<j}\|X_i-X_j\|_2,\qquad
+ F_{12}(t)=\max_{\min_{i<j}\|X_i-X_j\|_2\ge t}S(X).
+\]
+相差正方形对称变换和点重编号的两列视为等价。
+\begin{theorem}\label{sec:main}
+可行间距为 $0\le t\le T=\sqrt{34}/15$，零点允许重合。令 $s_0=0$、$s_{12}=T$。在 $[s_{i-1},s_i]$ 上，$F_{12}(t)=S(\mathcal X_i(t))$，这里 $i$ 为第~\ref{sec:initial} 至 \ref{sec:tail} 节构型表的行号。各闭区间对应的构型给出全部最优解。恰有五个间距各有两种不等价的最优构型，其他间距的最优构型均唯一。
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{cclll}\toprule
+段 & 右端 & 近似值 & 构型 & 右端事件\\\midrule
+I & $s_{1}$ & $0.333333333333$ & 边界 & 平方根\\
+II & $s_{2}$ & $0.366025403784$ & 同向 & 平方根\\
+III & $s_{3}$ & $0.372888987655$ & 半转 & 两解并列\\
+IV & $s_{4}$ & $0.373408473927$ & 链 $A$ & 折点\\
+V & $s_{5}$ & $0.373619027965$ & 链 $B$ & 平方根\\
+VI & $s_{6}$ & $0.373619132119$ & 释放 $C$ & 两解并列\\
+VII & $s_{7}$ & $0.382069395660$ & 半转 & 平方根\\
+VIII & $s_{8}$ & $0.385634565660$ & 两组 $L_0$ & 两解并列\\
+IX & $s_{9}$ & $0.385843220589$ & 两组 $L_1$ & 两解并列\\
+X & $s_{10}$ & $0.387417095417$ & 两组 $L_2$ & 两解并列\\
+XI & $s_{11}$ & $0.387453528556$ & 两组 $L_4$ & 折点\\
+XII & $T$ & $0.388730126323$ & 两组 $L_3$ & 装填极限\\
+\bottomrule\end{tabular}\end{center}
+表内小数为近似值，以后文精确公式和隔离区间为准。最优值连续、严格递减，在每个开区间上解析。对 $j=1,2,5,7$ 有
+\[
+ F_{12}(s_j)-F_{12}(s_j+h)=a_j\sqrt h+O(h)\quad(h\downarrow0).
+\]
+四个系数依次约为 $25.941085,16.020252,11.404577,37.917213$。其余七个分界点的右侧首项均为一次。第 III 和 VII 段复用同一公式。
+\clearpage
+\section*{十二个解析区间的代表构型}
+每幅图取一个区间内点。线段连接距离恰为 $t$ 的点对。橙色突出显示极短的第 VI 段。第 VI 段选取 $t=0.37361908$。证明中的编号以各段构造为准。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(0.0,0.0)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {I\quad $t=0.23$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (0.8464000,0.0000000) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (3.6800000,0.0000000) -- (2.8336000,0.0000000);
+\draw[accent,line width=1pt] (3.6800000,0.8464000) -- (3.6800000,0.0000000);
+\draw[accent,line width=1pt] (3.6800000,3.6800000) -- (3.6800000,2.8336000);
+\draw[accent,line width=1pt] (2.8336000,3.6800000) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,3.6800000) -- (0.8464000,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,2.8336000) -- (0.0000000,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,0.8464000) -- (0.0000000,0.0000000);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.8464000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.8336000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.8464000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.8336000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.8336000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.8464000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,2.8336000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.8464000) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(5.26,0.0)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {II\quad $t=0.35$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.1960000,0.4780460) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.3920000,0.0000000) -- (1.1960000,0.4780460);
+\draw[accent,line width=1pt] (3.6800000,0.0000000) -- (2.3920000,0.0000000);
+\draw[accent,line width=1pt] (3.2019540,1.1960000) -- (3.6800000,0.0000000);
+\draw[accent,line width=1pt] (3.6800000,2.3920000) -- (3.2019540,1.1960000);
+\draw[accent,line width=1pt] (3.6800000,3.6800000) -- (3.6800000,2.3920000);
+\draw[accent,line width=1pt] (2.4840000,3.2019540) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.2880000,3.6800000) -- (2.4840000,3.2019540);
+\draw[accent,line width=1pt] (0.0000000,3.6800000) -- (1.2880000,3.6800000);
+\draw[accent,line width=1pt] (0.4780460,2.4840000) -- (0.0000000,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,1.2880000) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (0.0000000,1.2880000) -- (0.4780460,2.4840000);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1960000,0.4780460) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3920000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.2019540,1.1960000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.3920000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4840000,3.2019540) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2880000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.4780460,2.4840000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.2880000) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(10.52,0.0)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {III\quad $t=0.369$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.1610400,0.7042250) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.3220800,0.0000000) -- (1.1610400,0.7042250);
+\draw[accent,line width=1pt] (3.6800000,0.0000000) -- (2.3220800,0.0000000);
+\draw[accent,line width=1pt] (2.7393204,1.2922295) -- (2.3220800,0.0000000);
+\draw[accent,line width=1pt] (3.6800000,2.2715500) -- (2.7393204,1.2922295);
+\draw[accent,line width=1pt] (2.5189600,2.9757750) -- (3.6800000,2.2715500);
+\draw[accent,line width=1pt] (2.5189600,2.9757750) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.3579200,3.6800000) -- (2.5189600,2.9757750);
+\draw[accent,line width=1pt] (0.0000000,3.6800000) -- (1.3579200,3.6800000);
+\draw[accent,line width=1pt] (0.9406796,2.3877705) -- (1.3579200,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,1.4084500) -- (1.1610400,0.7042250);
+\draw[accent,line width=1pt] (0.0000000,1.4084500) -- (0.9406796,2.3877705);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1610400,0.7042250) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3220800,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.7393204,1.2922295) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.2715500) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.5189600,2.9757750) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.3579200,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.9406796,2.3877705) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.4084500) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(0.0,-4.93)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {IV\quad $t=0.3732$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.1533120,0.7456762) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.3066240,0.0000000) -- (1.1533120,0.7456762);
+\draw[accent,line width=1pt] (3.6800000,0.0000000) -- (2.3066240,0.0000000);
+\draw[accent,line width=1pt] (2.3816784,1.3713236) -- (2.3066240,0.0000000);
+\draw[accent,line width=1pt] (3.6800000,1.8191213) -- (2.3816784,1.3713236);
+\draw[accent,line width=1pt] (2.6698296,2.7495606) -- (3.6800000,1.8191213);
+\draw[accent,line width=1pt] (2.6698296,2.7495606) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.6596592,3.6800000) -- (2.6698296,2.7495606);
+\draw[accent,line width=1pt] (0.8298296,2.5856762) -- (1.6596592,3.6800000);
+\draw[accent,line width=1pt] (0.8298296,2.5856762) -- (0.0000000,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,1.4913525) -- (1.1533120,0.7456762);
+\draw[accent,line width=1pt] (0.0000000,1.4913525) -- (0.8298296,2.5856762);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1533120,0.7456762) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3066240,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3816784,1.3713236) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,1.8191213) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.6698296,2.7495606) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.6596592,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.8298296,2.5856762) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.4913525) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(5.26,-4.93)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {V\quad $t=0.3735$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.1527600,0.7485584) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.3055200,0.0000000) -- (1.1527600,0.7485584);
+\draw[accent,line width=1pt] (3.6800000,0.0000000) -- (2.3055200,0.0000000);
+\draw[accent,line width=1pt] (2.3706562,1.3856802) -- (1.1527600,0.7485584);
+\draw[accent,line width=1pt] (3.6800000,1.8037878) -- (2.3706562,1.3856802);
+\draw[accent,line width=1pt] (2.6754343,2.7418939) -- (3.6800000,1.8037878);
+\draw[accent,line width=1pt] (2.6754343,2.7418939) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.6708686,3.6800000) -- (2.6754343,2.7418939);
+\draw[accent,line width=1pt] (0.8354343,2.5885584) -- (1.6708686,3.6800000);
+\draw[accent,line width=1pt] (0.8354343,2.5885584) -- (0.0000000,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,1.4971168) -- (1.1527600,0.7485584);
+\draw[accent,line width=1pt] (0.0000000,1.4971168) -- (0.8354343,2.5885584);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1527600,0.7485584) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3055200,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3706562,1.3856802) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,1.8037878) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.6754343,2.7418939) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.6708686,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.8354343,2.5885584) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.4971168) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(10.52,-4.93)}]
+\node[font=\small\bfseries,text=rust] at (1.84,4.1) {VI\quad $t=0.37361908$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[rust,line width=1pt] (1.1525409,0.7496997) -- (0.0000000,0.0000000);
+\draw[rust,line width=1pt] (2.3050818,0.0000000) -- (1.1525409,0.7496997);
+\draw[rust,line width=1pt] (3.6800000,0.0000000) -- (2.3050818,0.0000000);
+\draw[rust,line width=1pt] (2.3638008,1.4002760) -- (1.1525409,0.7496997);
+\draw[rust,line width=1pt] (3.6800000,1.7977929) -- (2.3638008,1.4002760);
+\draw[rust,line width=1pt] (2.6776407,2.7388965) -- (2.3638008,1.4002760);
+\draw[rust,line width=1pt] (2.6776407,2.7388965) -- (3.6800000,1.7977929);
+\draw[rust,line width=1pt] (2.6776407,2.7388965) -- (3.6800000,3.6800000);
+\draw[rust,line width=1pt] (1.6752813,3.6800000) -- (2.6776407,2.7388965);
+\draw[rust,line width=1pt] (0.8390973,2.5885806) -- (1.6752813,3.6800000);
+\draw[rust,line width=1pt] (0.0000000,1.4993993) -- (1.1525409,0.7496997);
+\draw[rust,line width=1pt] (0.0000000,1.4993993) -- (0.8390973,2.5885806);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1525409,0.7496997) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3050818,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3638008,1.4002760) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,1.7977929) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.6776407,2.7388965) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.6752813,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.8390973,2.5885806) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.4993993) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(0.0,-9.86)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {VII\quad $t=0.379$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.1426400,0.7997610) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.2852800,0.0000000) -- (1.1426400,0.7997610);
+\draw[accent,line width=1pt] (3.6800000,0.0000000) -- (2.2852800,0.0000000);
+\draw[accent,line width=1pt] (2.4727463,1.3820638) -- (2.2852800,0.0000000);
+\draw[accent,line width=1pt] (3.6800000,2.0804779) -- (2.4727463,1.3820638);
+\draw[accent,line width=1pt] (2.5373600,2.8802390) -- (3.6800000,2.0804779);
+\draw[accent,line width=1pt] (2.5373600,2.8802390) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.3947200,3.6800000) -- (2.5373600,2.8802390);
+\draw[accent,line width=1pt] (0.0000000,3.6800000) -- (1.3947200,3.6800000);
+\draw[accent,line width=1pt] (1.2072537,2.2979362) -- (1.3947200,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,1.5995221) -- (1.1426400,0.7997610);
+\draw[accent,line width=1pt] (0.0000000,1.5995221) -- (1.2072537,2.2979362);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1426400,0.7997610) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.2852800,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4727463,1.3820638) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.0804779) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.5373600,2.8802390) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.3947200,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2072537,2.2979362) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.5995221) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(5.26,-9.86)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {VIII\quad $t=0.384$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.1677183,0.7958279) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.3354366,0.0000000) -- (1.1677183,0.7958279);
+\draw[accent,line width=1pt] (3.6800000,0.4348073) -- (2.3354366,0.0000000);
+\draw[accent,line width=1pt] (2.4407847,1.4091877) -- (1.1677183,0.7958279);
+\draw[accent,line width=1pt] (2.4407847,1.4091877) -- (2.3354366,0.0000000);
+\draw[accent,line width=1pt] (3.6800000,2.0883441) -- (2.4407847,1.4091877);
+\draw[accent,line width=1pt] (2.5122817,2.8841721) -- (3.6800000,2.0883441);
+\draw[accent,line width=1pt] (2.5122817,2.8841721) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.3445634,3.6800000) -- (2.5122817,2.8841721);
+\draw[accent,line width=1pt] (0.0000000,3.2451927) -- (1.3445634,3.6800000);
+\draw[accent,line width=1pt] (1.2392153,2.2708123) -- (2.5122817,2.8841721);
+\draw[accent,line width=1pt] (1.2392153,2.2708123) -- (1.3445634,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,1.5916559) -- (1.1677183,0.7958279);
+\draw[accent,line width=1pt] (0.0000000,1.5916559) -- (1.2392153,2.2708123);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1677183,0.7958279) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.3354366,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.4348073) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4407847,1.4091877) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.0883441) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.5122817,2.8841721) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.3445634,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.2451927) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2392153,2.2708123) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.5916559) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(10.52,-9.86)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {IX\quad $t=0.38575$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.2231843,0.7203963) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.4463686,0.0000000) -- (1.2231843,0.7203963);
+\draw[accent,line width=1pt] (3.6800000,0.7023561) -- (2.4463686,0.0000000);
+\draw[accent,line width=1pt] (2.4568157,1.4227524) -- (1.2231843,0.7203963);
+\draw[accent,line width=1pt] (2.4568157,1.4227524) -- (3.6800000,0.7023561);
+\draw[accent,line width=1pt] (3.6800000,2.1431487) -- (2.4568157,1.4227524);
+\draw[accent,line width=1pt] (2.4864035,2.9115743) -- (3.6800000,2.1431487);
+\draw[accent,line width=1pt] (2.4864035,2.9115743) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.2928070,3.6800000) -- (2.4864035,2.9115743);
+\draw[accent,line width=1pt] (0.0000000,3.0936549) -- (1.2928070,3.6800000);
+\draw[accent,line width=1pt] (1.1541933,2.2672237) -- (1.2928070,3.6800000);
+\draw[accent,line width=1pt] (1.1541933,2.2672237) -- (0.0000000,3.0936549);
+\draw[accent,line width=1pt] (0.0000000,1.4407926) -- (1.2231843,0.7203963);
+\draw[accent,line width=1pt] (0.0000000,1.4407926) -- (1.1541933,2.2672237);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2231843,0.7203963) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4463686,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.7023561) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4568157,1.4227524) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.1431487) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4864035,2.9115743) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2928070,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.0936549) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1541933,2.2672237) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.4407926) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(0.0,-14.79)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {X\quad $t=0.3866$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.2164087,0.7378287) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.4328173,0.0000000) -- (1.2164087,0.7378287);
+\draw[accent,line width=1pt] (3.6800000,0.6845265) -- (2.4328173,0.0000000);
+\draw[accent,line width=1pt] (2.4635913,1.4223551) -- (1.2164087,0.7378287);
+\draw[accent,line width=1pt] (2.4635913,1.4223551) -- (2.4328173,0.0000000);
+\draw[accent,line width=1pt] (2.4635913,1.4223551) -- (3.6800000,0.6845265);
+\draw[accent,line width=1pt] (3.6800000,2.1601838) -- (2.4635913,1.4223551);
+\draw[accent,line width=1pt] (2.4772611,2.9200919) -- (3.6800000,2.1601838);
+\draw[accent,line width=1pt] (2.4772611,2.9200919) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.2745222,3.6800000) -- (2.4772611,2.9200919);
+\draw[accent,line width=1pt] (0.0000000,3.0478337) -- (1.2745222,3.6800000);
+\draw[accent,line width=1pt] (1.1869421,2.2600103) -- (1.2745222,3.6800000);
+\draw[accent,line width=1pt] (0.0000000,1.4756573) -- (1.2164087,0.7378287);
+\draw[accent,line width=1pt] (0.0000000,1.4756573) -- (1.1869421,2.2600103);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2164087,0.7378287) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4328173,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.6845265) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4635913,1.4223551) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.1601838) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4772611,2.9200919) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2745222,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.0478337) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.1869421,2.2600103) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.4756573) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(5.26,-14.79)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {XI\quad $t=0.38744$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.2116001,0.7515794) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.4232001,0.0000000) -- (1.2116001,0.7515794);
+\draw[accent,line width=1pt] (3.6800000,0.6732759) -- (2.4232001,0.0000000);
+\draw[accent,line width=1pt] (2.4685260,1.4250586) -- (2.4232001,0.0000000);
+\draw[accent,line width=1pt] (2.4685260,1.4250586) -- (3.6800000,0.6732759);
+\draw[accent,line width=1pt] (3.6800000,2.1768412) -- (2.4685260,1.4250586);
+\draw[accent,line width=1pt] (2.4683999,2.9284206) -- (3.6800000,2.1768412);
+\draw[accent,line width=1pt] (2.4683999,2.9284206) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.2567999,3.6800000) -- (2.4683999,2.9284206);
+\draw[accent,line width=1pt] (0.0000000,3.0067241) -- (1.2567999,3.6800000);
+\draw[accent,line width=1pt] (1.2114740,2.2549414) -- (1.2567999,3.6800000);
+\draw[accent,line width=1pt] (1.2114740,2.2549414) -- (0.0000000,3.0067241);
+\draw[accent,line width=1pt] (0.0000000,1.5031588) -- (1.2116001,0.7515794);
+\draw[accent,line width=1pt] (0.0000000,1.5031588) -- (1.2114740,2.2549414);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2116001,0.7515794) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4232001,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.6732759) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4685260,1.4250586) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.1768412) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4683999,2.9284206) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2567999,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,3.0067241) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2114740,2.2549414) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.5031588) circle (2.85pt);
+\end{scope}
+\begin{scope}[shift={(10.52,-14.79)}]
+\node[font=\small\bfseries,text=accent] at (1.84,4.1) {XII\quad $t=0.3884$};
+\filldraw[fill=ink!2,draw=ink!55,line width=.55pt] (0,0) rectangle (3.68,3.68);
+\draw[accent,line width=1pt] (1.2230507,0.7396484) -- (0.0000000,0.0000000);
+\draw[accent,line width=1pt] (2.4461014,0.0000000) -- (1.2230507,0.7396484);
+\draw[accent,line width=1pt] (3.6800000,0.7214062) -- (2.4461014,0.0000000);
+\draw[accent,line width=1pt] (2.4569493,1.4610547) -- (1.2230507,0.7396484);
+\draw[accent,line width=1pt] (2.4569493,1.4610547) -- (3.6800000,0.7214062);
+\draw[accent,line width=1pt] (3.6800000,2.2007031) -- (2.4569493,1.4610547);
+\draw[accent,line width=1pt] (2.4569493,2.9403516) -- (3.6800000,2.2007031);
+\draw[accent,line width=1pt] (2.4569493,2.9403516) -- (3.6800000,3.6800000);
+\draw[accent,line width=1pt] (1.2338986,3.6800000) -- (2.4569493,2.9403516);
+\draw[accent,line width=1pt] (0.0000000,2.9585938) -- (1.2338986,3.6800000);
+\draw[accent,line width=1pt] (1.2230507,2.2189453) -- (2.4569493,2.9403516);
+\draw[accent,line width=1pt] (1.2230507,2.2189453) -- (0.0000000,2.9585938);
+\draw[accent,line width=1pt] (0.0000000,1.4792969) -- (1.2230507,0.7396484);
+\draw[accent,line width=1pt] (0.0000000,1.4792969) -- (1.2230507,2.2189453);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2230507,0.7396484) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4461014,0.0000000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,0.7214062) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4569493,1.4610547) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,2.2007031) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (3.6800000,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (2.4569493,2.9403516) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2338986,3.6800000) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,2.9585938) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (1.2230507,2.2189453) circle (2.85pt);
+\filldraw[fill=ink,draw=white,line width=.6pt] (0.0000000,1.4792969) circle (2.85pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent 观察第 III、IV 和 VII 段的相对两边。第 III 段的半转对称性在中间三段消失，到第 VII 段恢复。末五段共用两组六点的表示，在 $s_{11}$ 合并。
+\clearpage
+\subsection*{证明路线与活跃约束的秩}
+紧性保证可行时最大值存在。先构造并比较各段的坐标公式，再由第~\ref{sq12:cover-global-zh} 节定位全部全局最大点，最后由第~\ref{sec:secant} 节完成局部严格比较和装填上界证明。前半部分给出可行下界，后半部分负责排除全部其他构型。
+\begin{lemma}
+若 $t\ge1/3$，则局部最大点的活跃距离平方约束与向内贴边约束的梯度张成全部 24 维坐标空间。每个点至少关联两条活跃约束。满足线性化不等式的任意非零速度都使分数导数严格为负。
+\end{lemma}
+\begin{proof}
+沿这样的速度作短时间直线运动可行，因为距离平方的二次余项非负。若分数导数非负，由凸性与局部最大性，分数在该线段上恒定。每段点对距离都必须为仿射函数，于是每对点的相对速度平行于其位置差。由于 $11t>\sqrt2$，各点不共线。在任一非退化三角形中，把三个相对速度相加可知三个比例系数相同。把此论证扩展到其余各点，运动只能是共同伸缩加平移。分数恒定迫使伸缩系数为零。若平移非零，单独移动平移方向上投影最大的一个点，仍满足边界条件，且所有相关距离均不减，至少一项严格增大，矛盾。故导数严格为负。活跃行的公共零向量可以取正负两种方向，故必为零，得到满秩。若某点关联不足两行，则仅在该点就能构造非零公共零向量，矛盾。
+\end{proof}
+
+\section{边界构型和第一次转折}\label{sec:initial}
+\subsection{第 I 段与距离势}
+记 $s_1=1/3$、$s_2=1/(1+\sqrt3)$。在 $0\le t\le s_1$ 时，
+取四个角点，并在每条边上从两端各量出距离 $t$，得到两个标记点。
+记所得点列为 $Y_t$。同边两标记点的间距 $1-2t$ 至少为 $t$，
+相邻边上的标记点相距至少 $\sqrt2\,t$，故构型可行。下面证明其在重标号下唯一。
+
+令 $U(p)=\sum_{y\in Y_t}\|p-y\|$。由正方形对称性，四角处的势相同，记为 $C$，
+八个标记点处的势也相同，记为 $M$。当 $t>0$ 时，由严格凸性得 $C>M$。
+在每个角取沿两条邻边的局部坐标，切去开角区 $x+y<t$。
+剩余八边形为标记点的凸包，其上 $U\le M$。在角区内由重心坐标插值得
+\[
+ U(x,y)\le M+(C-M)\big(1-(x+y)/t\big).
+\]
+沿 $x=y$ 分成的两个半角区内，任意两点相距都严格小于 $t$，
+因为闭包中达到直径的点对必包含被排除的标记点。故任一可行点列 $X$
+在该角区内至多有两点。若有两点，它们到角点的 $\ell^1$ 距离之和至少为 $t$。
+因此每个角点的总权重至多为一。求和得
+$\sum_{x\in X}U(x)\le4C+8M=\sum_{y\in Y_t}U(y)$。
+在 $t=0$ 处，$Y_0$ 的四个角点各重复三次，$C=M$，直接由正方形上的凸性得到同一上界。
+
+对半平面 $H=\{p:p\cdot(\cos\theta,\sin\theta)\le u\}$，
+在 $\mathbb R\times[0,2\pi]$ 上取 $d\mu=du\,d\theta/4$，计点时计入重数。
+对投影长度的绝对值积分，得分开给定两点的半平面测度恰为它们的距离。
+分别展开两组内部和组间被分开的点对数，得到
+\[
+ S(X)-S(Y_t)=\sum_{x\in X}U(x)-\sum_{y\in Y_t}U(y)
+     -\int\big(N_X(H)-N_{Y_t}(H)\big)^2\,d\mu .
+\]
+若两组多重集不同，取使并集中所有不同位置的投影互异的方向，
+则在一段截距区间上两组计数不同。微扰后差异仍在，故积分严格为正。
+这就证明了第 I 段。
+
+\subsection{十六种边上选择及其比较}
+在 $s_1\le t\le s_2$ 上保留四个角点。每条边取逆时针方向为横轴，
+指向正方形内部的法向为纵轴。设
+\[
+ h=t-s_1,\qquad u=(1-t)/2,\qquad
+ z=\sqrt{t^2-u^2}=\sqrt{h+3h^2/4}.
+\]
+数字 $0$ 表示在这条边的局部坐标中放置 $(u,z),(1-t,0)$，
+数字 $1$ 表示把这两个点关于该边的中垂线反射。所得四位编码构型记为 $P_b$。
+每条边连同其两端角点的三段相邻距离均为 $t$。对 $0000$，
+在公共角附近需检查 $(u,z)$ 与 $(0,t)$。由 $2z\le t$，
+两点距离平方为 $2t^2-2tz\ge t^2$。相邻边的两个内移点有一个坐标差至少为
+$1-u-z\ge1/2$，对边的两个内移点则有一个坐标差至少为 $1-2z\ge1-t$。
+其余非相邻点对均有一个坐标差至少为 $1/2$。
+因此 $0000$ 及其镜像 $1111$ 可行。混合编码可能违反其他间距约束，
+但其距离和仍有定义，且十二条指定相邻边的长度仍为 $t$。
+
+从零开始依次编号四条边。记 $V_j(a,b)$ 为第零边选 $a$、第 $j$ 边选 $b$
+时两边非角点之间的四项距离和。对编码 $b$，记异码的相邻边对数为 $m$，
+异码的对边对数为 $q$，均按无序对计数。利用反射对称性，
+以及环上 $01,10$ 两种变化次数相同，可得
+\[
+\begin{aligned}
+ S(P_{0000})-S(P_b)&=m A(z)+q B(z),\\
+ A(z)&=V_1(0,0)-\tfrac12\big(V_1(0,1)+V_1(1,0)\big),\\
+ B(z)&=V_2(0,0)-V_2(0,1).
+\end{aligned}
+\]
+两个函数及其一阶导数在零处均为零。由反射对称性，一条边上无论哪一点
+沿法向移动，与两条邻边合计的一阶作用相同，与对边的一阶作用也相同。
+在二次项中，依赖编码的部分来自内移点之间的混合导数。
+若初始连线的单位向量为 $e$，长度为 $\ell$，两条边的内法向为 $v,w$，
+则混合项为 $((e\cdot v)(e\cdot w)-v\cdot w)/\ell$。代入得到
+\[
+ \tfrac12 A''(0)=\frac9{8\sqrt2}-\frac6{5\sqrt5},
+ \qquad \tfrac12 B''(0)=\frac3{10\sqrt{10}} .
+\]
+为验证 $0<z\le s_2/2$ 上的严格正性，脚本 \texttt{first.py}
+代入 $t=(2\sqrt{1+3z^2}-1)/3$，细分 $[0,0.184]$。
+在含零的小区间上，两个二阶导数都有严格正的下界。
+在其余各小区间 $I$ 上，用整数向外舍入验证
+$f(c)+(I-c)f'(I)$ 的下界为正，其中 $c$ 为区间中点，$f=2A,B$。
+因此当 $t>s_1$ 时，两种同码构型胜出。令 $Y=Y_{s_1}$，
+在一个三等分点处对向内的投影求和得
+\[
+ S(Y)-S(P_b)=4a\sqrt h+O(h),\qquad
+ a=1+\sqrt2+\frac6{\sqrt{10}}+\frac3{\sqrt{13}}+\frac3{\sqrt5}>6 .
+\]
+十六种选择的首项相同。由 $z^2=h+O(h^2)$ 可见，编码间的差异从 $h$ 阶开始出现。
+
+\subsection{在第一转折附近排除角点内移}
+下文的全局覆盖将 $s_1<t\le0.36593$ 的每个最优构型在重标号后定位到某个
+$P_b$ 的逐坐标 $0.001$ 邻域。对 $0.334\le t\le0.36593$，
+局部割线核验处理四个代表 $0000,0001,0011,0101$。
+旋转使编码循环移位，反射使其倒序并交换两种数字。
+核验使用十二条相邻点对等式和十二条贴边等式，因此也适用于另有距离小于 $t$ 的比较构型。
+
+现设 $s_1<t\le0.334$，取这样的最优构型 $X$。每点与其在 $Y$ 中的位置
+相距小于 $0.03$，而 $Y$ 的非相邻距离至少为 $\sqrt2/3$，
+故只能有十二条相邻点对接触。对每条边沿切向顺序考察四个点。
+假设某边的两个中间点都贴边，则 $z\le0.001$。记四组点中的最大向内高度为 $M$，
+其中每个角点按两条邻边分别计入。此时 $0<M\le0.002$。
+每段投影间距至少为 $\sqrt{t^2-M^2}\ge t-2M^2$。
+因此相对于 $Y$，每个角点的两个坐标变化均至多为 $6M^2$，
+每个中间点的切向坐标变化至多为 $4M^2$。
+在两中间点都贴边的那条边上，中段投影至少为 $t$，
+两端投影各至少为 $t-2(6M^2)^2$，故
+\[
+ 3t-144M^4\le1,\qquad h\le48M^4,\qquad z\le7M^2 .
+\]
+由 $6M^2<M$ 知最大高度由一个中间点取得。记 $\Delta=X-Y$。
+若 $\|p\|\ge1/3$，由平方根的凹性，$\|p+v\|$ 的线性近似余项至多为
+$3\|v\|^2/2$。因 $\sum_i\|\Delta_i\|^2\le9M^2$，
+总余项至多为 $18\sum_i\|\Delta_i\|^2\le162M^2$。
+角点的一阶变化不会增加距离和，每个中间点的向内导数均为 $-a$，
+而切向导数绝对值至多为十一。故
+\[
+ S(Y)-S(X)\ge 6M-(8\cdot11\cdot4+162)M^2>4M,
+ \qquad S(Y)-S(P_{0000})\le44(z+3h/2)<M .
+\]
+第二个上界把八个位移长度分别乘以十一后求和。矛盾说明每边至少有一个中间点内移。
+现在至多有十二条点对接触、八条角点贴边约束和四条其余贴边约束。
+满秩要求这二十四条全部取等。因此四角固定，每边解三段等距方程，
+恰得上述两种选择，从而完成奇异邻域内的择优证明。
+
+
+\section{半转对称性的消失与恢复}\label{sec:middle}
+\subsection{第 III 至 VII 段的候选构型}
+记 $r=\sqrt3$，$s_2=1/(1+r)$。从底边开始逆时针编号，每条边以起点为局部原点，两坐标轴分别沿边向前和朝正方形内部。第 $i$ 条边的三点 $O_i,U_i,V_i$ 依次编号为 $3i,3i+1,3i+2$，边的下标按模四计算。除非另作说明，$O_i$ 在角点，$V_i$ 的局部坐标为 $(1-b_i,0)$。在同一坐标系中 $V_{i-1}=(0,b_{i-1})$。定义
+\[
+ f(b)=\sqrt{4t^2-(1-b)^2},\qquad
+ H(P,Q)=\tfrac12(P+Q)+\sqrt{t^2/\|Q-P\|^2-1/4}\,J(Q-P),
+\]
+其中 $J(x,y)=(-y,x)$。对 $U_i$ 采用下列两种放置方法。
+\[
+ M_i=\big((1-b_i)/2,b_{i-1}/2\big)\quad (b_{i-1}=f(b_i)),
+ \qquad D_i=H(V_{i-1},V_i).
+\]
+中点 $M_i$ 与 $O_i,V_i,V_{i-1}$ 同时接触。点 $D_i$ 与两个 $V$ 接触，位于它们连线远离 $O_i$ 的一侧。每个双点公式都在同一坐标系中使用。记 $p=f(t),\ q=f(p),\ u=f(q)$。
+\[
+\begin{array}{cccl}
+\toprule
+\text{分段}&\text{构型族}&(b_0,b_1,b_2,b_3)&(U_0,U_1,U_2,U_3)\\
+\midrule
+\mathrm{III},\mathrm{VII}&C_2&(t,p,t,p)&(M_0,D_1,M_2,D_3)\\
+\mathrm{IV}&A&(t,u,q,p)&(M_0,D_1,M_2,M_3)\\
+\mathrm{V}&B&(t,u,q,p)&(M_0,H(U_0,V_1),M_2,M_3)\\
+\mathrm{VI}&C&(t,f(x),x,p)&(M_0,H(U_0,V_1),M_2,D_3)\\
+\bottomrule
+\end{array}
+\]
+在 $C$ 行，$x$ 是下文确定的方程 $\|U_1-U_2\|=t$ 的根。记 $S_Y$ 为构型族 $Y$ 的距离和。下表给出分界方程，末列每个小数 $d$ 表示开区间 $(d,d+10^{-15})$。
+\[
+\begin{array}{ccl}
+\toprule
+s_3&S_A=S_{C_2}&0.372888987655043\\
+s_4&\|U_0-U_1\|_A=t&0.373408473927162\\
+s_5&\|U_1-U_2\|_B=t&0.373619027965296\\
+s_6&S_C=S_{C_2}&0.373619132118757\\
+s_7&\|U_0-U_1\|_{C_2}=t&0.382069395660054\\
+\bottomrule
+\end{array}
+\]
+距离的下标表示所用构型族。两次距离和交叉时，两组点均不等价。在各自的适用区间内，$t>s_2$ 时，$C_2$ 恰有两个非角边界点与某个角相距 $t$，而 $A,B,C$ 都各有一个。每个这样的点标记了一个角及其一条邻边，固定这对标记的正方形对称只有恒等变换。$C_2$ 的两个标记可由半转互换，故其对称群恰为二阶，其余三族均无非平凡对称。
+
+\subsection{第二个分界点附近的全部局部竞争构型}
+取 $|t-s_2|\le0.0002$。允许正方形对称及重标号，考虑以带标号构型 $C_2(s_2)$ 为中心、每个坐标半径为 $0.025$ 的盒。在此盒内，局部极大点的距离和在左侧至多为第 II 段的值，在右侧至多为 $C_2$ 的值，且等号只在相应轨道上成立。
+
+\paragraph{可能的接触。}
+全部坐标乘 $1/t$，使间距门槛为一，边长为 $L=1/t$。记 $L_0=1+r$。在局部坐标中写 $O_i=(c_i,d_i)$，$V_i=(v_i,w_i)$，$a_i=L-v_i$。参考构型的 $O_i,U_i,V_i$ 依次为 $(0,0),(r/2,1/2),(r,0)$。所有可能的点对接触均在下列清单中。
+\[
+ O_iU_i,\qquad U_iV_i,\qquad U_iV_{i-1},\qquad O_iV_{i-1}.
+\]
+局部极大点满足 $d_i=w_i=0$，否则分别给 $O_i$ 速度 $(0,-1)$ 或给 $V_i$ 速度 $(-0.1,-1)$，各可能接触距离都增大。若 $c_i>0$，考察 $O_i$ 的速度 $(-1,0)$ 可知 $O_iV_{i-1}$ 必接触。同理，考察 $U_i$ 的速度 $(0.9,-1)$ 可知 $U_iV_i$ 必接触。上述四种速度在整个盒内均有正的距离和导数。对原始单位正方形内参考距离为 $d$ 的点对，单位方向向量改变量至多为 $\sqrt{2-2\sqrt{1-8(0.025)^2/d^2}}$，这是由半径 $2\sqrt2(0.025)$ 的球所张的角度得到的。程序 \texttt{boxcheck} 对这些误差求和，并核验各距离导数的符号。
+
+记 $a=a_{i-1},v=v_i$。由此 $c_i=c=\sqrt{\max(0,1-a^2)}$。活跃约束行的秩必须为 24，故 $U_i$ 需要第二个接触。两圆交点及可行性检验给出
+\[
+\begin{aligned}
+ K(a)&=\begin{cases}ra,& a<1,\\ \sqrt{4-a^2},&a\ge1,\end{cases}\\
+ U_i&=
+ \begin{cases}
+ ((v+c)/2,\sqrt{1-(v-c)^2/4}),& v\ge K(a),\\
+ (v/2,a/2)+\lambda(a,v),&v\le K(a),
+ \end{cases}
+ \qquad \lambda=\sqrt{1/(a^2+v^2)-1/4}.
+\end{aligned}
+\]
+第一种情况下对 $V_{i-1}$ 的平方距离余量为 $vc+a^2-2a\sqrt{1-(v-c)^2/4}$，随 $v$ 严格增加且在 $K(a)$ 处为零。第二种情况下对 $O_i$ 的余量为 $(v-c)(2a\lambda-c)$，故不能取负平方根，除非两解重合。等号时两式一致，出现三接触，其方程为
+\[
+                   a_i=G(a_{i-1}),\qquad G(a)=L-K(a).
+\]
+
+\paragraph{秩条件的降维。}
+在四个变量 $a_i$ 的环上，三接触对应保留进入顶点 $i$ 的边。标记所有满足 $a_i=1$ 的顶点。每个道路分量包括孤点都必须含标记。事实上，令 $d_i=w_i=0$ 后，固定 $c_i$ 或施加 $O_iV_{i-1}$ 接触占一行，恰在标记处多出一行。每个 $U_i$ 的两个坐标需两行，三接触再多出一行。按分量分配变量和约束行，将 $c_i$ 归于 $a_{i-1}$。缺边处的两圆横截，可用两个独立约束消去 $U_i$。于是没有标记的道路分量行数小于变量数，与满秩矛盾。
+
+整个盒内有 $0.92<a_i<1.08$，在 $a>1$ 的一侧有 $0<G'(a)<0.65$。若 $L=L_0$，标记值一可沿两方向传递。无标记的完整环必满足 $a_i\ge1$，收缩性给出同一结论。若 $L>L_0$，$G$ 的输出都大于一，故每条带标记的道路都由其标记向前递推。对这些道路和完整环均有
+\[
+ 1\le a_i\le1+3(L-L_0).
+\]
+此时所有 $U_i$ 都与 $O_i$ 接触，包括缺边处，因为其输出顶点带有标记。在此矩形内，距离和对每个 $a_i$ 分别严格递减。程序 \texttt{local} 用 $dU_i/da_i=(-1/2,v_i/(4U_{i,y}))$ 和 $dV_i/da_i=(-1,0)$ 核验这一点。取全部 $a_i=1$ 即得第 II 段。
+
+\paragraph{$s_2$ 的右侧。}
+写成 $e=\sqrt{L_0-L}\le0.039$，$a_i=1+e^2q_i$。三接触的递推变为
+\[
+ q_i=-1+
+ \begin{cases}
+ -r q,& q<0,\\
+ \displaystyle\frac{q(2+e^2q)}{r+\sqrt{4-(1+e^2 q)^2}},&q\ge0,
+ \end{cases}
+ \qquad q=q_{i-1}.
+\]
+如有标记，将其中一个转至编号零。相邻标记之间选一条缺边。缺边至多一条，否则中间有无标记道路。若没有缺边，因等号处两种公式重合，暂删一条仍会枚举到原构型。从首个标记正推，从第二个标记反推，检验逆映射的两支。缺边处由上述与 $K$ 的比较选取 $U_i$。这给出 \texttt{acyclic} 的全部枚举。
+
+记 $X^0$ 为边长 $L_0$ 的参考构型。对候选 $X=X^0+eW$ 比较 $R_X=(S(X)-S(X^0))/e$。任一点对在 $X^0,W$ 中的差向量分别为 $z,w$ 时，对该式的贡献为
+\[
+             \frac{2z\cdot w+e\|w\|^2}{\|z\|+\|z+ew\|}.
+\]
+程序 \texttt{offset} 和 \texttt{scaled} 将 $e=0$ 处的差商有理化，核验 $e>0$ 时其余带标记候选都满足 $R_X<R_{C_2}$。其中一次比较需要次项。$R_A$ 和 $R_{C_2}$ 的极限相同。$C_2$ 的 $W(0)$ 有两个大小为 $\sqrt{r(1+r)/2}$ 的位移，$A$ 的单个位移大小恰为其两倍，因为 $1+r+r^2+r^3=4(1+r)$。这些位移的局部方向都是 $(1/2,r/2)$。因此
+\[
+ R_A(0)=R_{C_2}(0)\in(-16.021,-16.020),\qquad
+ (R_A-R_{C_2})'(0)\in(-26.03,-26.02).
+\]
+导数检验覆盖含零的整个细分区间。由于 $te/\sqrt{t-s_2}\to1$，回到单位正方形后，$\sqrt{t-s_2}$ 的首项系数保持不变。
+
+无标记完整环的递推式通过考察最大值给出 $-1\le q_i\le r-1$。求和得 $(1+r)\sum_i(-q_i)_+\ge4$。记 $C_i=c_i/e$，则
+\[
+ \sum_i C_i\ge\frac{4\sqrt{2-e^2}}{1+r}.
+\]
+旋转前 $W$ 中的三个位移依次是 $(C_i,0)$、$((C_i-e(1+q_i))/2,(rC_i+e q_{i-1})/2)$、$(-e(1+q_i),0)$。旋转时边长变化产生范数至多为 $2e$ 的附加向量。各 $C_i$ 在 $\nabla S(X^0)\cdot W$ 中的系数为同一负数。程序 \texttt{full\_cycle} 将上述界代入
+\[
+ R_X\le \nabla S(X^0)\cdot W+6e\sum_{j=0}^{11}\|W_j\|^2
+\]
+并核验 $R_X<R_{C_2}$。该上界来自每个点对的平方根切线估计，所有参考距离至少为一，且 $\sum_{j<k}\|W_j-W_k\|^2\le12\sum_j\|W_j\|^2$。这就完成了局部排除。
+
+\subsection{第五个分界点处的两种释放}
+回到单位正方形。$s_5$ 处 $B$ 新增接触 $U_1U_2$。分别释放 $O_3U_3$ 或 $O_1$ 的底边约束，得到两套各 24 行的方程组。对 $s_5\le t\le0.3736193$，在以 $B(s_5)$ 为中心、每个坐标半径为 $0.0025$ 的盒内求解。两套方程均取
+\[
+ b_3=f(b_0),\quad b_1=f(b_2),\quad
+ U_0=M_0,\quad U_2=M_2,\quad U_1=H(U_0,V_1).
+\]
+这些等式来自保留的三接触和确定 $U_1$ 的两个接触。另一个圆交点的纵坐标低于该盒的范围。剩余接触给出 $g(t,x)=\|U_1-U_2\|-t=0$。各情形的代换和位移平方 $h$ 如下。
+\[
+\begin{array}{cccc}
+\toprule
+ &b_0&b_2&h\\
+\midrule
+C&t&x&t^2-\big(x^2+(1-f(t))^2\big)/4\\
+E&x&f(f(x))&t^2-x^2\\
+\bottomrule
+\end{array}
+\]
+$C$ 中，$U_3$ 从 $V_2V_3$ 中点沿垂直方向背离 $O_3$ 移动 $\sqrt h$，反向移动会违反与 $O_3$ 的间距。$E$ 中，$U_3$ 保持为 $M_3$，$O_1$ 的全局坐标变为 $(1,\sqrt h)$。
+
+对每行记 $x_*$ 为 $s_5$ 处的对应值。程序 \texttt{near5} 在 $|x-x_*|\le0.0025$ 上核验 $g_x<0$，并核验 $x_*\pm10^{-5}$ 处函数异号。这给出标量方程根的存在唯一性，从而两套方程各自在盒内有唯一解。隐式求导得 $x'=-g_t/g_x$。沿两解均有 $h(s_5)=0$，并且
+\[
+ 4.782<h_C'<4.794,\qquad 8.730<h_E'<8.860.
+\]
+记 $w=\sqrt{t-s_5}$。若 $h'\in I\subset(0,\infty)$，则 $h/w^2\in I$ 且 $d\sqrt h/dw\in I/\sqrt I$，零处取极限。将这些区间代入距离和导数得
+\[
+\begin{aligned}
+ -12.065&<\frac{d}{dw}(S_C-S_{C_2})<-10.608,\\
+ -21.182&<\frac{d}{dw}(S_E-S_{C_2})<-17.704.
+\end{aligned}
+\]
+两支都从 $B(s_5)$ 出发，故 $C$ 在上述整个右邻域内严格胜过 $E$。零处两支的损失首项系数保留八位小数依次为 $11.40457659$ 和 $19.53785226$。差值 $S_B(s_5)-S_{C_2}(s_5)$ 介于 $0.00366$ 和 $0.00367$ 之间。因此 $S_C-S_{C_2}$ 在该范围内恰有一个零点 $s_6$，且 $1.0415\cdot10^{-7}<s_6-s_5<1.0416\cdot10^{-7}$。
+
+\subsection{可行性和分数比较的核验}
+独立程序 \texttt{verify\_middle.py} 使用端点属于 $2^{-136}\mathbb Z$ 的区间，借助整数除法和整数平方根向外取整。导数由泰勒系数的同类运算得到。所有小数输入均为有理数。若区间不足以判定，程序细分或终止核验。$s_2$ 附近的局部检验采用上述缩放坐标。在 $s_2$ 两侧，以 $e=\sqrt{|L-L_0|}$ 表示参数时，上述 $t$ 的邻域都满足 $e\le0.039$。
+
+程序 \texttt{early}、\texttt{regular} 和 \texttt{near5} 分别核验 $C_2$ 在 $[s_2,s_7]$、$A$ 在 $[s_2,s_4]$、$B$ 在 $[s_4,s_5]$、$C,E$ 在 $[s_5,0.3736193]$ 上可行。除公式给出的接触和以下解析或单侧检验外，程序逐一检验各坐标与所有点对。$t>s_2$ 时 $p>t$，由 $f$ 在相应范围内的单调性，后续迭代 $q,u$ 依次更大。这处理了未接触的角点与边界点。$C_2,A$ 中的 $D_i$ 因根号严格为正且 $b_{i-1}=t$，与 $O_i$ 的距离大于 $t$。在 $s_4$，$A$ 的 $U_1$ 位于有向直线 $U_0V_1$ 左侧，故两定义相符。$B$ 中与 $V_0$ 的间距余量由零增加，$C$ 中与 $O_3$ 的余量由对 $w$ 的导数检验。
+
+对表中各段末端的接触余量，每个细分区间均满足余量为正或导数严格为负。因此夹住根的异号检验确定了首个零点。比较距离和时，\texttt{compare} 直接使用区间包围，或以中点值加上区间导数与位移的乘积。与 $s_3$ 根区间相交的细分区间上，$S_A-S_{C_2}$ 的导数严格为正。结合 $s_2$ 附近的比较可得，在 $(s_2,s_3)$ 上 $S_A<S_{C_2}$，在 $(s_3,s_4]$ 上 $S_A>S_{C_2}$，在 $[s_4,s_5]$ 上 $S_B>S_{C_2}$。对 $s_6$，每次计算距离和都用内层二分包围隐式坐标。这些核验比较了所列构型族，将其上包络确定为全局最优值还需单独的全局排除证明。
+
+
+\section{最后五个分支}\label{sec:tail}
+\subsection{坐标和接触方程}
+从 $s_7$ 到 $T=\sqrt{34}/15$，五种构型都可分成两组，每组六点。
+本节证明这些构型在指定区间内可行，比较它们的距离和，为全局比较提供下界。
+
+本节记 $r=\sqrt3$，下列函数省去参数 $t$。
+\[
+\begin{aligned}
+ y(x)&=\sqrt{t^2-x^2}, & b(x)&=1-2x, & w(x)&=1-2y(x),\\
+ d(x)&=\sqrt{t^2-w(x)^2}, & p(x)&=(x+r y(x))/2, & g(x)&=1-rp(x),\\
+ q(x)&=(b(x)-d(x))/2, & h(x)&=(1-rw(x))/2.
+\end{aligned}
+\]
+取 $i=0,1$ 及 $j=1-i$，函数的下标表示在 $x_i$ 处取值。
+第 $i$ 组依次包含以下六个点，坐标均为局部坐标。
+\[
+ A_i=(d_j,0),\quad B_i=(b_i,0),\quad U_i,\quad O_i=(1,0),\quad
+ C_i=(1,2y_i),\quad V_i=(1-x_i,y_i).
+\]
+第 0 组保持原位，对第 1 组施行 $(X,Y)\mapsto(1-X,1-Y)$。
+在第 $i$ 组的坐标系中，$C_j,V_j$ 分别记作 $W_i=(0,w_j)$ 和 $Q_i=(x_j,1-y_j)$。
+用 $G,H,J$ 分别表示 $U_i$ 与 $Q_i,W_i,A_i$ 的接触。定义
+\[
+\begin{aligned}
+ P_{GH}(x)&=(p(x),g(x)),&
+ P_{GJ}(x)&=(d(x)+x,y(x)),\\
+ P_{HJ}(x)&=\tfrac12\big(d(x)+rw(x),\,w(x)+rd(x)\big),\\
+ P_H(v,u)&=\tfrac12\big(b(v),w(u)\big)
+  +\sqrt{\frac{t^2}{b(v)^2+w(u)^2}-\frac14}\,\big(w(u),b(v)\big).
+\end{aligned}
+\]
+下表给出 $x=x_1$、$x_0$ 和 $U_i$ 的定义。除 $\sigma_1=H$ 时取
+$U_1=P_H(x_1,x_0)$ 外，均取 $U_i=P_{\sigma_i}(x_j)$。
+整数 $k$ 为核验程序中的编号。末列给出已证明可行的整个区间，含两端点。
+{\small
+\[
+\begin{array}{ccclcl}
+\toprule
+\text{分支}&k&(\sigma_0,\sigma_1)&x\ \text{的方程或取值}&x_0&\text{可行区间}\\
+\midrule
+\mathrm{VIII}&0&(GH,GH)&(b(x)-p(x))^2+g(x)^2=t^2&x&[s_7,s_{11}]\\
+\mathrm{IX}&1&(GJ,HJ)&h(q(x))=x&q(x)&[0.3852,s_{11}]\\
+\mathrm{X}&2&(GJ,H)&x=(2r+5\sqrt{28t^2-4})/28&q(x)&[0.3850,s_{11}]\\
+\mathrm{XI}&4&(HJ,HJ)&h(x)=x&x&[s_7,s_{11}]\\
+\mathrm{XII}&3&(GJ,GJ)&1-4x=d(x)&x&[s_{11},T]\\
+\bottomrule
+\end{array}
+\]}
+对 $k=0,1,3,4$，相应的根分别在 $[0.19,0.23]$、$[0.18,0.21]$、
+$[0.19,0.21]$、$[0.19,0.21]$ 内唯一。编号 $k$ 的点列记为 $L_k(t)$，其 $66$ 项距离和记为 $S_k(t)$。
+
+\paragraph{接触恒等式}
+每组共有五条基本接触边 $A_iW_i,B_iU_i,B_iV_i,O_iV_i,C_iV_i$。
+由 $d_j^2+w_j^2=x_i^2+y_i^2=t^2$ 可得第一条和最后三条。
+对 $GH$，把 $Q_i-W_i$ 顺时针旋转 $60^\circ$ 得 $U_i-W_i$，
+编号 0 的方程给出 $B_iU_i$。对 $GJ$，四点 $A_i,W_i,Q_i,U_i$ 构成菱形，
+由 $b_i=d_j+2x_j$ 得 $B_iU_i$。对 $HJ$，三点 $A_i,W_i,U_i$ 构成等边三角形，
+由 $b_i=r w_j$ 得 $B_iU_i$。点 $P_H$ 是以 $B_i,W_i$ 为圆心、半径均为 $t$
+的两圆按公式指定的交点。
+
+编号 2 中的根满足 $r x_1+5y_1=2$，故 $w_1=(r x_1+y_1)/2$、
+$d_1=(r y_1-x_1)/2$，从而 $P_{GJ}(x_1)=P_{GH}(x_1)$。
+这在第 0 组增加了接触 $H$。因此，按表中顺序，五个可行区间内部
+两组的全部附加接触分别为
+\[
+ (GH,GH),\quad (GJ,HJ),\quad (GHJ,H),\quad (HJ,HJ),\quad (GJ,GJ).
+\]
+以下区间核验证明其余点对在相应开区间中均有严格余量。
+
+\subsection{分支衔接、距离和交叉与单侧行为}
+将 $y=(1-t)/2$ 及 $x=\sqrt{t^2-y^2}$ 代入编号 0 的方程，
+在 $(0.38206,0.38208)$ 内的唯一根为 $s_7$。此时 $w=t$、$d=0$，
+且 $P_{GH}(x)$ 位于 $(b/2,w/2)$ 的右上方，因而 $P_{GH}(x)=P_H(x,x)$。
+所得构型与第 VII 段端点在正方形对称下等价。
+
+在上方衔接点，五个构型全部重合。直接代入可得
+\[
+ s_{11}=\frac{\sqrt{80-24r}}{16},\qquad
+ x_0=x_1=\frac{5-r}{16},\quad y_0=y_1=\frac{7-r}{16},\quad
+ d_i=1-4x_i,\quad U_i=(1-3x_i,y_i).
+\]
+在 $T$ 处，最后一行给出 $x_i=d_i=1/5$、$y_i=1/3$、$U_i=(2/5,1/3)$。
+两组的 $U_i$ 在全局坐标中形成一条新接触边，长度平方为 $1/25+1/9=T^2$。
+
+\paragraph{三次交叉}
+编号 $k=0,1,2,4$ 的坐标公式在 $[0.3848,s_{11}]$ 上解析延拓。
+比较公式的数值时允许取到已证可行区间的左侧。下列三个差函数
+\[
+ D_8=S_0-S_1,\qquad D_9=S_1-S_2,\qquad D_{10}=S_2-S_4
+\]
+在该区间上均有严格正的二阶导数。它们均在 $s_{11}$ 处为零，
+且在下表相应隔离区间的左、右端点分别为正、负。严格凸性保证每个差函数
+恰有另一个零点 $s_j$，也确定了其两侧的符号。此外，在 $[s_7,0.3848]$
+上有 $S_0>S_4$。表中整数满足 $m_j<10^{20}s_j<m_j+1$。
+\[
+\begin{array}{ccr}
+\toprule
+j&s_j\ \text{的隔离区间}&m_j\\
+\midrule
+7 &(0.38206,0.38208)&38206939566005489458\\
+8 &(0.3856,0.3857)&38563456565987590216\\
+9 &(0.3858,0.3859)&38584322058949167493\\
+10&(0.3874,0.38743)&38741709541721045647\\
+11&\text{---}&38745352855590017678\\
+\bottomrule
+\end{array}
+\]
+因此，五个构型在其已证可行区间内的最大距离和依次取自第 VIII 至 XII 段，
+切换参数为 $s_8,s_9,s_{10},s_{11}$。前三次切换各有两个不等价的构型。
+这是因为第 VIII 至 XI 段点对接触图中度为一的顶点数依次为 $4,2,3,2$。
+
+\paragraph{奇异衔接与常规衔接}
+沿编号 0 的分支令 $R(t)=t^2-w(x(t))^2$。其在 $s_7$ 处的零点为单根，
+且 $R'(s_7)>0$。在全局坐标中，令 $v$ 在 $A_0,A_1$ 上分别为 $(1,0),(-1,0)$，
+其余位置为零。记 $S$ 为标号点列的距离和，$X$ 为 $s_7$ 处的共同点列。
+其余十个点的位移均为 $O(h)$，故
+\[
+ S_0(s_7+h)=S_0(s_7)-a\sqrt h+O(h),\qquad
+ a=-\sqrt{R'(s_7)}\,\nabla S(X)\cdot v\in(37.91721265,37.91721267).
+\]
+在 $s_{11}$ 处，所选分支的左、右斜率分别满足
+\[
+ -74.875<S_4'(s_{11})<-74.874,\qquad
+ -141.324<S_3'(s_{11})<-141.323.
+\]
+
+\subsection{有理区间核验}
+脚本 \texttt{verify\_tail.py} 对整数采用 $2^{136}$ 的定点缩放，
+向外舍入并用整数平方根处理根式。浮点数用于猜测区间中心，所有验收条件均由整数核验。
+对编号 0，令 $f$ 为方程左侧减去 $t^2$。编号 1、3、4 的标量残差 $f$ 依次为
+\[
+ q(x)^2+\tfrac14(1-b(x)/r)^2-t^2,\qquad
+ (1-4x)^2+w(x)^2-t^2,\qquad b(x)-r w(x).
+\]
+相应隔离区间内 $1-b(x)/r$ 和 $1-4x$ 均为正，因此平方变换保持等价。
+在各自的隔离区间和参数区间上，$f_x$ 恒有严格固定的符号。
+对每个参数小区间 $I$，脚本寻找中心为 $m$ 的区间 $B$，验证
+\[
+ 0\notin f_x(I,B),\qquad m-\frac{f(I,m)}{f_x(I,B)}
+ \subset\operatorname{int} B.
+\]
+由中值定理可知，对每个固定的 $t\in I$，两端函数值异号。
+所得根包围区间位于给定隔离区间内。隐式求导给出
+$x'=-f_t/f_x$ 和 $x''=-(f_{tt}+2f_{tx}x'+f_{xx}(x')^2)/f_x$。
+程序传递局部泰勒展开的零至二次系数，其中二次系数为二阶导数的一半。
+覆盖整个参数区间的 $241$ 个小区间验证了三个差函数的严格凸性。
+直接验号并二分得到上表，$s_7$ 的标量方程在隔离区间内导数严格为负。
+
+核验可行性时，程序检查全部坐标和接触恒等式以外的每一项距离平方余量。
+对在 $s_{11}$ 或 $T$ 处新增的接触，可改用端点处的精确零值，
+并验证直到端点为止导数始终严格同号。编号 0 中，$R$ 自零严格递增，
+因此即使在第一个小区间上，也可先将被开方量区间与 $[0,\infty)$ 取交，再对
+$\sqrt{R}$ 求值包围。此步无需在 $s_7$ 处对奇异根式求导。
+
+
+\section{十二点的全局定位}\label{sq12:cover-global-zh}
+
+\paragraph{定位结论。}
+在下表第 0 至 15 行的每个间距上，每个全局最优构型经过一次正方形对称变换和重标号后，都落入该行列出的某个盒子。第 16 行适用于
+$T=\sqrt{34}/15$ 处的\emph{全部可行构型}，因而也覆盖最小距离大于 $T$ 的任何构型。定位后，再用局部不等式和分支间的比较确定哪些构型取等。
+
+记 $X[r]$ 为以当前参数的点列 $X$ 为中心、各坐标半径均为 $r$ 的闭盒。$W$ 遍历第 II 段四条边上的十六种选择，$M,A,B$ 分别代表第 III/VII、IV、V 段的公式及表中用到的延拓。$P$ 为 $s_2$ 处四边同向的固定构型，$Q=B(s_5)$ 也是固定构型。$L_0,L_1,L_2,L_4,L_3$ 依次对应第 VIII 至 XII 段。第 7 行的星号表示按 \texttt{bounds.h} 从零起算的点号，点 0 和 6 的第一坐标允许半径 $.03$。表中所有有限小数均取精确值。
+\begin{center}
+\small
+\begin{tabular}{rllr}
+\toprule
+行号 & 间距闭区间 & 允许的定位盒 & 节点数\\
+\midrule
+0  & $[1/3,.36593]$ & $W[.001]$ & 374340\\
+1  & $[.36593,.36612]$ & $P[.025]$ & 3386\\
+2  & $[.36612,.37285]$ & $M[.001]$ & 186108\\
+3  & $[.37285,s_4]$ & $M[.001], A[.001]$ & 11360\\
+4  & $[s_4,.373615]$ & $M[.001], B[.001]$ & 7434\\
+5  & $[.373615,.3736193]$ & $M[.001], Q[.0025]$ & 6036\\
+6  & $[.3736193,s_7]$ & $M[.001]$ & 28566\\
+7  & $[s_7,.38217]$ & $L_0[.0015]^*$ & 38966\\
+8  & $[.38217,.3855]$ & $L_0[.001]$ & 76650\\
+9  & $[.3855,.38566]$ & $L_0[.001], L_1[.0002]$ & 14928\\
+10 & $[.38566,.38584]$ & $L_1[.0002]$ & 30922\\
+11 & $[.38584,.38586]$ & $L_1[.0002], L_2[.0002]$ & 4318\\
+12 & $[.38586,.38735]$ & $L_2[.0002]$ & 422616\\
+13 & $[.38735,.387423]$ & $L_2[.00003], L_4[.00003]$ & 316350\\
+14 & $[.387423,s_{11}]$ & $L_4[.00003]$ & 532572\\
+15 & $[s_{11},T]$ & $L_3[.001]$ & 26580\\
+16 & $\{T\}$ & $L_3[.001]$ & 103732\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{闭盒细分证明。}
+\texttt{cover.cpp} 配合 \texttt{bounds.h} 核验下述有限组不等式。将坐标和距离均乘以 $D=300\,000\,000$。每个节点由一个实参数区间 $[l,h]$ 及十二个闭矩形构成。第 0 行使用 $5\times4$ 网格，其余各行使用 $4\times4$ 网格。每格直径均小于对应区间的间距下界。格线上的点可以分配给任一相邻格，搜索保留格子的闭包。枚举占据十二格的全部方式，对两条中线的反射取商，方格网还允许交换坐标轴，分别得到 $31\,706$ 和 $252$ 个初始盒。
+
+\paragraph{下界与代数端点。}
+按可行集的嵌套关系，节点右端点的可行构型给出整个节点上最优值的下界 $M_0$。普通右端点选用相应分支的可行公式。第 VI 段内，即使 $M$ 的距离和较小，也可用其可行性给出下界。将各点对对应的两个包围矩形之间的最小距离向下取整，再求和。第 16 行取 $M_0=0$。由各分界点的隔离区间，$D(s_2,\ldots,s_{11},T)$ 逐项下取整为
+\[
+\begin{aligned}
+ &(109807621,111866696,112022542,112085708,112085739,\\
+ &\quad114620818,115690369,115752966,116225128,116236058,116619037).
+\end{aligned}
+\]
+在共同端点 $s_4,s_7,s_{11}$ 处，两侧的整数包围区间重叠一个单位，分别与各自的真实参数区间相交。左侧最后一个单位内，用左分支在该单位上的包围盒估计真实端点的分数。右侧照常采用节点右端点。$T$ 处也按左侧规则处理。这样既覆盖无理端点，又避免把可行性延拓到公式的适用范围以外。
+
+坐标公式采用尺度 $10^7D$ 的向外舍入区间运算，再以尺度 $D$ 向外取整。对隐式根，定义函数在初始区间左端为正，右端为负。$L_0$ 的初始区间为 $[.19,.23]$，$L_1$ 为 $[.18,.21]$，$L_3,L_4$ 为 $[.19,.21]$。由相应分支证明的根唯一性，每次二分需在整个参数区间验证对应的严格符号，才可更新根的下界或上界。若已知根式在真实定义域内有意义，其被开方数的区间下界可与零取大。
+
+\texttt{bounds.h} 和 \texttt{verify\_tail.py} 求隐式根时采用等价方程。为便于核对，在本段记 $y(x)=\sqrt{t^2-x^2}$，$b(x)=1-2x$，$w(x)=1-2y(x)$，$d(x)=y(w(x))$，$q(x)=(b(x)-d(x))/2$，$h(x)=(1-\sqrt3\,w(x))/2$，$m=(1-b(x)/\sqrt3)/2$。Python 中 $L_1,L_3,L_4$ 的方程左端依次可分解为
+\[
+\begin{aligned}
+ q(x)^2+m^2-t^2
+   &=-\big(h(q(x))-x\big)\big(m+y(q(x))\big)/\sqrt3,\\
+ (1-4x)^2+w(x)^2-t^2
+   &=\big(1-4x-d(x)\big)\big(1-4x+d(x)\big),\\
+ b(x)-\sqrt3\,w(x)&=2\big(h(x)-x\big).
+\end{aligned}
+\]
+各等式右边的第一个括号即 C++ 程序使用的方程左端。由 $m>0$、$1-4x>0$ 及各根式非负，其余因子在上述初始区间内不为零。$L_0$ 在两处使用同一方程。
+
+\paragraph{间距、秩和向外运动。}
+若一对矩形的最大纵差为 $v<l$，则横差绝对值至少为 $\lfloor\sqrt{l^2-v^2}\rfloor$。两个左右次序均不可能时排除，剩一个次序时按该次序收紧坐标。交换两轴重复。第 16 行跳过以下两项测试。
+
+第一，点对若接触，对应矩形的最小距离必不超过 $h$。可能贴边的矩形必须与边界相交。由尖锐性定理，最优点列的活跃行张成全部 24 列对应的空间。因此可能活跃的行至少有 24 条，每点至少涉及两条。任一计数恰等于相应下界时，计数中的所有行均须取等。对必需的贴边行强制对应坐标等于边界值。对必需的点对接触，若最小纵差为 $v$，则横差绝对值至多为 $\sqrt{h^2-v^2}$，向上舍入后收紧，交换两轴同理。
+
+第二，考察单点 $i$ 沿单位坐标方向 $e$ 向一条边移动。若对每个可能的接触，在整个盒内都有 $(p_i-p_j)\cdot e\ge0$，则该方向的充分小正位移保持点对间距。对所有 $j\ne i$，记该内积的下界为 $d_j$，令 $G=\sum_j\max(d_j,0)$，$H=\sum_j\max(-d_j,0)$。由 $l\le\|p_i-p_j\|<3D/2$，距离和的方向导数至少为 $2G/(3D)-H/l$。若此值为正，点 $i$ 必已在对应边上。未碰到该边的盒子可排除。
+
+\paragraph{带权距离和上界。}
+在各矩形顶点选锚点 $a_i$，由三角不等式有
+\[
+ 2S\le\sum_i\psi_i(p_i),\qquad
+ \psi_i(p)=\sum_{j\ne i}\|2p-a_i-a_j\|.
+\]
+对点对 $ij$，以 $[u_k,v_k]$ 包住 $p_i-p_j$ 的第 $k$ 个坐标。用平方函数的割线上界可得
+\[
+ R_{ij}=\sum_{k=1}^2\big((u_k+v_k)(p_i-p_j)_k-u_kv_k\big)-l^2
+ \ \ge\ \|p_i-p_j\|^2-l^2\ \ge\ 0 .
+\]
+令 $L=10^6$。任取整数 $0\le w_{ij}\le10^{13}$，最优点列必满足
+\[
+  2LD M_0\le LD\sum_i\psi_i(p_i)+\sum_{i<j}w_{ij}R_{ij}.
+\]
+第 16 行的所有可行点列也满足该式。浮点单纯形迭代负责提出权重。任意符合范围的非负整数权重都使上界成立。核验时以整数重算右侧，将常数项和十二个单点凸函数分开。每个函数在矩形四个顶点取上界，其中每个距离向上舍入。不加权时也用同一规则。
+
+记上界减左端为 $E$。若 $E<0$ 则排除。设某矩形的横区间为 $[a,b]$，其左边界的上界比四个顶点上界的最大值低 $p>E$，则由横向凸插值知
+$x\ge b-\lceil E(b-a)/p\rceil$。其余三边同理。所有界均在原盒内成立，故可同时收紧。
+
+\paragraph{穷尽性与算术。}
+若某参考坐标在整个节点上的包围区间为 $[u,v]$，则实际坐标区间落在 $[v-r,u+r]$ 内即认证该坐标的误差不超过 $r$，这里各量须同尺度。十二个点号须一一匹配。第 0 行允许在四条边上独立试选两种方向。未定位也未排除时，平分一个坐标区间或参数区间，保留两个共用中点的闭子区间。分裂策略不会省略任何子节点。若出现未决叶，程序立即报错。
+
+整数平方根均经平方核对。不加权时的插值乘积不超过 $(33D+11)(D+1)$，可用有符号 64 位整数。带权上界使用有符号 128 位整数，由权重上限和点对数 66 可知，各顶点值、差额及余量的绝对值均小于 $10^{34}$。若 $E\ge2^{96}$ 则跳过带权插值，故插值分子小于 $2^{96}D+10^{34}<2^{127}$。尺度 $10^7D$ 下的区间乘积各因子不超过 $32\cdot10^7D$。以 \texttt{g++ -O3 -std=c++17 cover.cpp -o cover} 编译并运行 \texttt{./cover}。参考运行共 $35\,738$ 个初始盒、$2\,184\,864$ 个节点。约束排除 $761\,787$ 个，距离和或加权上界排除 $304\,746$ 个，定位成功 $43\,768$ 个，未决叶为零。权重选择可能改变搜索树。两类分裂共 $1\,074\,563$ 次，按二叉树计数与节点总数相符。
+
+
+\section{定位盒内的严格比较}\label{sec:secant}
+\subsection{用有限位移直接比较距离和}
+以 $X$ 为参照构型，$Y$ 为同一间距下的任意可行构型，记 $\Delta=Y-X$。从 $X$ 的接触中选取点对 $ij$，令 $u=X_i-X_j$，$v=Y_i-Y_j$。列向量 $a_e$ 在 $i,j$ 处的分量分别为 $u+v,-u-v$，其余为零。对选定的贴边约束，取指向正方形内部的单位坐标法向量。于是点对满足
+\[
+ a_e^\top\Delta=\|v\|^2-t^2\ge0,
+\]
+贴边约束的同一内积等于到边的距离。对全部 66 个点对按上式构造列向量，各自除以 $\|u\|+\|v\|$ 后求和得 $G$，则 $S(Y)-S(X)=G^\top\Delta$。若所选 24 列构成可逆矩阵 $M$，并且
+\[
+                    M\lambda=-G,\qquad \lambda>0,
+\]
+则分数差非正。等号迫使每个选定约束的松弛量均为零，故 $\Delta=0$。对 $X$ 只需所选等式成立。即使某个混合旋向构型的其他点对过近，也可用其分数作比较。
+
+\texttt{dual.h} 用 $12i+j$ 表示点对 $i<j$，用 $144$ 加上坐标在 $(x_0,y_0,\ldots,x_{11},y_{11})$ 中从零开始的序号表示贴边。所选等式由前文坐标恒等式给出。对旋向词取十二条依次相连的接触、四个角各两条边和四个未抬起的边上点各一条边。在循环移位及反序取反下，四类词可用掩码 $0,1,3,5$ 表示，程序编号为 $16,17,19,21$。中段的 $9,10,11$ 依次对应 $C_2,A,B$，末段编号沿用第~\ref{sec:tail} 节的 $k$。
+
+\paragraph{统一误差界}
+\texttt{local.cpp} 细分参数区间。坐标和矩阵取 $1/D$ 为单位。各标量的取整中心记为 $x$，$X$ 关于它的包围半径记为 $u$，允许 $Y$ 偏离 $X$ 的半径为 $r$，故 $Y$ 关于中心的半径为 $w=u+r$。点对列的各项以两倍中心坐标差为近似值，相应两坐标的总误差上界为 $u_i+w_i+u_j+w_j$。计算分数时，令 $d$ 为中心距离的下取整，$\eta$ 为差向量扰动的模长上界，由两个方向各自的半径之和求得。单位化映射在连接线段上的导数范数至多为 $1/(d-\eta)$。每个点对对 $G$ 的贡献是两个单位方向的凸组合。因此用中心差除以 $d$ 后，各坐标误差至多为 $\eta/(d-\eta)+1/d$，另计整数舍入误差。
+
+线性求解取尺度 $Q=10^{10}$。把浮点消元给出的近似逆矩阵 $B$ 舍入到此网格，用整数乘法和向外取整的除法核验
+\[
+ E\ge|I-BM|,\qquad s\ge|Bb-v|,\qquad s+E(|v|+e)<e .
+\]
+这里 $b$ 是右端向量，$v$ 是试算解。最后一个逐项严格不等式给出 $Ee<e$，故 $z\mapsto Bb+(I-BM)z$ 在以 $e$ 为权的上确界范数下压缩，且把 $[v-e,v+e]$ 映入自身。这同时证明可逆性及解的包围，再对所需分量检验 $v-e>0$。乘积使用有符号 128 位整数。在放大后的单位下，近似逆的元素绝对值不超过 $200001Q$，残差矩阵的元素不超过 $10^7Q$，迭代误差不超过 $1.02\cdot10^6Q$。结合维数 24，所有乘积求和均在表示范围内。若包围失败，程序继续细分或报错退出。
+
+\paragraph{两个滑动点}
+$L_0$ 在 $s_7$ 处有接触与运动方向相切。对编号 0 和 6 的点，以 $a$ 表示从初始竖边向内的水平距离，以 $w$ 表示对应邻点 10 或 4 到同一边的距离，满足 $w_X=0$。把位移向量中该点的水平改变量替换成 $\sigma(a_Y^2-a_X^2)$，两个点分别取 $\sigma=1,-1$。水平间隙平方的改变量为
+\[
+ (a_Y-w_Y)^2-a_X^2=(a_Y^2-a_X^2)+(w_Y-2a_Y)w_Y .
+\]
+滑动坐标的系数固定为 $\sigma$，邻点系数的误差至多为滑动半径的两倍加邻点半径。其余所选列均不含该滑动坐标。右端对应分量由 $b_m$ 改为 $b_m/(a_X+a_Y)$。两者均为零时该分量可任取。用分子下界除以分母上界，得到 $\sigma b_m/(a_X+a_Y)$ 的正下界。先在两个分量都取下界时验证乘子为正，再分别求解各分量单独增加一单位的响应。除两个必为零的分量外，所有响应均为正。事实上，另一滑动点的水平方程迫使该点的接触乘子为零，竖直方程继而迫使其贴边乘子为零。线性叠加即得对任意更大分量的结论。非负数的平方唯一确定原数，所以等号条件不变。
+
+\subsection{第五个分界点可以解除哪条约束}
+在覆盖表第 5 行取 $X=B(s_5)$，即表中的 $Q$。在左侧，\texttt{commonBox} 验证 $X$ 与 $B(t)$ 的逐坐标距离至多为 $.0005$，故半径 $.003$ 的检验覆盖至 $s_5$。在右侧，\texttt{transition} 用矩形间距及到边的距离验证，整个 $Q[.0025]$ 中可能活跃的约束至多为 $B$ 的 24 条加点对 $(4,7)$。由满秩性可保留 24 条，略去一条。对每种选择令 $v=(Y-X)/(t^2-s_5^2)$，保留的割线等式给出 $M^\top v=c$，其中点对取 $c_e=1$，贴边取零。略去的一列须满足 $a_e^\top v\ge c_e$。对其中 21 种选择，区间求解均给出严格相反的不等式。
+
+余下四种编码为 $118,151,162,163$。点 9 必须留在左上角，因为其可能接触的点只有严格位于右下方的点 10。若点 9 没有贴住某条相邻边，向该边运动会增加这段距离并增大分数。事实上，每个向外方向均有靠近对边的一个点对导数贡献至少 $.995/\sqrt2$，其余十点共贡献至少 $-10(.0025)/t$。故点 9 的两条贴边等式成立。若略去的是这两条之一，则 25 条全部成立，已被排除。最后两种选择是解除 $(9,10)$ 或解除点 3 与底边的接触，恰为第~\ref{sec:middle} 节的 $C,E$。
+
+\subsection{装填极限与证明收尾}
+在 $T$ 处，覆盖表第 16 行把全部可行构型定位到最后一个盒。记新增接触 $(2,8)$ 的列为 $a$。\texttt{packing} 验证 $L_3$ 的 24 条割线构成可逆矩阵，且 $M\lambda=-a$ 的解各项严格为正。与位移作内积迫使每个所选松弛量为零。故端点装填在等价意义下唯一。它有距离恰为 $T$ 的点对，从而排除任何更大间距。
+
+现在合并各项结论。覆盖表第 0 行在 $.334$ 之前用首段分析，此后用旋向词检验。第 1 行位于 $|t-s_2|\le.0002$ 内。第 2 至 6 行用中段割线检验及上文 $s_5$ 的特殊处理。第 7 至 15 行用末段的五组检验。每个盒都给出完整候选或对已列分数的严格比较。结合第~\ref{sec:middle}、\ref{sec:tail} 节的分数比较，恰得主定理中的分段顺序及端点结论。
+
+各开区间的坐标解析性来自根式或隐函数偏导不为零。在右侧正则起点，持续接触的距离以单位速度增大，故速度向量非零。满秩论证给出严格负的分数导数。在 $s_4$，左右斜率分别位于 $(-61.99717,-61.99716)$ 和 $(-170.41117,-170.41116)$。在 $s_2$，记 $b=1-\sqrt{4t^2-(1-t)^2}$ 及 $f=t^2/(t^2+b^2)-1/4$。两个释放点在各自局部坐标中的首项位移系数均为 $(t,b)\sqrt{f'(s_2)}$，在 $s_2$ 代值。与分数负梯度点乘求和得 $16.02025235<a_2<16.02025237$。以上计算及 $s_5$ 的两个系数由 \texttt{jets.py} 核验，其余斜率与系数已在前文给出。所有相邻分数在分界点相等。由于每个最优构型的实际最短距离均恰为 $t$，可行集的嵌套性还给出严格递减。证毕。\hfill$\square$
+
+\paragraph{复核与署名}
+在\href{https://github.com/RunxuanMa/dyadic-separation}{配套仓库}根目录运行 \texttt{bash scripts/twelve.sh}，需要 Python 3.10 或以上版本及支持有符号 128 位整数的 C++17 编译器。\texttt{papers/square/twelve} 中的程序重新计算所有细分。\texttt{--sanitize} 选项增加运行时检查，参考记录见 \texttt{verification/twelve.txt}。本文采用计算机辅助证明。仓库的 Lean 形式化覆盖一般理论及其中指明的算例。Runxuan Ma 确定研究方向，并使用 OpenAI 的 ChatGPT 进行推导、撰稿、编程和核验。
+
+\end{document}

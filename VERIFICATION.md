@@ -20,6 +20,25 @@ The six-site searches report 390,460 nodes. Seven sites give 4,287,090. Nine sit
 
 The separate command `python3 scripts/check_atlas.py` checks each panel against the formulas up to square symmetry, compares the set of drawn contacts and tests both ends of every row, using the continuous extension at excluded endpoints. Its 70-digit calculations check the three jump sizes and the signs at both ends of each crossing bracket. At increments $10^{-14}$ and $10^{-22}$ it also checks the normalized displacement and loss at each of the 17 transitions, using the same incoming formula at both arguments. It compares the two square coefficients with the distance sums and the trapezoid coefficient with the exact perimeter formula. The same script compares the two editions of the transition table and checks their powers against the depth table in Paper II. These are regression tests. The proof uses the exact arithmetic checks above.
 
+## Twelve-site addendum
+
+[English proof](papers/square/TwelveSites.pdf) · [Chinese proof](papers/square/TwelveSites-zh.pdf) · [Sources](papers/square/twelve) · [Transcript](verification/twelve.txt)
+
+Run `bash scripts/twelve.sh` from the repository root with Python 3.10+ and a C++17 compiler with signed 128-bit integers. All proof programs are self-contained in `papers/square/twelve`. The driver compiles into a temporary directory. Adding `--sanitize` enables undefined-behaviour and floating-to-integer conversion checks. Both runs produced identical transcripts on the reference system.
+
+| Source | Verification |
+|---|---|
+| `first.py` | Two strict side-word penalties after removing the zero of order two, with 93 subdivision nodes. |
+| `verify_middle.py` | The critical box at the second transition, feasibility of the middle families, five root isolations and both releases at the fifth transition. |
+| `jets.py` | Bounds for the leading coefficients at the second and fifth transitions and the two slopes at the fourth. |
+| `verify_tail.py` | Four implicit equations and one explicit construction, three strict convexity comparisons, root isolations, endpoint contacts and derivatives. |
+| `local.cpp`, `dual.h` | Uniform secant comparisons, including the squared slide coordinates, 21 impossible omissions and a strict positive dependence at the packing limit. |
+| `cover.cpp`, `bounds.h` | Global localization for the entire range from $1/3$ to $T$, with a separate check of all feasible tuples at $T$. |
+
+The analytic proof for $0\le t\le1/3$ uses a distance potential. The later part uses 16 spacing ranges and one additional packing test. The reference run starts with 35,738 boxes, visits 2,184,864 nodes, excludes 761,787 leaves by constraints and 304,746 by weighted or unweighted bounds, and localizes 43,768 leaves. There are no unresolved leaves. The packing test starts with a zero score threshold and disables optimality-specific reductions. The program stops on a failed test. Subdivision counts may depend on floating-point proposals for nonnegative weights. Acceptance uses integers. The transcript records a replay, and the programs reconstruct the bounds directly.
+
+Run `node scripts/test12.mjs` with Node.js 18+ for the new visualization and `node scripts/square-atlas.mjs` for two through nine sites. The twelve-site test compares 29 reference configurations, checks all 11 joins including the 5 ties, and samples 12,024 spacing and branch pairs. These numerical tests exercise the page independently of the proof. The twelve-site proof is outside the Lean results described below.
+
 ## Paper II
 
 The development has 127 Lean modules under [Separation](Separation), with 217 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.

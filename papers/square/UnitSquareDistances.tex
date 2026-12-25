@@ -43,7 +43,7 @@ How does the arrangement of points maximizing the sum of their mutual distances 
 \noindent\textbf{Mathematics Subject Classification (2020)}\quad 52C15, 52C17, 90C26\par
 
 \paragraph{A guide to the classification.}
-Theorem~\ref{sq:class} lists the jumps, ties and packing limits. Figure~\ref{sq:atlas} shows an interior configuration from each interval. The tables in Sections~\ref{sq:small}--\ref{sq:nine} give the coordinates, including the conventions at a transition. The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/OnlineResource1.pdf}{accompanying English supplement (Online Resource~1)} gives the longer comparisons. Section~\ref{sq:transitions} determines the order of motion at each transition. The final section supplies independent stability estimates and instructions for replaying the integer calculations.
+Theorem~\ref{sq:class} lists the jumps, ties and packing limits. Figure~\ref{sq:atlas} shows an interior configuration from each interval. The tables in Sections~\ref{sq:small}--\ref{sq:nine} give the coordinates, including the conventions at a transition. The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/OnlineResource1.pdf}{accompanying English supplement (Online Resource~1)} gives the longer comparisons. Section~\ref{sq:transitions} determines the order of motion at each transition. Section~\ref{quantitative-certificates-for-packing-and-optimality} gives stability estimates and replay instructions. A separate addendum treats twelve sites.
 
 \paragraph{Two ways a branch can end.}
 At the first six-site jump the two points away from the corners are forced towards each other. Beyond the critical spacing an entire neighbourhood of the old optimum is infeasible. At the last six-site tie a rhombus of contacts competes with a configuration occupying two adjacent corners. Both remain feasible on an open interval around the tie. Their scores cross with distinct slopes.
@@ -1517,6 +1517,39 @@ python3 test.py
 The first driver compiles three C++ programs, runs the Python comparisons and compares output with six archived transcripts. The tests that subdivide parameter and coordinate boxes start from covers of the full stated domains. Their accepted leaves provide exclusions or localizations. For example the six-, seven- and nine-site searches traverse 390,460, 4,287,090 and 3,804,308 nodes respectively in the localization and comparison trees. The nine-site derivative check visits another 29 nodes. These node counts allow a replay to be checked for completeness against the recorded runs. Online Resource~1 explains why the boxes cover the full domains and proves the comparisons on the retained boxes. The separate five-slab calculation reproduces the rational tangent table. The last program tests whether the V2 and V3 verifiers reject six corrupted inputs. For a separate transcription check, run \texttt{python3 scripts/check\_atlas.py} from the repository root. It checks the plotted coordinates, contacts and transitions with decimal arithmetic. No proof depends on this diagnostic.
 
 The classification is a computer-assisted proof. The separate manuscript \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{\emph{Dyadic Singularities in Distance Maximization under Separation Constraints}} studies local rates in general polytopes. Its Lean development checks the 17 right-hand coordinate charts. Given the winning rows and their regularity, it deduces the leading powers with positive coefficients and the deletion-depth bound. Section~\ref{sq:transitions} gives an independent proof of the orders, including the positive leading term in the score. The square classification here relies on the analytic comparisons and integer checks described above.
+\clearpage
+\section*{Addendum. Twelve sites over the full interval}
+\noindent\textbf{Twelve-site theorem.}
+Let $s_0=0$ and $s_{12}=T=\sqrt{34}/15$. For $0<t\le T$ the configuration in row $i$ maximizes the sum on $[s_{i-1},s_i]$. Its $66$ pair distances sum to $F_{12}(t)$. At each of the five indicated ties the adjacent rows give exactly two maximizing orbits under square symmetries and relabelling. Every other spacing has one maximizing orbit. The value is continuous and strictly decreasing.
+\begin{center}\small
+\begin{tabular}{cclll}\toprule
+Row & End & Approximation & Family & Event at end\\\midrule
+I & $s_{1}$ & $0.333333333333$ & Boundary & Square root\\
+II & $s_{2}$ & $0.366025403784$ & Uniform word & Square root\\
+III & $s_{3}$ & $0.372888987655$ & Half-turn & Two orbits\\
+IV & $s_{4}$ & $0.373408473927$ & Chain $A$ & Kink\\
+V & $s_{5}$ & $0.373619027965$ & Chain $B$ & Square root\\
+VI & $s_{6}$ & $0.373619132119$ & Release $C$ & Two orbits\\
+VII & $s_{7}$ & $0.382069395660$ & Half-turn & Square root\\
+VIII & $s_{8}$ & $0.385634565660$ & Two groups $L_0$ & Two orbits\\
+IX & $s_{9}$ & $0.385843220589$ & Two groups $L_1$ & Two orbits\\
+X & $s_{10}$ & $0.387417095417$ & Two groups $L_2$ & Two orbits\\
+XI & $s_{11}$ & $0.387453528556$ & Two groups $L_4$ & Kink\\
+XII & $T$ & $0.388730126323$ & Two groups $L_3$ & Packing limit\\
+\bottomrule\end{tabular}\end{center}
+\paragraph{Four square-root onsets.}
+For $j=1,2,5,7$ we have
+\[
+ F_{12}(s_j)-F_{12}(s_j+h)=a_j\sqrt h+O(h).
+\]
+\[
+ (a_1,a_2,a_5,a_7)\approx(25.941085,16.020252,11.404577,37.917213).
+\]
+The other seven transitions have linear leading loss to the right. The two kinks at $s_4,s_{11}$ have a common configuration and distinct one-sided slopes. The same half-turn formula occurs in III and VII. The intervening three rows have trivial stabilizer in their interiors. In particular $1.0415\cdot10^{-7}<s_6-s_5<1.0416\cdot10^{-7}$.
+
+\paragraph{Proof and replay.}
+The accompanying paper \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/TwelveSites.pdf}{\emph{Maximum Distance Sum for Twelve Sites in the Unit Square}} gives the coordinates, root isolations and full proof including all equality cases. A global cover localizes every maximizer. Secant inequalities and enumerations at singular levels settle the remaining neighbourhoods. A separate packing cover includes every feasible configuration at $T$. Run \texttt{bash scripts/twelve.sh} from the repository root to replay the integer checks. This addendum is independent of the two-to-nine classification and makes no assertion for ten or eleven sites.
+
 \section*{Statements and Declarations}
 \noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or non-profit sectors.
 

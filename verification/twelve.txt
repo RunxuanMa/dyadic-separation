@@ -1,0 +1,91 @@
+=== verify_middle.py ===
+Long chain overtakes half-turn [37288898765504384099164,37288898765504384099165]/10^23
+First extra contact [37340847392716276693992,37340847392716276693993]/10^23
+Second extra contact [37361902796529632352497,37361902796529632352498]/10^23
+End of half-turn [38206939566005489458733,38206939566005489458734]/10^23
+scaled feasibility 0 1 boxes
+regular feasibility 0 11 boxes
+scaled feasibility 1 1 boxes
+regular feasibility 1 11 boxes
+third feasibility 1 boxes
+score before s4 37 boxes
+score s4 to s5 3 boxes
+implicit uniqueness False 1 boxes
+radial derivative, score derivative relative to half-turn [4.7827478723448, 4.7936763291164] [-12.064393029805, -10.60882651358]
+Leading coefficient [11.404576587755, 11.404576587755]
+implicit uniqueness True 3 boxes
+radial derivative, score derivative relative to half-turn [8.7308958008788, 8.859292817957] [-21.181750749232, -17.704218858054]
+Leading coefficient [19.537852264084, 19.537852264084]
+Half-turn returns [37361913211875708725991,37361913211875708725992]/10^23
+Critical neighbourhood, elementary directional tests passed.
+Checked all local candidates on both sides in 141 nodes
+=== first.py ===
+Row II: both penalties positive, subdivision nodes 93
+=== jets.py ===
+Long chain overtakes half-turn [37288898765504384099164,37288898765504384099165]/10^23
+First extra contact [37340847392716276693992,37340847392716276693993]/10^23
+Second extra contact [37361902796529632352497,37361902796529632352498]/10^23
+End of half-turn [38206939566005489458733,38206939566005489458734]/10^23
+16.02025235 < [16.020252359902, 16.020252359902] < 16.02025237
+-61.99717 < [-61.997163148546, -61.997163148546] < -61.99716
+-170.41117 < [-170.4111674674, -170.4111674674] < -170.41116
+11.40457658 < [11.404576587755, 11.404576587755] < 11.40457660
+19.53785226 < [19.537852264084, 19.537852264084] < 19.53785227
+=== verify_tail.py ===
+unique root if present 0 1
+unique root if present 1 1
+unique root if present 3 1
+unique root if present 4 1
+root endpoints in units of 10^(-20)
+s7 ('38206939566005489458', '38206939566005489459') s11 ('38745352855590017678', '38745352855590017679') T ('38873012632302003139', '38873012632302003140')
+s7 loss coefficient [37.91721265927, 37.91721265928]
+s11 one-sided derivative, k= 4 [-74.87468115756, -74.87468115755]
+s11 one-sided derivative, k= 3 [-141.32300192026, -141.32300192025]
+feasible 0 5 cells
+feasible 1 86 cells
+feasible 2 236 cells
+feasible 4 3 cells
+feasible 3 1 cells
+0 > 4 13 cells
+crossing 0 1 ('38563456565987590216', '38563456565987590217') slopes [-122.80435570406, -122.80435570405] [-114.72495139500, -114.72495139499]
+crossing 1 2 ('38584322058949167493', '38584322058949167494') slopes [-108.45389302704, -108.45389302703] [-106.42089513391, -106.42089513390]
+crossing 2 4 ('38741709541721045647', '38741709541721045648') slopes [-75.19892921202, -75.19892921201] [-74.96184946907, -74.96184946906]
+strict convexity 241 cells
+All tail checks passed.
+=== local.cpp ===
+Packing: strict positive chord stress
+s5: 21 omissions excluded on the right
+local 11 [112084500,112085709] radius 900000 slide 0 cells 1
+local 16 [100200000,109807622] radius 300000 slide 0 cells 3203
+local 17 [100200000,109807622] radius 300000 slide 0 cells 3203
+local 19 [100200000,109807622] radius 300000 slide 0 cells 3203
+local 21 [100200000,109807622] radius 300000 slide 0 cells 3203
+local 9 [109830000,114620819] radius 300000 slide 0 cells 1597
+local 10 [111855000,112022543] radius 300000 slide 0 cells 56
+local 11 [112022542,112085709] radius 300000 slide 0 cells 22
+local 0 [114620818,114651000] radius 450000 slide 9000000 cells 11
+local 0 [114620818,115700000] radius 300000 slide 0 cells 360
+local 1 [115650000,115758000] radius 60000 slide 0 cells 41
+local 2 [115752000,116205000] radius 60000 slide 0 cells 158
+local 2 [116205000,116226900] radius 9000 slide 0 cells 26
+local 4 [116205000,116236059] radius 9000 slide 0 cells 21
+local 3 [116236058,116619039] radius 300000 slide 0 cells 128
+=== cover.cpp ===
+slab 0 [100000000,109779000] roots=31706 nodes=374340 depth=58 constraints=136203 score=44222 localized=22598 split-t=44305 split-p=127012
+slab 1 [109779000,109836000] roots=252 nodes=3386 depth=34 constraints=1179 score=448 localized=192 split-t=168 split-p=1399
+slab 2 [109836000,111855000] roots=252 nodes=186108 depth=69 constraints=44034 score=46466 localized=2680 split-t=18982 split-p=73946
+slab 3 [111855000,112022543] roots=252 nodes=11360 depth=73 constraints=4019 score=1639 localized=148 split-t=487 split-p=5067
+slab 4 [112022542,112084500] roots=252 nodes=7434 depth=70 constraints=2772 score=988 localized=83 split-t=120 split-p=3471
+slab 5 [112084500,112085790] roots=252 nodes=6036 depth=46 constraints=2404 score=733 localized=7 split-t=11 split-p=2881
+slab 6 [112085790,114620819] roots=252 nodes=28566 depth=79 constraints=9423 score=4185 localized=801 split-t=2321 split-p=11836
+slab 7 [114620818,114651000] roots=252 nodes=38966 depth=69 constraints=8186 score=10877 localized=546 split-t=1934 split-p=17423
+slab 8 [114651000,115650000] roots=252 nodes=76650 depth=81 constraints=16637 score=20235 localized=1579 split-t=5838 split-p=32361
+slab 9 [115650000,115698000] roots=252 nodes=14928 depth=89 constraints=4500 score=2787 localized=303 split-t=1293 split-p=6045
+slab 10 [115698000,115752000] roots=252 nodes=30922 depth=101 constraints=8877 score=5921 localized=789 split-t=3603 split-p=11732
+slab 11 [115752000,115758000] roots=252 nodes=4318 depth=84 constraints=1402 score=774 localized=109 split-t=171 split-p=1862
+slab 12 [115758000,116205000] roots=252 nodes=422616 depth=118 constraints=144910 score=61178 localized=5346 split-t=40601 split-p=170581
+slab 13 [116205000,116226900] roots=252 nodes=316350 depth=144 constraints=123557 score=31385 localized=3359 split-t=31284 split-p=126765
+slab 14 [116226900,116236059] roots=252 nodes=532572 depth=175 constraints=196132 score=66538 localized=3742 split-t=54775 split-p=211385
+slab 15 [116236058,116619038] roots=252 nodes=26580 depth=86 constraints=6160 score=6269 localized=987 split-t=2688 split-p=10476
+slab 16 [116619037,116619038] roots=252 nodes=103732 depth=112 constraints=51392 score=101 localized=499 split-t=0 split-p=51740
+All slabs passed; nodes=2184864

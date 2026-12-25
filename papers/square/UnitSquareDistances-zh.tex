@@ -53,7 +53,7 @@
 \medskip
 \noindent\textbf{摘要}\quad 在闭单位正方形内放置 $n$ 个点，要求任意两点之间的欧氏距离不小于给定值。对每个 $2\le n\le9$，我们随间距下限的变化，给出使所有点对距离之和最大的全部构型。答案由 25 个解析分支组成。三处转折出现向下跳跃，另有三处各有两个不等价的构型同时达到最大值。我们用截角和半平面内的整数计数统一处理起始区间，再结合几何化简与有限次整数运算完成其余比较。临界参数由代数方程或隔离区间内的唯一交点确定。从各分界点的右极限算起，17 个内部分界点中有 12 处的构型位移与最优值损失均为平方根阶，另 5 处均为线性阶。文中还给出八个装填极限处的定量稳定性估计。配套证明补充材料收录了较长的分类论证、精确算术程序及复核数据。
 \medskip
-\par\noindent\textbf{阅读指引}\quad 定理~\ref{sq:class} 列出各情形的分支数和例外参数。第~\pageref{sq:atlas} 页图谱展示每个分支内部的一个实例。六至九点的详细论证是本文证明的一部分，见\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{电子补充材料}。\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{论文 II} 独立建立一般理论。
+\par\noindent\textbf{阅读指引}\quad 定理~\ref{sq:class} 列出各情形的分支数和例外参数。第~\pageref{sq:atlas} 页图谱展示每个分支内部的一个实例。六至九点的详细论证是本文证明的一部分，见\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{电子补充材料}。\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{论文 II} 独立建立一般理论。十二点分类见文末补篇。
 \par\smallskip\noindent\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances.pdf}{英文原文}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/docs/index.html}{交互图谱（下载后用浏览器打开）}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/certificates}{整数证书}
 \begingroup\small\tableofcontents\endgroup
 \clearpage
@@ -1164,6 +1164,35 @@ python3 test.py
 第一个程序编译三个 C++ 程序，运行 Python 比较，并将输出与六份归档记录核对。细分参数盒和坐标盒的检验从覆盖所述完整定义域的初始集合出发，接受的叶节点给出排除或定位结论。例如，六、七、九点搜索分别在定位树与比较树中遍历 390,460、4,287,090 和 3,804,308 个节点。九点的导数检验另访问 29 个节点。根据这些节点数可以对照归档运行记录检查复核的完整性。覆盖论证的有效性以及保留叶节点的解析处理由数学证明保证。独立的五区间计算复现有理切线表。最后一个程序测试 V2 与 V3 的验证器能否拒绝六份被篡改的输入。
 
 本文对正方形中最优分支的穷尽性与全局最优性采用解析比较和整数计算相结合的证明。第~\ref{sq:transitions} 节从这些分支的坐标公式直接推出右侧变化阶。论文 II 的 Lean 形式化核验了 17 个分界点的右侧坐标公式，并在给定最优分支及其正则性的条件下证明了损失的首项幂次、系数的正性和删除深度上界。核验范围见\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/VERIFICATION.md}{验证记录}。本文的全局最优性分类没有在 Lean 中逐项形式化。
+\clearpage
+\section*{补篇：十二点的全区间分类}
+\noindent\textbf{十二点定理}\quad 记 $s_0=0$，$s_{12}=T=\sqrt{34}/15$。对 $0<t\le T$，下表第 $i$ 行构型在 $[s_{i-1},s_i]$ 内最优，最大值为该构型的 66 个点对距离之和。正方形对称与重编号视为等价。两个相邻区间共用端点时，标为并列的五处各有两个最优等价类，其余位置均有唯一最优等价类。最大值连续且严格递减。
+\begin{center}\small
+\begin{tabular}{cclll}\toprule
+段 & 右端 & 近似值 & 构型 & 右端事件\\\midrule
+I & $s_{1}$ & $0.333333333333$ & 边界 & 平方根\\
+II & $s_{2}$ & $0.366025403784$ & 同向 & 平方根\\
+III & $s_{3}$ & $0.372888987655$ & 半转 & 两解并列\\
+IV & $s_{4}$ & $0.373408473927$ & 链 $A$ & 折点\\
+V & $s_{5}$ & $0.373619027965$ & 链 $B$ & 平方根\\
+VI & $s_{6}$ & $0.373619132119$ & 释放 $C$ & 两解并列\\
+VII & $s_{7}$ & $0.382069395660$ & 半转 & 平方根\\
+VIII & $s_{8}$ & $0.385634565660$ & 两组 $L_0$ & 两解并列\\
+IX & $s_{9}$ & $0.385843220589$ & 两组 $L_1$ & 两解并列\\
+X & $s_{10}$ & $0.387417095417$ & 两组 $L_2$ & 两解并列\\
+XI & $s_{11}$ & $0.387453528556$ & 两组 $L_4$ & 折点\\
+XII & $T$ & $0.388730126323$ & 两组 $L_3$ & 装填极限\\
+\bottomrule\end{tabular}\end{center}
+\paragraph{四个平方根起点}在 $j=1,2,5,7$ 处有
+\[
+ F_{12}(s_j)-F_{12}(s_j+h)=a_j\sqrt h+O(h).
+\]
+\[
+ (a_1,a_2,a_5,a_7)\approx(25.941085,16.020252,11.404577,37.917213).
+\]
+其余七个分界点的右侧损失首项均为一次。$s_4,s_{11}$ 两侧的构型相接，最优值的左右斜率不同。第 III 和 VII 段使用同一个半转对称公式。在中间的三个区间内，最优构型失去全部非平凡对称性。第 VI 段的长度介于 $1.0415\cdot10^{-7}$ 和 $1.0416\cdot10^{-7}$ 之间。
+
+\paragraph{证明与复核}完整坐标、代数根隔离和全部等号情形见\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/TwelveSites-zh.pdf}{《单位正方形内十二点的最大距离和》}。其全局覆盖将极大值点定位到所列邻域，局部割线不等式与临界点枚举排除其余构型。另对装填端点的全体可行构型作独立覆盖。仓库根目录下运行 \texttt{bash scripts/twelve.sh} 可复核整数计算。本补篇独立于二至九点分类，不涉及十点或十一点。
 \begin{thebibliography}{99}\small\setlength{\itemsep}{3pt}
 \bibitem{Alex} Alexander, R.: Generalized sums of distances. Pac. J. Math. \textbf{56}, 297--304 (1975). \url{https://doi.org/10.2140/pjm.1975.56.297}
 \bibitem{AS} Alexander, R., Stolarsky, K.B.: Extremal problems of distance geometry related to energy integrals. Trans. Am. Math. Soc. \textbf{193}, 1--31 (1974). \url{https://doi.org/10.1090/S0002-9947-1974-0350629-3}

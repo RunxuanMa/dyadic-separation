@@ -68,12 +68,17 @@ footer{padding:22px 0 36px}footer p{max-width:890px}
 @media(max-width:970px){.grid{gap:12px}.left,.right{padding:16px}.intro{margin:20px 0;gap:12px}#count button{width:36px}.stats{gap:6px}.legend{gap:9px}.bar button{padding:4px 7px}}
 @media(max-width:780px){.grid{grid-template-columns:1fr}main,nav{width:min(94%,590px)}nav{height:54px}nav .group{gap:12px}.brand span{display:none}.brand{font-size:15px}a{font-size:13px}.intro{margin:15px 0}.intro p{font-size:13px}.choose{width:100%}#count{flex:1;gap:2px}#count button{flex:1;line-height:32px;width:auto;min-width:0}#board{max-height:350px}#hint{display:none}.left{padding:13px}.legend{font-size:12px}.right{gap:12px}.section{padding-top:12px}.stats strong{font-size:19px}#score{font-size:23px}.more{padding:14px}th,td{padding:6px 3px;font-size:12px}.small{padding:5px 7px}.more .group{gap:4px}h2{font-size:16px}#num{font-size:13px;width:147px}}
 @media(max-width:390px){.stats strong{font-size:16px}#score{font-size:20px}.stats label{font-size:12px}nav a svg{display:none}.bar button{font-size:12px}.more .row{flex-wrap:wrap}}
+#branches.twelve,#events.twelve{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#events.twelve button{padding:5px 0;font-size:12px}
+#fine12{margin-top:8px;color:#185695;background:#f4f8ff;border-color:#cddffd}
+#fine12:hover{background:#e3edff}
+@media(max-width:520px){#events.twelve{grid-template-columns:repeat(4,minmax(0,1fr))}.choose{gap:6px}.choose strong{font-size:13px}#count button{min-width:0;font-size:14px}#count{padding:4px}.ends button{font-size:11px}#rangeName{font-size:11px}}
 </style>
 </head>
 <body>
 <header><nav>
 <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4H28V28H4Z M16 4 28 16 16 28 4 16Z" fill="#eaf1ff" stroke="#2555da" stroke-width="2"/><g fill="#2555da"><circle cx="4" cy="4" r="3"/><circle cx="28" cy="4" r="3"/><circle cx="4" cy="28" r="3"/><circle cx="28" cy="28" r="3"/><circle cx="16" cy="16" r="3"/></g></svg>离散几何<span>PAPER I</span></div>
-<div class="group"><a href="https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances-zh.pdf" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M5 2H14L19 7V22H5ZM14 2V8H19M8 12H16M8 16H15"/></svg>中文论文</a>
+<div class="group"><a id="paper" href="https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances-zh.pdf" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M5 2H14L19 7V22H5ZM14 2V8H19M8 12H16M8 16H15"/></svg>中文论文</a>
 <a href="https://github.com/RunxuanMa/dyadic-separation" target="_blank" rel="noopener">GitHub ↗</a></div>
 </nav></header>
 <main>
@@ -97,6 +102,7 @@ footer{padding:22px 0 36px}footer p{max-width:890px}
 <div class="section">
 <div class="row"><h2>解析分支</h2><button id="zoom" class="small" aria-pressed="false">放大当前分支</button></div>
 <div id="branches" role="group" aria-label="选择解析分支"></div><p id="interval"></p><p id="desc"></p>
+<button id="fine12" class="small" hidden>放大第 VI 段 · 宽约 1.04 × 10⁻⁷</button>
 <div id="compare" hidden></div>
 </div>
 <div class="section plot">
@@ -108,26 +114,96 @@ footer{padding:22px 0 36px}footer p{max-width:890px}
 </div>
 <section class="card more"><div class="row"><h2>节点坐标</h2><div class="group"><button class="small" id="csv">导出 CSV</button><button class="small" id="svg">下载构型 SVG</button></div></div>
 <table><thead><tr><th>节点</th><th>x</th><th>y</th><th>接触数</th></tr></thead><tbody id="coords"></tbody></table></section>
-<footer><p>依据论文 I 第 2–8 节的 25 段公式绘制。正方形的旋转、反射和节点重编号视为等价。临界点按论文公式或隔离区间内的数值近似定位，接触边按距离与 t 之差小于 10⁻¹⁰ 标记。t = 0 采用允许重合的极限约定。</p></footer>
+<footer><p>2–9 点采用论文 I 第 2–8 节的 25 段公式，十二点采用论文 I 补篇的 12 段公式。正方形的旋转、反射和节点重编号视为等价。临界点按论文公式或隔离区间内的数值近似定位，接触边按距离与 t 之差小于 10⁻¹⁰ 标记。t = 0 采用允许重合的极限约定。</p></footer>
 </main>
 <script>
-// Paper I, §§2–8. cuts[n][i] is the upper endpoint of branch i (zero-based).
+// Paper I, §§2–8 and the twelve-site addendum. cuts[n][i] is the upper endpoint of branch i (zero-based).
 const R=Math.sqrt, D=R(2), H=.5, alpha=.58189016795076452, t0=.59509785446842721,
   d7=R(2-R(3)), e7=5-2*R(5), tau7=(1+D-R(2*D-1))/2;
 const cuts={
+  12:[1/3,1/(1+R(3)),.37288898765504384099,.37340847392716276694,.37361902796529632352,.37361913211875708726,.38206939566005489459,.38563456565987590216,.38584322058949167493,.38741709541721045647,R(80-24*R(3))/16,R(34)/15],
   2:[D],3:[1,R(6)-D],4:[1],5:[H,1/D],
   6:[H,(R(7)-1)/3,alpha,.58212344885574,2-D,t0,.595179839740738,R(13)/6],
   7:[H,d7,e7,.52835846058471,tau7,4-2*R(3)],8:[H,d7],9:[1/3,D-1,H]
 };
-const symbols={2:[],3:['1'],4:[],5:['½'],6:['½','d₆','α₆','β₆','e₆','t₀','τ₆'],
+const symbols={12:['⅓','s₂','s₃','s₄','s₅','s₆','s₇','s₈','s₉','s₁₀','s₁₁','T₁₂'],2:[],3:['1'],4:[],5:['½'],6:['½','d₆','α₆','β₆','e₆','t₀','τ₆'],
   7:['½','d₇','e₇','γ₇','τ₇'],8:['½'],9:['⅓','τ₉']};
-const special={'6:1':'跳跃','6:3':'并列','6:4':'跳跃','6:6':'并列','7:1':'跳跃','7:3':'并列'};
-const roman=['I','II','III','IV','V','VI','VII','VIII'];
+const special={'12:2':'并列','12:5':'并列','12:7':'并列','12:8':'并列','12:9':'并列','6:1':'跳跃','6:3':'并列','6:4':'跳跃','6:6':'并列','7:1':'跳跃','7:3':'并列'};
+const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 function root(x){
   if(x < -1e-13) throw Error('根式超出定义域');
   return R(Math.max(0,x));
 }
+// TwelveSites: branches I–XII. Right endpoints are in cuts[12].
+function twelve(i,t){
+  const T=t*t, r=Math.sqrt(3), s=cuts[12], a=1-t;
+  // All scalar equations below have positive left and negative right values.
+  function solve(lo,hi,f){
+    for(let n=0;n<56;n++){
+      const x=(lo+hi)/2;
+      if(x===lo||x===hi)break;
+      if(f(x)>0)lo=x;else hi=x;
+    }
+    return (lo+hi)/2;
+  }
+  if(i<2){
+    const h=t-s[0], u=i?a/2:t, z=i?root(h*(1+.75*h)):0;
+    return [[0,0],[u,z],[a,0],[1,0],[1-z,u],[1,a],
+            [1,1],[1-u,1-z],[t,1],[0,1],[z,1-u],[0,t]];
+  }
+  if(i<=6){
+    if(i===2&&t===s[1])return twelve(1,t);
+    if(i===5&&t===s[4])return twelve(4,t);
+    const F=x=>root(4*T-(1-x)**2), v=F(t);
+    const high=([x,y],[X,Y])=>{
+      const dx=X-x,dy=Y-y,h=root(T/(dx*dx+dy*dy)-.25);
+      return [(x+X)/2-h*dy,(y+Y)/2+h*dx];
+    };
+    const P=[[0,0],[a/2,v/2],[a,0],[1,0],null,null,
+             [1,1],null,null,[0,1],null,[0,v]];
+    const half=i===2||i===6;
+    function fill(q){
+      const w=F(q);
+      P[5]=[1,1-w];P[7]=[(1+q)/2,1-w/2];P[8]=[q,1];
+      P[4]=high(i===4||i===5?P[1]:P[2],P[5]);
+      return (P[4][0]-P[7][0])**2+(P[4][1]-P[7][1])**2-T;
+    }
+    let q=half?t:F(v);
+    if(i===5)q=solve(q-1e-5,q+1e-5,fill);
+    fill(q);
+    P[10]=half||i===5?high(P[8],P[11]):[q/2,(1+v)/2];
+    return P;
+  }
+  // Last five branches. Match the ordering and orientation of VII at s7.
+  if(i===7&&t===s[6])return twelve(6,t);
+  const k=[0,1,2,4,3][i-7],y=x=>root(T-x*x),b=x=>1-2*x,
+        w=x=>b(y(x)),d=x=>y(w(x)),p=x=>(x+r*y(x))/2,
+        q=x=>(b(x)-d(x))/2,h=x=>(1-r*w(x))/2;
+  const f=x=>{
+    if(k===0)return (b(x)-p(x))**2+(1-r*p(x))**2-T;
+    if(k===1)return h(q(x))-x;
+    if(k===3)return 1-4*x-d(x);
+    return h(x)-x;
+  };
+  const x1=k===2?(2*r+5*root(28*T-4))/28:solve(k===1 ? .18 : .19,k===0 ? .23 : .21,f);
+  const x0=k===1||k===2?q(x1):x1;
+  function side(x,v,j){
+    let u;
+    if(k===0)u=[p(v),1-r*p(v)];
+    else if(k===4||k===1&&j)u=[(d(v)+r*w(v))/2,(w(v)+r*d(v))/2];
+    else if(k===2&&j){
+      const B=b(x),W=w(v),l=root(T/(B*B+W*W)-.25);
+      u=[B/2+l*W,W/2+l*B];
+    }else u=[d(v)+v,y(v)];
+    return [[d(v),0],u,[b(x),0],[1,0],[1-x,y(x)],[1,2*y(x)]];
+  }
+  const P=side(x0,x1,0).map(([x,y])=>[1-y,x]);
+  const Q=side(x1,x0,1).map(([x,y])=>[y,1-x]);
+  return [...Q.slice(3),...P,...Q.slice(0,3)];
+}
+
 function points(n,i,t){
+  if(n===12)return twelve(i,t);
   const O=[0,0],K=[1,0],Y=[0,1],Z=[1,1],C=[O,K,Y,Z],a=1-t,T=t*t;
   const leg=x=>root((t-x)*(t+x));
   if(n===2) return [O,Z];
@@ -196,6 +272,20 @@ function measure(P,t){
 function value(n,i,t){return measure(points(n,i,t),t).score}
 
 const descriptions={
+12:[
+ '每个角点沿两条邻边各引出一个点，相距 t。到 1/3 时，每条边都被三等分。',
+ '四条边各有一个点向内移动。16 种排法的平方根首项相同，下一阶选出同一旋向，保留 90° 旋转对称。',
+ '相邻两边的接触方式交替出现，构型保留 180° 旋转对称。到 s₃ 时，无对称的另一种排法追平。',
+ '四个角点固定，整个构型失去旋转和镜面对称。两个内点在 s₄ 首次接触。',
+ '一条新的内点接触取代原来的接触。到 s₅ 时，另两个内点也达到间距下限。',
+ '最短的一段，宽约 0.00000010415。一个内点离开与角点的接触，向中心移动。放大后可查看距离和的陡降。',
+ '第 III 段的半转对称构型重新胜出。到 s₇ 时，两对内点同时接触。',
+ '一对相对的角点沿边滑动，另外两个角点保持固定。滑动距离以平方根速度增长。',
+ '两组各六个点采用不同的接触方式，失去半转对称。在 s₉ 有另一种不等价的最优排法。',
+ '一个内点同时接触四个点。到 s₁₀，半转对称的另一种构型与它的距离和相同。',
+ '恢复半转对称。到 s₁₁ 时，末段的五种候选会合为同一个构型。',
+ '接触关系改变，半转对称得以保留。达到装填极限时，中间的两个点也恰好相距 t。'
+],
 2:['取任意一条对角线的两个端点，距离和始终为 √2。'],
 3:['三个不同的角点组成等腰直角三角形，直到 t = 1。','保留原点，另两点沿右边和上边同步滑动，最终形成等边三角形。'],
 4:['四个角点给出最大距离和 4 + 2√2。只有达到装填极限时，边长才等于 t。'],
@@ -208,6 +298,7 @@ const descriptions={
 const $=id=>document.getElementById(id),fmt=(x,d=6)=>x.toFixed(d),
   press=(el,yes)=>el.setAttribute('aria-pressed',String(yes)),
   on=id=>$(id).getAttribute('aria-pressed')==='true';
+const counts=[2,3,4,5,6,7,8,9,12];
 let n=8,t=.51,zoom=-1,forced=-1,alternate=false,timer=0,P,data,graphKey='',scale;
 const limits=()=>cuts[n], max=()=>limits().at(-1), left=i=>i?limits()[i-1]:0,
   branch=()=>limits().findIndex(v=>t<=v), type=i=>special[n+':'+i],
@@ -220,8 +311,14 @@ function buttons(parent,labels,handler){
 }
 function select(k){
   stop();n=k;zoom=forced=-1;alternate=false;
+  const is12=n===12;
+  $('paper').href='https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/'+(is12?'TwelveSites':'UnitSquareDistances')+'-zh.pdf';
+  $('paper').lastChild.textContent=is12?'十二点证明':'中文论文';
+  $('branches').classList.toggle('twelve',is12);
+  $('events').classList.toggle('twelve',is12);
+  $('fine12').hidden=!is12;
   buttons('branches',roman.slice(0,limits().length),i=>{
-    if(zoom>=0)zoom=i;
+    if(zoom>=0||n===12&&i===5)zoom=i;
     move((left(i)+limits()[i])/2);
   });
   buttons('events',limits().map((v,i)=>mark(i)+' '+(type(i)||(i===limits().length-1?'极限':'转折'))),i=>{
@@ -231,10 +328,15 @@ function select(k){
   [...$('events').children].forEach((b,i)=>{
     b.className=type(i)==='跳跃'?'jump':type(i)?'tie':'';
     b.title='t ≈ '+fmt(limits()[i],14);
+    if(is12){
+      const hint=['平方根','平方根','双解','折点','平方根','双解','平方根','双解','双解','双解','折点','装填极限'][i];
+      b.title+=' · '+hint;
+      b.setAttribute('aria-label',mark(i)+' '+b.title);
+    }
   });
-  [...$('count').children].forEach((b,i)=>press(b,i+2===n));
+  [...$('count').children].forEach((b,i)=>press(b,counts[i]===n));
   $('zoom').hidden=limits().length===1;
-  move([0,0,1.2,1.02,.8,.6,.57,.51,.51,.38][n]);
+  move(is12 ? .3735 : [0,0,1.2,1.02,.8,.6,.57,.51,.51,.38][n]);
 }
 function move(x,playing=false){
   if(!playing)stop();
@@ -242,7 +344,7 @@ function move(x,playing=false){
   let [a,b]=range();
   t=Math.max(a,Math.min(b,x));
   forced=n!==3&&zoom>=0&&t===a&&!type(zoom-1)?zoom:-1;
-  alternate=false;render();
+  alternate=zoom>0&&t===a&&type(zoom-1)==='并列';render();
 }
 function render(){
   const i=branch(),ev=limits().indexOf(t),kind=type(ev),
@@ -257,8 +359,8 @@ function render(){
   $('slide').value=Math.round((t-a)/(b-a)*100000);
   $('slide').setAttribute('aria-valuetext','t = '+fmt(t,10));
   if(document.activeElement!==$('num'))$('num').value=String(+fmt(t,14));
-  $('low').textContent=a?fmt(a,7):'0';
-  $('high').textContent=fmt(b,7);
+  $('low').textContent=a?fmt(a,n===12&&zoom>=0?11:7):'0';
+  $('high').textContent=fmt(b,n===12&&zoom>=0?11:7);
   $('rangeName').textContent=zoom<0?'全区间':'分支 '+roman[zoom]+' · 局部';
   press($('zoom'),zoom>=0);$('zoom').textContent=zoom>=0?'返回全区间':'放大当前分支';
   [...$('branches').children].forEach((el,k)=>press(el,k===j));
@@ -266,6 +368,12 @@ function render(){
   const open=!j||type(j-1)==='跳跃'||(n===3&&j===1);
   $('interval').textContent='t ∈ '+(open?'(':'[')+(j?mark(j-1):'0')+', '+mark(j)+']'+(right?' · 左端延拓':'');
   $('desc').textContent=t===0?'这里允许节点重合，图中可能有多个点位于同一角。':descriptions[n][j];
+  if(n===12 && ev>=0 && !kind){
+    const a={0:25.941085,1:16.020252,4:11.404577,6:37.917213}[ev];
+    $('desc').textContent+=a?' 右侧距离和的损失首项约为 '+a+'√h，h 为间距增量。':
+      ev===11?' 这是唯一的极限装填构型（相差正方形对称与重编号视为等价）。':
+      ' 此处最优构型唯一，距离和曲线的左右斜率不同。';
+  }
   $('compare').hidden=!kind;
   if(kind){
     const drop=kind==='跳跃',s=value(n,i,t),r=value(n,i+1,t);
@@ -327,7 +435,7 @@ function plot(){
       const y=13+87*f;
       s+='<path d="M58 '+y+'H447" stroke="#dfe6f1" stroke-dasharray="4 3"/>'+ticks(50,y+4,fmt(top-(top-bottom)*f,3));
     }
-    s+=ticks(58,124,a?fmt(a,7):'0','start')+ticks(447,124,fmt(b,7));
+    s+=ticks(58,124,a?fmt(a,n===12&&zoom>=0?11:7):'0','start')+ticks(447,124,fmt(b,n===12&&zoom>=0?11:7));
     limits().forEach((end,i)=>{
       if(zoom>=0&&zoom!==i)return;
       const start=left(i);
@@ -391,13 +499,14 @@ $('zoom').onclick=()=>{
 for(const id of ['disks','lines','labels'])$(id).onclick=()=>{press($(id),!on(id));draw()};
 function save(str,ext,mime){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:mime}));
-  a.download='square-'+n+'-'+fmt(t,9)+(alternate?'-B':'')+'.'+ext;a.click();
+  a.download='square-'+n+'-'+fmt(t,n===12?14:9)+(alternate?'-B':'')+'.'+ext;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 $('csv').onclick=()=>save('node,x,y,t,sum,view\r\n'+P.map(([x,y],i)=>[i+1,x,y,t,data.score,alternate&&type(branch())==='跳跃'?'right_limit':'optimal'].join(',')).join('\r\n'),'csv','text/csv');
 $('svg').onclick=()=>save('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" width="920" height="920"><title>'+ $('title').textContent+' · t = '+t+'</title>'+$('board').innerHTML+'</svg>','svg','image/svg+xml');
-buttons('count',[2,3,4,5,6,7,8,9],i=>select(i+2));
-select(8);
+buttons('count',counts,i=>select(counts[i]));
+$('fine12').onclick=()=>{zoom=5;move((left(5)+limits()[5])/2)};
+select(location.hash==='#12'?12:8);
 </script>
 </body>
 </html>
