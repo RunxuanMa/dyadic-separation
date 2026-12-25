@@ -1201,6 +1201,8 @@ XII & $T$ & $0.388730126323$ & 两组 $L_3$ & 装填极限\\
 \]
 其余七个分界点的右侧损失首项均为一次。$s_4,s_{11}$ 两侧的构型相接，最优值的左右斜率不同。第 III 和 VII 段使用同一个半转对称公式。在中间的三个区间内，最优构型失去全部非平凡对称性。第 VI 段的长度介于 $1.0415\cdot10^{-7}$ 和 $1.0416\cdot10^{-7}$ 之间。
 
+\paragraph{删除深度与单侧斜率}在 $(0,T)$ 内，每个最优构型的删除深度在上述四个平方根起点等于一，其余位置等于零。五个双解点的斜率均上升，$s_4,s_{11}$ 处的斜率均下降。以上十一处恰为全部不可微点。Lean 证明以补篇的最优分支分类、局部正则性、可行延拓、拼接恒等式及区间界为输入，并为论文 II 中每个首项系数的优化问题给出达到最小值的向量。
+
 \paragraph{证明与复核}完整坐标、代数根隔离和全部等号情形见\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/TwelveSites-zh.pdf}{《单位正方形内十二点的最大距离和》}。其全局覆盖将极大值点定位到所列邻域，局部割线不等式与临界点枚举排除其余构型。另对装填端点的全体可行构型作独立覆盖。仓库根目录下运行 \texttt{bash scripts/twelve.sh} 可复核整数计算。本补篇独立于二至九点分类，不涉及十点或十一点。
 \begin{thebibliography}{99}\small\setlength{\itemsep}{3pt}
 \bibitem{Alex} Alexander, R.: Generalized sums of distances. Pac. J. Math. \textbf{56}, 297--304 (1975). \url{https://doi.org/10.2140/pjm.1975.56.297}

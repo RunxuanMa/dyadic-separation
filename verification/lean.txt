@@ -126,6 +126,21 @@ Checking Separation.SquareLinear
 Checking Separation.SquareBranch
 Checking Separation.SquareDepth
 Checking Separation.WorkedJets
+Checking Separation.TwelveLift
+Checking Separation.TwelveCost
+Checking Separation.TwelveFirst
+Checking Separation.TwelveMiddle
+Checking Separation.TwelveWeight
+Checking Separation.TwelveSecond
+Checking Separation.TwelveTail
+Checking Separation.TwelveSlope
+Checking Separation.TwelveSeventh
+Checking Separation.TwelveRelease
+Checking Separation.TwelveAtlas
+Checking Separation.TwelveKinks
+Checking Separation.TwelveClassification
+Checking Separation.TwelveOrbit
+Checking Separation.TwelveAll
 'Separation.cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_add_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_le_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -343,4 +358,56 @@ Checking Separation.WorkedJets
 'Separation.WorkedJets.six_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.WorkedJets.six_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.WorkedJets.six_min' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 217 declaration audits.
+'Separation.Square.Twelve.coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.trace_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.velocity_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.solve_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.solve_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.continuing_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Middle.rootII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Middle.rootIII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Middle.smoothIV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Middle.smoothV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Middle.smoothVII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Release.release_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Tail.rowVIII_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Tail.rowIX_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Tail.rowX_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Tail.rowXI_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Tail.rowXII_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Tail.StartVIIIScalar.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Tail.StartVIIIScalar.root_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Tail.seventh_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.projection_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.inward_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.contact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.four_side_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.number_of_minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.first_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.coeff_by_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.coeff_rowII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.coeff_rowIII_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.second_order_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.second_coefficient_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.second_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.only_constant_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.eventually_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.moment_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Joins.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Atlas.orbit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Atlas.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Kinks.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.Starts.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.no_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.depth_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.root_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.root_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.open_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.singular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.rounds_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.at_cut_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Twelve.all_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 269 declaration audits.

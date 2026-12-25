@@ -1554,6 +1554,9 @@ For $j=1,2,5,7$ we have
 \]
 The other seven transitions have linear leading loss to the right. The two kinks at $s_4,s_{11}$ have a common configuration and distinct one-sided slopes. The same half-turn formula occurs in III and VII. The intervening three rows have trivial stabilizer in their interiors. In particular $1.0415\cdot10^{-7}<s_6-s_5<1.0416\cdot10^{-7}$.
 
+\paragraph{Deletion depth and one-sided slopes.}
+Every maximizing tuple has deletion depth one at the four square-root onsets and zero elsewhere in $(0,T)$. The signed slope increases at all five exchanges and decreases at $s_4,s_{11}$. These eleven points exhaust the failures of differentiability. The Lean proof uses the closed rows, their local regularity and feasible continuations, the join identities and interval bounds from the addendum. It gives an attaining vector for each leading coefficient in the optimization problem of Paper~II.
+
 \paragraph{Proof and replay.}
 The accompanying paper \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/TwelveSites.pdf}{\emph{Maximum Distance Sum for Twelve Sites in the Unit Square}} gives the coordinates, root isolations and full proof including all equality cases. A global cover localizes every maximizer. Secant inequalities and enumerations at singular levels settle the remaining neighbourhoods. A separate packing cover includes every feasible configuration at $T$. Run \texttt{bash scripts/twelve.sh} from the repository root to replay the integer checks. This addendum is independent of the two-to-nine classification and makes no assertion for ten or eleven sites.
 

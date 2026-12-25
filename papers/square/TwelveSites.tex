@@ -69,7 +69,7 @@ The table rounds the endpoints. The equations and isolating intervals below are 
 \[
  F_{12}(s_j)-F_{12}(s_j+h)=a_j\sqrt h+O(h)\quad(h\downarrow0).
 \]
-The coefficients are approximately $25.941085,16.020252,11.404577,37.917213$ in order. The other seven transitions have linear leading loss to the right. Rows III and VII reuse one formula.
+The coefficients are approximately $25.941085,16.020252,11.404577,37.917213$ in order. The other seven have linear loss. Section~\ref{sec:coefficients} gives all eleven bounds. Rows III and VII reuse one formula.
 \clearpage
 \section*{One configuration from each analytic interval}
 The segments show contacts at the indicated spacing. Orange marks the contacts in row VI, whose interval has width about $1.04\cdot10^{-7}$. The labels used in the proof are local to each construction.
@@ -499,7 +499,12 @@ and likewise with the opposite side. For the quadratic terms only
 the mixed derivatives of the moving sites depend on the bits.
 With initial unit difference $e$, distance $\ell$ and inward normals
 $v,w$, the mixed term is $((e\cdot v)(e\cdot w)-v\cdot w)/\ell$.
-Substitution gives
+For adjacent sides in counterclockwise order this gives
+$-6/(5\sqrt5)$ for equal bits, $-3/(4\sqrt2)$ for $01$ and
+$-3/(2\sqrt2)$ for $10$. The gaps from the shared corner in the
+last two cases are respectively $(2,2)/3$ and $(1,1)/3$.
+For opposite sides the term is $3/(10\sqrt{10})$ for equal bits and
+zero otherwise. Thus
 \[
  \tfrac12 A''(0)=\frac9{8\sqrt2}-\frac6{5\sqrt5},
  \qquad \tfrac12 B''(0)=\frac3{10\sqrt{10}} .
@@ -516,8 +521,37 @@ summing the inward projections at a trisection point gives
  S(Y)-S(P_b)=4a\sqrt h+O(h),\qquad
  a=1+\sqrt2+\frac6{\sqrt{10}}+\frac3{\sqrt{13}}+\frac3{\sqrt5}>6 .
 \]
-The sixteen choices agree to leading order. Their first differences
-occur at order $h$ because $z^2=h+O(h^2)$.
+The sixteen choices exhaust the minimizers of the leading loss on the
+four chains. At scale $\sqrt h$ the tangential velocities are nondecreasing
+along each chain, with the first nonnegative and the last nonpositive.
+Thus they vanish and each corner is stationary. Write $x,y\ge0$ for
+the two inward velocities and $d_0,\ldots,d_3$ for the tangential
+coefficients at order $h$. The three contacts require
+\[
+ d_{i+1}-d_i+\tfrac32(v_{i+1}-v_i)^2\ge1
+ \quad(0\le i<3),\qquad v=(0,x,y,0),\quad d_0\ge0\ge d_3.
+\]
+Adding gives $x^2+(x-y)^2+y^2\ge2$. Conversely, set $d_0=d_3=0$,
+$d_1=1-3x^2/2$ and $d_2=3y^2/2-1$.
+Hence $(x+y)^2\ge1+3xy$, and $x+y=1$ holds precisely for
+$(1,0),(0,1)$. All sixteen choices are feasible for sufficiently small
+$h>0$ since every nonconsecutive distance at $h=0$ exceeds $s_1$.
+
+For the coefficient $B_b$ of $h$ in the score, Taylor expansion gives
+\[
+\begin{aligned}
+ S(P_b)&=S(Y)-4a\sqrt h+B_b h+O(h^{3/2}),\\
+ B_{0000}&=13+\frac{9\sqrt2}{4}-\frac{4\sqrt5}{25}
+          +\frac{9\sqrt{10}}{50}-\frac{28\sqrt{13}}{169},\\
+ B_{0000}-B_b&=\tfrac12 m A''(0)+\tfrac12 q B''(0).
+\end{aligned}
+\]
+Indeed, on each side of $0000$ the tangential displacements are
+$-h/2,-h$. The two tangential gradients are opposite. Thus the common
+contribution per side is half the tangential derivative at the first
+mark plus half its second inward derivative. Adding the six mixed terms
+above gives $B_{0000}$. Both penalties are positive, leaving the two
+constant words in one symmetry orbit.
 
 \subsection{Excluding lifted corners near the first transition}
 The global cover below places each maximizer for $s_1<t\le0.36593$
@@ -1239,20 +1273,192 @@ two released sites has leading displacement $(t,b)\sqrt{f'(s_2)}$
 in its local frame, evaluated at $s_2$. Dotting with the negative
 score gradients gives $16.02025235<a_2<16.02025237$.
 These tests and the two coefficients at $s_5$ are in \texttt{jets.py}.
-The remaining slopes and coefficients were checked above.
+Section~\ref{sec:coefficients} collects the sharpened bounds.
 The branch scores agree at every join. Strict decrease also follows
 from nesting since every maximizing tuple has minimum distance exactly
 $t$. This completes the proof.\hfill$\square$
 
-\paragraph{Reproduction and authorship.}
+
+\section{Leading losses and contact deletion}\label{sec:coefficients}
+\subsection{Eleven right limits and seven changes of finite slope}
+Write $k_j=1$ for $j=1,2,5,7$ and $k_j=0$ otherwise. For $h\downarrow0$
+the coefficients below satisfy
+\[
+ \begin{aligned}
+ F_{12}(s_j)-F_{12}(s_j+h)&=a_j h^{\alpha_j}+o(h^{\alpha_j}),
+     &\alpha_j&=2^{-k_j},\\
+ F_{12}(s_j-h)-F_{12}(s_j)&=b_j h+o(h),
+     &&k_j=0.
+ \end{aligned}
+\]
+All bounds are strict. The arrows compare the signed slopes
+$F'_{12,-}(s_j)=-b_j$ and $F'_{12,+}(s_j)=-a_j$ from left to right.
+Dashes indicate a square-root onset, where the right derivative is $-\infty$.
+\begin{center}\small\setlength{\arraycolsep}{4pt}
+$\begin{array}{@{}ccccc@{}}
+\toprule
+j & k_j & b_j\ \text{(left)} & a_j\ \text{(right)} & \text{Slope} \\
+\midrule
+1&1&\text{--}&(25.94108495,25.94108496)&\text{--}\\
+2&1&\text{--}&(16.02025235,16.02025237)&\text{--}\\
+3&0&(96.3977627,96.3977628)&(68.0628078,68.0628079)&\uparrow\\
+4&0&(61.9971631,61.9971632)&(170.4111674,170.4111675)&\downarrow\\
+5&1&\text{--}&(11.4045765877,11.4045765879)&\text{--}\\
+6&0&(17629.2760832,17629.2760833)&(90.8375435,90.8375436)&\uparrow\\
+7&1&\text{--}&(37.91721265,37.91721267)&\text{--}\\
+8&0&(122.8043557,122.8043558)&(114.7249513,114.7249514)&\uparrow\\
+9&0&(108.4538930,108.4538931)&(106.4208951,106.4208952)&\uparrow\\
+10&0&(75.1989292,75.1989293)&(74.9618494,74.9618495)&\uparrow\\
+11&0&(74.8746811,74.8746812)&(141.3230019,141.3230020)&\downarrow\\
+\bottomrule
+\end{array}$
+\end{center}
+Thus the signed slope increases at each of the five exchanges of
+inequivalent configurations. It decreases at the two regular joins
+$s_4,s_{11}$ with one orbit. These seven changes and the four square
+roots account for every failure of differentiability on $(0,T)$.
+
+To obtain the bounds, for a list $X$ and a leading displacement $v$ put
+\[
+ L(X,v)=-\sum_{i<\ell}
+ \frac{(X_i-X_\ell)\cdot(v_i-v_\ell)}{\|X_i-X_\ell\|}.
+\]
+Take $X=\mathcal X_{j+1}(s_j)$ and let $v$ be the coefficient of
+$h^{\alpha_j}$ in $\mathcal X_{j+1}(s_j+h)-X$. Then $a_j=L(X,v)$
+by differentiation of each distance. Likewise
+$b_j=L(\mathcal X_j(s_j),\mathcal X_j'(s_j))$ in the seven finite
+comparisons. At an exchange, the two evaluations use different lists.
+The script \texttt{jets.py} encloses the derivatives of the coordinate
+formulas, using $x'=-g_t/g_x$ for a scalar root of $g(t,x)=0$.
+For the seven finite comparisons the integers $n$ in \texttt{TwelveKinks.lean} specify
+the open intervals $(n,n+1)\,10^{-7}$ in the table.
+
+A second check of inequivalence uses the invariant
+$M(X)=\sum_{i<\ell}\|X_i-X_\ell\|^2$. Put
+$\Delta_j=M(\mathcal X_j(s_j))-M(\mathcal X_{j+1}(s_j))$.
+Substitution in the same interval computation gives
+\[
+ \Delta_3>0.03491,\quad \Delta_6<-0.03554,\quad \Delta_8>0.00661,\quad
+ \Delta_9>0.000161,\quad \Delta_{10}>0.00000398.
+\]
+Both lists have the same score at each exchange, but their squared
+distance sums separate the two orbits.
+
+\subsection{The selected depth and the scope of the Lean proofs}
+We use the contact deletion procedure of
+\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{Paper~II}.
+Let $k_*(t)$ be the least deletion depth among maximizers on the
+closure of the configurations with minimum distance strictly greater
+than $t$. At each transition the right branch gives such a maximizer
+at its limit. The right loss has a strictly positive coefficient, so
+the exponent theorem of Paper~II gives $k_*(s_j)=k_j$. Inside any
+open row the derivative of the winning list opens every active pair
+at unit speed. Thus
+\[
+ k_*(t)\le1\quad(0<t<T),\qquad
+ k_*(t)=1\ \Longleftrightarrow\ t\in\{s_1,s_2,s_5,s_7\}.
+\]
+At each $s_j$ the vector $v$ above also attains the minimum in the
+finite coefficient problem of Paper~II. Indeed the winning branch is
+feasible, so its limiting displacement admits the required contact
+expansion. Its cost $L(X,v)$ is the value limit, which equals the
+minimum by the coefficient theorem. In Lean the separation increment
+is $(s_j+h)^2-s_j^2$ and the score counts ordered pairs. Accordingly,
+the first vector in the formal problem is $v/(2s_j)^{\alpha_j}$ and
+its raw minimum is multiplied by $(2s_j)^{\alpha_j}/2$ to give $a_j$.
+
+\paragraph{Inputs and conclusions.}
+In \texttt{Separation.Square.Twelve}, formal index $j-1$ denotes $s_j$.
+The file \texttt{TwelveClassification.lean} uses \texttt{Atlas} for the
+complete list of maximizing orbits on the closed rows in $(0,T)$ and
+differentiability on their interiors. The hypothesis \texttt{Starts}
+specifies the isolating windows, local scalar roots, regularity and
+auxiliary data for the two releases. With these inputs, \texttt{classify}
+proves the eleven depth statements, the normalized feasible vectors,
+attained positive minima and right limits.
+The theorem \texttt{depth\_le\_one} gives the bound and equality set
+throughout $(0,T)$. The orbit count uses \texttt{Joins}, namely the six
+common configurations up to symmetry and the five bounds on $\Delta_j$.
+For the seven regular joins, \texttt{Kinks.Bounds} supplies the
+differentiability of the left coordinate list and the fourteen bounds
+on $L$ from the two lists. Lean transfers them to the one-sided
+derivatives of $F_{12}$ and proves the directions of all seven changes.
+The theorem \texttt{transition} combines these conclusions, and
+\texttt{singular\_iff} identifies exactly the eleven points of
+nondifferentiability.
+
+The bound also holds for every maximizing tuple. At the five ties
+the departing rows III, VI, VIII, IX and X remain feasible immediately
+to the right by the feasibility intervals above. This is the hypothesis
+\texttt{Extends} in \texttt{TwelveAll}. Differentiation opens every
+contact of the departing tuple to first order, so its depth is zero.
+Isometries and relabelling preserve the size of each perturbation and
+the attainable increase in separation. The exact opening order thus
+gives the same depth on each orbit. The theorem \texttt{all\_optima}
+gives equality of the depth of each optimizer with $k_*(t)$.
+The global localization, comparisons and external interval calculations
+are supplied by the geometric proof and the programs in this paper.
+
+\clearpage
+\subsection{Checking the four square roots}
+\noindent
+At $s_1,s_2$ the projection calculations in \texttt{TwelveWeight}
+and \texttt{TwelveSecond} use the actual lists, with no interval
+hypotheses. At $s_1$ a quarter turn reduces the sum to eleven
+projections, giving $a_1=4a$ from Section~\ref{sec:initial}.
+At $s_2$ a half turn suffices. Squaring each nonzero projection with
+its sign fixed reduces the bounds to arithmetic in $\mathbb Q(\sqrt3)$.
+The file \texttt{TwelveFirst} also verifies the reduced sixteen-way
+minimum and its second-order comparison. The Taylor expansion used to
+transfer the comparison to the scores is given in Section~\ref{sec:initial}.
+
+At $s_5$ the external data include bounds on the two partial derivatives
+of each contact equation and on the unscaled directional weights.
+The file \texttt{TwelveRelease} derives the two opening rates, the bound
+on $a_5$ and the competing interval $(19.5378522640,19.5378522642)$.
+It proves that $C$ scores strictly above $E$ immediately to the right.
+At $s_7$, given the scalar equation and regularity, the bracket for
+$s_7$ and $13.270289737340<L(X,v)<13.270289737342$ for the unscaled
+corner motion of Section~\ref{sec:tail}, \texttt{TwelveSeventh} derives
+$2.857301039372<\sqrt{R'(s_7)}<2.857301039373$ and the bound on $a_7$.
+The theorem \texttt{root\_bounds} collects all four enclosures.
+
+\paragraph{Two selection rules.}
+At $s_1$ every one of the sixteen first-order choices gives the
+same $a_1$. The $h$ term selects the two mirror images in a single
+orbit. At $s_5$ the common limiting configuration has two competing
+releases with distinct costs at order $\sqrt h$. The smaller cost
+selects row VI. Its advantage ends at $s_6$ after a spacing increase
+of just $1.04153\cdot10^{-7}$, to six significant digits.
+The score stays continuous across both the release and the subsequent
+exchange of optimizers.
+
+\paragraph{Reproducing the checks.}
+These theorems lie in
+\texttt{Separation.Square.Twelve}. Indices in the theorem statements start at zero.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+File & Theorem & Conclusion\\\midrule
+\texttt{TwelveCost} & \texttt{velocity\_jet} & Feasibility after rescaling\\
+\texttt{TwelveFirst} & \texttt{only\_constant\_words} & Second-order selection\\
+\texttt{TwelveRelease} & \texttt{Release.release\_comparison} & Strict local advantage\\
+\texttt{TwelveClassification} & \texttt{transition} & Orbits, order and coefficient\\
+\texttt{TwelveClassification} & \texttt{singular\_iff} & Exact singular set\\
+\texttt{TwelveAll} & \texttt{all\_optima} & Depth on every orbit\\
+\bottomrule\end{tabular}
+\end{center}
+With the pinned Lean and Mathlib installed,
+\texttt{lake env bash scripts/recheck.sh --kernel}
+rebuilds the proofs, audits their dependencies and checks them in
+a fresh kernel environment.
+
+\paragraph{Integer computations and authorship.}
 Run \texttt{bash scripts/twelve.sh} from the root of
 \href{https://github.com/RunxuanMa/dyadic-separation}{the companion repository}
 with Python 3.10+ and a C++17 compiler supporting signed 128-bit integers.
 The programs in \texttt{papers/square/twelve} recompute every subdivision.
 The option \texttt{--sanitize} adds runtime checks. See
-\texttt{verification/twelve.txt} for the reference run. This is a
-computer-assisted proof. The separate Lean development covers the
-general theory and its specified examples. Runxuan Ma directed this
+\texttt{verification/twelve.txt} for the reference run. Runxuan Ma directed this
 investigation and used OpenAI's ChatGPT for derivations, manuscript
 preparation, programming and verification.
 

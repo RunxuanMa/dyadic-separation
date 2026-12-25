@@ -46,14 +46,17 @@ For $0\le t\le\sqrt{34}/15$, the twelve-site maximum is continuous and strictly 
 | Interior transition | Maximizing orbits | Leading loss to the right |
 |---|---:|---|
 | $s_1,s_2,s_5,s_7$ | 1 | Square root |
-| $s_3,s_6,s_8,s_9,s_{10}$ | 2 | Linear |
-| $s_4,s_{11}$ | 1 | Linear, with a change of slope |
+| $s_3,s_6,s_8,s_9,s_{10}$ | 2 | Linear, signed slope increases |
+| $s_4,s_{11}$ | 1 | Linear, signed slope decreases |
 
-The supplementary section in Paper II computes the four leading coefficients and contrasts two selection mechanisms. At $1/3$ the first term agrees for sixteen choices. At $s_5$ the first term distinguishes the two continuations. The winning continuation lasts for $1.04153\times10^{-7}$ in $t$, approximately. The twelve-site result uses analytic arguments and integer interval computations. It is separate from the Lean audit and leaves ten and eleven sites open in this project.
+Section 7 of the addendum gives strict bounds for all eleven coefficients. Paper II compares two ways to select an optimal branch. At $1/3$ the first term agrees for sixteen choices and the second term selects two mirror images. At $s_5$ the first term distinguishes the two continuations. The winning continuation lasts for $1.04153\times10^{-7}$ in $t$, approximately.
+
+The [Lean classification](Separation/TwelveClassification.lean) proves that the eleven cuts are exactly the interior points of nondifferentiability. On $0<t<\sqrt{34}/15$, [every maximizer](Separation/TwelveAll.lean) has deletion depth one at the four square roots and zero everywhere else. The [coefficient proof](Separation/TwelveCost.lean) gives an attaining vector for the full minimization problem. These deductions use the closed rows, local regularity, feasible extensions and specified geometric and interval data from the addendum. The global cover is verified separately. See the [input list](VERIFICATION.md#twelve-site-lean-inputs). Ten and eleven sites remain open in this project.
 
 ```sh
 bash scripts/twelve.sh
 bash scripts/twelve.sh --sanitize
+python3 -I scripts/check_twelve.py
 node scripts/test12.mjs
 ```
 
@@ -84,7 +87,7 @@ python3 -I scripts/check_paper_ii.py
 python3 -I scripts/check_paper_ii.py --live /tmp/dyadic-lean.log
 ```
 
-The workflow uses an Ubuntu runner with a fresh checkout and read-only repository access. It verifies the Lean 4.24.0 distribution digest and Mathlib v4.24.0 revision, then retrieves only the imported external modules and their dependencies. Project objects are built from source. The script uses an empty temporary directory, treats warnings as errors, audits 217 declarations and runs the kernel on the objects just built. The optional `--live` input to the index checker connects this run to the paper and the saved counts.
+The workflow uses an Ubuntu runner with a fresh checkout and read-only repository access. It verifies the Lean 4.24.0 distribution digest and Mathlib v4.24.0 revision, then retrieves only the imported external modules and their dependencies. Project objects are built from source. The script uses an empty temporary directory, treats warnings as errors, audits 269 declarations and runs the kernel on the objects just built. The optional `--live` input to the index checker connects this run to the paper and the saved counts.
 
 | Result | Main file |
 |---|---|
@@ -104,6 +107,7 @@ The workflow uses an Ubuntu runner with a fresh checkout and read-only repositor
 | Analytic crossing parity, continuation and loss of rank | [Continuation](Separation/Continuation.lean) and [RankLoss](Separation/RankLoss.lean) |
 | Explicit square growth constants and the three-site fourth root | [SquareGrowth](Separation/SquareGrowth.lean) and [Trapezoid](Separation/Trapezoid.lean) |
 | All 17 transition charts, post-jump loss and depth transfer | [SquareRadicals](Separation/SquareRadicals.lean), [SquareReadout](Separation/SquareReadout.lean), [SquareLinear](Separation/SquareLinear.lean), [SquareDepth](Separation/SquareDepth.lean) |
+| Twelve sites, all 11 cuts and every maximizing orbit | [TwelveClassification](Separation/TwelveClassification.lean), [TwelveAll](Separation/TwelveAll.lean), [TwelveCost](Separation/TwelveCost.lean) |
 | Three solved coefficient programs | [WorkedJets](Separation/WorkedJets.lean) |
 | Finite wall representation and every contact deletion of the extremal family | [PathWalls](Separation/PathWalls.lean) and [PathDepth](Separation/PathDepth.lean) |
 | Limiting depth, optimal displacement scale and residual stress test | [Localization](Separation/Localization.lean) and [ResidualStress](Separation/ResidualStress.lean) |

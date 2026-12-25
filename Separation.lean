@@ -32,3 +32,4 @@ import Separation.OrdinaryOpening
 import Separation.Characterizations
 import Separation.SquareDepth
 import Separation.WorkedJets
+import Separation.TwelveAll

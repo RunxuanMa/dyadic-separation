@@ -37,18 +37,35 @@ The twelve-site addendum has its own proof programs and is outside the scope of 
 |---|---|
 | `first.py` | Two strict side-word penalties after removing the zero of order two, with 93 subdivision nodes. |
 | `verify_middle.py` | The critical box at the second transition, feasibility of the middle families, five root isolations and both releases at the fifth transition. |
-| `jets.py` | Bounds for the leading coefficients at the second and fifth transitions and the two slopes at the fourth. |
+| `jets.py` | Scalar roots, contact partials, unscaled weights, five squared-distance sum gaps and fourteen one-sided gradient bounds. Checks the competing releases and the coefficients at the second, fifth and seventh cuts. |
 | `verify_tail.py` | Four implicit equations and one explicit construction, three strict convexity comparisons, root isolations, endpoint contacts and derivatives. |
 | `local.cpp`, `dual.h` | Uniform secant comparisons, including the squared slide coordinates, 21 impossible omissions and a strict positive dependence at the packing limit. |
 | `cover.cpp`, `bounds.h` | Global localization for the entire range from $1/3$ to $T$, with a separate check of all feasible tuples at $T$. |
 
 The analytic proof for $0\le t\le1/3$ uses a distance potential. The later part uses 16 spacing ranges and one additional packing test. The reference run starts with 35,738 boxes, visits 2,184,864 nodes, excludes 761,787 leaves by constraints and 304,746 by weighted or unweighted bounds, and localizes 43,768 leaves. There are no unresolved leaves. The packing test starts with a zero score threshold and disables optimality-specific reductions. The program stops on a failed test. Subdivision counts may depend on floating-point proposals for nonnegative weights. Acceptance uses integers. The transcript records a replay, and the programs reconstruct the bounds directly.
 
-Run `node scripts/test12.mjs` with Node.js 18+ for the new visualization and `node scripts/square-atlas.mjs` for two through nine sites. The twelve-site test compares 29 reference configurations, checks all 11 joins including the 5 ties, and samples 12,024 spacing and branch pairs. These numerical tests exercise the page independently of the proof. The twelve-site proof is outside the Lean results described below.
+Run `node scripts/test12.mjs` with Node.js 18+ for the new visualization and `node scripts/square-atlas.mjs` for two through nine sites. The twelve-site test compares 29 reference configurations, checks all 11 joins including the 5 ties, and samples 12,024 spacing and branch pairs. These numerical tests exercise the page independently of the proof.
+
+### Twelve-site Lean inputs
+
+Paper I proves the global classification by geometric arguments and the programs above. In [TwelveAtlas](Separation/TwelveAtlas.lean), `Atlas.complete` supplies the union of closed rows up to square symmetry and relabelling, and `Atlas.smooth` gives differentiability on open rows. `Data` contains eight isolated spacings and five scalar functions. The other three cuts and the two endpoints have explicit formulas. Formal indices start at zero. Thus $s_j$ corresponds to index $j-1$.
+
+| Input from the addendum | Deduction in Lean |
+|---|---|
+| Closed rows, interior regularity and [Starts](Separation/TwelveClassification.lean) for the scalar germs, root windows and release data | Strict ordering, zero jump on the positive interior, exact selected depth and the positive minimum of the full jet program at every cut. The same argument gives the regular coefficient off the cuts. |
+| Six common joins and five signed bounds on the difference of the two sums of squared distances | Invariance under the square isometries and permutations. Exactly two maximizing orbits at $s_3,s_6,s_8,s_9,s_{10}$ and one at each remaining cut. |
+| [Kinks.Bounds](Separation/TwelveKinks.lean) for the seven regular joins, comprising left coordinate differentiability and fourteen intervals for coordinate gradients | The signed slopes increase at the five exchanges and decrease at $s_4,s_{11}$. Together with the four singular right limits, this identifies the exact set of nondifferentiability. |
+| [Extends](Separation/TwelveAll.lean) for the five departing rows III, VI, VIII, IX and X | Their depth is zero even when they immediately lose. [Orbit invariance](Separation/TwelveOrbit.lean) extends the depth result to every labelled maximizer. |
+
+The positive interior is $0<t<\sqrt{34}/15$. Equality in the depth bound $k\le1$ holds exactly at $s_1,s_2,s_5,s_7$. For a velocity $v$ in ordinary spacing and $\alpha=2^{-k}$, [TwelveCost](Separation/TwelveCost.lean) extracts a feasible first jet vector $v/(2t)^\alpha$ and proves that the negative derivative of the unordered score in direction $v$ attains the minimum after multiplying the raw cost by $(2t)^\alpha/2$. The inputs contain no optimal jet, deletion count or exponent.
+
+The projections at $s_1,s_2$ use the actual site lists in [TwelveWeight](Separation/TwelveWeight.lean) and [TwelveSecond](Separation/TwelveSecond.lean). The [sixteen-word comparison](Separation/TwelveFirst.lean) uses the reduced constraints and the displayed Taylor expansion to transfer the quadratic comparison to actual scores. At $s_5$ the interval inputs are partial derivatives of the contact equations and unscaled gradient weights. At $s_7$ the narrow root enclosure and unscaled projection are supplied. Lean derives the opening speeds and coefficient intervals in [TwelveRelease](Separation/TwelveRelease.lean) and [TwelveSeventh](Separation/TwelveSeventh.lean).
+
+Run `python3 -I scripts/check_twelve.py` to recompute the interval tests in [jets.py](papers/square/twelve/jets.py) and compare the output with the saved transcript, the two coefficient tables and the numerical Lean statements. This consistency test is separate from the Lean proofs and the global cover.
 
 ## Paper II
 
-The development has 127 Lean modules under [Separation](Separation), with 217 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.
+The development has 142 Lean modules under [Separation](Separation), with 269 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.
 
 ### Clean build
 
@@ -56,11 +73,11 @@ The [first clean run](https://github.com/RunxuanMa/dyadic-separation/actions/run
 
 The [workflow](.github/workflows/lean.yml) runs on pushes to main or a Lean verification branch, on pull requests and on manual dispatch. [Run history](https://github.com/RunxuanMa/dyadic-separation/actions/workflows/lean.yml) shows the result for each tested commit. It checks out the source without persisted credentials and rejects an existing Lake build directory or project object files. The Linux Lean 4.24.0 release is checked by SHA-256. Mathlib v4.24.0 must resolve to `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Its external compiled dependencies are obtained with the Mathlib cache tool. The workflow neither restores nor publishes a cache of project objects.
 
-The [build script](scripts/recheck.sh) also runs locally with Lean and the matching external packages on `LEAN_PATH`. It excludes project object paths and builds the 127 modules and root in a new temporary directory with warnings as errors. It checks for proof placeholders and compares the names, order and axiom dependencies of the audited declarations. With `--kernel`, it replays these same objects before removing the temporary directory. The live index check compares the actual declarations with the proof index, verifies the kernel counts against the saved record and checks the axiom union. An archived log alone cannot satisfy this workflow.
+The [build script](scripts/recheck.sh) also runs locally with Lean and the matching external packages on `LEAN_PATH`. It excludes project object paths and builds the 142 modules and root in a new temporary directory with warnings as errors. It checks for proof placeholders and compares the names, order and axiom dependencies of the audited declarations. With `--kernel`, it replays these same objects before removing the temporary directory. The live index check compares the actual declarations with the proof index, verifies the kernel counts against the saved record and checks the axiom union. An archived log alone cannot satisfy this workflow.
 
 ### Kernel replay
 
-[KernelReplay.lean](scripts/KernelReplay.lean) reads the project object files as data and builds a fresh environment from the external imports. It rejects project imports in that environment, duplicate names, new axioms, placeholders, partial definitions and unsafe declarations. The one explicit exclusion is the compiler-generated executable helper `Separation.Deletion.iterate._unsafe_rec`. Its logical definition `Separation.Deletion.iterate` is included. Lean's `Environment.replay` checks the declarations and compares generated constructors and recursors with their stored versions. A final pass traverses the dependencies of every reconstructed logical constant with Lean's axiom collector. The [kernel log](verification/kernel.txt) reports 2,223 logical constants, including 1,608 theorem declarations. These counts include generated declarations. Their axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
+[KernelReplay.lean](scripts/KernelReplay.lean) reads the project object files as data and builds a fresh environment from the external imports. It rejects project imports in that environment, duplicate names, new axioms, placeholders, partial definitions and unsafe declarations. The one explicit exclusion is the compiler-generated executable helper `Separation.Deletion.iterate._unsafe_rec`. Its logical definition `Separation.Deletion.iterate` is included. Lean's `Environment.replay` checks the declarations and compares generated constructors and recursors with their stored versions. A final pass traverses the dependencies of every reconstructed logical constant with Lean's axiom collector. The [kernel log](verification/kernel.txt) reports 2,842 logical constants, including 1,972 theorem declarations. These counts include generated declarations. Their axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Theorem map
 
@@ -120,6 +137,8 @@ Names below are relative to `Separation`. The two main conclusions appear togeth
 | Algebraic starts and signed-root recovery | `Square.six_endpoint`, `Square.simple`, `Square.chart_start`, `Square.chart_readout` |
 | Chart regularity and joint orders | `Square.linear_differentiable`, `Square.regular_motion`, `Square.root_motion`, `Square.root_row_order`, `Square.linear_row_order` |
 | Post-jump score and depth of a winning branch | `Square.branch_analysis`, `Square.branch_depth`, `Square.root_loss`, `Square.linear_loss`, `Square.atlas_depth`, `Square.depth_le_one` |
+| Twelve-site transitions, no jumps and singular set | `Square.Twelve.counts`, `Square.Twelve.transition`, `Square.Twelve.no_jump`, `Square.Twelve.singular_iff` |
+| Twelve-site jet minimization and depth on every maximizing orbit | `Square.Twelve.classify`, `Square.Twelve.root_bounds`, `Square.Twelve.depth_le_one`, `Square.Twelve.all_optima` |
 | Three reduced coefficient programs, including exact six-site weights | `WorkedJets.five_min`, `WorkedJets.six_geometry`, `WorkedJets.six_projection`, `WorkedJets.six_weights`, `WorkedJets.six_min`, `WorkedJets.trapezoid_min` |
 
 ### Reading the hypotheses
@@ -148,4 +167,4 @@ The joint motion is the maximum of the spacing increment and the site displaceme
 
 **Algebraic input.** `Ground.Input` requires algebraic wall offsets and algebraic coordinates of each normal in a specified orthonormal basis. The algebraic exceptional set is for $F$. The packing endpoint, values at algebraic parameters and finite one-sided limits there are algebraic. If $s,d$ are algebraic and $L$ is the limit of $F(s+d t)$ as $t$ decreases to zero, every finite limit of $(F(s+d t^m)-L)/t^j$ for natural $m,j$ is algebraic. This handles the signed coefficient after a jump. Neither this proof nor the contact proof relies on a preselected optimizer arc.
 
-**Manuscript coverage.** The 17 numbered results are represented by groups of Lean statements. Changes of normalization, equivalent definitions and combinations of lemmas are explained above and in the [audit](papers/polytopes/AUDIT.md). The optional refinement by simultaneous Hardt triviality is a cited result, unused by the formal proofs. The illustrative counterexamples in Sections 3 and 4 and the literature comparisons are paper arguments. Paper I and its 25 branches use their own certificates.
+**Manuscript coverage.** The 17 numbered results are represented by groups of Lean statements. Changes of normalization, equivalent definitions and combinations of lemmas are explained above and in the [audit](papers/polytopes/AUDIT.md). The optional refinement by simultaneous Hardt triviality is a cited result, unused by the formal proofs. The illustrative counterexamples in Sections 3 and 4 and the literature comparisons are paper arguments. The 25 branches through nine sites and the twelve-site addendum use the separate global certificates described above.

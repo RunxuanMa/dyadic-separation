@@ -753,7 +753,7 @@ All eight inward derivatives of the score are equal and negative. The least poss
 \[
  \big((1-t)/2,\sqrt{h+3h^2/4}\big),\quad(1-t,0),\qquad t=1/3+h,
 \]
-or their reflection about the perpendicular bisector. Write $b$ for the cyclic binary word of these choices. Let $m$ and $q$ count unordered adjacent and opposite pairs of sides with unequal bits. With $S_b$ the resulting score,
+or their reflection about the perpendicular bisector. Use bit $0$ if the first site moves inward, and bit $1$ if the second does. Write $b$ for the cyclic word. Let $m$ and $q$ count unordered adjacent and opposite pairs of sides with unequal bits. With $S_b$ the resulting score,
 \[
 \begin{aligned}
  S_b&=F_{12}(1/3)-a_1\sqrt h+B_b h+O(h^{3/2}),\\
@@ -762,16 +762,29 @@ or their reflection about the perpendicular bisector. Write $b$ for the cyclic b
  B_{0000}-B_b&=m\left(\frac9{8\sqrt2}-\frac6{5\sqrt5}\right)+q\,\frac3{10\sqrt{10}}.
 \end{aligned}
 \]
-The first derivative follows by summing the inward projections at $(1/3,0)$. By reflection the only choice-dependent terms at order $h$ are mixed derivatives between moving sites. For initial difference $z$ and velocities $u,v$ their contribution is $(z\cdot u)(z\cdot v)/\|z\|^3-u\cdot v/\|z\|$. Adjacent equal bits give $-6/(5\sqrt5)$, while the changes $01,10$ give $-3/(2\sqrt2)$ and $-3/(4\sqrt2)$ in equal numbers. Opposite sides give $3/(10\sqrt{10})$ for equal bits and zero otherwise. Both penalties are positive, selecting the two mirror images $0000,1111$ in one orbit.
+The first derivative follows by summing the inward projections at $(1/3,0)$. By reflection the only choice-dependent terms at order $h$ are mixed derivatives between moving sites. For initial difference $z$ and velocities $u,v$ their contribution is $(z\cdot u)(z\cdot v)/\|z\|^3-u\cdot v/\|z\|$. Adjacent equal bits give $-6/(5\sqrt5)$, while the changes $01,10$ give $-3/(4\sqrt2)$ and $-3/(2\sqrt2)$ respectively. A cyclic word has equally many changes of the two types. Opposite sides give $3/(10\sqrt{10})$ for equal bits and zero otherwise. Both penalties are positive, selecting the two mirror images $0000,1111$ in one orbit.
 
 \paragraph{Selection at the leading order.}
 At $s_5$ two feasible continuations release either an interior site from a corner contact or a corner site from a wall. Their respective $\sqrt h$ losses have coefficients $11.404577$ and $19.537852$ to six decimals. The first wins until $s_6$, less than $1.05\cdot10^{-7}$ later. These values follow by writing the moving point as $p(t)+n(t)\sqrt{R(t)}$, with $p,n,R$ analytic and $R(s)=0$. Its contribution is $-\nabla_i S\cdot n(s)\sqrt{R'(s)}$. For the two-circle intersection $R=t^2-\ell^2/4$ with centre distance $\ell$ and unit normal $n$. For the wall motion $R=t^2-\ell^2$ with transverse gap $\ell$. At $s_2$ two opposite sites use the circle formula with $\ell^2=t^2+(1-\sqrt{4t^2-(1-t)^2})^2$. At $s_7$ two opposite corners use the wall formula with $\ell=w(x(t))$ from branch VIII. Summing the contributions gives $a_2=16.020252$ and $a_7=37.917213$ to six decimals.
 
-At $s_1,s_2,s_5,s_7$ the optimizer is unique up to symmetry and the positive square-root losses give $k=1$ by~\eqref{eq:right}. At the other seven transitions every optimizer admits an analytic feasible continuation to the right, including both branches at each of the five ties. Differentiation opens every active pair at rate at least one, so $k=0$. The same argument applies within every open row. In particular the selected depth for twelve sites is at most one throughout the positive interior.
+\paragraph{Depth at an exchange.}
+At $s_1,s_2,s_5,s_7$ the optimizer is unique up to symmetry and the positive square-root losses give $k=1$ by~\eqref{eq:right}. At the other seven transitions every optimizer admits an analytic feasible continuation to the right, including both branches at each of the five ties. Differentiation opens every active pair at rate at least one, so $k=0$. The same argument applies within every open row. The deletion depth of every maximizing tuple therefore equals the selected depth,
+\[
+ k(X)=k_*(t)=\begin{cases}
+ 1 & t\in\{s_1,s_2,s_5,s_7\},\\
+ 0 & \text{otherwise},
+ \end{cases}\qquad 0<t<\sqrt{34}/15.
+\]
 
-\clearpage
+\paragraph{The coefficients and the slopes.}
+Put $\alpha=2^{-k_*(s)}$. For the winning list $X(s+h)=X+v h^\alpha+o(h^\alpha)$ the coefficient of loss equals
+\[
+ a=-\sum_{i<j}\frac{(X_i-X_j)\cdot(v_i-v_j)}{\|X_i-X_j\|}.
+\]
+In the squared-spacing normalization $v/(2s)^\alpha$ is an admissible first vector. Feasibility gives the jet by extraction. The value limit then identifies its cost with the minimum over all trace winners of least depth by Theorem~\ref{t:jets}, with the factor $(2s)^\alpha/2$ converting the ordered-pair cost to $a$. The twelve-site classification gives strict enclosures at all eleven cuts. At the five exchanges $s_3,s_6,s_8,s_9,s_{10}$ the slope increases. At $s_4,s_{11}$ the two lists coincide up to symmetry and the slope decreases. For instance the short interval following $s_5$ ends at $s_6$ with slopes approximately $-17629.2761$ and $-90.8375$. The value is continuous at every cut.
+
 \section*{Verification and scope}
-\noindent The twelve-site application uses the analytic arguments and integer interval checks in the separate square addendum. The Lean audit below concerns the general results and the specified examples through nine sites. The twelve-site computation is outside that audit.
+\noindent The general proofs and the square applications have separate inputs. The square addendum proves global optimality by analytic comparisons and integer interval checks. The Lean results for twelve sites take the resulting list of optimizers, its local regularity and specified geometric bounds as hypotheses.
 
 \begingroup\small
 \noindent The \href{https://github.com/RunxuanMa/dyadic-separation}{companion repository} uses Lean 4.24.0 and Mathlib v4.24.0. For a finite set of labels the norm on tuples is the supremum of the site norms. The general theory accepts a set of ordered pairs without loops covering every unordered pair. Choosing one orientation per pair gives $S$. In the path construction we sum over both orientations and divide by two.
@@ -796,6 +809,9 @@ With $d\ge2$ as its sole hypothesis, \texttt{Path.all\_depths} gives the dimensi
 
 \paragraph{Square application and worked coefficients.}
 For Corollary~\ref{c:squaredepth}, \texttt{Square.atlas\_depth} checks the deletion count at a limiting tuple and the minimum on the trace. The formal input is the right-hand optimality of a listed chart or a differentiable branch, including the regularity data for the implicit six-site parameter. The square paper supplies this input by analytic comparisons and integer certificates. Lean uses the joint displacement of separation and sites to include constant rows. For all 17 boundary charts, \texttt{Square.root\_loss} and \texttt{Square.linear\_loss} give positive limits for the normalized loss. Both use the sum over unordered pairs. For Section~\ref{sec:workedjets}, \texttt{WorkedJets} verifies the minima and attaining vectors of the three reduced programs. The geometric reductions are given in the text. Lean also checks the nontrivial pair distances, the motion opening $OQ,TQ$ and the projection onto $(y,p)$ for six sites.
+
+\paragraph{Twelve sites.}
+In \texttt{Square.Twelve}, \texttt{classify} derives the depth, normalized feasible vector and attained positive coefficient from the closed rows and local scalar data. The theorem \texttt{singular\_iff} uses the join identities, squared-distance sum gaps and gradient intervals to identify all eleven failures of differentiability. The theorem \texttt{all\_optima} additionally uses feasibility of the five departing branches immediately to the right. Lean evaluates $a_1,a_2$ directly from coordinates. The calculations of $a_5,a_7$ use external bounds on scalar data and unscaled projections. At $s_1$ Lean verifies the reduced minimum and the second-order comparison given the score expansions. At $s_5$ it proves the strict local comparison of the two releases.
 
 \paragraph{Scope.}
 The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/AUDIT.md}{proof index} matches the seventeen numbered results to the Lean declarations. The appendix describes the proofs of the real algebraic assertions in Proposition~\ref{p:standard} and Corollary~\ref{c:curve}. The optional refinement by Hardt triviality is a reference to \cite{Hardt} and is unused in the verification. The illustrative counterexamples in Sections~\ref{sec:core} and~\ref{sec:powers} retain paper proofs. The equality and arc comparisons following Theorem~\ref{t:opening} and the convex comparison in Section~\ref{sec:chain} are paper arguments outside the Lean index. The general results through Theorem~\ref{t:family} are independent of the square classification.
