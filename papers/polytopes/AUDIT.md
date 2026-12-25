@@ -84,6 +84,30 @@ The searches covered canonical pushes, rigid subpackings, infinitesimal and high
 | [Connelly and Whiteley](https://doi.org/10.1137/S0895480192229236), §4, and [Connelly and Gortler](https://doi.org/10.1007/s00454-015-9670-5), §§8, 10, 12 | Quadratic strut terms, hierarchical stresses and iterative rigidity | The cones here expand as rows disappear. All original contacts must gain a common positive margin. |
 | [Hoffman](https://doi.org/10.6028/jres.049.027), [Sturm](https://doi.org/10.1137/S1052623498338606), [Sremac, Woerdeman and Wolkowicz](https://doi.org/10.1137/19M1289327) | Polyhedral error bounds, singularity degree and exponents involving reciprocal powers of two | Iterated roots are established. The present order is exact in both directions for unilateral exterior-ball constraints. |
 | [Li, Mordukhovich and Pham](https://doi.org/10.1007/s10107-014-0806-9), Example 3.2 and its [reference 36](https://doi.org/10.1007/BF01582210), and [parametric extension](https://doi.org/10.1007/s10107-016-1014-6) | Polynomial chains with exponent at most $p^{-m}$, including quadratic chains, and Hölderian stability | Nested powers have prior examples. The unweighted distance objective, common convex container and unique globally optimal orbit impose additional constraints. |
-| [Pham](https://doi.org/10.1137/19M1237466), [Gortler, Holmes-Cerfon and Theran](https://arxiv.org/abs/2506.03108), Theorems 3.13, 3.15 and 4.1, and [Li, Santangelo and Holmes-Cerfon](https://arxiv.org/abs/2509.23072), §3 | Tangency exponents, rational sharp growth from flex jets, constrained extrema of bar frameworks | Here a finite sequence of linear feasibility tests gives a dyadic exponent. A smaller system retaining only the relevant transition rows determines the leading coefficient. |
+| [Wang and Pang 1994](https://doi.org/10.1080/02331939408844003), Theorem 3.1, and [Borwein, Li and Yao 2014](https://doi.org/10.1137/130919052), Example 3.1, Theorem 3.3 and Remark 3.5 | A global quadratic residual bound with a dyadic power and a convex polynomial chain obstructing exponents above $p^{-N}$ | The contact inequalities face the opposite way. A distance **to** a convex solution set and an opening **away from** the original tuple require a separate comparison. |
+| [Yi, Li and Pong, v1](https://arxiv.org/html/2612.36997v1), Definitions 3.1, 3.3 and 4.1, Lemma 3.1, Theorem 4.3 and Example 4.1 | Ordered singular blocks, excess dimensions and the sharp worst-case polynomial power. Example 4.1 uses the 2014 chain. | Section 5.3 retains the actual squared lengths. It proves equality of two extrema for every small positive residual and calculates both counts, including the initial cone comparison below. |
+| [Tarnai and Lengyel 2011](https://doi.org/10.2140/jomms.2011.6.591), p. 594, Fig. 3, citing Tarnai (1989), and [Nawratil 2025](https://doi.org/10.1016/j.mechmachtheory.2024.105853), Definitions 3–4 and Example 5 | Repeated doubling in hinged mechanisms and an interpretation via multiplicity | Three units have mechanism order seven and eighth-order elongation. Theorem 5.2 realizes a prescribed order on the unique globally optimal branch of an unweighted distance sum. |
+| [Pham](https://doi.org/10.1137/19M1237466) and [Gortler, Holmes-Cerfon and Theran, v2](https://arxiv.org/abs/2506.03108v2), Theorem 4.1, Definition 4.2, Figs. 4–5 | Tangency exponents and sharp growth of stiff-bar energy. The rigidity order is half the growth order. | At a local score maximum, the frozen equality residual has injective derivative by Theorem 2.1. Its squared norm always has order two. The unilateral opening order can be arbitrarily large. |
+| [Li, Santangelo and Holmes-Cerfon, v3](https://arxiv.org/abs/2509.23072v3), Theorems 3.5 and 5.4, and [He and Robertz, v3](https://arxiv.org/abs/2506.22019v3), §4 | Optimization of a single edge with other lengths fixed, prestress stability, third-order tests under additional hypotheses | Theorem 4.1 optimizes a common increase across all contacts with one-sided wall constraints. Theorems 4.2–4.3 transfer this to the best total distance on the right trace. |
 
-**Status.** Semialgebraic finiteness, the qualitative release argument, linear error bounds and repeated-root phenomena have established precedents. The component and homology statements are deductions in this setting. The precise local order, its graph bound, the finite coefficient problem and the explicit global family are the main candidate contributions. No matching theorem covering the entire combination was located in the works compared above. Priority beyond those comparisons remains unverified.
+### What the comparison proves
+
+For the path family let $x_0=0$, $q_i=x_i^2+(1-x_{i-1})^2-1$ and $R=\max_i[q_i]_+$. The distinction between the following three systems is essential.
+
+| System | Quantity | Reason |
+|---|---|---|
+| Linearized contacts and active walls | $v=1$ initially | There are singular rows. A minimal positive dependence for each such row supplies its witness in a single block. |
+| Convex quadratic inequalities $q_i\le 0$ | $s_{\rm Y}=v=d$ | Each step fixes exactly one new coordinate. Equivalently the exact residual modulus forces equality in the bounds of Theorem 4.3 of Yi, Li and Pong. |
+| Unilateral separation $q_i\ge u$ on the specified edges | Contact depth $k=d$ for the original tuple | Exactly the last pair of each prefix releases. The geometric comparison in Theorem 5.2 covers motions off these edges as well. |
+
+For fixed $0<b<1$ and small $u>0$, the identity in Section 5.3 is
+
+$$
+\max_{R(x)\le u}\lVert x\rVert_\infty
+=\min\{x_d:x\in[0,b]^d,\ q_i(x)\ge u\ \text{for all }i\}
+\sim 2^{1-2^{1-d}}u^{2^{-d}}.
+$$
+
+The constant is for the sup norm and the squared-spacing increment. Setting $u=2h+h^2$ and multiplying by the last-site score derivative in magnitude gives $2^{1-2^{-d}}G_d$ in ordinary spacing. For $d=2$ this is $2^{1/4}$. The comparison is specific to the path family. The general theorem obtains the common opening order from successive velocity cones directly.
+
+The arc and frozen-equality comparisons in §4.1 and the convex-system comparison in §5.3 are manuscript proofs. They are outside the numbered Lean index. The two-sided opening law, right-trace selection, attained coefficient and global path construction retain the separate verification described above.

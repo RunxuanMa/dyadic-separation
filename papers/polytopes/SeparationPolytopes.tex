@@ -87,8 +87,20 @@ The problem has two different objectives. Jamming concerns improvement of the mi
 \paragraph{Packing and rigidity.}
 Connelly's canonical push and the proof of his Theorem~9.1 \cite{Co} already separate vertices with unequal velocities, use an extreme moving vertex and repeat on the remaining packing. His later rigid-spine formulation \cite{Spine} and the linear programming tests of Donev et al.\ \cite{Donev} explain the qualitative obstruction. The second-order strut equation in Connelly and Whiteley \cite{CW} contains the transverse quadratic term. Iterative universal rigidity \cite{CG} uses a sequence of stress restrictions for a different realization problem. The min-type Morse framework \cite{BBK} and Hinow's study of critical packings \cite{Hi} describe the geometry of hard-ball clearance. We use these results as context. In particular, a list of jammed packings is not an exhaustive search over maxima of the total distance.
 
-\paragraph{Error bounds and higher-order exponents.}
-Hoffman's theorem \cite{Ho} supplies a linear error estimate at each round. Sturm \cite{Sturm} obtains reciprocal powers of two from singularity degree for linear matrix inequalities. See also \cite{SWW}. Iterated powers are familiar for polynomial systems. Example~3.2 of Li, Mordukhovich and Pham \cite{LMP} uses $x_{j+1}=x_j^p$ followed by $x_m^p=0$, giving an obstruction at exponent $p^{-m}$, and credits the quadratic case to \cite{LP}. Parametric polynomial bounds \cite{LMNP} and the tangency exponent for a semialgebraic minimum \cite{Pham} provide related sensitivity results. Gortler, Holmes-Cerfon and Theran (\href{https://arxiv.org/abs/2506.03108}{arXiv:2506.03108}) extract sharp rational orders from flex jets for stiff-bar energies. Li, Santangelo and Holmes-Cerfon (\href{https://arxiv.org/abs/2509.23072}{arXiv:2509.23072}) relate constrained extrema and higher-order rigidity.
+\paragraph{Convex error bounds.}
+For a feasible system $f_i\le0$ with solution set $Z$, write $R(x)=\max_i[f_i(x)]_+$. A local error bound controls $\dist(x,Z)$ by $C R(x)^\alpha$ near a solution. Hoffman \cite{Ho} gives exponent one for linear inequalities. For convex quadratics, Wang and Pang \cite[Theorem~3.1]{WP} bound the distance globally by $C(R+R^{2^{-\widehat v}})$, where their degree of singularity counts nonlinear inequalities in a subsystem. For linear matrix inequalities, Sturm \cite{Sturm} obtains reciprocal powers of two via facial reduction. See also \cite{SWW}.
+
+For convex polynomials of degree at most $p$ in $N$ variables, Borwein, Li and Yao \cite[Theorem~3.3]{BLY} separate the rows tight throughout $Z$ from the others. The former enter their local estimate with exponent
+\[
+ \max\left\{\frac{2}{(2p-1)^N+1},\,
+ \frac{1}{\binom{N-1}{\lfloor(N-1)/2\rfloor}p^N}\right\},
+\]
+and the latter enter linearly. Their Example~3.1 gives the obstruction $\alpha\le p^{-N}$ for even $p$: take $x_1^p$ and $x_i^p-x_{i-1}$ along $(t^{p^{N-1}},\ldots,t^p,t)$. Yi, Li and Pong \cite[Theorem~4.3 and Example~4.1]{YLP} close the gap raised in \cite[Remark~3.5]{BLY}. For $m$ nonconstant convex polynomials they obtain $p^{-s_{\rm Y}}$ with $s_{\rm Y}\le\min(N,v)$ and $v\le m$. Here $v$ minimizes the number of nonempty singular blocks in an ordered decomposition, and $s_{\rm Y}$ minimizes the number of positive dimension losses. Their $v$ differs from $\widehat v$ \cite[Definition~3.3 and the discussion following it]{YLP}.
+
+Power chains also occur for polynomial equations \cite[Example~3.2]{LMP}, with the quadratic case credited there to Luo and Pang \cite{LP}. Parametric polynomial estimates \cite{LMNP} and tangency exponents \cite{Pham} address related questions of stability and sharp growth. In our problem the squared contact functions are convex but their \emph{superlevel} sets impose separation. Section~\ref{sec:chain} identifies a family for which reversing the inequalities gives an exact convex error modulus, including its constant.
+
+\paragraph{Higher-order rigidity.}
+Tarnai's chain of $M$ hinged units has mechanism order $2^M-1$ in his convention \cite{Ta}, as described by Tarnai and Lengyel \cite[p.~594, Fig.~3]{TL}. For three units the elongation first occurs at order eight, the rigidity order recorded for Leonardo-3 in \cite[Fig.~4]{GHT}. Nawratil \cite[Definitions~3--4 and Example~5]{Naw} studies this family through intersection multiplicity. Gortler, Holmes-Cerfon and Theran \cite[Theorem~4.1 and Definition~4.2]{GHT} define the rigidity order of a rigid framework as half the tight growth order of a stiff-bar energy. It equals the maximum of $(b+1)/j$ over their $(j,b)$-flexes. Li, Santangelo and Holmes-Cerfon \cite[Theorems~3.5 and~5.4]{LSH} relate constrained extrema of one edge length to prestress stability and give a third-order criterion from cubic variation under their isostatic and constraint independence hypotheses. He and Robertz \cite{HR} treat polyhedral surfaces, including a third-order test for a one-dimensional infinitesimal flex space. In Section~\ref{sec:powers} we compare equality measurements and unilateral opening at the very same tuple.
 
 \paragraph{From contact motions to the optimal value.}
 The distinction that drives the proof is between two ways a contact can have zero first variation. Its endpoints may have equal velocities for every admissible motion, or they may move transversely relative to one another. In the latter case the squared distance gains a positive quadratic term. We keep the former pairs and repeat the test. A construction at successive scales and a matching bound for arbitrary feasible displacements then give the same power. The sharpness of the objective is what lets this geometric power determine the loss of the globally optimal value.
@@ -294,7 +306,19 @@ Conversely take $X+z\in K_s$ with $\|z\|\le r$. Inductively
 \end{equation}
 The first estimate holds for $j=0$. Given it, the violations of the pair rows are bounded by $Q_e(z)=O(r^{2^{j+1}})$ and the wall rows hold exactly. Hoffman's error bound for the fixed linear system \cite{Ho} gives the second estimate. The next retained differences vanish on $C_j$, proving the induction. If $k>0$, choose $e\in H_{k-1}$. This row vanishes on $C_{k-1}$. Even when $E_k$ is empty we therefore have $A_ez=O(r^{2^k})$ as well as $Q_e(z)=O(r^{2^k})$, which bounds the spacing gain by \eqref{eq:quad}. All these estimates hold for arbitrary feasible displacements, including those with oscillating directions. At depth zero use Lipschitz continuity of $\delta$.
 \end{proof}
-For comparison, repeated square roots also occur in error bounds for singular linear matrix inequalities \cite{Sturm}. Here the power is exact in both directions and the quadratic rows describe the exterior of balls.
+
+\paragraph{Comparison with equality measurements.}
+At any positive-spacing local score maximum, freeze \emph{all} active rows as equalities and form the residual vector
+\[
+ {\cal R}_X(z)=\big((A_ez+Q_e(z))_{e\in E},(B_wz)_{w\in W}\big).
+\]
+Its derivative is injective by Theorem~\ref{t:sharp}. A positive lower bound on the unit sphere for the norm of this derivative, together with the quadratic remainder, gives $\|{\cal R}_X(z)\|^2=\Theta(\|z\|^2)$. The corresponding half-order in the convention of \cite{GHT} is always one. With the original inequalities the same tuple can have opening order $2^k$ for arbitrarily large $k$ (Theorem~\ref{t:family}).
+
+The order of the slowest opening contact makes the difference explicit. At any $X$ with $\delta(X)=s>0$ and finite depth $k$, let $\gamma$ range over analytic arcs from $X$ in $P^n$ with $\delta(\gamma(t))>s$ for small $t>0$. Write $q$ for the least vanishing order of the coordinates of $\gamma-X$ and $b_e$ for the order of $\|\gamma_i-\gamma_j\|^2-s^2$ for $e=ij\in E$. Then
+\[
+ 2^k=\min_\gamma\,\frac{\max_{e\in E} b_e}{q}.
+\]
+Indeed, the minimum of the positive gains has order $\max_e b_e$, since inactive pairs have slack and $s>0$. The upper bound in Theorem~\ref{t:opening} gives $\max_e b_e\ge 2^k q$. The polynomial arc~\eqref{eq:arc} has $q=1$ and attains equality.
 
 \subsection{The right trace and its coefficient}
 \begin{theorem}[Right-hand classification]\label{t:right}
@@ -609,6 +633,44 @@ For the formal existence of such a description, homogenize the vertices as $(V_i
 
 The construction allows dimension to grow. How large the depth of a right-trace optimum can be in a fixed square remains a separate question. The square classification cited in Section~\ref{sec:core} supplies examples for $n\le9$.
 
+\subsection{An exact convex error bound from the contacts}\label{sec:chain}
+Take the edge directions $e_i$ in the proof of Theorem~\ref{t:family}. Keep $V_0$ fixed and write the other sites as $V_i+x_i e_i$. Put $x_0=0$ and
+\[
+ q_i(x)=x_i^2+(1-x_{i-1})^2-1,\qquad
+ R(x)=\max_{1\le i\le d}[q_i(x)]_+ .
+\]
+The $i$th squared contact length is $1+q_i(x)$. Thus increasing the spacing to $1+h$ requires $q_i(x)\ge u=2h+h^2$. Reversing all inequalities gives a convex sublevel problem. Relative to the quadratic chain of \cite[Example~3.1]{BLY} and \cite[Example~4.1]{YLP}, the predecessor contributes $-2x_{i-1}+x_{i-1}^2$ instead of $-x_{i-1}$. Keeping this term gives an identity at each small $u$, including the scale factor.
+
+\paragraph{Two extrema, one recursion.}
+Fix $0<b<1$ and define
+\[
+ a_0=0,\qquad a_i=\sqrt{u+2a_{i-1}-a_{i-1}^2}\quad(1\le i\le d).
+\]
+For all sufficiently small $u>0$,
+\begin{equation*}
+ \max_{\substack{x\in\R^d\\ R(x)\le u}}\|x\|_\infty
+ =a_d=
+ \min_{\substack{x\in[0,b]^d\\ q_i(x)\ge u\ \forall i}}x_d .
+\end{equation*}
+Indeed all $a_i$ tend to zero and $a_i^2-a_{i-1}^2=u+2a_{i-1}(1-a_{i-1})>0$, so $0<a_1<\cdots<a_d<b$. The function $g(y)=2y-y^2$ increases on $(-\infty,1]$. On the left, $x_i^2\le u+g(x_{i-1})$ implies $|x_i|\le a_i$ inductively, even for signed $x$. On the right, $x_i^2\ge u+g(x_{i-1})$ and $x_i\ge0$ imply $x_i\ge a_i$. Both extrema are attained at $x=a$. For the geometric interpretation one can take $b<\epsilon$ small enough that all nonconsecutive pairs keep slack throughout the box for small $h$. The comparison with arbitrary motions and the maximization of $S$ use the separate proof of Theorem~\ref{t:family}.
+
+\paragraph{Sharp exponent and constant.}
+The convex system $q_i\le0$ has solution set $\{0\}$ by induction. Since $a_1=\sqrt u$ and $a_i\sim\sqrt{2a_{i-1}}$ for $i>1$,
+\[
+ \max_{R(x)\le u}\|x\|_\infty
+ \sim 2^{\,1-2^{1-d}}u^{\,2^{-d}}\qquad(u\downarrow0).
+\]
+This proves the bound and its sharpness, since $R(a)=u$. Equivalence of norms preserves the exponent. The displayed constant is for the sup norm. Substitution of $u=2h+h^2$ changes the constant to $2^{1-2^{-d}}$ before multiplication by the score factor $G_d$. In particular $a_2=\sqrt{2\sqrt u}$, and $G_2a_2\sim 2^{1/4}h^{1/4}$, as in Proposition~\ref{p:trap}.
+
+Apply \cite[Theorem~4.3]{YLP} with all $d$ functions in the nonconstant polynomial class, of degree two. The guaranteed exponent $2^{-s_{\rm Y}}$ cannot exceed $2^{-d}$, and $s_{\rm Y}\le v\le d$. Hence $s_{\rm Y}=v=d$, exactly the contact deletion depth of this family.
+
+One can also see every block directly. In a subsystem of the $q_i\le0$, the rows tight on every solution form its longest initial prefix. Indeed, if $r$ is the first missing index, take $x_i=0$ for $i<r$ and $x_i=c\in(0,1)$ thereafter. Every selected row after the gap is strict. Given a prefix, the next row is thus singular by itself relative to that prefix. No row beyond the next can belong to a block $J_k$ of \cite[Lemma~3.1(ii)]{YLP}: its singular witness would have to contain the next row, which stays singular after removal of the later row. A singleton $J_k$ has no admissible witness. Hence each step adds the next row alone in $I_k$, fixing one more coordinate.
+
+\paragraph{Why the initial linear system loses the depth.}
+At round $j$ apply \cite[Definition~3.1]{YLP} to the linear system $-A_{E_j}z\le0$, $-B_{W_j}z\le0$. The singular pair rows are exactly $H_j$ in~\eqref{eq:delete}. A pair in $H_j\setminus E_{j+1}$ admits a transverse relative velocity, so its squared distance gains a positive quadratic term. The iteration keeps the pairs with zero \emph{relative velocity}.
+
+In fact, a single finite system $\ell_i(z)\ge0$ of nonzero homogeneous linear forms has $v=0$ if no row is singular and $v=1$ otherwise. For a singular row $i$, Farkas' lemma expresses $-\ell_i$ as a nonnegative combination of the rows. Choose a nonnegative dependence with positive coefficient at $i$ and minimal support among such dependences. Its support $J^i$ has at least two elements, and every row in this subsystem is singular. After removing $i$ there is no nonzero nonnegative dependence: subtracting a suitable multiple would shrink the support while retaining $i$. Gordan's alternative gives strict feasibility for the remaining rows. Thus all singular rows fit into one $J_1$ with witnesses $J^i$, and all other rows belong to $\mathcal I$ in \cite[Lemma~3.1]{YLP}. The initial cone of Theorem~\ref{t:family} has singular contacts, hence $v=1$ there. The equality $v=k=d$ above concerns the quadratic chain. Which other contact systems admit such a convex representation of the optimal opening displacement?
+
 \section*{Verification and scope}
 \begingroup\small
 \noindent The \href{https://github.com/RunxuanMa/dyadic-separation}{companion repository} uses Lean 4.24.0 and Mathlib v4.24.0. For a finite set of labels the norm on tuples is the supremum of the site norms. The general theory accepts a set of ordered pairs without loops covering every unordered pair. Choosing one orientation per pair gives $S$. In the path construction we sum over both orientations and divide by two.
@@ -629,7 +691,7 @@ Lean checks the left classification through the double-zero case, the forward qu
 With $d\ge2$ as its sole hypothesis, \texttt{Path.all\_depths} gives the dimension, vertex count, plateau, unique orbit on $[0,1+\eta]$ and asymptotic coefficient. It uses an exact secant in the last coordinate. For the same hull \texttt{Path.realized\_depth} gives finite walls and every contact prefix. The calculation works for any exact finite halfspace representation.
 
 \paragraph{Scope.}
-The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/AUDIT.md}{proof index} matches the sixteen numbered results to the Lean declarations. The appendix describes the proofs of the real algebraic assertions in Proposition~\ref{p:standard} and Corollary~\ref{c:curve}. The optional refinement by Hardt triviality is a reference to \cite{Hardt} and is unused in the verification. The illustrative counterexamples in Sections~\ref{sec:core} and~\ref{sec:powers} retain paper proofs. The general proofs use no data from the companion square manuscript.
+The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/AUDIT.md}{proof index} matches the sixteen numbered results to the Lean declarations. The appendix describes the proofs of the real algebraic assertions in Proposition~\ref{p:standard} and Corollary~\ref{c:curve}. The optional refinement by Hardt triviality is a reference to \cite{Hardt} and is unused in the verification. The illustrative counterexamples in Sections~\ref{sec:core} and~\ref{sec:powers} retain paper proofs. The equality and arc comparisons following Theorem~\ref{t:opening} and the convex comparison in Section~\ref{sec:chain} are paper arguments outside the Lean index. The general proofs use no data from the companion square manuscript.
 \endgroup
 
 \section*{Appendix. Real algebraic steps in the verification}\phantomsection
@@ -695,11 +757,12 @@ The limit conditions are real quantified formulas. This proves algebraicity of t
 
 \noindent\textbf{Data and code availability.} The manuscript source, Lean development, audit scripts and replay logs are available at \url{https://github.com/RunxuanMa/dyadic-separation}. The verification record there describes the scope of each check.
 
-\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\begin{thebibliography}{99}\fontsize{9.5pt}{11pt}\selectfont\setlength{\itemsep}{1.8pt}\setlength{\parsep}{0pt}
 \bibitem{BBK} Baryshnikov, Y., Bubenik, P., Kahle, M.: Min-type Morse theory for configuration spaces of hard spheres. Int. Math. Res. Not. \textbf{2014}, 2577--2592 (2014). \url{https://doi.org/10.1093/imrn/rnt012}
 \bibitem{Berge} Berge, C.: Topological Spaces. Translated by E.M. Patterson, Chap.~VI. Oliver and Boyd, Edinburgh (1963).
 \bibitem{BCR} Bochnak, J., Coste, M., Roy, M.-F.: Real Algebraic Geometry. Springer, Berlin (1998). \url{https://doi.org/10.1007/978-3-662-03718-8}
 \bibitem{BS} Bonnans, J.F., Shapiro, A.: Perturbation Analysis of Optimization Problems. Springer, New York (2000). \url{https://doi.org/10.1007/978-1-4612-1394-9}
+\bibitem{BLY} Borwein, J.M., Li, G., Yao, L.: Analysis of the convergence rate for the cyclic projection algorithm applied to basic semialgebraic convex sets. SIAM J. Optim. \textbf{24}, 498--527 (2014). \url{https://doi.org/10.1137/130919052}
 \bibitem{BF} Burke, J.V., Ferris, M.C.: Weak sharp minima in mathematical programming. SIAM J. Control Optim. \textbf{31}, 1340--1359 (1993). \url{https://doi.org/10.1137/0331063}
 \bibitem{Co} Connelly, R.: Rigid circle and sphere packings. Part I. Finite packings. Struct. Topol. \textbf{14}, 43--60 (1988). \href{https://www.iri.upc.edu/people/ros/StructuralTopology/WholeIssues/st14-ocr.pdf\#page=48}{Issue scan}.
 \bibitem{Spine} Connelly, R.: Rigidity of packings. Eur. J. Combin. \textbf{29}, 1862--1871 (2008). \url{https://doi.org/10.1016/j.ejc.2008.01.009}
@@ -707,14 +770,22 @@ The limit conditions are real quantified formulas. This proves algebraicity of t
 \bibitem{CW} Connelly, R., Whiteley, W.: Second-order rigidity and prestress stability for tensegrity frameworks. SIAM J. Discrete Math. \textbf{9}, 453--491 (1996). \url{https://doi.org/10.1137/S0895480192229236}
 \bibitem{CLO} Cox, D.A., Little, J., O'Shea, D.: Using Algebraic Geometry, 2nd edn. Springer, New York (2005). \url{https://doi.org/10.1007/b138611}
 \bibitem{Donev} Donev, A., Torquato, S., Stillinger, F.H., Connelly, R.: A linear programming algorithm to test for jamming in hard-sphere packings. J. Comput. Phys. \textbf{197}, 139--166 (2004). \url{https://doi.org/10.1016/j.jcp.2003.11.022}
+\bibitem{GHT} Gortler, S.J., Holmes-Cerfon, M., Theran, L.: Higher order rigidity and energy. Preprint (2025, revised 2026). \url{https://arxiv.org/abs/2506.03108v2}
 \bibitem{Hardt} Hardt, R.M.: Semi-algebraic local-triviality in semi-algebraic mappings. Am. J. Math. \textbf{102}, 291--302 (1980). \url{https://doi.org/10.2307/2374240}
+\bibitem{HR} He, Z., Robertz, D.: Second-order prestress stability and third-order rigidity of polyhedral surfaces. Preprint (2025, revised 2026). \url{https://arxiv.org/abs/2506.22019v3}
 \bibitem{Hi} Hinow, P.: A nonsmooth program for jamming hard spheres. Optim. Lett. \textbf{8}, 13--33 (2014). \url{https://doi.org/10.1007/s11590-012-0566-5}
 \bibitem{Ho} Hoffman, A.J.: On approximate solutions of systems of linear inequalities. J. Res. Natl. Bur. Stand. \textbf{49}, 263--265 (1952). \url{https://doi.org/10.6028/jres.049.027}
 \bibitem{LMNP} Li, G., Mordukhovich, B.S., Nghia, T.T.A., Pham, T.S.: Error bounds for parametric polynomial systems with applications to higher-order stability analysis and convergence rates. Math. Program. \textbf{168}, 313--346 (2018). \url{https://doi.org/10.1007/s10107-016-1014-6}
 \bibitem{LMP} Li, G., Mordukhovich, B.S., Pham, T.S.: New fractional error bounds for polynomial systems with applications to H\"olderian stability in optimization and spectral theory of tensors. Math. Program. \textbf{153}, 333--362 (2015). \url{https://doi.org/10.1007/s10107-014-0806-9}
+\bibitem{LSH} Li, X., Santangelo, C.D., Holmes-Cerfon, M.: Constrained optimization and higher-order rigidity of bar frameworks. Preprint (2025, revised 2026). \url{https://arxiv.org/abs/2509.23072v3}
 \bibitem{LP} Luo, Z.-Q., Pang, J.-S.: Error bounds for analytic systems and their applications. Math. Program. \textbf{67}, 1--28 (1994). \url{https://doi.org/10.1007/BF01582210}
+\bibitem{Naw} Nawratil, G.: A global approach for the redefinition of higher-order flexibility and rigidity. Mech. Mach. Theory \textbf{205}, 105853 (2025). \url{https://doi.org/10.1016/j.mechmachtheory.2024.105853}
 \bibitem{Pham} Pham, T.S.: Local minimizers of semi-algebraic functions from the viewpoint of tangencies. SIAM J. Optim. \textbf{30}, 1777--1794 (2020). \url{https://doi.org/10.1137/19M1237466}
 \bibitem{SWW} Sremac, S., Woerdeman, H.J., Wolkowicz, H.: Error bounds and singularity degree in semidefinite programming. SIAM J. Optim. \textbf{31}, 812--836 (2021). \url{https://doi.org/10.1137/19M1289327}
 \bibitem{Sturm} Sturm, J.F.: Error bounds for linear matrix inequalities. SIAM J. Optim. \textbf{10}, 1228--1248 (2000). \url{https://doi.org/10.1137/S1052623498338606}
+\bibitem{Ta} Tarnai, T.: Higher-order infinitesimal mechanisms. Acta Tech. Hung. \textbf{102}, 363--378 (1989).
+\bibitem{TL} Tarnai, T., Lengyel, A.: A remarkable structure of Leonardo and a higher-order infinitesimal mechanism. J. Mech. Mater. Struct. \textbf{6}, 591--604 (2011). \url{https://doi.org/10.2140/jomms.2011.6.591}
+\bibitem{WP} Wang, T., Pang, J.-S.: Global error bounds for convex quadratic inequality systems. Optimization \textbf{31}, 1--12 (1994). \url{https://doi.org/10.1080/02331939408844003}
+\bibitem{YLP} Yi, M., Li, G., Pong, T.K.: Error bound for convex inequality systems via error-bound residual functions. Preprint (2026). \url{https://arxiv.org/abs/2612.36997v1}
 \end{thebibliography}
 \end{document}

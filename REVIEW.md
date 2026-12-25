@@ -37,16 +37,35 @@ See the [manuscript](papers/polytopes/SeparationPolytopes.pdf), [proof audit](pa
 | §4, other limits | Test the linear face for the left derivative and its Hessian for a flat contact. At collisions separate coincident pairs before scaling. Lean checks the square growth estimate for the sequence of derivatives at zero. |
 | §5, examples | The trapezoid proof compares signed coordinates. The higher-dimensional family compares the entire convex hull using the terminal displacement. Lean checks the global optima in both constructions and counts the deletion rounds. The dimension increases with the depth. |
 
+## Scope of the literature comparison
+
+In Paper I the two extreme parameter values give different classical questions. The unrestricted problem admits repetitions. The largest feasible spacing fixes a packing problem, with a secondary score comparison whenever that packing is nonunique. The discrete literature also considers both objectives jointly. For a finite ground set the feasible subsets remain constant between successive pair distances. In the continuous square the optimum decreases strictly for five through nine sites. The classification determines the moving maximizers, their equality cases and the one-sided values throughout those intervals.
+
+| Case | Established input or elementary reduction | What requires a score comparison |
+|---|---|---|
+| Zero spacing | Convexity reduces the search to corners. Equal mass solves the probability problem. The finite rational-weight result applies when four divides the cardinality. | An elementary parity calculation covers the other cardinalities. Every optimum collides from five sites on. |
+| Two, three and four sites | The unrestricted solution stays feasible for two and four sites and through spacing one for three. | Above one the triangle must change shape. The perimeter is optimized up to the equilateral limit. |
+| First intervals for five through nine | The half-plane integral is classical. Cyclic balance also appears for regular polygons. | The truncation bounds corner occupancy. The cut bound has to be attained with the actual, generally unequal, gaps and to control equality in the convex decomposition. |
+| Packing endpoints | Classical packing gives the eight endpoint spacings. Uniqueness at eight and nine makes score evaluation immediate. | The seven-site free point must be selected. The uniform stability estimates address near-feasible configurations. |
+| Three jump levels | In disk coordinates $\rho=t/(2(1+t))$, Hinow’s Fig. 3 depicts the two six-site endpoints. His Table 1 also records the seven-site radius, shared with the eight-site packing. | For seven sites the match is at the level of the radius. In all three cases the classification proves that the endpoint wins and identifies the strict right loss and successor. |
+
+Paper II separates singularity degrees of convex systems from the deletion depth of unilateral contacts. The [detailed comparison](papers/polytopes/AUDIT.md#what-the-comparison-proves) includes the exact coefficient and states which arguments are outside the Lean verification.
+
 ## Reference register
 
-The two lists contain 6 and 20 published entries. Three are shared. The links identify the editions or records used for metadata. The last column records the role of each work. Specific theorem, example and figure citations were compared with the available texts. General background references are not premises for the new case computations.
+The bibliographies contain 24 entries in Paper I and 29 in Paper II. Three are shared, giving 50 distinct works. The English and Chinese editions of Paper I use the same numbering. Preprint versions are pinned to preserve theorem numbers. The register distinguishes direct comparisons, secondary attributions and background references.
 
 | Work | Article | Use or locator |
 |---|---|---|
+| [Alexander 1975](https://doi.org/10.2140/pjm.1975.56.297) | I | §2, example (1), and Proposition 3.1. The two ordered orientations in the energy give the factor two relative to the sum over unordered pairs. |
+| [Alexander and Stolarsky 1974](https://doi.org/10.1090/S0002-9947-1974-0350629-3) | I | Theorem 3.3 and Corollary 3.2 on a finite set with rational optimal weights. Convexity supplies the reduction to the four corners. |
+| [Barg, Boyvalenkov and Stoyanova](https://doi.org/10.1016/j.disc.2023.113346) | I | §1.1. The separation hypothesis is used for lower bounds on the spherical distance sum. |
 | [Baryshnikov, Bubenik and Kahle](https://doi.org/10.1093/imrn/rnt012) | Both | Clearance regularity and balance, [Corollary 3.4, Theorems 4.2 and 5.1](https://arxiv.org/pdf/1108.3061) |
 | Berge, *Topological Spaces*, translated by E. M. Patterson, Oliver and Boyd (1963) | II | Maximum theorem, Chap. VI, §3. Edition and locator checked through secondary records. The compactness proof is included. |
+| [Björck 1956](https://doi.org/10.1007/BF02589412) | I | Theorem 4, uniqueness for powers strictly between zero and two. Paper I uses a direct vertex argument at power one. |
 | [Bochnak, Coste and Roy](https://doi.org/10.1007/978-3-662-03718-8) | II | Real algebraic geometry and semialgebraic preparation |
 | [Bonnans and Shapiro](https://doi.org/10.1007/978-1-4612-1394-9) | II | Perturbation analysis and sensitivity |
+| [Borwein, Li and Yao](https://doi.org/10.1137/130919052) | II | Example 3.1, Theorem 3.3 and Remark 3.5. Polynomial chain, local bound and question on the exponent. |
 | [Burke and Ferris](https://doi.org/10.1137/0331063) | II | Linear growth terminology for sharp minima |
 | [Cevallos, Eisenbrand and Zenklusen](https://doi.org/10.1137/1.9781611974782.9) | I | Max-sum selection on finite ground sets, SODA 2017, pp. 130–142 |
 | [Connelly 1988](https://www.iri.upc.edu/people/ros/StructuralTopology/WholeIssues/st14-ocr.pdf#page=48) | II | Theorems 5.2, 6.1 and the release argument in the proof of Theorem 9.1 |
@@ -54,17 +73,39 @@ The two lists contain 6 and 20 published entries. Three are shared. The links id
 | [Connelly and Gortler](https://doi.org/10.1007/s00454-015-9670-5) | II | Successive stress restrictions in universal rigidity |
 | [Connelly and Whiteley](https://doi.org/10.1137/S0895480192229236) | II | Second-order strut equations |
 | [Cox, Little and O’Shea](https://doi.org/10.1007/b138611) | II | Second edition, isolated-root Bézout bound for the nonsingular active subsystems |
+| [Demaine et al.](https://doi.org/10.1016/j.comgeo.2008.04.005) | I | Theorem 4.1 on selecting distinct vertices of a regular polygon. The signs of the cut inequalities for the square marks are proved in Paper I. |
 | [Donev et al.](https://doi.org/10.1016/j.jcp.2003.11.022) | II | Linear programming tests for jamming |
+| [Drezner, Kalczynski and Salhi](https://doi.org/10.1016/j.omega.2018.08.013) | I | Continuous locations under a lower separation bound in a convex polygon, with fixed communities in the objective |
+| [Fejes Tóth 1956](https://doi.org/10.1007/BF02020534) | I | Classical maximum chord sum on a circle |
+| [Finch, v2](https://arxiv.org/abs/2611.31045v2) | I | Theorem 2.2, Corollary 2.3 and Example 2.4. The square energy is $(2+\sqrt2)/4$ for probability measures. |
+| [Gortler, Holmes-Cerfon and Theran, v2](https://arxiv.org/abs/2506.03108v2) | II | Theorem 4.1, equation (9), Definition 4.2 and Figs. 4–5. Half the tight growth order and the Leonardo-3 example. |
 | [Hardt](https://doi.org/10.2307/2374240) | II | Optional simultaneous semialgebraic triviality on the open pieces. The formal proof does not use it. |
-| [Hinow](https://doi.org/10.1007/s11590-012-0566-5) | Both | §2, Lemma 1 and Fig. 3 on clearance maxima and jamming |
+| [He and Robertz, v3](https://arxiv.org/abs/2506.22019v3) | II | §4, higher-order tests for polyhedral surfaces |
+| [Hinow](https://doi.org/10.1007/s11590-012-0566-5) | Both | §2, Lemma 1, Figs. 3–4 and Table 1. Six-site labels $T^6_3,T^6_5$ and the common radius polynomial of $T^7_6,T^8_{14}$. |
 | [Hoffman](https://doi.org/10.6028/jres.049.027) | II | Linear inequalities and distance to a fixed polyhedron |
-| [Li, Mordukhovich, Nghia and Pham](https://doi.org/10.1007/s10107-016-1014-6) | II | Parametric polynomial systems, published version in *Math. Program.* 168, 313–346 |
+| [Hou and Shao](https://doi.org/10.1007/s00454-010-9307-7) | I | Interval proof for five sites on a sphere and the same distance sum |
+| [Kuby 1987](https://doi.org/10.1111/j.1538-4632.1987.tb00133.x) | I | Network models and a multicriteria approach using minimum and average separation |
 | [Li, Mordukhovich and Pham](https://doi.org/10.1007/s10107-014-0806-9) | II | Example 3.2 and its reference 36 on chains of powers |
+| [Li, Mordukhovich, Nghia and Pham](https://doi.org/10.1007/s10107-016-1014-6) | II | Parametric polynomial systems, published version in *Math. Program.* 168, 313–346 |
+| [Li, Santangelo and Holmes-Cerfon, v3](https://arxiv.org/abs/2509.23072v3) | II | Theorems 3.5 and 5.4. The cubic criterion has isostatic and constraint independence hypotheses. |
 | [Luo and Pang](https://doi.org/10.1007/BF01582210) | II | Source credited for the quadratic case in the previous example |
-| [Markót](https://doi.org/10.1007/s10898-021-01086-z) | I | Interval methods for the square packing problem |
+| [Lángi](https://doi.org/10.1007/s13366-012-0120-8) | I | Fig. 1 and preceding paragraph, perimeter of the corner triangle |
+| [Markót and Csendes](https://doi.org/10.1137/S1052623403425617) | I | Verified interval method for 28–30 circles |
+| [Markót](https://doi.org/10.1007/s10898-021-01086-z) | I | Interval enclosures of the optimum and optimizers for 31–33 circles |
+| [Nawratil 2025](https://doi.org/10.1016/j.mechmachtheory.2024.105853) | II | Definitions 3–4 and Example 5, intersection multiplicities of mechanisms |
+| [Nurmela and Östergård](https://doi.org/10.1007/PL00009472) | I | §3, Table 3, pp. 448–449. Packing proofs including six through nine sites. |
+| [Parreño, Álvarez-Valdés and Martí](https://doi.org/10.1016/j.ejor.2020.07.053) | I | Model 5, Bi-level MaxSum. The threshold is the best minimum distance on the finite candidate set. |
 | [Pham](https://doi.org/10.1137/19M1237466) | II | Tangency exponents, *SIAM J. Optim.* 30, 1777–1794 |
-| [Schaer](https://doi.org/10.4153/CMB-1965-018-9) | I | Table 1, classical square packing data and the point-distance convention |
+| [Schaer and Meir](https://doi.org/10.4153/CMB-1965-004-x) | I | Equation (1) and its equality case for eight sites |
+| [Schaer](https://doi.org/10.4153/CMB-1965-018-9) | I | Table 1, Fig. 1 and the nine-site uniqueness argument. The seven-site proof is reported there and treated explicitly in Nurmela and Östergård. |
 | [Sremac, Woerdeman and Wolkowicz](https://doi.org/10.1137/19M1289327) | II | Singularity degree, published version in *SIAM J. Optim.* 31, 812–836 |
+| [Stolarsky 1975](https://doi.org/10.2307/2040718) | I | Separation deduced from optimality on the unit two-sphere |
 | [Sturm](https://doi.org/10.1137/S1052623498338606) | II | Reciprocal powers of two in linear matrix inequality bounds |
+| Tarnai 1989 | II | Acta Tech. Hung. 102, 363–378. Attribution for the chain via Tarnai and Lengyel (2011), p. 594. |
+| [Tarnai and Lengyel](https://doi.org/10.2140/jomms.2011.6.591) | II | Fig. 3 and p. 594, mechanism order seven versus elongation order eight for three units |
+| [Wang and Pang](https://doi.org/10.1080/02331939408844003) | II | Global estimate checked against the publisher abstract. Theorem 3.1 and the degree convention on p. 7 are identified in Yi, Li and Pong, following Definition 3.3 and Theorem 4.3. |
+| [Yang, Bui and Loxton](https://doi.org/10.1016/j.ejor.2026.02.030) | I | Fixed cutoff in a discrete bi-objective model with a median objective and a max-sum objective |
+| [Yi, Li and Pong, v1](https://arxiv.org/abs/2612.36997v1) | II | Definitions 3.1, 3.3 and 4.1, Lemma 3.1, Theorem 4.3 and Example 4.1. Compare the ordered decomposition with the chain and the initial linear cone separately. |
+| [Yuan and Ding](https://doi.org/10.1017/S0025557200174947) | I | Necessary and sufficient fitting conditions for a prescribed triangle |
 
-The text of Paper II also points to [Coste's lecture notes](https://perso.univ-rennes1.fr/michel.coste/polyens/RASroot.pdf), [Gortler, Holmes-Cerfon and Theran](https://arxiv.org/abs/2506.03108) and [Li, Santangelo and Holmes-Cerfon](https://arxiv.org/abs/2509.23072). These and the companion manuscripts are identified in the text outside the numbered bibliographies.
+[Coste’s lecture notes](https://perso.univ-rennes1.fr/michel.coste/polyens/RASroot.pdf) and the two companion manuscripts are linked in the text outside the numbered bibliographies.

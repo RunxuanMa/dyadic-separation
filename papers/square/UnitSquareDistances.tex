@@ -459,7 +459,7 @@ We determine
 \[
  F_n(t)=\max\{S(X):X\in Q^n,\ \delta(X)\ge t\},\qquad 0<t\le T_n.
 \]
-All maxima exist by compactness. The analogous objective on a finite set of candidate sites is studied in max-sum diversification \cite{CEZ}. In the square the sites vary continuously. Work on hard spheres \cite{BBK,Hi} identifies critical spacings for feasibility, and interval methods for circle packing \cite{Markot} give rigorous bounds for the last feasible spacing. Our covers must also compare scores at intermediate spacings. In particular a configuration allowing an increase in its minimum distance can still maximize the sum at the specified spacing.
+All maxima exist by compactness. The two endpoints have simple interpretations. Allowing $t=0$ gives the unrestricted distance sum, with repetitions permitted. At $T_n$ we maximize the sum among all best packings. Between them both the sites and the set of active pairs can change.
 
 Two tuples are equivalent if a
 square symmetry and a permutation take one to the other. We give a
@@ -512,6 +512,45 @@ except at the specified ties. At a jump the row just to the right has an
 open left endpoint. Its continuous extension is used to compute the
 right limit. All decimal endpoints of isolating intervals are rational.
 
+\subsection*{What the endpoint problems determine}
+
+\paragraph{Distance sums and energy.}
+For the empirical probability measure $\mu_X=n^{-1}\sum_i\delta_{p_i}$, the distance energy is
+\[
+ I(\mu_X)=\iint\|x-y\|\,d\mu_X(x)\,d\mu_X(y)=2S(X)/n^2.
+\]
+The factor two counts ordered pairs. Bj\"orck \cite[Theorem~4]{Bj} proves uniqueness for maximizing probability measures with distance power in $(0,2)$. On the square the uniform corner measure gives $I=(2+\sqrt2)/4$ \cite[Example~2.4]{Finch}. Indeed, convexity moves mass to vertices without decreasing $I$, and the corner potentials are equal. The finite-set theorem and rational-weight corollary of Alexander and Stolarsky \cite[Theorem~3.3, Corollary~3.2]{AS} already yield the equal-multiplicity solution when $4\mid n$.
+
+For completeness, the integer calculation for every $n$ is short. At $t=0$ every site of a maximizing tuple is a corner. Otherwise vary it both ways parallel to a side. Equality in convexity would force all other sites onto that parallel line, and moving one site perpendicularly into the square would increase the sum. For cyclic corner counts $a,b,c,d$ put $A=a+c$, $B=b+d$. Then
+\[
+ S=\frac{2+\sqrt2}{8}n^2-\frac{2-\sqrt2}{8}(A-B)^2
+       -\frac{\sqrt2}{4}\big((a-c)^2+(b-d)^2\big).
+\]
+Balance each opposite pair. For odd $n$ the last penalty is fixed and $|A-B|=1$ is best. For even $n$ choose $A,B$ both even and as equal as possible: the penalty for a difference of two is $(2-\sqrt2)/2$, less than the odd-pair penalty $\sqrt2/2$. Thus for $n=4m+r$, $0\le r<4$, each corner receives $m$ or $m+1$ sites, with the two extra sites opposite for $r=2$. This settles all feasible spacings for $n=2,4$ and $t\le1$ for $n=3$. For $n\ge5$ every unrestricted maximizer has collisions.
+
+The role of separation depends on the container. On a circle the regular polygon maximizes the chord sum \cite{FT}. On the unit two-sphere Stolarsky \cite{Stol} deduces separation from maximality, and Barg, Boyvalenkov and Stoyanova \cite{BBS} use prescribed separation to bound the distance sum from below. Here we seek the sharp upper envelope under the separation constraint.
+
+\paragraph{Dispersion with a distance threshold.}
+Kuby \cite{Kuby} combined minimum and average separation in network location. At fixed cardinality the average is proportional to $S$. Parre\~no, \'Alvarez-Vald\'es and Mart\'i \cite[Model~5]{PAM} first maximize the minimum distance and then maximize the sum over the ties. This is the finite-set counterpart of $F_n(T_n)$. Yang, Bui and Loxton \cite{YBL} include a prescribed pairwise cutoff and the max-sum objective in a bi-objective facility model with a $p$-median criterion. For approximation algorithms on finite ground sets see \cite{CEZ}. With finitely many candidate sites a cutoff can change the feasible family only at finitely many pair distances, so the optimal sum is a step function. In the square the sites move continuously and $F_n$ is strictly decreasing for $5\le n\le9$. A continuous model of Drezner, Kalczynski and Salhi \cite{DKS} imposes separation inside a convex polygon and maximizes clearance from given communities.
+
+\paragraph{Best packings and the three jump levels.}
+Schaer and Meir \cite{SM} and Schaer \cite{Schaer} give uniqueness at $T_8$ and $T_9$, respectively, so evaluation there suffices. At $T_7$ a site is free \cite[Fig.~1]{Schaer}, and Section~\ref{sq:seven} selects its unique best position. Critical configurations for clearance are studied in \cite{BBK,Hi}. To compare with disks inside the unit square, rescale the centre square of side $1-2\rho$ to side one. Thus $t=2\rho/(1-2\rho)$ and $\rho=t/(2(1+t))$. The two six-site configurations at the jumps are pictured in Hinow \cite[Fig.~3]{Hi}. Substitution gives the following match with his Table~1.
+\[
+\begin{array}{ccl}
+\toprule
+ t & \text{Hinow's labels} & \text{polynomial vanishing at }\rho\\
+\midrule
+ d_6 & T^6_3 & 1-6\rho+2\rho^2\\
+ e_6 & T^6_5 & 1-8\rho+14\rho^2\\
+ d_7=T_8 & T^7_6,\ T^8_{14} & -1+8\rho-8\rho^2-32\rho^3+32\rho^4\\
+\bottomrule
+\end{array}
+\]
+The last row compares radii. Our seven-site row II at $d_7$ deletes one inner site from the optimal eight-site packing. Equality of radii alone does not identify a contact graph. The score comparisons in Sections~\ref{sq:six} and~\ref{sq:seven} establish global optimality at each of these levels, a strict drop immediately afterwards and the branch that supplies the right limit.
+
+\paragraph{Computer-assisted comparisons.}
+Nurmela and \"Osterg{\aa}rd \cite[Sect.~3, Table~3]{NO} give computer-assisted packing proofs including $6\le n\le9$. Verified interval methods for square packing include \cite{MC,Markot}. Hou and Shao \cite{HS} use intervals for the five-point distance sum on a sphere. Our covers compare a moving candidate with \emph{all} feasible tuples over intervals of $t$. In particular, a packing test cannot decide which of two feasible branches wins on either side of a score crossing.
+
 \paragraph{Proof structure.}
 We prove the cases $2\le n\le5$ here, including the integer inequalities
 for five sites, and give a common analytic proof of the first interval
@@ -529,6 +568,8 @@ strict monotonicity assertions once the equality cases have been
 established.
 
 \section{Two, three and four sites}\label{sq:small}
+
+For three sites the sum is the perimeter. The unrestricted triangle is illustrated in L\'angi \cite[Fig.~1]{Langi}. Yuan and Ding \cite{YD} characterize which prescribed triples of lengths fit in a square. Here the lengths vary, and for $t>1$ we must optimize the perimeter after the corner triangle has become infeasible.
 
 Let $O=(0,0)$, $K=(1,0)$, $Y=(0,1)$, $Z=(1,1)$,
 $\mathcal C=\{O,K,Y,Z\}$, and $B=4+2\sqrt2$. The formulas are
@@ -652,7 +693,11 @@ The remaining polygon is the convex hull of the marks. We obtain a
 convex decomposition into ordered corner-and-mark lists with unit
 corner capacities and unrestricted mark multiplicities.
 
-To bound these lists consider half-planes
+We apply the hyperplane integral for distance energy \cite[Sect.~2, Example~1 and Proposition~3.1]{Alex}. In the plane its normalization follows from
+\[
+ \|v\|=\tfrac14\int_0^{2\pi}|v\cdot u_\theta|\,d\theta .
+\]
+Consider half-planes
 $H=\{x:x\cdot u_\theta\le p\}$ with
 $u_\theta=(\cos\theta,\sin\theta)$ and measure
 $d\mu=dp\,d\theta/4$ for $0\le\theta<2\pi$. The measure of the cuts
@@ -704,6 +749,7 @@ a cut selects a cyclic block of marks. Every proper nonempty block
 occurs for an open family of cuts. The equality condition is therefore
 that every block of length $\ell$ contains either
 $\lfloor\ell q/m\rfloor$ or $\lceil\ell q/m\rceil$ additional sites.
+This cyclic balance has a parallel in the chord-sum theorem for subsets of a regular polygon \cite[Theorem~4.1]{Dem}. Our marks generally have alternating gaps, and the cut argument also accounts for corner capacities and possible multiplicities.
 For eight marks, one additional site is arbitrary, two must be
 opposite, three have cyclic gaps $2,3,3$, and four alternate. For
 five take the complement of a three-site choice. These statements
@@ -1345,12 +1391,30 @@ The classification is a computer-assisted proof. The separate manuscript \href{h
 
 \noindent\textbf{Data and code availability.} The source, Online Resource~1, programs, certificates and reference transcripts are available at \url{https://github.com/RunxuanMa/dyadic-separation}. The verification record there describes the scope of each check.
 
-\begin{thebibliography}{9}\small\setlength{\itemsep}{3pt}
+\begin{thebibliography}{99}\fontsize{9.5pt}{10.7pt}\selectfont\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{Alex} Alexander, R.: Generalized sums of distances. Pac. J. Math. \textbf{56}, 297--304 (1975). \url{https://doi.org/10.2140/pjm.1975.56.297}
+\bibitem{AS} Alexander, R., Stolarsky, K.B.: Extremal problems of distance geometry related to energy integrals. Trans. Am. Math. Soc. \textbf{193}, 1--31 (1974). \url{https://doi.org/10.1090/S0002-9947-1974-0350629-3}
+\bibitem{BBS} Barg, A., Boyvalenkov, P., Stoyanova, M.: Bounds for the sum of distances of spherical sets of small size. Discrete Math. \textbf{346}, 113346 (2023). \url{https://doi.org/10.1016/j.disc.2023.113346}
 \bibitem{BBK} Baryshnikov, Y., Bubenik, P., Kahle, M.: Min-type Morse theory for configuration spaces of hard spheres. Int. Math. Res. Not. \textbf{2014}, 2577--2592 (2014). \url{https://doi.org/10.1093/imrn/rnt012}
+\bibitem{Bj} Bj\"orck, G.: Distributions of positive mass, which maximize a certain generalized energy integral. Ark. Mat. \textbf{3}, 255--269 (1956). \url{https://doi.org/10.1007/BF02589412}
 \bibitem{CEZ} Cevallos, A., Eisenbrand, F., Zenklusen, R.: Local search for max-sum diversification. In: Proceedings of the Twenty-Eighth Annual ACM-SIAM Symposium on Discrete Algorithms, pp.~130--142. SIAM, Philadelphia (2017). \url{https://doi.org/10.1137/1.9781611974782.9}
 \bibitem{Spine} Connelly, R.: Rigidity of packings. Eur. J. Combin. \textbf{29}, 1862--1871 (2008). \url{https://doi.org/10.1016/j.ejc.2008.01.009}
+\bibitem{Dem} Demaine, E.D., Gomez-Martin, F., Meijer, H., Rappaport, D., Taslakian, P., Toussaint, G.T., Winograd, T., Wood, D.R.: The distance geometry of music. Comput. Geom. \textbf{42}, 429--454 (2009). \url{https://doi.org/10.1016/j.comgeo.2008.04.005}
+\bibitem{DKS} Drezner, Z., Kalczynski, P., Salhi, S.: The planar multiple obnoxious facilities location problem: A Voronoi based heuristic. Omega \textbf{87}, 105--116 (2019). \url{https://doi.org/10.1016/j.omega.2018.08.013}
+\bibitem{FT} Fejes T\'oth, L.: On the sum of distances determined by a pointset. Acta Math. Acad. Sci. Hung. \textbf{7}, 397--401 (1956). \url{https://doi.org/10.1007/BF02020534}
+\bibitem{Finch} Finch, S.: When positivity matters: Maximal distance integrals on curves and surfaces. Preprint (2026). \url{https://arxiv.org/abs/2611.31045v2}
 \bibitem{Hi} Hinow, P.: A nonsmooth program for jamming hard spheres. Optim. Lett. \textbf{8}, 13--33 (2014). \url{https://doi.org/10.1007/s11590-012-0566-5}
-\bibitem{Markot} Mark\'ot, M.C.: Improved interval methods for solving circle packing problems in the unit square. J. Glob. Optim. \textbf{81}, 773--803 (2021). \url{https://doi.org/10.1007/s10898-021-01086-z}
+\bibitem{HS} Hou, X., Shao, J.: Spherical distribution of 5 points with maximal distance sum. Discrete Comput. Geom. \textbf{46}, 156--174 (2011). \url{https://doi.org/10.1007/s00454-010-9307-7}
+\bibitem{Kuby} Kuby, M.J.: Programming models for facility dispersion: The $p$-dispersion and maxisum dispersion problems. Geogr. Anal. \textbf{19}, 315--329 (1987). \url{https://doi.org/10.1111/j.1538-4632.1987.tb00133.x}
+\bibitem{Langi} L\'angi, Z.: On the perimeters of simple polygons contained in a plane convex body. Beitr. Algebra Geom. \textbf{54}, 643--649 (2013). \url{https://doi.org/10.1007/s13366-012-0120-8}
+\bibitem{Markot} Mark\'ot, M.Cs.: Improved interval methods for solving circle packing problems in the unit square. J. Glob. Optim. \textbf{81}, 773--803 (2021). \url{https://doi.org/10.1007/s10898-021-01086-z}
+\bibitem{MC} Mark\'ot, M.Cs., Csendes, T.: A new verified optimization technique for the ``packing circles in a unit square'' problems. SIAM J. Optim. \textbf{16}, 193--219 (2005). \url{https://doi.org/10.1137/S1052623403425617}
+\bibitem{NO} Nurmela, K.J., \"Osterg{\aa}rd, P.R.J.: More optimal packings of equal circles in a square. Discrete Comput. Geom. \textbf{22}, 439--457 (1999). \url{https://doi.org/10.1007/PL00009472}
+\bibitem{PAM} Parre\~no, F., \'Alvarez-Vald\'es, R., Mart\'i, R.: Measuring diversity. A review and an empirical analysis. Eur. J. Oper. Res. \textbf{289}, 515--532 (2021). \url{https://doi.org/10.1016/j.ejor.2020.07.053}
 \bibitem{Schaer} Schaer, J.: The densest packing of 9 circles in a square. Can. Math. Bull. \textbf{8}, 273--277 (1965). \url{https://doi.org/10.4153/CMB-1965-018-9}
+\bibitem{SM} Schaer, J., Meir, A.: On a geometric extremum problem. Can. Math. Bull. \textbf{8}, 21--27 (1965). \url{https://doi.org/10.4153/CMB-1965-004-x}
+\bibitem{Stol} Stolarsky, K.B.: Spherical distributions of $N$ points with maximal distance sums are well spaced. Proc. Am. Math. Soc. \textbf{48}, 203--206 (1975). \url{https://doi.org/10.2307/2040718}
+\bibitem{YBL} Yang, Y., Bui, H.T., Loxton, R.: An exact method for the bi-objective $p$-median max-sum diversity problem. Eur. J. Oper. Res. \textbf{333}, 689--700 (2026). \url{https://doi.org/10.1016/j.ejor.2026.02.030}
+\bibitem{YD} Yuan, L., Ding, R.: Triangles in squares. Math. Gaz. \textbf{88}, 219--225 (2004). \url{https://doi.org/10.1017/S0025557200174947}
 \end{thebibliography}
 \end{document}

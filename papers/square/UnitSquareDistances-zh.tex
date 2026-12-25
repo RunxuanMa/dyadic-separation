@@ -53,7 +53,7 @@
 \medskip
 \noindent\textbf{摘要}\quad 在闭单位正方形内放置 $n$ 个点，要求任意两点之间的欧氏距离不小于给定值。对每个 $2\le n\le9$，我们随间距下限的变化，给出使所有点对距离之和最大的全部构型。答案由 25 个解析分支组成。三处转折出现向下跳跃，另有三处各有两个不等价的构型同时达到最大值。我们用截角和半平面内的整数计数统一处理起始区间，再结合几何化简与有限次整数运算完成其余比较。临界参数由代数方程或隔离区间内的唯一交点确定。我们区分断点处的函数值与右极限，并在八个装填极限处给出定量稳定性估计。配套证明补充材料收录了较长的分类论证、精确算术程序及复核数据。
 \medskip
-\par\noindent\textbf{阅读指引}\quad 定理~\ref{sq:class} 列出各情形的分支数和例外参数。第~\pageref{sq:atlas} 页图谱展示每个分支内部的一个实例。六至九点的详细论证是本文证明的一部分，见\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{电子补充材料}。论文 II \cite{II} 独立建立一般理论。
+\par\noindent\textbf{阅读指引}\quad 定理~\ref{sq:class} 列出各情形的分支数和例外参数。第~\pageref{sq:atlas} 页图谱展示每个分支内部的一个实例。六至九点的详细论证是本文证明的一部分，见\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/supplement}{电子补充材料}。\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.pdf}{论文 II} 独立建立一般理论。
 \par\smallskip\noindent\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/UnitSquareDistances.pdf}{英文原文}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/docs/index.html}{交互图谱（下载后用浏览器打开）}\quad $\cdot$\quad\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/square/certificates}{整数证书}
 \begingroup\small\tableofcontents\endgroup
 \clearpage
@@ -464,7 +464,7 @@
 \[
  F_n(t)=\max\{S(X):X\in Q^n,\ \delta(X)\ge t\},\qquad 0<t\le T_n.
 \]
-由紧致性，上述最大值均可达到。分类的关键是在每个固定间距的可行集上比较距离和。Hinow \cite{Hi} 研究的临界装填有助于识别可能丧失可行性的构型。证明也须考察那些还能在局部增大最小间距的竞争构型。若两个点列可通过正方形的对称变换与点的置换互相得到，就称它们等价。下文用无序点集给出轨道代表。对于边长为 $L$、间距下限为 $\varepsilon$ 的正方形，把 $t=\varepsilon/L$ 时的坐标与最优值同时乘以 $L$ 即可。
+由紧致性，上述最大值均可达到。若允许 $t=0$，就得到可含重合点的无约束距离和问题。在 $T_n$ 处，则要在所有最密装填中选出距离和最大的构型。在这两个端点之间，点的位置和接触点对都可能改变。若两个点列可通过正方形的对称变换与点的置换互相得到，就称它们等价。下文用无序点集给出轨道代表。对于边长为 $L$、间距下限为 $\varepsilon$ 的正方形，把 $t=\varepsilon/L$ 时的坐标与最优值同时乘以 $L$ 即可。
 \begin{theorem}[二至九点的完整分类]\label{sq:class}
 下表给出装填极限、定义域具有非空内部的公式数、全部内部不连续点和全部有多个最优轨道的参数。每处不连续均为向右的向下跳跃。每个并列点恰有两个最优轨道，其余每个正的可行间距恰有一个。第~\ref{sq:small} 至~\ref{sq:nine} 节的公式与隔离区间确定了最优值和所有最优构型。
 \[
@@ -494,11 +494,48 @@
 \]
 第 $i$ 行上的答案为 $F_n(t)=J_{n,i}(t)$，无需再对坐标做优化。若相邻两行均含公共端点，除指定的并列点外，两行在此给出等价构型。跳点右侧分支的左端点是开的，其连续延拓值给出右极限。隔离区间端点的小数均表示精确有理数。
 
+\subsection*{从两个端点到完整参数分类}
+
+\paragraph{距离和与距离能量}对经验概率测度 $\mu_X=n^{-1}\sum_i\delta_{p_i}$，距离能量为
+\[
+ I(\mu_X)=\iint\|x-y\|\,d\mu_X(x)\,d\mu_X(y)=2S(X)/n^2.
+\]
+因积分对有序点对求和，故须乘以二。Bj\"orck \cite[定理~4]{Bj} 证明了距离幂次在 $(0,2)$ 时最大能量概率测度的唯一性。单位正方形上，四角均匀分布的最大能量为 $(2+\sqrt2)/4$ \cite[例~2.4]{Finch}。事实上，利用凸性可将质量分配到顶点而不减小能量，四角的势又彼此相等。当 $4\mid n$ 时，Alexander 与 Stolarsky 的有限点集定理及有理权重推论 \cite[定理~3.3、推论~3.2]{AS} 已能推出四角等重数最优。
+
+任意 $n$ 的整数情形也可直接计算。当 $t=0$ 时，若最优点列中某一点不在角上，则可沿平行于某条边的方向向两侧移动。凸性取等迫使其余各点都在这条直线上，而将任一点沿垂直方向稍作可行移动会增大距离和。设四角重数依次为 $a,b,c,d$，令 $A=a+c$，$B=b+d$，则
+\[
+ S=\frac{2+\sqrt2}{8}n^2-\frac{2-\sqrt2}{8}(A-B)^2
+       -\frac{\sqrt2}{4}\big((a-c)^2+(b-d)^2\big).
+\]
+先把每组对角的重数尽量均分。若 $n$ 为奇数，末项固定，取 $|A-B|=1$ 最优。若 $n$ 为偶数，则应取最接近的两个偶数，因为相差二的代价 $(2-\sqrt2)/2$ 小于两者均为奇数时的代价 $\sqrt2/2$。故当 $n=4m+r$、$0\le r<4$ 时，每角重数为 $m$ 或 $m+1$，且 $r=2$ 时两个额外点放在对角。这就解决了二点、四点的整个可行区间及三点的 $t\le1$ 区间。对 $n\ge5$，所有无约束最优解都含重合点。
+
+容器会改变间距条件的作用。在圆周上，正多边形使弦长总和最大 \cite{FT}。在单位二维球面上，Stolarsky \cite{Stol} 由距离和最大推出分离度下界，Barg 等 \cite{BBS} 则在给定分离度后估计距离和的下界。本文求给定间距下距离和的精确上界及其全部等号构型。
+
+\paragraph{带间距门槛的分散问题}Kuby \cite{Kuby} 在网络选址中综合考虑最小间距与平均间距，点数固定时平均间距与 $S$ 成正比。Parre\~no 等 \cite[模型~5]{PAM} 先使最小间距达到最大，再在并列解中最大化距离和，恰好对应有限候选集上的 $F_n(T_n)$。Yang 等 \cite{YBL} 在包含 $p$-中位目标的双目标选址模型中设定点对间距门槛，并将最大距离和作为另一目标。有限候选集上的近似算法见 \cite{CEZ}。候选点有限时，只有越过某个点对距离才可能改变可行集，故最优距离和是阶梯函数。在正方形中各点可连续移动，$5\le n\le9$ 时 $F_n$ 严格递减。Drezner 等 \cite{DKS} 也在凸多边形内连续选址并要求设施之间保持间距，其目标是使设施到给定居民点的最小距离最大。
+
+\paragraph{最密装填与三处跳跃}Schaer 与 Meir \cite{SM} 以及 Schaer \cite{Schaer} 分别证明了 $T_8$、$T_9$ 处装填的唯一性，在这两处代入坐标即可。$T_7$ 处有一个点可以自由移动 \cite[图~1]{Schaer}，第~\ref{sq:seven} 节确定其唯一最优位置。关于最小间距的临界构型见 \cite{BBK,Hi}。单位正方形内容纳半径为 $\rho$ 的圆盘时，圆心所在正方形的边长为 $1-2\rho$。将其缩放到边长一，得到 $t=2\rho/(1-2\rho)$ 和 $\rho=t/(2(1+t))$。六点两处跳跃的端点构型已见 Hinow \cite[图~3]{Hi}。代入后得到与该文表~1 的对应关系。
+\[
+\begin{array}{ccl}
+\toprule
+ t & \text{Hinow 的编号} & \text{在 }\rho\text{ 处为零的多项式}\\
+\midrule
+ d_6 & T^6_3 & 1-6\rho+2\rho^2\\
+ e_6 & T^6_5 & 1-8\rho+14\rho^2\\
+ d_7=T_8 & T^7_6,\ T^8_{14} & -1+8\rho-8\rho^2-32\rho^3+32\rho^4\\
+\bottomrule
+\end{array}
+\]
+末行比较的是半径。本文七点第 II 行在 $d_7$ 处的构型可由八点最密装填删去一个内点得到。相同半径可以对应不同接触图。第~\ref{sq:six}、\ref{sq:seven} 节的距离和比较证明了这三处的全局最优性，确定了向右的严格下降及给出右极限的后继分支。
+
+\paragraph{计算机辅助证明}Nurmela 与 \"Osterg{\aa}rd \cite[第~3 节、表~3]{NO} 给出了包括六至九点在内的装填计算机辅助证明。正方形圆堆积的严格区间方法见 \cite{MC,Markot}，Hou 与 Shao \cite{HS} 用区间方法处理了球面五点的距离和问题。本文的覆盖论证在整个参数区间上比较随 $t$ 移动的候选构型与所有可行点列。特别地，两个可行分支在交点两侧的优劣需要直接比较距离和。
+
 \paragraph{证明结构}本文给出 $2\le n\le5$ 的证明，包括五点时的整数不等式，并为 $5\le n\le9$ 的首个区间给出统一的解析证明。其余比较引用按点数编号的配套报告 R6、R7、R8 和 R9。下文逐一指出证明覆盖性、严格比较与例外等号情形的章节。这些证明构成分类的依据。定理 V2、V3 另以一致估计复核各装填极限和六点的整个第二分支。
 
 还有两个基本事实有助于读表。首先，令 $s\uparrow t$，在相应最优构型中取收敛子列，极限在 $t$ 处可行。结合单调性，得到 $F_n(t-)=F_n(t)$。其次，若 $s$ 处每个最优构型都有距离恰为 $s$ 的点对，而某个 $t>s$ 满足 $F_n(t)=F_n(s)$，则 $t$ 处的最优构型在 $s$ 处也最优，却没有这样的点对，产生矛盾。对 $n\ge5$ 的每一行及 $n=3$ 的第二行，每个所含间距都有接触点对。因此一旦确定所有等号情形，严格单调性即得证。
 
 \section{二点、三点与四点}\label{sq:small}
+
+三点的距离和就是三角形的周长。无约束的最优三角形见 L\'angi \cite[图~1]{Langi}。Yuan 与 Ding \cite{YD} 给出了三边长已知的三角形能放入正方形的充要条件。这里三边长均可变化，$t>1$ 时三个角点构成的三角形已不可行，需要重新求最大周长。
 
 记 $O=(0,0)$、$K=(1,0)$、$Y=(0,1)$、$Z=(1,1)$，令 $\mathcal C=\{O,K,Y,Z\}$，$B=4+2\sqrt2$。各情形的公式如下。
 \[
@@ -552,8 +589,8 @@ n & t & \text{最优点集} & F_n(t)\\
 \[
 \begin{array}{ccll}
 \toprule
- n& t &\text{Indices} &F_n(t)\\
  n& t &\text{标记点编号} &F_n(t)\\
+\midrule
  5 &(0,1/2]&0 & B+G\\
  6 &(0,1/2]&0,4 & B+2G+\sqrt2 C\\
  7 &(0,1/2]&0,2,5 & B+3G+C+1+\sqrt2 a\\
@@ -567,7 +604,11 @@ n & t & \text{最优点集} & F_n(t)\\
 \begin{proof}
 在每个角点附近，以两条邻边为局部坐标轴，截去开角区 $x+y<t$。四个角区互不相交。以角平分线将每个角区分成两半，每半的直径至多为 $t$，在其闭包中也只有角点与被排除的标记点之间才能取等号。因此一个角区至多含两个点。若有一个点，可将它写成角区三个顶点的凸组合。若有两个点，令 $s_i=x_i+y_i$。由三角不等式，$s_1+s_2\ge t$。固定 $s_i$，先把各点分解到相应线段与两坐标轴的交点上。选定坐标轴后，点对仿射依赖于 $(s_1,s_2)$，而后者位于以 $(0,t),(t,0),(t,t)$ 为顶点的三角形中。因此分解所得的点列不会重复使用该角点。剩余多边形是标记点的凸包。由此得到由角点和标记点组成的有序点列的凸分解，每个角点至多用一次，标记点的重数不限。
 
-为估计这些点列的距离和，考虑半平面 $H=\{x:x\cdot u_\theta\le p\}$，其中 $u_\theta=(\cos\theta,\sin\theta)$，在 $0\le\theta<2\pi$ 上取测度 $d\mu=dp\,d\theta/4$。对投影长度的绝对值积分可知，将两点分开的所有切割的测度等于两点之间的距离。若 $N(H)$ 按重数计入半平面中的点，则
+对这些点列应用 Alexander 的超平面积分公式 \cite[第~2 节例~1、命题~3.1]{Alex}。在平面中，归一化因子来自投影恒等式
+\[
+ \|v\|=\tfrac14\int_0^{2\pi}|v\cdot u_\theta|\,d\theta .
+\]
+考虑半平面 $H=\{x:x\cdot u_\theta\le p\}$，其中 $u_\theta=(\cos\theta,\sin\theta)$，在 $0\le\theta<2\pi$ 上取测度 $d\mu=dp\,d\theta/4$。对投影长度的绝对值积分可知，将两点分开的所有切割的测度等于两点之间的距离。若 $N(H)$ 按重数计入半平面中的点，则
 \[
  S=\int N(H)(n-N(H))\,d\mu.
 \]
@@ -593,6 +634,8 @@ n & t & \text{最优点集} & F_n(t)\\
 由于第一次累积的质量为 $k_2/4<1$，倒数第二次累积的质量超过 $n-1$，斜率必在内部下降。再对方向积分，并在 $k=4$ 处取连续极限，即得结论。
 
 四个角点全被占用时，变量只剩共圆标记点的占用情况。设不同标记点有 $m$ 个，额外点有 $q=n-4$ 个。每个切割选出一段循环连续的标记点。每个非空且非全体的连续段都对应一个切割开集。故等号条件为每个长度为 $\ell$ 的连续段中恰有 $\lfloor\ell q/m\rfloor$ 或 $\lceil\ell q/m\rceil$ 个额外点。
+
+正多边形顶点子集的最大弦长和定理也有相近的循环均衡条件 \cite[定理~4.1]{Dem}。本节的标记点通常按两种不同间隔交替排列，切割论证还需计入角点容量与可能的重数。
 
 对八个标记点，一个额外点可任选，两个必须相对，三个的循环间隔为 $2,3,3$，四个须交替选取，五个则取某个三点选择的补集。检查长度一至四的连续段即可得到这些结论，更长的段可用补集处理。在偶数步循环移位和反向映射 $i\mapsto7-i$ 下，每种图案均唯一，这些变换都是正方形的对称变换。当标记点为四个不同的边中点时，对应图案依次为一个中点、两个相对中点、三个不同中点和全部四个中点。
 
@@ -836,7 +879,7 @@ VI & $[\tau_7,T_7]$ & $\mathcal B\cup\{(s,s)\}$\\
 
 R7 第 5.1 至 5.4 节追踪第 IV 行中依次出现的接触，将 $[e_7,.5284]$ 上的所有竞争构型限制在第 IV 行构型的邻域内，或从 $.5283$ 起也可能落在第 V 行构型的邻域内。第 6.1 至 6.3 节及第 6.5 节给出后者在重叠区间上的局部不等式，以及从 $.5284$ 到 $T_7$ 的完整比较。在重叠部分，第 5.5 节给出 $J'_{7,4}<-128$、$|J'_{7,5}|<101$，且 $J_{7,4}-J_{7,5}$ 在隔离区间两端分别为正、负。因此 $\gamma_7$ 处恰有两个最优轨道，分别含一个和两个角点。在 $\tau_7$ 处，内点的两个坐标相等，$w=u=s$。这一转折保持最优轨道不变。
 
-R7 第 6.4 节给出装填上界。在 $T_7$ 处令 $\lambda=2-\sqrt3$。以下六点
+R7 第 6.4 节给出装填上界。这一端点处的自由点也见于经典圆盘装填 \cite[图~2]{Spine}。在 $T_7$ 处令 $\lambda=2-\sqrt3$。以下六点
 \[
  Z,\quad(0,1-\lambda),\quad(1-\lambda,0),\quad
  (1,1-2\lambda),\quad(1-2\lambda,1),\quad
@@ -1059,9 +1102,30 @@ python3 test.py
 第一个程序编译三个 C++ 程序，运行 Python 比较，并将输出与六份归档记录核对。细分参数盒和坐标盒的检验从覆盖所述完整定义域的初始集合出发，接受的叶节点给出排除或定位结论。例如，六、七、九点搜索分别在定位树与比较树中遍历 390,460、4,287,090 和 3,804,308 个节点。九点的导数检验另访问 29 个节点。根据这些节点数可以对照归档运行记录检查复核的完整性。覆盖论证的有效性以及保留叶节点的解析处理由数学证明保证。独立的五区间计算复现有理切线表。最后一个程序测试 V2 与 V3 的验证器能否拒绝六份被篡改的输入。
 
 本文分类采用计算机辅助证明。论文 II 的 Lean 形式化覆盖一般几何阶数理论。本文的分类证明与整数计算仍由上述论证及程序承担。
-\begin{thebibliography}{9}\small
-\bibitem{Schaer} J. Schaer. The densest packing of 9 circles in a square. \emph{Canadian Mathematical Bulletin} 8 (1965). \href{https://doi.org/10.4153/CMB-1965-018-9}{doi 10.4153/CMB-1965-018-9}.
-\bibitem{Hi} P. Hinow. A nonsmooth program for jamming hard spheres. \emph{Optimization Letters} 8 (2014), 13--33. \href{https://doi.org/10.1007/s11590-012-0566-5}{doi 10.1007/s11590-012-0566-5}.
-\bibitem{II} \emph{Separation and Total Euclidean Distance in Polytopes}. 配套论文 II。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{3pt}
+\bibitem{Alex} Alexander, R.: Generalized sums of distances. Pac. J. Math. \textbf{56}, 297--304 (1975). \url{https://doi.org/10.2140/pjm.1975.56.297}
+\bibitem{AS} Alexander, R., Stolarsky, K.B.: Extremal problems of distance geometry related to energy integrals. Trans. Am. Math. Soc. \textbf{193}, 1--31 (1974). \url{https://doi.org/10.1090/S0002-9947-1974-0350629-3}
+\bibitem{BBS} Barg, A., Boyvalenkov, P., Stoyanova, M.: Bounds for the sum of distances of spherical sets of small size. Discrete Math. \textbf{346}, 113346 (2023). \url{https://doi.org/10.1016/j.disc.2023.113346}
+\bibitem{BBK} Baryshnikov, Y., Bubenik, P., Kahle, M.: Min-type Morse theory for configuration spaces of hard spheres. Int. Math. Res. Not. \textbf{2014}, 2577--2592 (2014). \url{https://doi.org/10.1093/imrn/rnt012}
+\bibitem{Bj} Bj\"orck, G.: Distributions of positive mass, which maximize a certain generalized energy integral. Ark. Mat. \textbf{3}, 255--269 (1956). \url{https://doi.org/10.1007/BF02589412}
+\bibitem{CEZ} Cevallos, A., Eisenbrand, F., Zenklusen, R.: Local search for max-sum diversification. In: Proceedings of the Twenty-Eighth Annual ACM-SIAM Symposium on Discrete Algorithms, pp.~130--142. SIAM, Philadelphia (2017). \url{https://doi.org/10.1137/1.9781611974782.9}
+\bibitem{Spine} Connelly, R.: Rigidity of packings. Eur. J. Combin. \textbf{29}, 1862--1871 (2008). \url{https://doi.org/10.1016/j.ejc.2008.01.009}
+\bibitem{Dem} Demaine, E.D., Gomez-Martin, F., Meijer, H., Rappaport, D., Taslakian, P., Toussaint, G.T., Winograd, T., Wood, D.R.: The distance geometry of music. Comput. Geom. \textbf{42}, 429--454 (2009). \url{https://doi.org/10.1016/j.comgeo.2008.04.005}
+\bibitem{DKS} Drezner, Z., Kalczynski, P., Salhi, S.: The planar multiple obnoxious facilities location problem: A Voronoi based heuristic. Omega \textbf{87}, 105--116 (2019). \url{https://doi.org/10.1016/j.omega.2018.08.013}
+\bibitem{FT} Fejes T\'oth, L.: On the sum of distances determined by a pointset. Acta Math. Acad. Sci. Hung. \textbf{7}, 397--401 (1956). \url{https://doi.org/10.1007/BF02020534}
+\bibitem{Finch} Finch, S.: When positivity matters: Maximal distance integrals on curves and surfaces. Preprint (2026). \url{https://arxiv.org/abs/2611.31045v2}
+\bibitem{Hi} Hinow, P.: A nonsmooth program for jamming hard spheres. Optim. Lett. \textbf{8}, 13--33 (2014). \url{https://doi.org/10.1007/s11590-012-0566-5}
+\bibitem{HS} Hou, X., Shao, J.: Spherical distribution of 5 points with maximal distance sum. Discrete Comput. Geom. \textbf{46}, 156--174 (2011). \url{https://doi.org/10.1007/s00454-010-9307-7}
+\bibitem{Kuby} Kuby, M.J.: Programming models for facility dispersion: The $p$-dispersion and maxisum dispersion problems. Geogr. Anal. \textbf{19}, 315--329 (1987). \url{https://doi.org/10.1111/j.1538-4632.1987.tb00133.x}
+\bibitem{Langi} L\'angi, Z.: On the perimeters of simple polygons contained in a plane convex body. Beitr. Algebra Geom. \textbf{54}, 643--649 (2013). \url{https://doi.org/10.1007/s13366-012-0120-8}
+\bibitem{Markot} Mark\'ot, M.Cs.: Improved interval methods for solving circle packing problems in the unit square. J. Glob. Optim. \textbf{81}, 773--803 (2021). \url{https://doi.org/10.1007/s10898-021-01086-z}
+\bibitem{MC} Mark\'ot, M.Cs., Csendes, T.: A new verified optimization technique for the ``packing circles in a unit square'' problems. SIAM J. Optim. \textbf{16}, 193--219 (2005). \url{https://doi.org/10.1137/S1052623403425617}
+\bibitem{NO} Nurmela, K.J., \"Osterg{\aa}rd, P.R.J.: More optimal packings of equal circles in a square. Discrete Comput. Geom. \textbf{22}, 439--457 (1999). \url{https://doi.org/10.1007/PL00009472}
+\bibitem{PAM} Parre\~no, F., \'Alvarez-Vald\'es, R., Mart\'i, R.: Measuring diversity. A review and an empirical analysis. Eur. J. Oper. Res. \textbf{289}, 515--532 (2021). \url{https://doi.org/10.1016/j.ejor.2020.07.053}
+\bibitem{Schaer} Schaer, J.: The densest packing of 9 circles in a square. Can. Math. Bull. \textbf{8}, 273--277 (1965). \url{https://doi.org/10.4153/CMB-1965-018-9}
+\bibitem{SM} Schaer, J., Meir, A.: On a geometric extremum problem. Can. Math. Bull. \textbf{8}, 21--27 (1965). \url{https://doi.org/10.4153/CMB-1965-004-x}
+\bibitem{Stol} Stolarsky, K.B.: Spherical distributions of $N$ points with maximal distance sums are well spaced. Proc. Am. Math. Soc. \textbf{48}, 203--206 (1975). \url{https://doi.org/10.2307/2040718}
+\bibitem{YBL} Yang, Y., Bui, H.T., Loxton, R.: An exact method for the bi-objective $p$-median max-sum diversity problem. Eur. J. Oper. Res. \textbf{333}, 689--700 (2026). \url{https://doi.org/10.1016/j.ejor.2026.02.030}
+\bibitem{YD} Yuan, L., Ding, R.: Triangles in squares. Math. Gaz. \textbf{88}, 219--225 (2004). \url{https://doi.org/10.1017/S0025557200174947}
 \end{thebibliography}
 \end{document}
