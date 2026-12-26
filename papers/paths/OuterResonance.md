@@ -34,6 +34,8 @@ For example, each of $r$ disjoint spacing intervals of width $O_r(n^{-2})$ has a
 
 A decrease in (4) may include continuous variation. The result gives no count of genuine jumps in these intervals. It concerns the original value function at one and the same $n$. All quantifiers in (1) and (2) cover global competitors as well as the optimal configurations.
 
+The later [reflected path estimate](ReflectedFans.md) removes the power of $d$ in the critical width for $d\le\sqrt m/\log^B m$, and gives a stronger all-population version of Theorem 2. [Diagonal channels](DiagonalChannels.md) treats the case $m<\alpha k$ with a specified range of hole sizes.
+
 ## 1. Linearizing the distance sum
 
 Let $\mu$ be the empirical probability measure of $X$. For $\nu=\mu-\rho_a\,dx$ the kernel gives $\mathcal E(\nu)\le0$ by conditional negative definiteness. For completeness, $|x|$ in the plane is a positive constant times the integral over unit directions of $|x\cdot e|$, and on the line distance is the integral of the squared differences of half-line indicators. Pairing each squared difference against a zero-mass measure twice gives minus twice a square. Consequently
