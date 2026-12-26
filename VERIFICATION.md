@@ -266,6 +266,10 @@ The [finite curvature proof](papers/square/FiniteCurvature.md) uses supporting l
 
 [The discrete minimum argument](papers/square/FiniteMinimum.md) uses [WallJump](papers/square/lean/WallJump.lean), [SlopeSum](papers/square/lean/SlopeSum.lean) and [Flat](papers/square/lean/Flat.lean) to keep near-minimizers away from all fixed wall strips. [Clusters](papers/square/lean/Clusters.lean) compares two nearby trials using a first-moment bound. [Restoration](papers/square/lean/Restoration.lean) controls the change of first variation under restoration of wall normals. The remaining hypothesis of `infinite_of_matched` requires matching and localization of strict competitors.
 
+[Lifts](papers/square/lean/Lifts.lean) and [Coordinates](papers/square/lean/Coordinates.lean) construct an odd periodic profile from every labeling. [Order](papers/square/lean/Order.lean) and [Physical](papers/square/lean/Physical.lean) derive strict inequalities on every oblique edge and each horizontal edge clear of its specified wall exceptions. [Challenger](papers/square/lean/Challenger.lean) and [ProfileBounds](papers/square/lean/ProfileBounds.lean) center these equations at the trial parameters and bound the signed increments.
+
+[Depth](papers/square/lean/Depth.lean) proves divergence of the negative minimum using the slope drop at walls. [Probe](papers/square/lean/Probe.lean) and [Mix](papers/square/lean/Mix.lean) control the distribution of the conjugate phase against slowly varying weights. The tests include [the cost above the minimum](papers/square/lean/CostMix.lean) and [arbitrary intervals](papers/square/lean/Segments.lean).
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
