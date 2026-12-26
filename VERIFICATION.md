@@ -17,6 +17,8 @@ See the [bilingual replay guide](papers/paths/README.md) for all commands. The [
 
 The [endpoint calculation](papers/paths/Endpoint.md) adds 342 crossing vertices, 16 single reflected pairs and one double pair, ten strict tests on chains, a unique four-row extremum and a sweep of the corner construction. [The low score and velocity proof](papers/paths/LowPeak.md) and the [full loss decomposition](papers/paths/WholePeak.md) distinguish score continuity at the maximum separation of the high class from the many jumps strictly below it. Section 7 of the latter uses additional integer comparisons in [the score check](scripts/check_vacancy_score.py). These arguments have no end-to-end Lean claim.
 
+[Matching with a growing deficit](papers/paths/LatticePhases.md) is a separate analytic extension of Paper IV. It uses the same triangle and wall certificates. The three-direction estimate for lattice coordinates and the count of populations are written proofs. The [limiting phase classification](papers/paths/PhaseFrontier.md) at a fixed primitive seed uses the additional integer check [frontier.py](scripts/peak_paths/frontier.py). Neither result decides divergence through all integers.
+
 ## paperIII · Jammed equal disks
 
 The [English manuscript](papers/jamming/paperIII.pdf) and [Chinese manuscript](papers/jamming/paperIII-zh.pdf) study isolation with all disks retained in a fixed square. The [verification guide](papers/jamming/VERIFICATION.md) records the source digests, theorem scopes and independent checks. See also the [contribution and literature audit](papers/jamming/refs/Contributions.md) and [reproduction instructions](papers/jamming/README.md#reproduction).
