@@ -210,6 +210,8 @@ $$
 $$
 The retained components are disjoint. If several are in the same jump gap, their combined length is bounded by that jump. Endpoint jumps cost $O(1/k)$. This proves the lower bound on the sum even with the endpoints removed. The maximum jump bound in (1) proves the lower bound on the count. The total variation on $[1/\ell,T_n]$ is $O(1)$ by TwoPeaks §§2 and 6, as observed in Paper V §8, proving the asserted upper bound there. This proves (10).
 
+An alternative last step is [formalized in Lean](lean/README.md). Enlarge every covering interval downwards by $100/k$ and add the gaps of larger jumps. By taking the last spacing above a given level, these intervals cover every level strictly between $F_n(s_k(.46))$ and $F_n(s_k(.48)+)$. The loss between those limits eventually exceeds $4/25$ since $f(.48)-f(.46)>.16$ and each endpoint jump is $O(1/k)$. The original cover has total length at most $1/2000$ with at most $.00149 k$ intervals for large $k$. This gives a strict lower bound of $1/100$ on the total size of the retained jumps, with both endpoints excluded.
+
 ### Consequence in the capacity window of Paper V
 
 Let $\mathcal P(L)=2L^2/\sqrt3+(1+1/\sqrt3)L$. There is an absolute $c>0$ such that, for every fixed $C>39/(8\sqrt3)-1/2$, the number of populations $2\le n\le X$ satisfying

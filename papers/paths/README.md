@@ -64,6 +64,20 @@ $$
 4. [主证明 §5](MovingPeak.md)给出实际可行的两格拆分。它逐一检查长短窗切开修正项时的端点。与上界配合后，得分在移动窗口中一致逼近一个离散序列的前缀最大值，误差为 $O(1/k)$。该序列相邻项之差也为 $O(1/k)$。极限是沿无理斜率直线取连续原函数的前缀极值，存在总上升量严格为正的固定区间。
 5. [主证明 §6](MovingPeak.md)另行估计最优值函数的值域长度。在可能的 $O(k)$ 个整数编号上，两种轮廓把可取得分限制在总长度 $O((\log k)/k)$ 的区间并内。这才排除了连续快速下降承担主要损失的可能。利用论文 II 的有限分段和左连续性，值域中遗漏的开区间对应真正向右跳降。
 
+## Lean
+
+[得分覆盖与点数递推](lean/README.md)使用仓库中正方形最优值、严格右迹、跳点和 Pell 点数的定义。取开区间内全体得分的 $N$ 个闭区间覆盖，总长度为 $L$。对任意 $\eta\ge0$，已形式化
+$$
+ F_n(a+)-F_n(b)\le L+N\eta+\sum_{a<t<b,\ d(t)>\eta}d(t).
+$$
+文件同时核验了从全窗口定理第 7 节的覆盖数据得到大跳幅计数、子序列增长和两个剩余类无界的推论。产生覆盖的几何估计仍由解析证明给出。
+
+The [Lean supplement](lean/README.md) proves the score cover inequality for the actual right trace and the quantitative implications of the geometric input. Run it with the repository's Lean environment.
+
+~~~sh
+bash papers/paths/lean/check.sh
+~~~
+
 ## Reproduction · 复核
 
 From the repository root with Python 3.10 or newer, run
