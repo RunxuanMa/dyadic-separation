@@ -6,7 +6,7 @@
 
 [English PDF](paperIII.pdf) · [中文 PDF](paperIII-zh.pdf) · [English LaTeX](paperIII.tex) · [中文 LaTeX](paperIII-zh.tex) · [Figures](figures/) · [References](refs/)
 
-The first draft proves a linear lower bound for the number of interior radii at each sufficiently large population and an inverse-linear mesh in compact subintervals of the open density band. Its mathematical arguments extend beyond the [134-module verification run](https://github.com/RunxuanMa/dyadic-separation/actions/runs/51972768884). The scope of the published formal proofs is listed below.
+The first draft proves a linear lower bound for the number of interior radii at each sufficiently large population and an inverse-linear mesh in compact subintervals of the open density band. The [verification guide](VERIFICATION.md) identifies the formal entry points for each result, separate mathematical arguments and exact checks.
 
 ### Building the manuscripts
 
@@ -26,6 +26,7 @@ In the unit square we call a packing fully jammed if the tuple of **all** its ce
 
 Set $L=\sqrt2(2+\sqrt3)$. The following statements concern physical configurations, including the disk-to-wall margins.
 
+* [Linear.lean](lean/Jammed/Linear.lean), theorem `Jammed.Plane.Expanded.band`, gives at least $cn$ distinct interior radii at every sufficiently large $n$ for any nondegenerate compact interval in $(39\pi/(8L^2),30\pi/(4L^2))$. The fractions form a $C/n$-net there and each radius has at least $\exp(cn)$ inequivalent fully jammed packings. The [angular rigidity argument](Angular.md) and [construction of the square cut](lean/Jammed/Expanded.lean) discharge the geometric assumption of the arithmetic mesh.
 * [Spectrum.lean](lean/Jammed/Spectrum.lean), theorem `Jammed.Plane.band`, gives, for every compact interval of positive length in the **closed** band
   $[39\pi/(8L^2),30\pi/(4L^2)]$, at least $c\sqrt n$ distinct interior fully jammed radii at **every** sufficiently large $n$. Their fractions lie in the interval and cover it within $C/\sqrt n$. At each radius at least $\exp(cn)$ configurations remain after removal of labels and square symmetries. `all_sizes` includes the two endpoint limits.
 * [Joined.lean](lean/Jammed/Joined.lean), theorem `Jammed.Plane.joined`, extends the closed interval up to $\pi/(2\sqrt3)$ along population subsequences. [Layers.lean](lean/Jammed/Layers.lean) and [LayersLimit.lean](lean/Jammed/LayersLimit.lean) give the corresponding fixed-cube constructions.
@@ -35,7 +36,7 @@ The original 27-site construction and the reduced checkerboard are both covered 
 
 ### Further geometric and arithmetic results
 
-* [Population and symmetry](Population.md) gives the allocation formulas, explicit constants and proof interfaces. The fixed-rim classification in [Alphabet](lean/Jammed/Alphabet.lean) starts with arbitrary real coordinates. The exact 174 fillings have population polynomial $Z(z)=1+40z^4+93z^5+38z^6+2z^7$. [AlphabetArray](lean/Jammed/AlphabetArray.lean) realizes all independent choices and proves the coefficient lower bound in the unit square. [Refinement](lean/Jammed/Refinement.lean) separates the two-parameter mesh from the geometric construction. The geometric assumption in its theorem `band` is explicit.
+* [Population and symmetry](Population.md) gives the allocation formulas, explicit constants and proof interfaces. The fixed-rim classification in [Alphabet](lean/Jammed/Alphabet.lean) starts with arbitrary real coordinates. The exact 174 fillings have population polynomial $Z(z)=1+40z^4+93z^5+38z^6+2z^7$. [AlphabetArray](lean/Jammed/AlphabetArray.lean) realizes all independent choices and proves the coefficient lower bound in the unit square. [Refinement](lean/Jammed/Refinement.lean) separates the two-parameter mesh from the geometric construction. [AlphabetOptimal](lean/Jammed/AlphabetOptimal.lean) proves a lower bound of $1.35199237^n$ at one interior radius for every sufficiently large $n$.
 * [Rigidity and upper bounds](General.md) details the weak-maximum reduction, contact-list comparison and fixed-dimensional encoding.
 * [Staggered arrays](Layers.md) and [independent vacancies](check/Vacancy.md) describe two distinct quantifiers for density intervals in higher dimensions. The first uses a sequence of populations. The second attains limits along all large populations and proves exponential growth of the total number for each fixed $d\ge3$.
 
@@ -53,10 +54,10 @@ lake exe cache get
 lake env python3 -I papers/jamming/check/rebuild.py --jobs 2
 ```
 
-[The exact checker](check/verify.py) reconstructs the geometry in $\mathbb Z[\sqrt3]$ and checks [the stress and motion data](check/cell.json), proximity, port identities, two independent wheel orientations and the local alphabet. The modular rank test gives a lower bound on real rank and the four displayed motions give the matching upper bound. [The second checker](check/extended.py) reconstructs face incidences, positive stress and rank for seven choices of strip widths. The finite tests complement the arbitrary-size arguments.
+[The exact checker](check/verify.py) reconstructs the geometry in $\mathbb Z[\sqrt3]$ and checks [the stress and motion data](check/cell.json), proximity, port identities, two independent wheel orientations and the local alphabet. The modular rank test gives a lower bound on real rank and the three rigid motions and a certified additional field give the matching upper bound. [The second checker](check/extended.py) reconstructs face incidences, positive stress and rank for seven choices of strip widths. The finite tests complement the arbitrary-size arguments.
 
 [The clean builder](check/rebuild.py) topologically sorts every source under [lean/Jammed](lean/Jammed), uses a new temporary directory, rejects proof shortcuts and compiles with warnings as errors. [The replay tool](check/Replay.lean) starts from the external dependencies alone and checks the project against a cumulative kernel environment. The allowed dependency closure is contained in `propext`, `Classical.choice` and `Quot.sound`. The formalization uses the real numbers of Mathlib. No numerical optimization result is assumed.
 
-The planar map enumeration, the refined exponential base in the planar upper estimate and asymptotic entropy calculations lie outside this core formalization.
+The refined planar upper estimate uses a separate rooted-map argument and external enumeration. The sparse-frame rank estimate and the optimality of the planar, three-dimensional and eight-dimensional packing densities are also outside the formalization.
 
 The research direction and the four- and seven-site filling prescription were supplied by Runxuan Ma. OpenAI Codex assisted with mathematical development, literature analysis, implementation and verification.

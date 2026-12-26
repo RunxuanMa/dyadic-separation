@@ -124,6 +124,46 @@ $$
 
 For the original array, `original_inventory` gives the same statement with $F=m^2$, $H=(m-1)^2$ and $s=23m^2+4m$. More generally, `array_inventory` allows every layout accepted by `Layout`.
 
+## Entropy of the checkerboard family
+
+The `Jammed.Population.Entropy` modules prove the exact exponential growth rate of the coefficients. For a finite alphabet of integer weights $w(a)$ containing $0$ and $q$ with all weights in $[0,q]$, put
+
+$$
+P_0(z)=\sum_a z^{w(a)},\qquad
+U(\theta)=\log P_0(e^\theta),\qquad
+d_\theta(a)=\exp(w(a)\theta-U(\theta)).
+$$
+
+Let $\mu(\theta)$ and $V(\theta)$ be the mean and variance of $w$ under $d_\theta$. The strict inequality $e^t>1+t$ for $t\ne0$ gives $U(\eta)>U(\theta)+(\eta-\theta)\mu(\theta)$ for $\eta\ne\theta$, by averaging the logarithmic probability ratio. The extreme weights ensure strictness. It follows that $\mu$ is strictly increasing. For $0<x<q$, the polynomial $\sum_a(w(a)-x)t^{w(a)}(1-t)^{q-w(a)}$ has opposite endpoint signs on $[0,1]$. Its interior zero gives $\mu(\theta)=x$ by putting $e^\theta=t/(1-t)$. The resulting function $h(x)=U(\theta)-x\theta$ is continuous and strictly concave in the open interval.
+
+Assume every integer in $[B,qj-B]$ is the weight of a length-$j$ word, with fixed $B\ge0$. The letters of weights $0,4,7$ suffice with $q=7$ and $B=24$. Write $C(H,k)=[z^k]P_0(z)^H$. The tilted mass of each such word gives $C(H,k)\le e^{HU(\theta)-k\theta}$. For an explicit lower estimate at an interior tilt, reserve a suffix of length
+
+$$
+t=\left\lceil
+\frac{|k-H\mu|+\sqrt{2HV+1}+B}{\min(\mu,q-\mu)}
+\right\rceil.
+$$
+
+Whenever $t\le H$, at least half the probability mass of words of length $H-t$ has weight within $\sqrt{2HV+1}$ of $(H-t)\mu$. This follows by summing the centered square, of expectation $(H-t)V$. All these prefixes can be completed to weight $k$ by the definition of $t$. They remain distinct, and the logarithm of the mass of each prefix is at most $k\theta-HU(\theta)+t(|U(\theta)|+q|\theta|)$. Hence
+
+$$
+HU(\theta)-k\theta-t(|U(\theta)|+q|\theta|)-\log 2
+\ \le\ \log C(H,k)\ \le\ HU(\theta)-k\theta.
+$$
+
+For $H\to\infty$ and $k/H\to\mu$, this proves eventual positivity and $\log C(H,k)/H\to h(\mu)$. At $k/H\to0$, restrict to representable pairs. Each word has at least $H-k$ zero-weight positions. Vary the zero-weight letters there and use the upper estimate at a fixed tilt tending to $-\infty$. This gives the logarithm of the number of weight-zero letters. Reversing weights handles $k/H\to q$.
+
+For the actual cavity, `slotRate` takes endpoint values $0,\log 2$ and is continuous on $[0,7]$. The lower chord $x\log(2)/7$ and fixed-tilt upper bounds establish continuity at the endpoints. Write $P_0(z)=1+40z^4+93z^5+38z^6+2z^7$. At mean $x\in[0,7]$ the target density and per-disk growth rate are
+
+$$
+\varphi(x)=\frac{39+3x}{2}\frac{\pi}{4L^2},\qquad
+\sigma(x)=\frac{\log 2+3h(x)}{39+3x}.
+$$
+
+The formulas follow from $F/n\to1/(39+3x)$ and $H/n\to3/(39+3x)$ along the all-population selection in `Board.limit`. For every $c<\sigma(x)$, `Alphabet.entropy_band` gives interior radii converging in density to $\varphi(x)$ with at least $e^{cn}$ inequivalent jammed configurations for every sufficiently large $n$.
+
+The maximal rate is the unique $s$ satisfying $\log 2+3U(-s)=39s$, attained at $x=\mu(-s)$. Thus $\lambda=e^s$ solves $\lambda^{39}=2P_0(1/\lambda)^3$. Lean verifies the rational enclosure $1.35199237<\lambda<1.35199238$ and the physical lower bound $(1.35199237)^n$ at a single selected radius for every large $n$. This result concerns the explicit checkerboard family. Existence of the global limit $\lim_n\log B(n)/n$ remains a separate question.
+
 ## A lower bound within the dodecagonal scaffold
 
 The following auxiliary argument is mathematical and lies outside the population modules. It concerns arrays built from the **open** 20-site tile, with fillings at any tile centers and internal seam vertices. It is specific to this scaffold.
@@ -194,6 +234,10 @@ c=\min\left\{\frac{(v-u)\varepsilon}{16},\frac{\log 2}{120}\right\},
 \qquad C=\frac{24Pv}{u^4\varepsilon}.
 $$
 
+The `ExpandedGraft` modules take the unfilled scaffold in the rotated coordinates $(u,v)$. The map $(u,v)\mapsto (2(u+v),2(u-v))$ multiplies squared distances by eight. The rim index $j$ in square coordinates corresponds to $(13-j)\bmod12$ before this map. The weak clearance assumption in `SitesUV` suffices, since the radial support inequality forces every nonrim site outside squared radius $2T$ in the notation of the fixed-cavity proof. `Required.family` and `Required.inventory` transfer all $174$ letters to actual unit-square configurations. `geometry` then deduces `Geometry` from the unfilled scaffold hypotheses.
+
+For the reflected infinite mask, the two wall coordinates of an odd site are $i+j=2a+1$ and $i-j=2b+1$. Each address is reduced modulo $2m$. A residue $u$ folds to $u$ for $u<m$ and $2m-1-u$ otherwise. The latter branch reverses the phase. Every omitted odd site folds to an interior opened cell, so moving two steps in either wall coordinate reaches the opposite color. The first row is entirely compulsory. These facts give the line and covering hypotheses used by the angular argument. The reflection, translation and restriction formulas in `Jammed.Plane.Expanded` hold for arbitrary choices at the compulsory sites.
+
 ## Files and verification boundary
 
 | File in [lean/Jammed](lean/Jammed/) | Public entry points |
@@ -215,6 +259,18 @@ $$
 | [AlphabetSockets](lean/Jammed/AlphabetSockets.lean) | `socket_gap`, `free_sites` |
 | [AlphabetPhysical](lean/Jammed/AlphabetPhysical.lean) | `physical_family`, `physical_bound` |
 | [AlphabetArray](lean/Jammed/AlphabetArray.lean) | `array_inventory`, `checkerboard_inventory`, `original_inventory` |
+| [PopulationMoments](lean/Jammed/PopulationMoments.lean) | `moments`, `typical_mass` |
+| [PopulationPadding](lean/Jammed/PopulationPadding.lean) | `can_fill_cavity`, `append_injection` |
+| [PopulationCorrections](lean/Jammed/PopulationCorrections.lean) | `coefficient_estimate` |
+| [PopulationEntropy](lean/Jammed/PopulationEntropy.lean) | `coefficient_limit` |
+| [PopulationRate](lean/Jammed/PopulationRate.lean) | `Extremes.strict_concavity`, `Extremes.limit`, `cavity_limit` |
+| [PopulationClosed](lean/Jammed/PopulationClosed.lean) | `slot_limit` |
+| [PopulationContinuity](lean/Jammed/PopulationContinuity.lean) | `continuous_slot` |
+| [PopulationDiskRate](lean/Jammed/PopulationDiskRate.lean) | `continuous_diskRate`, `positive_diskRate`, `log_count_limit` |
+| [PopulationOptimal](lean/Jammed/PopulationOptimal.lean) | `root_exists`, `rate_upper`, `rate_attained` |
+| [PopulationRoot](lean/Jammed/PopulationRoot.lean) | `root_equation`, `root_bracket` |
+| [AlphabetEntropy](lean/Jammed/AlphabetEntropy.lean) | `entropy_band` |
+| [AlphabetOptimal](lean/Jammed/AlphabetOptimal.lean) | `optimal_rate`, `explicit_multiplicity` |
 | [RefinementBase](lean/Jammed/RefinementBase.lean) | `E`, `R'`, `Geometry`, `room` |
 | [RefinementPell](lean/Jammed/RefinementPell.lean) | `Pell.next`, `scale`, `Pell.error`, `Pell.strip` |
 | [RefinementGrid](lean/Jammed/RefinementGrid.lean) | `Pell.grid` |
@@ -222,5 +278,10 @@ $$
 | [RefinementAllocation](lean/Jammed/RefinementAllocation.lean) | `allocate_band` |
 | [RefinementDensity](lean/Jammed/RefinementDensity.lean) | `fraction_eq`, `rich_event` |
 | [Refinement](lean/Jammed/Refinement.lean) | `parameters`, `band`, `many_radii` |
+| [ExpandedGraftBase](lean/Jammed/ExpandedGraftBase.lean) | `Required`, `PlayUV`, `SitesUV` |
+| [ExpandedGraft](lean/Jammed/ExpandedGraft.lean) | `Required.family`, `Required.inventory`, `geometry` |
+| [ExpandedMask](lean/Jammed/ExpandedMask.lean) | `stamp_swap`, `stamp_neg`, `stamp_pp`, `stamp_pm`, `stamp_cover`, `stamp_odd`, `stamp_inside` |
 
-The `Population` modules prove arithmetic, density approximation, combinatorial enumeration and orbit estimates. The `Alphabet` modules prove the fixed-rim classification, the geometric product construction, and the physical coefficient bound on the unextended arrays. The `Refinement` modules separate arithmetic selection from the geometric realization of the strips. They do not by themselves prove `Geometry`. The rank bound above and the asymptotic evaluation of weighted coefficients are separate mathematical arguments.
+The `Population` modules prove arithmetic, density approximation, combinatorial enumeration, orbit estimates and coefficient asymptotics. The `Alphabet` modules prove the fixed-rim classification and the geometric product construction, including the unconditional entropy bound on the unextended arrays. The `Refinement` and `ExpandedGraft` modules isolate the construction of the unfilled extended scaffold as `Required`. The rank argument for lower bounds on scaffold populations is a separate mathematical argument.
+
+The independent component check used Lean 4.24.0 and `-DwarningAsError=true`. It rebuilt the 108 project modules in the combined dependency closure of `AlphabetOptimal`, `Refinement`, `ExpandedGraft` and `ExpandedMask` from source in a fresh output directory with compiled external dependencies. [Kernel replay](check/Replay.lean) on that closure accepted 2,421 logical constants including 1,897 theorem declarations. The axiom union was exactly `propext`, `Classical.choice` and `Quot.sound`. The whole-paper check is separate.
