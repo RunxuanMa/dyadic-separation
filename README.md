@@ -134,6 +134,8 @@ The [full row endpoint proof](papers/square/RowEndpoints.md) also settles the fo
 
 With one fewer site, [the vacancy location](papers/square/VacancyPhase.md) changes the attainable spacing. In a sequence with $3k^2-M^2=3$, a neighborhood of a central deletion disappears at a strictly interior spacing. An explicit off-center deletion permits a larger separation. The [single-vacancy score comparison](papers/square/VacancyScore.md) gives a strict gap above $0.08$ over every more separated rival that admits a matching with vanishing maximum error after a single interior deletion far from the walls. The remaining global question concerns rivals outside that class.
 
+[Locating the deficit](papers/square/VacancyLocation.md) excludes every macroscopic location except the center. If removing one site from the full triangular lattice permits no nontrivial repacking with a square-summable tail, then this sequence gives **infinitely many genuine jumps**. This is a conditional result. The hypothesis includes the finite rearrangements of the one-vacancy strong solidity problem.
+
 [Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. Finiteness of the populations with jumps remains open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
