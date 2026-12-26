@@ -276,6 +276,8 @@ The [finite binary-window proof](papers/square/FiniteBinary.md) uses [WindowVari
 
 The [finite contraction at the scale of the error](papers/square/FiniteFeedback.md) uses [Scale](papers/square/lean/Scale.lean) and [StrictScale](papers/square/lean/StrictScale.lean) to bound the residual in the plateau interiors and prove positivity of its normalization. [LowMean](papers/square/lean/LowMean.lean), [Feedback](papers/square/lean/Feedback.lean), [CoreLink](papers/square/lean/CoreLink.lean) and [Transfer](papers/square/lean/Transfer.lean) quantify the four-window argument on a clipped profile. [GapForced](papers/square/lean/GapForced.lean) proves that strict improvement requires a positive discrepancy relative to this normalization.
 
+[FiveSample](papers/square/lean/FiveSample.lean) through [TailPoint](papers/square/lean/TailPoint.lean) control cumulative mass near the cuts. [SpikeMass](papers/square/lean/SpikeMass.lean) forces concentration in negative windows. [SpikeUpper](papers/square/lean/SpikeUpper.lean), [DeepCut](papers/square/lean/DeepCut.lean) and [NearGap](papers/square/lean/NearGap.lean) bound the error times the period and force a near-horizontal pair of cuts. [ExactGaps](papers/square/lean/ExactGaps.lean) gives a uniform constant for all these estimates.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
