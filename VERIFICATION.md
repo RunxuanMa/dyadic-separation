@@ -264,6 +264,8 @@ The [finite curvature proof](papers/square/FiniteCurvature.md) uses supporting l
 
 [Residues](papers/square/lean/Residues.lean), [Density](papers/square/lean/Density.lean) and [DualScore](papers/square/lean/DualScore.lean) prove an exact signed expansion of the first variation for any odd periodic profile. [Fiber](papers/square/lean/Fiber.lean) and [Uniform](papers/square/lean/Uniform.lean) bound the unit increment and the horizontal second difference including at the walls. [PhaseCover](papers/square/lean/PhaseCover.lean) and [Minimum](papers/square/lean/Minimum.lean) establish sublinear oscillation relative to the period, and find a pair in the required phase arc within bounded cost of the minimum.
 
+[The discrete minimum argument](papers/square/FiniteMinimum.md) uses [WallJump](papers/square/lean/WallJump.lean), [SlopeSum](papers/square/lean/SlopeSum.lean) and [Flat](papers/square/lean/Flat.lean) to keep near-minimizers away from all fixed wall strips. [Clusters](papers/square/lean/Clusters.lean) compares two nearby trials using a first-moment bound. [Restoration](papers/square/lean/Restoration.lean) controls the change of first variation under restoration of wall normals. The remaining hypothesis of `infinite_of_matched` requires matching and localization of strict competitors.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
