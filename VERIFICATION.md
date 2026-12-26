@@ -254,6 +254,8 @@ The [two peaks](papers/square/lean/Peaks.lean) include the exact constants, the 
 
 The [finite interior witness](papers/square/RoomWitness.md) uses a split sawtooth on the complete grid. [SquareWitness](papers/square/lean/SquareWitness.lean) gives a unit-square packing at squared separation parameter $11$ for each $j\ge 3$, hence room at every parameter in $[0,11)$. [RightTrace](papers/square/lean/RightTrace.lean) proves the pointwise competitor criterion for the original optimum and the deduction of infinitude from eventual interiority and the exclusion of all challengers. The competitor exclusion is a hypothesis in this deduction.
 
+The [finite four-wave proof](papers/square/FiniteFour.md) solves both edge equations by a scalar intermediate value argument. [FourPack](papers/square/lean/FourPack.lean) gives an exact pair attaining the common spacing and a strictly better-spaced packing. [Comparison](papers/square/lean/Comparison.lean) derives a genuine event and infinitude subject to `WeightBound` and `PairBound`, two estimates on the actual scores. Neither estimate is discharged in that module. The kernel check covers conditional theorems with their hypotheses.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
