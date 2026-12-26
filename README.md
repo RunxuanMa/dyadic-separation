@@ -142,6 +142,8 @@ An independent [two-peak construction](papers/square/TwoPeaks.md) keeps the full
 
 Among these competitors a [second limiting argument](papers/square/PeakSeparation.md) forces a consecutive phase gap of exactly $(9+\sqrt3)/39$. The equally spaced four-atom construction therefore cannot be strictly improved in separation in its own neighborhood.
 
+[Localization on the finite grid](papers/square/PeakLocalization.md) bounds the first moment in integer steps about four indices. One pair differs by a horizontal step up to bounded error in the diagonal step number. Away from the walls its reflection accounts for the other pair.
+
 [Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. Finiteness of the populations with jumps remains open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
