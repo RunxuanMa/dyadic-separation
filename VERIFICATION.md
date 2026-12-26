@@ -256,6 +256,8 @@ The [finite interior witness](papers/square/RoomWitness.md) uses a split sawtoot
 
 The [finite four-wave proof](papers/square/FiniteFour.md) solves both edge equations by a scalar intermediate value argument. [FourPack](papers/square/lean/FourPack.lean) gives an exact pair attaining the common spacing and a strictly better-spaced packing. [Comparison](papers/square/lean/Comparison.lean) derives a genuine event and infinitude subject to `WeightBound` and `PairBound`, two estimates on the actual scores. Neither estimate is discharged in that module. The kernel check covers conditional theorems with their hypotheses.
 
+[TaylorScore](papers/square/lean/TaylorScore.lean) controls the first variation error uniformly at the scale of the four waves. [ScoreReduction](papers/square/lean/ScoreReduction.lean) reduces the two estimates to bounds involving the linearized score. [Rect](papers/square/lean/Rect.lean) and [RectScore](papers/square/lean/RectScore.lean) unfold the two reflected layers into an exact rectangular sum, including boundary multiplicities.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
