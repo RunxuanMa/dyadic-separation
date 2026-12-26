@@ -118,6 +118,14 @@ For the remaining densities, [local replacements at the walls](papers/square/End
 
 These conditions leave open whether the set of $n$ with a genuine jump is finite. The midpoint threshold concerns the continuous density. No discrete jump there has been proved.
 
+## Defect exchanges and the seven checkerboard families
+
+[Local replacements](papers/square/DefectExchange.md) give a jump height bound of $O(\sqrt n\log^2 n)$ in a shrinking band about the midpoint transition. [An exposed seam](papers/square/ExposedSeam.md) admits an explicit 18-site move. In a [480-site test](scripts/check_boundary_exchange.py), this move alone increases the unit-square distance sum by more than 1.0586. Fixing both outside rows can prevent every finite replacement along the same seam.
+
+For the seven families, a feasible rival must [break some short edges under every matching](papers/square/ResidualModes.md) and [escape thin bands in both directions](papers/square/CheckerComparison.md). The [reflection theorem](papers/square/ReflectedCapacity.md) gives a sharp count of $2Mk$ sites per period. It proves uniqueness at equality for the seven families under the population condition stated there. A [score estimate](papers/square/CheckerScore.md) controls the total distance difference in terms of the shortfall in this count. For a bounded shortfall, [a reduction to two boundary problems](papers/square/BoundaryReduction.md) excludes changes supported in the bulk or along a wall with unit pitch in the limit.
+
+[Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. The global status of the seven families and finiteness of the populations with jumps remain open.
+
 ## Local fourth roots in the unit square · 正方形内的局部四次根
 
 [Chinese research note (PDF)](papers/fourth-root/SquareFourthLean.pdf) · [Lean proofs and certificates](papers/fourth-root/) · [Verification scope](VERIFICATION.md#square-fourth-roots)

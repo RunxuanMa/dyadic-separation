@@ -180,6 +180,20 @@ The first program encloses every solution of the [midpoint equation](papers/squa
 
 The passage to discrete optima, the [analytic area bound](papers/square/HoleObstruction.md), the [wall tests](papers/square/EndpointObstruction.md), the [face estimates](papers/square/TraceClasses.md), the [nonperiodic degree bounds](papers/square/GrainBoundary.md) and the deformation and isolation estimates are mathematical arguments. The scripts check their stated finite subcalculations. No Lean proof of these additions or of eventual continuity is claimed.
 
+## Defect exchanges and reflected counts
+
+Run the following commands from the repository root with Python 3.9 or later.
+
+~~~
+python3 -I scripts/check_residual_rows.py
+python3 -I scripts/check_row_population.py
+python3 -I scripts/check_boundary_exchange.py
+~~~
+
+The [boundary exchange check](scripts/check_boundary_exchange.py) uses integer and rational arithmetic. It checks the local inequalities, including the strict clearance from the outside row, and 330 parity, reflection, area and phase cases drawn from the seven families. It constructs the three [480-site configurations](papers/square/ExposedSeam.md), checks all 114,960 original and all 114,960 modified squared distances, bounds both distance sums by integer square roots and checks the dilation against the walls. The final distances and score scale by exactly the same rational factor. The two score improvement lower bounds in units of $10^{-9}$ are 1,058,653,951 and 1,059,396,121.
+
+The [critical-band estimate](papers/square/DefectExchange.md), [exposed chains](papers/square/ExposedSeam.md), [edge isolation](papers/square/ResidualModes.md), [strip comparison](papers/square/CheckerComparison.md), [reflected capacity](papers/square/ReflectedCapacity.md), [score bounds](papers/square/CheckerScore.md) and [boundary reduction](papers/square/BoundaryReduction.md) use analytic proofs. The finite samples check identities and examples. These additions have no Lean replay.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.
