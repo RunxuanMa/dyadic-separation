@@ -33,19 +33,19 @@ def L (n : ℕ) := ∑ t ∈ finiteTurns n, (leftRate n t - rightRate n t)
 theorem L_nonneg (n : ℕ) : 0 ≤ L n :=
   Finset.sum_nonneg fun _ ht => (rate_gap_pos ht).le
 
-private def partSum (s : Finset ℝ) (f : ℝ → ℝ) (a b : ℝ) :=
+def partSum (s : Finset ℝ) (f : ℝ → ℝ) (a b : ℝ) :=
   ∑ t ∈ s.filter (fun x => x ∈ Ioo a b), f t
 
-private lemma partSum_nonneg {s : Finset ℝ} {f : ℝ → ℝ} (hf : ∀ t ∈ s, 0 ≤ f t)
+lemma partSum_nonneg {s : Finset ℝ} {f : ℝ → ℝ} (hf : ∀ t ∈ s, 0 ≤ f t)
     (a b : ℝ) : 0 ≤ partSum s f a b :=
   Finset.sum_nonneg fun t ht => hf t (Finset.mem_filter.mp ht).1
 
-private lemma partSum_one {s : Finset ℝ} {t a b : ℝ} (hs : t ∈ s) (ht : t ∈ Ioo a b) :
+lemma partSum_one {s : Finset ℝ} {t a b : ℝ} (hs : t ∈ s) (ht : t ∈ Ioo a b) :
     1 ≤ partSum s (fun _ => 1) a b :=
   Finset.single_le_sum (f := fun _ => (1 : ℝ)) (fun _ _ => zero_le_one)
     (Finset.mem_filter.mpr ⟨hs,ht⟩)
 
-private lemma sum_parts {r : ℕ} {u v : Fin r → ℝ}
+lemma sum_parts {r : ℕ} {u v : Fin r → ℝ}
     (hsep : Pairwise (fun i j => Disjoint (Ioo (u i) (v i)) (Ioo (u j) (v j))))
     (s : Finset ℝ) (f : ℝ → ℝ) (hf : ∀ t ∈ s, 0 ≤ f t) :
     ∑ i, partSum s f (u i) (v i) ≤ ∑ t ∈ s, f t := by
@@ -62,7 +62,7 @@ private lemma sum_parts {r : ℕ} {u v : Fin r → ℝ}
     simp only [if_neg (h _),Finset.sum_const_zero]
     exact hf t ht
 
-private lemma loss_eq_partSum {n : ℕ} {a b : ℝ}
+lemma loss_eq_partSum {n : ℕ} {a b : ℝ}
     (hv : ∀ t ∈ Ioo a b, ¬ vertical n t) :
     loss n a b = partSum (finiteTurns n) (fun t => leftRate n t - rightRate n t) a b := by
   have h : turnsIn n a b = (finiteTurns n).filter (fun t => t ∈ Ioo a b) := by

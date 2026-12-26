@@ -9,7 +9,7 @@ noncomputable section
 namespace Separation.Square.Jump
 open JumpMesh Filter Set Topology
 
-private lemma local_cost {n : ℕ} {ρ M C κ l : ℝ} (hn : 0 < n)
+lemma local_cost {n : ℕ} {ρ M C κ l : ℝ} (hn : 0 < n)
     (hρ : 0 < ρ) (hM : 0 < M) (hM' : 8*C ≤ κ*M^2)
     (he : κ*(M/root n)^2 ≤ 4*(C/Real.sqrt n) +
       2*(M/root n)*step ρ n*l/(n:ℝ)^2) :
@@ -30,7 +30,7 @@ private lemma local_cost {n : ℕ} {ρ M C κ l : ℝ} (hn : 0 < n)
       rw [mul_div_assoc 8] at ht
       linarith only [ht,he]
 
-private lemma windows {a b d w : ℝ} (hd : 0 < d) (hw : 0 < w)
+lemma loss_windows {a b d w : ℝ} (hd : 0 < d) (hw : 0 < w)
     {r : ℕ} (hr : (r:ℝ) ≤ (b-a)/(2*w)) :
     ∃ x : Fin r → ℝ, (∀ i, a ≤ x i-w ∧ x i+w ≤ b) ∧
       Pairwise (fun i j => Disjoint (Ioo ((x i-w)*d) ((x i+w)*d))
@@ -83,7 +83,7 @@ theorem weighted_lower_bound :
     apply hx.trans_eq
     unfold q
     field_simp
-  obtain ⟨x,hx,hs⟩ := windows (step_pos hρ hn) (by positivity) hru
+  obtain ⟨x,hx,hs⟩ := loss_windows (step_pos hρ hn) (by positivity) hru
   apply hrl.trans
   refine interval_budget (by positivity) hs ?_
   intro i hj hv

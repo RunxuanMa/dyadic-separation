@@ -42,3 +42,4 @@ import Separation.JumpCrossWindow
 import Separation.JumpLoss
 import Separation.JumpHole
 import Separation.JumpBalance
+import Separation.JumpSubsequence
