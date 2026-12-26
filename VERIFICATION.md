@@ -258,6 +258,8 @@ The [finite four-wave proof](papers/square/FiniteFour.md) solves both edge equat
 
 [TaylorScore](papers/square/lean/TaylorScore.lean) controls the first variation error uniformly at the scale of the four waves. [ScoreReduction](papers/square/lean/ScoreReduction.lean) reduces the two estimates to bounds involving the linearized score. [Rect](papers/square/lean/Rect.lean) and [RectScore](papers/square/lean/RectScore.lean) unfold the two reflected layers into an exact rectangular sum, including boundary multiplicities.
 
+[Boundary](papers/square/lean/Boundary.lean) and [Mixed](papers/square/lean/Mixed.lean) give the exact decomposition of the horizontal second difference. [Sparse](papers/square/lean/Sparse.lean) bounds the correction by counting its two possible targets. [Variation](papers/square/lean/Variation.lean), [WaveLine](papers/square/lean/WaveLine.lean), [Rotation](papers/square/lean/Rotation.lean) and [Oscillation](papers/square/lean/Oscillation.lean) prove a uniform row bound by finite sums and an explicit small rotation. [BorderError](papers/square/lean/BorderError.lean) bounds the combined remainder outside the target corners by $10^{-10}$ times the population for both dimensions at least $10^{55}$ and phases clear of the walls.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
