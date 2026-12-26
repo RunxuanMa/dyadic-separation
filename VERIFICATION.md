@@ -244,6 +244,20 @@ python3 -I scripts/check_peak_shifts.py
 
 The last script checks the three rows of the horizontal-shift table exactly, by rational inequalities on the four vertices of each trapezoid. The three weighted sums are $380,421,419$. The step from the interval checks to statements about all large populations uses analytic arguments. The complete proof is outside the Lean replay.
 
+### Lean extension for the infinite sequence
+
+The [orbit](papers/square/lean/Orbit.lean) proves the closed form, norm, parity, Bézout identities and strict growth of the population. The [cut estimates](papers/square/lean/Cuts.lean) certify the horizontal step ratio for $j\ge3$ and handle the integer errors in choosing the initial phase. This index applies only to the ratio estimate.
+
+The [integer phases](papers/square/lean/Phase.lean) and [choice lemma](papers/square/lean/Shifts.lean) prove the last shift comparison from a one-sided curvature bound. They use $8q+\text{error}\le 2.202$, require no bound on the first difference and keep the offset $-1$ in reflected indices. The analytic estimate verifying the curvature hypothesis for the actual distance weights remains to be formalized.
+
+With dependencies resolved, run the following in the project root.
+
+~~~sh
+lake env python3 -I scripts/check_infinite_lean.py
+~~~
+
+The [driver](scripts/check_infinite_lean.py) compiles all extension sources into an isolated directory, treating warnings as errors. [Kernel replay](scripts/ReplayInfinite.lean) then checks their declarations against the imported libraries and traverses the transitive axiom dependencies. The permitted set consists of `propext`, `Classical.choice` and `Quot.sound`. This check is separate from the Paper II replay.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.
