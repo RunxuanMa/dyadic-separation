@@ -124,6 +124,8 @@ These conditions leave open whether the set of $n$ with a genuine jump is finite
 
 For the seven families, a feasible rival must [break some short edges under every matching](papers/square/ResidualModes.md) and [escape thin bands in both directions](papers/square/CheckerComparison.md). The [reflection theorem](papers/square/ReflectedCapacity.md) gives a sharp count of $2Mk$ sites per period. It proves uniqueness at equality for the seven families under the population condition stated there. A [score estimate](papers/square/CheckerScore.md) controls the total distance difference in terms of the shortfall in this count. For a bounded shortfall, [a reduction to two boundary problems](papers/square/BoundaryReduction.md) excludes changes supported in the bulk or along a wall with unit pitch in the limit.
 
+The [directed edge inequality](papers/square/WallFlux.md) rules out both remaining half-plane and corner replacements, including square-summable tails. The bottom wall recovers the half unit lost at a missing corner by measuring a phase modulo one. Consequently every sequence of inequivalent feasible rivals to the seven families must have reflection shortfall tending to infinity.
+
 [Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. The global status of the seven families and finiteness of the populations with jumps remain open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根

@@ -194,6 +194,15 @@ The [boundary exchange check](scripts/check_boundary_exchange.py) uses integer a
 
 The [critical-band estimate](papers/square/DefectExchange.md), [exposed chains](papers/square/ExposedSeam.md), [edge isolation](papers/square/ResidualModes.md), [strip comparison](papers/square/CheckerComparison.md), [reflected capacity](papers/square/ReflectedCapacity.md), [score bounds](papers/square/CheckerScore.md) and [boundary reduction](papers/square/BoundaryReduction.md) use analytic proofs. The finite samples check identities and examples. These additions have no Lean replay.
 
+The [half-plane and corner theorem](papers/square/WallFlux.md) uses three interval inequalities. Run the [integer checker](scripts/check_wall_flux.cpp) with assertions enabled and a compiler supporting signed 128-bit integers and arithmetic right shift.
+
+~~~
+clang++ -std=c++17 -O3 scripts/check_wall_flux.cpp -o wall
+./wall
+~~~
+
+The two wall checks cover 10,949 and 526 boxes, the bottom-wall phase check 66,913 and the triangle check 22,368. Section 7 explains the derivative tests at equality, the angular interpolation and the three-parameter cover. The geometric deduction from the inequalities and the use of the earlier boundary reduction are written proofs. This check does not decide the packing limit or compare arbitrary competitors with unbounded shortfall.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.
