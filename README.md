@@ -132,6 +132,8 @@ The [square packing estimate](papers/square/SquareSurface.md) bounds the number 
 
 The [full row endpoint proof](papers/square/RowEndpoints.md) also settles the four remaining values $1,6,9,13$ without imposing a row condition on competitors. Together these results strengthen the logarithmic bound above to **finitely many populations with a jump witness having a core that skips no levels along one axis**. For every sufficiently large population, each core of each jump witness must have contacts skipping levels in both coordinate directions.
 
+With one fewer site, [the vacancy location](papers/square/VacancyPhase.md) changes the attainable spacing. In a sequence with $3k^2-M^2=3$, a neighborhood of a central deletion disappears at a strictly interior spacing. An explicit off-center deletion permits a larger separation. Comparing the scores of all competitors at that spacing remains necessary.
+
 [Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. Finiteness of the populations with jumps remains open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
