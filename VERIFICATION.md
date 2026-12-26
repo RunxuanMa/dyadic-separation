@@ -164,6 +164,22 @@ The last checks two [continued fronts](papers/square/TwoWaves.md) at finite size
 
 The asymptotic comparisons, [distance bound](papers/square/DistanceDefect.md) and [central face alternatives](papers/square/HoleRigidity.md) use analytic proofs. These additions are outside the Lean replay.
 
+## Midpoint and remaining candidates
+
+Run the [midpoint certificate](scripts/check_midpoint.cpp) with a C++17 compiler supporting signed 128-bit integers and assertions enabled. Run the other checks with standard Python 3.9 or later.
+
+~~~
+g++ -std=c++17 -O3 -Wall -Wextra scripts/check_midpoint.cpp -o /tmp/check-midpoint
+/tmp/check-midpoint
+python3 -I scripts/check_diagonal_wave.py
+python3 -I scripts/check_residual_rows.py
+python3 -I scripts/check_row_population.py
+~~~
+
+The first program encloses every solution of the [midpoint equation](papers/square/MidpointTransition.md) on the 768-row grid. It compares integers to certify a contraction factor below $0.68$ and the area interval $[8215993768,8249090796]/58982400000$. The floating square root supplies an initial guess corrected by integer comparisons. The last three commands check the original 34 exceptions, the [second arithmetic test](papers/square/ResidualRows.md) leaving seven checkerboard sequences, and the [revised population count](papers/square/RowPopulation.md). Each sequence can have infinitely many members.
+
+The passage to discrete optima, the [analytic area bound](papers/square/HoleObstruction.md), the [wall tests](papers/square/EndpointObstruction.md), the [face estimates](papers/square/TraceClasses.md), the [nonperiodic degree bounds](papers/square/GrainBoundary.md) and the deformation and isolation estimates are mathematical arguments. The scripts check their stated finite subcalculations. No Lean proof of these additions or of eventual continuity is claimed.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.

@@ -3,7 +3,7 @@ from math import isqrt
 from pathlib import Path
 from runpy import run_path
 
-WAVES = run_path(str(Path(__file__).with_name("check_diagonal_wave.py")))["EXPECTED"]
+SURVIVORS = run_path(str(Path(__file__).with_name("check_residual_rows.py")))["survivors"]
 
 
 def population():
@@ -12,9 +12,9 @@ def population():
               for x in [isqrt(3*y*y+d)] if x*x-3*y*y == d and x > 2*y}
     assert starts == {(1, 0), (3, 1), (3, 0), (4, 1), (5, 2)}
     assert sum((x % 2)+(y % 2) for x, y in starts) == 6
-    assert sum(map(len, WAVES.values())) == 34
+    assert len(SURVIVORS) == 7
     cases = [(1, x, y, x*x-3*y*y) for x, y in starts]
-    cases += [(g, x, y, -D) for g, rows in WAVES.items() for D, x, y in rows]
+    cases += [(g, x, y, -D) for g, D, x, y in SURVIVORS]
     seen = {}
     for g, x, y, D in cases:
         for _ in range(40):
