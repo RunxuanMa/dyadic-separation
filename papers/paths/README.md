@@ -44,6 +44,12 @@ $$
 
 [增长缺额下的匹配与计数](LatticePhases.md)把论文 IV 的格点周期限制推广到随边长增长的缺额。对任意固定 $0<\beta<1/2$，在 $X<n\le 2X$ 中，能在某个可行间距 $s$ 满足 $P(1/s)-n\le n^\beta$ 的点数仅有 $X^{2\beta+o(1)}$ 个。这是可行性限制，全体点数的跳跃问题需要研究更大的缺额。
 
+## 每个大点数下的多个极短下降区间
+
+[带权边界项](WeightedSurface.md)使用连续最优势的正部，允许中央有占固定正面积的空洞。[外圈共振](OuterResonance.md)证明，对任意固定正整数 $r$，每个充分大的 $n$ 都有 $r$ 个互不相交的内部间距区间，各宽 $O_r(n^{-2})$，且每段最优值至少下降 $n$。也可取任意 $0<\epsilon<1/5$，使每个大点数有 $\gg_\epsilon n^{\epsilon/2}$ 段各宽 $O(n^{-3/2})$、下降量 $\gg n^{11/10}$。这些下降量包括连续变化。要在这些区间内推出真跳跃仍需进一步论证。
+
+[Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage.
+
 ## 论证结构与核验范围
 
 1. [整体匹配](../square/SurfaceMatching.md)、[两峰定理](../square/TwoPeaks.md)、[相位间隔](../square/PeakSeparation.md)、[定位](../square/PeakLocalization.md)及[得分原函数](../square/InfiniteJumps.md)适用于任意全局竞争者。对得分足够高且严格超过 $a$ 的间距，四个质量团离墙有固定物理距离。可以用一对相差 $T$ 的参考编号及其反射来表示，实际质量只要求一阶矩有界。
@@ -75,6 +81,14 @@ python3 scripts/check_vacancy_score.py
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
 * [frontier.py](../../scripts/peak_paths/frontier.py) enumerates the three arithmetic exceptions in [PhaseFrontier §4](PhaseFrontier.md) and checks sample recurrences and population residues using only integer arithmetic.
 * The optional [generator](../../scripts/peak_paths/generate.py) uses SciPy to search for weights. To generate a fresh certificate in a separate directory, copy the Python files there before running it. Its floating point proposals have no role in the acceptance criteria.
+
+To replay the local inequalities used for the sharp weighted surface estimate, use a C++17 compiler with signed 128-bit integer support. This separate calculation is only needed for the results on the exterior of the central hole.
+
+~~~sh
+cd scripts/weighted_flux
+g++ -std=c++17 -O3 check.cpp -o /tmp/weighted-check
+/tmp/weighted-check wall.txt diag.txt mixed.txt
+~~~
 
 作者马润轩提出研究问题和方向。作者使用 OpenAI Codex（GPT-6）探索数学方法、推导证明、编写程序和整理文稿。作者对稿件内容负责。作者声明无相关经济或非经济利益冲突。
 
