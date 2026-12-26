@@ -64,7 +64,13 @@ node scripts/test12.mjs
 
 [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
 
-Let $J(n)$ count interior spacings with $F_n(t)>F_n(t+)$ and $K(n)$ count continuous points where the left derivative exceeds the right derivative, including right derivative $-\infty$. Whether $J(n)>0$ for infinitely many $n$ and whether $J(n)$ is unbounded are both open here.
+Let $J(n)$ count interior spacings with $F_n(t)>F_n(t+)$ and $K(n)$ count continuous points where the left derivative exceeds the right derivative, including right derivative $-\infty$.
+
+**Infinitely many populations have a genuine jump.** The [proof in Chinese](papers/square/InfiniteJumps.md) takes
+$$
+  M+k\sqrt3=(3+4\sqrt3)(2+\sqrt3)^{2j},\qquad n=(M+1)(k+1)/2 .
+$$
+For every sufficiently large $j$, an explicit interior spacing $t_j<T_n$ satisfies $F_n(t_j)-F_n(t_j+)\ge1/(100k)$. The argument compares an attainable score with every strictly more separated packing. See the [proof dependencies and finite checks](VERIFICATION.md#infinitely-many-populations-with-jumps). This is an analytic proof with integer interval checks. The full result has no Lean replay here. Whether $J(n)$ is unbounded remains open.
 
 * **Lean results.** At any jump, $1/100<t\sqrt n\le 2+t$. The loss per unordered pair is at most $24t\le96/\sqrt n$. The [transport proof](Separation/JumpSize.lean) uses a pair of thin strips and a maximum-cardinality packing. For every sufficiently large square grid a strictly feasible competitor gains at least $n^2/(2\cdot10^{11})$ in the unordered sum. [Staggered rows](Separation/JumpLocal.lean) give arbitrarily many distinct internal spacings with disappearing isolated configurations at a single population.
 * **Global count in Lean.** For every sufficiently large $n$, $J(n)+K(n)\ge c n^{1/4}$ for some absolute $c>0$. The [unconditional theorem](Separation/JumpGrowth.lean) uses finite grids to prove the approximation and curvature estimates. Consequently $\max(J(n),K(n))\to\infty$.
@@ -80,7 +86,7 @@ Let $J(n)$ count interior spacings with $F_n(t)>F_n(t+)$ and $K(n)$ count contin
 
 ### Static certificates and staggered rows · 静态证书与交错满排
 
-[Half-plane counts and reference sets](papers/square/MirrorCompetitors.md) give independent integer certificates for the three known jumps at six and seven sites. [Weighted packing capacity](papers/square/StaticCapacity.md) relates jumps for neighboring populations at the same spacing. The existence of jumps for infinitely many populations remains open.
+[Half-plane counts and reference sets](papers/square/MirrorCompetitors.md) give independent integer certificates for the three known jumps at six and seven sites. [Weighted packing capacity](papers/square/StaticCapacity.md) relates jumps for neighboring populations at the same spacing.
 
 For nearly saturated **horizontal full rows** with enlarged side $m+d$ and $0<d<1/2$, [rigid core classification](papers/square/ResonantCores.md), [row phases](papers/square/RowPhase.md) and [two moving fronts](papers/square/MovingFront.md) leave four possible values of $(2m+1)^2-3k^2$, namely $1,6,9,13$. Here $k+1$ is the number of rows. [Two consecutive gaps](papers/square/TwoStep.md) rule out strict improvements in spacing for these four values under a row variation bound. For four other Pell families, [small bends](papers/square/BentRows.md) lose at least $c\sqrt n$ in score, while a moving front gives a strict competitor gaining at least $cn$. This demonstrates the need to check competitors beyond the local class.
 
@@ -116,7 +122,7 @@ For every sufficiently large $n$, **every global maximizer has no rigid core whe
 
 For the remaining densities, [local replacements at the walls](papers/square/EndpointObstruction.md) force chains of any prescribed fixed length or distortions in two successive steps. At a fixed interior density, [propagation of contact directions](papers/square/TraceClasses.md) gives a lower bound on the number of faces with at least five sides along a curved central boundary. Along any nonstraight smooth arc of the limiting central face inside the square, [a local count of neighbors](papers/square/GrainBoundary.md) forces $\Omega(\sqrt n/\log n)$ original sites outside that face to have fewer than six neighbors within $1.01t$. These estimates allow nonperiodic configurations. [Verification and scope](VERIFICATION.md#midpoint-and-remaining-candidates)
 
-These conditions leave open whether the set of $n$ with a genuine jump is finite. The midpoint threshold concerns the continuous density. No discrete jump there has been proved.
+The midpoint threshold concerns the continuous density. No discrete jump there has been proved. The infinite sequence below approaches the packing limit.
 
 ## Defect exchanges and the seven checkerboard families
 
@@ -138,13 +144,13 @@ With one fewer site, [the vacancy location](papers/square/VacancyPhase.md) chang
 
 In any counterexample to this hypothesis the [Delaunay degree deviations](papers/square/VacancyDegrees.md) can be paired along paths of total length at most six edges. At most six edges have length at least $\sqrt2$.
 
-An independent [two-peak construction](papers/square/TwoPeaks.md) keeps the full population and takes $3k^2-M^2=39$. Two packing classes have different limiting separation maxima after rescaling. Near the lower peak the score falls by more than five over a spacing range of width $o(k^{-5})$. A continuous decline over this range is still possible. The remaining competitors at the lower peak have four equal atoms in the limiting phase measure.
+An independent [two-peak construction](papers/square/TwoPeaks.md) keeps the full population and takes $3k^2-M^2=39$. Two packing classes have different limiting separation maxima after rescaling. Near the lower peak the score falls by more than five over a spacing range of width $o(k^{-5})$. The remaining competitors at the lower peak have four equal atoms in the limiting phase measure.
 
 Among these competitors a [second limiting argument](papers/square/PeakSeparation.md) forces a consecutive phase gap of exactly $(9+\sqrt3)/39$. The equally spaced four-atom construction therefore cannot be strictly improved in separation in its own neighborhood.
 
 [Localization on the finite grid](papers/square/PeakLocalization.md) bounds the first moment in integer steps about four indices. One pair differs by a horizontal step up to bounded error in the diagonal step number. Away from the walls its reflection accounts for the other pair.
 
-[Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. Finiteness of the populations with jumps remains open.
+The [final comparison](papers/square/InfiniteJumps.md) includes the tangential score of sites on the boundary. Its horizontal second difference permits three choices of shift. Copying a shifted site half a period away produces a strict score advantage at the same separation. This proves a genuine interior jump on every sufficiently large member of the sequence.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
 

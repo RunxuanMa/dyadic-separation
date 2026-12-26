@@ -91,7 +91,7 @@ The [nine-page note](papers/square/SquareJumps-zh.pdf) uses $S$ for the unordere
 
 **Proof of Theorem 6.** The [finite-grid proof](papers/square/FiniteProof.md) derives [the scale](Separation/JumpCapacity.lean), [uniform approximation](Separation/JumpApprox.lean) and [midpoint curvature](Separation/JumpGrowth.lean) without a continuum limit. The energy estimate [JumpEnergy.local_bound](Separation/JumpEnergy.lean) and [finite density estimates](Separation/JumpWeights.lean) give [uniform curvature](Separation/JumpConcavity.lean). The [first maximum argument](Separation/JumpGlue.lean) and [mesh count](Separation/JumpMesh.lean) convert these estimates into the growth bound. The older [JumpTriples.many_breaks_on](Separation/JumpTriples.lean) is a conditional finite counting lemma.
 
-**Scope.** The continuum proof on pages 5–7, the adjacent-population estimate on page 8, the asymptotic bound on page 9, the comparison after Theorem 3 and the [separate argument using a central face](papers/square/Directions.md) are analytic. The direction count is verified through the finite proof. Examples comparing three possible scalar curves in Section 8 of the Chinese proof are illustrative. No subsequence with the required local deficit has been proved to exist. Unboundedness of $J$ alone and existence of infinitely many populations with a jump remain open.
+**Scope.** The continuum proof on pages 5–7, the adjacent-population estimate on page 8, the asymptotic bound on page 9, the comparison after Theorem 3 and the [separate argument using a central face](papers/square/Directions.md) are analytic. The direction count is verified through the finite proof. Examples comparing three possible scalar curves in Section 8 of the Chinese proof are illustrative. No subsequence with the required local deficit has been proved to exist. Unboundedness of $J$ alone remains open. The [infinite sequence](papers/square/InfiniteJumps.md) uses a separate comparison near the packing limit.
 
 **Analytic follow-up on a single jump.** The [exchange proof](papers/square/PopulationThreshold.md) sharpens the adjacent-population error to $O(\sqrt n\log n)$ on compact interior density intervals. [Section 8 of the comparison proof](papers/square/TurnTransport.md) obtains a positive increment of the combined weighted width at fixed physical spacings. Section 9 gives auxiliary continuous curves satisfying the same scalar estimates. A separate [finite criterion](papers/square/LocalJumpTest.md) uses the rank and branch theorems of Paper II to find at most $C^n$ candidate spacings and distinguish all interior jumps by two certified value samples per candidate. The precision bound is exponential in $n^2$ in bits. The small cases use the global branch comparisons in Paper I. The three notes are outside the Lean replay.
 
@@ -119,7 +119,7 @@ python3 -I scripts/check_front_examples.py
 * [Moving fronts](papers/square/MovingFront.md) use a cyclic growth rule. The script checks 1978 instances, four Pell samples and uniform rational bounds in Section 5. The combinatorial and gradient arguments are in the proof.
 * [Finite constructions](papers/square/FrontExamples.md) have a separate, self-contained integer check of all 28 configurations. The first set for each size is compared with a stored decimal from the linked table. The second is compared with the analytic straight array. Export either set with the commands in the note.
 
-The [capacity comparison](papers/square/StaticCapacity.md) uses the surface estimates. These new results are outside the Lean replay. No claim of infinitely many true jumps is made.
+The [capacity comparison](papers/square/StaticCapacity.md) uses the surface estimates. These results are outside the Lean replay.
 
 ## Vacancies and unequal rows
 
@@ -220,6 +220,29 @@ Run `python3 -I scripts/check_vacancy_degrees.py` for the two triangle inequalit
 Run `python3 -I scripts/check_two_peaks.py` for the [two spacing peaks](papers/square/TwoPeaks.md). The first part checks the strict constant comparisons by rational bounds. The second reproduces the finite two-length construction numerically on seven Pell samples. Existence of the exact solution uses the implicit function theorem. The score bounds use the same primitive as the single-vacancy comparison.
 
 The same rational bounds include the last strict inequality in [the four-atom gap test](papers/square/PeakSeparation.md). The two limiting arguments are analytic.
+
+## Infinitely many populations with jumps
+
+The [main proof](papers/square/InfiniteJumps.md) concerns the full population $(M+1)(k+1)/2$ with $M+k\sqrt3=(3+4\sqrt3)(2+\sqrt3)^{2j}$. It gives a lower bound $1/(100k)$ for a genuine interior jump for all sufficiently large $j$. It supplies no effective starting index. The proof is mathematical and includes computer-assisted inequalities.
+
+Read the following parts in order.
+
+1. [Wall and triangle inequalities](papers/square/WallFlux.md), including the recovery of the four kinds of unbounded domains. [Square boundary term](papers/square/SquareSurface.md) uses the second set of coefficients. [Matching](papers/square/SurfaceMatching.md), Sections 1–4, uses the periodic displacement estimate from [BoundaryReduction](papers/square/BoundaryReduction.md), Section 2.
+2. [Two spacing peaks](papers/square/TwoPeaks.md) uses the projection and sampling estimates from [ResidualModes](papers/square/ResidualModes.md), Sections 3–5, and the discrete primitive in [VacancyScore](papers/square/VacancyScore.md), Section 2. The latter section supplies a Fourier estimate that also applies at full population. The explicit bounds 6.4 and 1.4 use the numerical enclosures for the primitive. Section 3 of the main proof gives an alternative using only its negative minimum.
+3. [Four-atom gap](papers/square/PeakSeparation.md) and [localization on the finite grid](papers/square/PeakLocalization.md) allow arbitrarily small strict gains in separation. The second argument includes the cases in which a window can meet two atoms at its endpoints.
+4. [Right-limit comparison](papers/square/InfiniteJumps.md) uses the first moment about four integer indices, then a horizontal second difference of the score primitive. The last comparison is against all strictly feasible competitors. No one-vacancy rigidity statement is assumed.
+
+Run the following commands at the repository root, keeping all assertions enabled.
+
+~~~sh
+clang++ -std=c++17 -O3 scripts/check_wall_flux.cpp -o wall
+./wall
+python3 -I scripts/check_vacancy_score.py
+python3 -I scripts/check_two_peaks.py
+python3 -I scripts/check_peak_shifts.py
+~~~
+
+The last script checks the three rows of the horizontal-shift table exactly, by rational inequalities on the four vertices of each trapezoid. The three weighted sums are $380,421,419$. The step from the interval checks to statements about all large populations uses analytic arguments. The complete proof is outside the Lean replay.
 
 ## Square fourth roots
 

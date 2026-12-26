@@ -1,5 +1,7 @@
 # 四原子严格竞争者必须有相邻相位差等于 $z$
 
+[后续定位](PeakLocalization.md)处理相邻相位差等于 $z$ 时的整数步误差。[得分比较](InfiniteJumps.md)用这一估计判定真跳跃。
+
 沿用[两个间距峰值](TwoPeaks.md)的序列和符号。特别地，$z=(9+\sqrt3)/39,\ e=4z-1,\ L=1-3z,\ \theta=39/(4\sqrt3)$。$T=Z-1$ 是负斜步的相位增量，$T^2\equiv1\bmod N$。在该文 (8) 中用 $b,R$ 的指定解，置
 $$
  A=R/4,\qquad K=\lim A=1/e,\qquad
