@@ -1,0 +1,287 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm,top=22mm,bottom=21mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,tikz,booktabs,hyperref,fancyhdr}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.88]
+
+
+\definecolor{ink}{HTML}{152F43}\definecolor{sea}{HTML}{00796F}\definecolor{hot}{HTML}{C34C25}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Fourth-root singularities in the unit square},pdfauthor={Runxuan Ma}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}Discrete geometry\quad /\quad Distance sums in the square}
+\fancyhead[R]{\sffamily\small\color{ink}Research note\qquad 27 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink!75}Minimum separation\quad / \quad Local asymptotics and global exclusions}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\head}[2]{{\sffamily\bfseries\fontsize{18}{23}\selectfont\color{sea}#1\quad\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\normalsize\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\begin{document}\color{ink}\fontsize{10}{12.3}\selectfont
+{\sffamily\bfseries\fontsize{21}{26}\selectfont Fourth-root singularities in the unit square\par}
+{\sffamily\color{sea}\large Two strict local maxima and necessary conditions for global optimality\par}
+\vspace{3pt}
+For $X=(x_1,\ldots,x_n)\in([0,1]^2)^n$ let the separation be $\delta(X)$ and the distance sum $S(X)=\sum_{i<j}\norm{x_i-x_j}$. Define
+\[
+ F_n(t)=\max_{\delta(X)\ge t}S(X),\qquad
+ D_s(h)=F_n(s+)-F_n(s+h),\quad h\downarrow0 .
+\]
+\key{The global question is open.} Does there exist a population $n$ and a positive interior spacing $s$ with $D_s(h)\sim a h^{1/4}$ for $a>0$? Using the right limit subtracts any jump.
+
+\key{Local existence.} Write $G$ for the maximum over a sufficiently small fixed closed ball around a prescribed configuration. Both examples below have $G(s)-G(s+h)\sim a h^{1/4}$. Lean proves both local limits, the exact coefficients and the exclusion of the two examples from global optimality.
+\begin{center}
+\begin{minipage}{.49\linewidth}\centering
+\input{sixteen}\\[-2pt]
+\key{16 sites}\quad Site 5 moves up and right
+\end{minipage}
+\begin{minipage}{.49\linewidth}\centering
+\input{nineteen}\\[-2pt]
+\key{19 sites}\quad Site 9 moves down
+\end{minipage}
+\end{center}
+{\small\color{ink!80}Lines join pairs at minimum distance. Orange arrows mark leading displacements. Orange contacts disappear in round one, while green contacts remain. Site labels start at zero.}
+\begin{center}
+\begin{tabular}{@{}clccc@{}}\toprule
+Sites & Spacing $s$ & Local coefficient $a$ & Score & Strict competitor\\\midrule
+16 & $2/(\sqrt6+3\sqrt2)$ & $1.144172\ldots$ & $82.533150\ldots$ & $85.675305\ldots$\\
+19 & $2-\sqrt3$ & $6.848535\ldots$ & $109.960939\ldots$ & $115.722664\ldots$\\\bottomrule
+\end{tabular}
+\end{center}
+Both competitors have separation strictly above the critical spacing, excluding these examples from global optimality in a right neighborhood. The fourth root arises from two successive squarings. Motion of order $r$ permits a second motion of order $r^2$, which in turn gives a spacing gain of order $r^4$.
+
+\key{Global restrictions.} Sections 3--5 exclude residual horizontal or vertical spanning stresses for every population. For $s>2/(4+3\sqrt3)$ they also rule out a relevant stress component with all directions multiples of $30^\circ$. Sections 6--7 require $s\ge 2/(n-4+2\sqrt2)$ for arbitrary directions. The final section gives a large-population spacing bound.
+\newpage
+\head{01}{Sixteen sites and the local coefficient}
+Put $A=\cos15^\circ$, $B=\sin15^\circ$, $C=A-B=1/\sqrt2$, $D=A+C$ and $L=2D$. Work at unit contact distance in a square of side $L$. Divide these coordinates by $L$ for the unit square.
+\[
+\begin{array}{c|c@{\quad}c|c@{\quad}c|c@{\quad}c|c}
+0&(0,0)&4&(C,C)&8&(D,A)&12&(L-C,L-C)\\
+1&(0,2C)&5&(A,D)&9&(2A,L)&13&(L,0)\\
+2&(0,L)&6&(A,L-B)&10&(L-A,B)&14&(L,2A)\\
+3&(B,L-A)&7&(2C,0)&11&(L-A,D)&15&(L,L)
+\end{array}
+\]
+\sub{First motion and residual constraints}
+Write $R_{ij}u=(X_i-X_j)\cdot(u_i-u_j)$ for contact rows and use inward normal components for walls. The 23 contacts and 12 walls form $R$. Deleting $(1,5),(4,5)$ gives $H_0$. Removing rows involving site 5 from $R$ gives $R_1$. Further deleting those involving 10 or 13 gives $H_1$. The script \code{local16.py} checks the identities over $\Q(\sqrt2,\sqrt3)$. Write $e_i(x,y)$ for a velocity moving site $i$ alone.
+
+The 33 rows of $H_0$ have a positive dependence, rank 31 and kernel spanned by $v=e_5(1,1)$. Both other rows are positive on $v$, so feasible velocities are exactly $t v$, $t\ge0$. We have $-3.313919<g=\nabla S(X)\cdot v<-3.313918$.
+
+The 26 rows of $H_1$ have positive left null vector $w$ and rank 25. Their kernel consists of $qz+f$, with $f$ supported on sites $5,10,13$ and $z$ zero there, normalized by $z_{14,y}=-1$. Put $z'=z+e_{10}(-1/16,0)+e_{13}(-1/32,1/32)$. The five rows of $R_1\setminus H_1$ are positive on $z'$ and all contacts of $R_1$ have distinct endpoint velocities. Write
+\[
+ a_0=\sum w_{ij},\quad b_0=\sum w_{ij}\norm{z_i-z_j}^2,\quad
+ q_*^2=2a_0/b_0=(6+2\sqrt3)/5
+\]
+Both sums range over contact rows of $H_1$.
+\sub{Lower bound on the coefficient}
+Take spacing $1+\delta$ and displacement $u$ with $r=\norm u$. Each contact satisfies $R_{ij}u+\norm{u_i-u_j}^2/2\ge\delta+\delta^2/2$. Positive dependence gives $H_0u=O(r^2)$, hence $u=t v+O(r^2)$. The two other rows give $t\ge-O(r^2)$. Small nonzero displacements satisfy $t\sim r/\sqrt2$ with loss $-gt+O(r^2)$. This proves strict local maximality and a linear loss bound.
+
+Remaining contacts have relative displacements $O(r^2)$. Positive dependence gives $u=qz+f+O(r^4)$ and $q=O(r^2)$. Weight $(7,10),(8,10),(10,13)$ and the horizontal and vertical walls at 13, in that order, by $(1,1,\sqrt3,A\sqrt3,B\sqrt3)$. The combination on $qz+f$ equals $3Cq/2$, giving $q\ge-O(r^4)$. Adding the two rows $(3,5),(5,8)$ and then weighting the residual system by $w$ gives respectively
+\[
+ 2t^2\ge 3Cq/2-O(r^3),\qquad b_0q^2/2\ge a_0\delta-O(r^6).
+\]
+\sub{A feasible approach to the bound}
+Put $\rho=\delta^{1/4}$ and take $Q>q_*$, $T>\sqrt{3CQ/4}$. Choose $V=Qz'+e_5(x,0)$ to balance the two contact rows at $-3CQ/4$. The coefficients of $x$ are $C,-C$. Set $d_{ij}=1-Q^2\norm{z_i-z_j}^2/2$ with wall entries zero. By $w\cdot d<0$ and $\operatorname{im}H_1=w^\perp$ we may solve $H_1W=d+\eta\mathbf1$ with $\eta>0$. Thus $\rho T v+\rho^2 V+\rho^4 W$ is feasible. Local optimizers satisfy $r=O(\rho)$. Substitute back, let $Q,T$ approach the bounds and set $\delta=Lh$ to obtain
+\[
+ a=-g\left(\frac{9q_*^2}{32L^3}\right)^{1/4}.\qquad
+ \text{The competitor is a regular }4\times4\text{ grid of spacing }1/3>1/L.
+\]
+\newpage
+\head{02}{Nineteen sites and the local coefficient}
+Set $c=\sqrt3$, $L=2+c$ and $a_1=c/2$. On scaling to side $L$ the first ten sites are
+\[
+\begin{aligned}
+ P_0&=(0,1/2), & P_1&=(0,L-3/2), & P_2&=(0,L-1/2),\\
+ P_3&=(a_1,0), & P_4&=(a_1,L-1), & P_5&=(a_1,L),\\
+ P_6&=(1/2,a_1+1/2), & P_7&=(a_1+1/2,a_1), & P_8&=(a_1+1/2,a_1+1),\\
+ P_9&=(L/2,L).
+\end{aligned}
+\]
+The other nine are the reflections of $P_7,P_8,P_6,P_3,P_4,P_5,P_0,P_1,P_2$ in the vertical midline, in order.
+\sub{The unique leading motion}
+Use $(u_i,cv_i)$ for the velocities. Scale each row to a primitive integer row by a positive factor. The script \code{Square19.py} checks all 30 contacts and 11 wall conditions. Omitting the top wall at 9 leaves 40 rows of rank 37 with a positive dependence. Only site 9 can move, vertically downward, strictly decreasing the score. All limits of normalized feasible secants lie on this ray, giving strict local maximality and a linear loss bound.
+
+Remove the three rows involving 9. Nonnegative stresses of the remaining system form a ray. The 30 supported rows have rank 29. The table gives their common kernel in terms of $(u_i,v_i)$.
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}\toprule
+Sites & Velocities & Sites & Velocities\\\midrule
+$0,1,6$ & $(0,-b)$ & $12,16,17$ & $(0,b)$\\
+$3,7,10,13$ & $(b,0)$ & $4,8,11,14$ & $(-b,0)$\\
+$5,15$ & $(M,0),(-N,0)$ & $2,18,9$ & $(x,y),(r,z),(p,q)$\\\bottomrule
+\end{tabular}
+\end{center}
+The other eight rows require nonnegativity of $y+b,y-x-b,M-x-y,b+r+z,N+r-z,z-b,x,-r$, equivalent after elimination to $M,N\ge|b|$. They can be strictly satisfied simultaneously, so every stress is supported on the same 30 rows.
+\sub{Two changes of scale}
+Write the spacing gain as $H=\tau^4$. Site 9 descends by $\alpha\tau$ to leading order. Use the tabulated velocities at order $\tau^2$. Contacts $(5,9),(9,15)$ give $p-M+\alpha^2/2\ge0$ and $-N-p+\alpha^2/2\ge0$. Hence $M+N\le\alpha^2$. Weight the physical contact and wall rows by the residual stress. Linear terms cancel and give the necessary condition
+\[
+ 40+24c\ \le\ 2c\,[16b^2+(M+b)^2+(N-b)^2]\ \le\ 10c\alpha^4 .
+\]
+The upper bound uses $2|b|\le\alpha^2$ and $M+b,N-b\ge0$. Take $M=N=b=\alpha^2/2$ and $p=0$ for equality. Thus
+\[
+ \alpha_*=(4/\sqrt3+12/5)^{1/4},\qquad
+ a=\frac{\alpha_*}{L^{3/4}}\sum_{i\ne9}\frac{L-(P_i)_y}{\norm{P_9-P_i}} .
+\]
+\key{Attainment in the limit.} Take $b=\alpha_*^2/2+\varepsilon$, $M=N=b+3\varepsilon$, $x=-r=\varepsilon$, $y=z=b+3\varepsilon/2$, $p=q=0$ and $\alpha^2=2(M+\varepsilon)$. Unsupported rows open strictly and the quadratic form strictly exceeds the left side. The strict linear alternative opens residual rows simultaneously at order $\tau^4$. Conversely, the linear loss bound gives displacement $O(\tau)$. The positive dependence of rank 37 forces every component except the vertical one at 9 to be $O(\tau^2)$. Taking subsequential limits at these two scales gives the necessary conditions above. See \code{Square19.md} for weights and limits.
+\sub{An explicit competitor}
+Use five rows $y=i/4$, $0\le i\le4$, each with abscissae $\{0,0.27,0.62,0.89\}+0.11(i\bmod2)$, omitting $(0.62,0.5)$. Separation is $0.27>2-\sqrt3$. Integer square roots give a score above 115 compared with less than 110 locally.
+\newpage
+\head{03}{Global criteria and spanning stresses}
+Let $K_s^+=\overline{\{X:\delta(X)>s\}}$ with all sites in the unit square. Write $M_s^+=\arg\max_{X\in K_s^+} S(X)$. Compactness gives $F_n(s+)=\max_{K_s^+}S$. At a jump comparisons must use this set.
+\sub{Reading the order from contacts}
+Linear contact and wall inequalities form a cone $C$ with signs as in Section 1. A stress is a nonzero nonnegative dependence among rows. Write $G$ for the union of stress supports. Adding finitely many witnesses gives a stress positive throughout $G$. Take connected components of contact edges, attaching wall rows to their sites.
+
+Retain contacts whose endpoint velocities agree throughout $C$ and walls with identically zero normal velocity. Repeat on the retained rows. The depth $k$ is the number of rounds before stress first disappears. Let $H$ support a nonzero residual stress after one round. By the \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/polytopes/SeparationPolytopes.tex}{right-hand classification in Paper II, Section 4}, in the nonconstant case
+\[
+ D_s(h)\sim a h^{2^{-k_*}},\qquad k_*=\min_{X\in M_s^+}k(X),\qquad a>0.
+\]
+A global fourth root requires depth at least two at every right-trace winner and exactly two at some winner. The exclusions also apply to smaller leading exponents, including eighth roots.
+
+\key{Linear facts.} $\operatorname{span} C=\ker G$. By Farkas' lemma a row vanishes on the cone exactly when stress-supported. Add strict witnesses for other rows and perturb in each direction of $\ker G$. If a component of $H$ uses both wall orientations, the common endpoint velocity vanishes in both coordinates.
+
+\sub{Theorem 1\quad A straight wall-to-wall chain cannot carry residual stress}
+Orient stress edges by increasing abscissa. Projected force is conserved away from terminal walls. Every edge with nonzero horizontal projection therefore lies on a monotone left-to-right path, and similarly vertically. A residual component using only left and right walls must be a full horizontal chain at spacing $s=1/m$. After scaling the chain is $(i,y)$, $0\le i\le m$ with side $m$.
+
+\key{Excluding equilateral triangles.} At the original scale let $K$ be generated over $\Q$ by coordinates of supported edge vectors. The support determines these vectors uniquely. For another realization $Y$ with the same lengths and wall equalities, weighting squared-length differences by the original stress cancels all linear terms. Hence
+\[
+ \sum_{e\in G\ \text{contact}}\lambda_e\norm{D_eY-D_eX}^2=0,\qquad D_{ij}X=x_i-x_j .
+\]
+Since $s$ is rational, uniqueness and real closed field elimination give algebraicity. Reconstruct components by path sums and wall coordinates, translating freely on axes without walls. Each real embedding of $K$ preserves lengths and wall equalities, hence fixes all generators. The unique real embedding and conjugate nonreal pairs imply odd degree. A supported equilateral triangle would give $\sqrt3\in K$ by a determinant, a contradiction.
+
+\key{Propagation.} Each chain site needs a supported nonhorizontal edge. Otherwise vertical balance excludes vertical wall reaction and the site moves alone vertically in $\ker G$. If room remains above, vertical balance gives upper neighbors $(i,y)+(\sin\theta_i,\cos\theta_i)$. Separation and walls give $|\theta_i|\le\pi/6$ and $\theta_0\ge0\ge\theta_m$. Consecutive upper neighbors are distinct by the triangle exclusion. If $\theta_i>\theta_{i+1}$, put $d=(\theta_i-\theta_{i+1})/2$ and $b=(\theta_i+\theta_{i+1})/2$. Their squared distance is $1+4\sin d(\sin d-\cos b)<1$. Thus all angles vanish. The new row carries horizontal stress. Repeat to both walls, obtaining a rigid full grid, contrary to right accessibility.
+\sub{Ten sites with depth two but no local maximum}
+Use $A,B,C,D$ from Section 1 with $L=2A+C$. Divide the coordinates below by $L$.
+\[
+ (0,0),(0,2A),(B,A),(C,L),(A,D),(D,A),(D,L-B),(2A,0),(L,C),(L,L).
+\]
+The script \code{geometric10.py} verifies a positive dependence of 21 rows, rank 19 and depth two. The cone is a line generated by the nonzero entries $v_5=\tfrac{1-\sqrt3}2(1,1)$, $v_7=(1,0)$ and $v_8=(0,1)$. Both straight directions are feasible, and the distance of pair $(4,5)$ is strictly convex. At least one direction increases the score.
+\newpage
+\head{04}{Exhaustive exclusion of six contact directions}
+\key{Theorem 2.} Suppose $s>2/(4+3\sqrt3)$ and $X\in M_s^+$. If a residual stress exists, take any component $H_0$ of its support and the component $G_0$ of the full stress support $G$ containing it. Then $G_0$ contains an edge at an angle to the horizontal that is not a multiple of $30^\circ$. The population and the other positions and directions are unrestricted.
+
+\sub{From continuous geometry to finitely many candidate sets}
+Suppose all contacts of $G_0$ have directions that are multiples of $30^\circ$. By Theorem 1, $H_0$ uses both wall pairs and each of its sites is fixed on $\ker G$. Scale by $1/s$ for unit contacts. Each horizontal step on a monotone stress path belongs to $1,1/2,\sqrt3/2$. Thus the side $L$ and every abscissa satisfy
+\[
+ L=\frac{m+k\sqrt3}2<\frac{4+3\sqrt3}2,\qquad
+ x=\frac{i+j\sqrt3}2,\qquad 0\le i\le m,\quad 0\le j\le k.
+\]
+All indices are integers. Linear independence of $1,\sqrt3$ gives identical total indices on all spanning paths. From any vertex with only vertical edges follow them to an edge with horizontal projection. The same formula holds. Treat ordinate $y=(r+t\sqrt3)/2$ likewise. If $k=0$, both directions lack oblique edges and a full straight chain carries residual stress, already excluded.
+
+\key{Parity.} Unit vectors have coordinates $(\pm1,0),(\pm1/2,\pm\sqrt3/2)$ or their transposes. The parities of $i+t$ and $j+r$ persist along edges. Thus $G_0$ lies in one parity class. For odd $m+k$ the two axis reflections give all four classes. Otherwise check $00,01,11$ and swap axes for $10$.
+\sub{Completeness of the enumeration}
+\key{Step 1.} Within each class list candidate sites, all unit edges and wall incidences. Sites closer than one are mutually exclusive. At each site use directions to neighbors and outward wall normals, reversing equilibrium signs together. Within a closed semicircle only antipodal pairs can balance with positive weights. Among twelve directions this is equivalent to at least five consecutive missing directions. Iteratively prune unsupported edges and isolated sites. Every actual positive stress support survives.
+
+\key{Step 2.} On a copy remove vertices whose local directions fail to span the plane. They admit an individual transverse motion in $\ker G$ and cannot belong to $H_0$. Repeat the equilibrium pruning. An empty copy excludes $H_0$ on this branch. These deletions leave the original graph intact.
+
+\key{Step 3.} Branch on including or excluding an undecided site. Inclusion excludes incompatible sites. Stop if the original pruning removes a required site. Once complete, quotient by the eight square symmetries. The routines \code{enumerate\_sets} and \code{cases} in \code{NextAngles.py} regenerate the list independently of the certificates.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}\toprule
+$k$ & Tested $m$ & Site sets & Score tests & Resulting $m$\\\midrule
+1 & $0$ to $7$ & 11 & 0 & ---\\
+2 & $0$ to $5$ & 1,762 & 94 & 4, 5\\
+3 & $0$ to $3$ & 346 & 0 & ---\\
+4 & $0$ to $2$ & 2 & 0 & ---\\
+5 & $0$ & 0 & 0 & ---\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{Directions of all candidate contacts}
+Write twice a difference on the same coordinate grid as $(i+j\sqrt3,r+t\sqrt3)$. Unit length requires
+\[
+ i^2+r^2+3(j^2+t^2)=4,\qquad ij+rt=0.
+\]
+If $j=t=0$ the direction is axial. Otherwise $j^2+t^2=i^2+r^2=1$ and the integer vectors are orthogonal, giving the other four directions. This includes contacts outside the stress support.
+\newpage
+\head{05}{Certificates and the global score comparison}
+Write physical velocities as $(u,\sqrt3 v)$ and scale contact and wall rows positively to integers. At each candidate set $P$ assemble all rows into $A$. Four certificate types cover all 2,121 sets.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}\toprule
+Certificate & Sets & Check\\\midrule
+\code{rank} & 560 & Left nullity at most one\\
+\code{lock} & 764 & Trivial cone on a supported subset\\
+\code{open} & 703 & Two integer velocities exclude residual stress\\
+\code{score} & 94 & Rigidity or strict score exclusion for all completions\\\bottomrule
+\end{tabular}
+\end{center}
+\key{Rank.} If $G_0$ and $H_0$ coexist they give stresses on $A$. Left nullity at most one forces identical supports. Any feasible velocity on $P$ then vanishes on rows supported by $G_0$. Extended by zero it belongs to $\ker G$. All sites of $H_0$ are fixed there, giving a rigid core, a contradiction. Elimination modulo $1\,000\,003$ bounds rank from below.
+
+\key{Rigidity.} Check a nonzero nonnegative $\lambda$ with $\lambda^\top A=0$. If the positive rows have rank twice the number of incident sites, these sites form a rigid core. Normalized secants prove isolation at fixed spacing, excluding any containing configuration from the right trace.
+
+\key{Two velocities.} The first $v$ satisfies $Av\ge0$, vanishes on the actual $G_0$ support and extends by zero into $\ker G$. Edges with unequal endpoint velocities and walls with nonzero normal speed cannot belong to $H_0$. The second $w$ strictly opens all remaining edges with nonnegative remaining wall rows, contradicting residual stress.
+\sub{Covering every unsupported site}
+Of the sets requiring score tests, 92 occur at $L=2+\sqrt3$ and two at $L=5/2+\sqrt3$. List all feasible additional sites a unit step away. If neighbor directions and outward wall normals fit no closed semicircle, no other feasible position lies in the open ball of radius $1/2$. The largest angular gap is at most $150^\circ$, so each unit displacement has a row at most $-\sin15^\circ$. At length $r<1/2$ the quadratic correction is at most $r^2/2$. Enumerate all compatible subsets of isolated positions.
+
+Cover other positions by closed squares. Quarter cells starting with the entire domain. Discard a cell strictly within an occupied site's open unit disk or an isolated position's open half-unit disk. Keep or subdivide the rest. Terminal cells have diameter below one and hold at most one site each. Two cells at maximum distance below one are incompatible. Enumerate compatible groups recursively, allowing no more insertions. Sum upper bounds on pair distances. Cells may overlap. Round interval endpoints outward.
+
+Exclude completions with a rigid core. All others satisfy $17\le n\le21$ and $23\le n\le25$ at the two side lengths respectively. The file \code{NextAngles.json} supplies eight rational competitors, the last three from a $5\times5$ grid. Each has separation strictly above the relevant $1/L$ and a lower score bound exceeding the corresponding upper bound. Thus none belongs to $M_s^+$, proving Theorem 2.
+
+\key{Scope.} Independent Python integer certificates cover all 2,121 sets. The reduction, chain argument and angular restrictions use written proofs. The repository also excludes multiples of $45^\circ$ at all spacings and any pair of unoriented contact directions. The general global question remains open.
+\newpage
+\head{06}{Deletion depth and independent stresses}
+\key{Theorem 3.} Let $X\in K_s^+$ and $s>0$ with deletion depth $k$. Sum the two oriented weights of each pair and discard wall reactions. Extend the resulting nonnegative vectors by zero to the original edge set. After round $j$ denote their real span by $W_j$. Then
+\[
+ W_0\supsetneq W_1\supsetneq\cdots\supsetneq W_k=\{0\},
+ \qquad k\le\dim W_0.
+\]
+If $X$ is also a sharp local maximum of the score, let $e$ count unoriented contacts and $w$ wall incidences, counting corners twice. Then
+\[
+ \boxed{\quad e+w\ \ge\ 2n+k.\quad}
+\]
+Both inequalities extend to $d$-dimensional polytopes on replacing $2n$ by $dn$.
+
+\sub{Each round loses a positively stressed edge}
+Call a scalar row forced if it vanishes throughout the velocity cone. Retaining a pair requires the stronger condition of identical endpoint velocities. Suppose every forced contact survives. Sum individual witnesses to obtain a vector $v$ in the cone strictly positive on all unforced rows. For any $u$ in the next cone and sufficiently small $t>0$, the old cone contains $v+tu$. Retained endpoint velocities agree on both $v$ and $v+tu$, hence on $u$.
+
+This locks the next graph. Before termination there is a forced contact, so the locked graph is nonempty, contradicting $X\in K_s^+$. Each round therefore deletes a forced contact. By the linear alternative it has positive weight in some nonnegative stress. All next-round stresses vanish on that coordinate, giving $W_{j+1}\subsetneq W_j$.
+
+\sub{Why the depth adds to the contact count}
+At a sharp local maximum a velocity annihilating all linear rows and its negative belong to the cone. The first derivative cannot be strictly negative on both unless the velocity is zero. Thus the common kernel is trivial.
+
+For each round remove from the original matrix one forced contact lost at that round, keeping all other rows. The common kernel cannot grow. Given a vector annihilating the remaining rows, choose its sign to make the deleted row nonnegative. The vector then lies in the current cone and the row must vanish. After $k$ such removals at least $2n$ rows are needed for a trivial kernel, proving the count.
+
+\sub{Application to a global fourth root}
+\key{Every} $X\in M_s^+$ must satisfy $\dim W_0\ge2$ and $e+w\ge 2n+2$. One winner failing either suffices to exclude this spacing. The sixteen- and nineteen-site examples have $35$ and $41$ rows respectively. Both pass this necessary test but lose in the global score comparison.
+
+\newpage
+\input{length-en}
+\newpage
+\head{08}{Scope of the Lean formalization}
+\sub{From coordinates to local limits}
+Before division by the side length, integer pairs represent coordinates $a+b\sqrt3$ in both examples. Lean compares all squared distances, checks wall rows and proves two deletion rounds for arbitrary real velocities. Membership in the closure of strictly feasible tuples follows from the empty rigid core criterion.
+
+The original coefficient theorem used global winners. Here every nonzero velocity in the cone strictly decreases the score to first order. This follows from the coordinates in both cases. It gives a linear loss bound and permits passage to limits of rescaled maximizers in a fixed small closed ball. Extracting and recovering multiscale expansions gives the local formula
+\[
+  a=(2s)^{1/4}\min_{v\in J_X}\bigl(-\nabla S(X)\cdot v\bigr).
+\]
+Here $J_X$ consists of first vectors of feasible two-round expansions in squared spacing. The factor $(2s)^{1/4}$ converts to ordinary spacing. Both examples use the actual expansion set to give lower bounds and attaining vectors.
+
+\sub{Locating the results}
+In the \code{Separation} directory the module names begin with \code{Fourth}. The last column gives theorem names.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Result & Module suffix & Theorem\\\midrule
+Right limit and criterion & \code{Square} & \code{right\_limit}, \code{criterion}\\
+Lost stress edge & \code{Global} & \code{lost\_stress}\\
+Stress rank & \code{Rank} & \code{depth\_le\_rank}\\
+Contact count & \code{Count} & \code{contacts}\\
+Local expansion & \code{Local} & \code{sharpFourth}\\
+Ten-site exclusion & \code{10Exclusion} & \code{not\_winner}\\
+Sixteen-site coefficient & \code{16Jet} & \code{exact\_local\_fourth\_root}\\
+Full cost set & \code{16Projection} & \code{cost\_projection}\\
+Nineteen-site coefficient & \code{19Coeff} & \code{exact\_coefficient}\\
+Strict competitors & \code{Exclusion} & \code{higher}, \code{not\_winner}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{Verification record}
+The proofs in Lean 4.24.0 use exact real comparisons. Decimals are for readability. Kernel replay and axiom reports are archived. The direction enumeration runs independently with \code{python3 -I NextAngles.py}.
+
+\key{The remaining question.} An affirmative answer needs a spacing where every right-trace winner requires at least two rounds and some winner needs exactly two. A negative answer must exclude that combination for every population and orientation. Both possibilities remain open.\par\smallskip{\small Runxuan Ma used ChatGPT for derivations and writing. The author declares no relevant financial or non-financial interests.}
+\newpage
+\input{relocation-en}
+\end{document}

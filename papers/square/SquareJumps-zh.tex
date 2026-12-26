@@ -7,10 +7,10 @@
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip=0pt plus 1pt
 \definecolor{ink}{HTML}{142F47}\definecolor{sea}{HTML}{00786C}\definecolor{hot}{HTML}{99471C}
-\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={正方形距离和的跳跃与向下折点}}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={正方形距离和的跳跃与向下折点},pdfauthor={Runxuan Ma}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}离散几何\quad /\quad 单位正方形距离和}
-\fancyhead[R]{\sffamily\small\color{ink}研究札记\qquad 2026.12.26}
+\fancyhead[R]{\sffamily\small\color{ink}研究札记\qquad 2026.12.27}
 \fancyfoot[L]{\sffamily\small\color{ink!75}最小间距约束\quad ·\quad 全局最优值与局部构型}
 \fancyfoot[R]{\sffamily\small\color{sea}\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
@@ -36,7 +36,7 @@
 全文计数限于 $0<t<T_n$。记 $J(n)$ 为满足 $J_n(t)>0$ 的不同间距数。再记 $K(n)$ 为 $F_n$ 连续、但 $F'_{n,-}(t)>F'_{n,+}(t)$ 的不同间距数，允许右导数为 $-\infty$。单侧导数以相同的横轴方向计算。
 
 \sub{两个问题与三个不同的计数}
-是否有无穷多个 $n$ 使 $J(n)>0$？是否 $\sup_n J(n)=\infty$？第二个命题蕴含第一个。根据论文 I 及十二点增补，已完成分类的点数中 $J(6)=2$，$J(7)=1$，而 $J(2),\ldots,J(5),J(8),J(9),J(12)$ 都为零。本文将两个问题保留为开放问题。
+已有无穷多个 $n$ 满足 $J(n)>0$。见论文 V 及\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/InfiniteJumps.md}{参数 39 的全局比较}。$\sup_n J(n)=\infty$ 是否成立仍待解决。已分类的点数中，$J(6)=2$，$J(7)=1$，而 $J(2),\ldots,J(5),J(8),J(9),J(12)$ 都为零。
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -55,7 +55,7 @@
 \sub{核验范围}
 第 2 至 4 页的有限构型结论和第 7 页定理 6 的联合下界均已通过 Lean。联合下界采用独立的有限网格证明，详见同目录 \code{FiniteProof.md}。第 5、6 页的连续极限论证、第 8、9 页的估计及第 4 页末尾的能量比较保留解析证明。
 
-{\small\color{ink!80}依赖文献为同仓库论文 I \textnormal{Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint}、十二点增补及论文 II \textnormal{Dyadic Singularities in Distance Maximization under Separation Constraints} 的有限分段与分支凸性定理。本文为 AI 辅助推导的研究草稿。}
+{\small\color{ink!80}依赖文献为同仓库论文 I \textnormal{Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint}、十二点增补及论文 II \textnormal{Dyadic Singularities in Distance Maximization under Separation Constraints} 的有限分段与分支凸性定理。Runxuan Ma 使用 ChatGPT 辅助推导与撰稿。作者声明无相关经济或非经济利益冲突。}
 
 \newpage
 \head{02}{跳跃位置与单次跳幅}
@@ -316,4 +316,6 @@ $u(1+2\sqrt2)-1/2-2\sqrt{u^2+1/16}>0$。积分即得所需比较。
 反设存在子序列使 $t_j\sqrt{n_j}\to\ell<\sqrt{A/\alpha}$。第 2 页保证 $\ell>0$。第 5、8 页给出极限最优密度的唯一性、旋转对称性、离散势一致收敛及最优经验测度的弱收敛。最后一项也可直接用第 5 页的摊开方法对任一弱极限证明。因 $\alpha\ell^2<A$，极限阈值严格高于所有中线势值。
 
 在势介于中线最大值与阈值之间的区域内取小闭圆盘，稍微扩大仍在该区域。扩大盘内只有 $o(n_j)$ 个点，故它们的 $t_j$ 禁区面积总和为 $o(1)$。圆盘中必有可行空位。若有点趋近中线，移到空位将使平均势严格增加，去掉该点自身造成的误差至多 $\sqrt2/n_j$，矛盾。因此最优构型最终一致远离中线。按象限放大即可排除跳跃。
+
+{\small\color{ink!80}\textbf{后续结果。} \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/MidpointTransition.md}{边中点定理}将跳跃序列的 $t_j\sqrt{n_j}$ 下极限界提高至 $0.40105$。参数 39 的真跳跃序列趋近装填端点。}
 \end{document}

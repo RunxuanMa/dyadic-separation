@@ -1,0 +1,28 @@
+\head{07}{A spacing bound for arbitrary directions}
+\key{Theorem 4.} For any $n$-site configuration $X\in K_s^+$ in the unit square of deletion depth at least two,
+\[
+ \boxed{\quad s\ \ge\ \frac{2}{n-4+2\sqrt2}\ >\ \frac{2}{n-1}.\quad}
+\]
+In particular, when $0<s<2/(n-4+2\sqrt2)$ the global leading right-hand term cannot be a fourth, eighth or higher dyadic root.
+
+\sub{A shortest tree on fixed sites}
+Rescale to side $L=1/s$ and unit contacts. A site is fixed when all velocities in $\ker G$ vanish there. By Theorem 1 and coordinate flow every residual stress component meets all four walls. Its sites have the same velocity in $\ker G$ with both components zero. Thus the subgraph of the full stress support $G$ induced by fixed sites has a tree meeting all four walls. At least one site is not fixed, since a trivial cone contradicts right accessibility.
+
+Take a tree $S$ meeting all four walls with the fewest edges. Write $v$ for its order and $m=n-v\ge1$ for the outside count. Among these trees and their horizontal and vertical spanning paths $P,Q$ minimize the number $k$ of shared edges. If $k=0$ then $2L\le v-1$ and we are done. If $k>0$ the paths intersect in a segment $R$ and their union is $S$. Summing displacements horizontally and vertically, each exclusive edge contributes at most one and each shared edge at most $\sqrt2$. Thus
+\[
+ 2L\le v-1+(\sqrt2-1)k.
+\]
+
+\sub{Interior vertices of the overlap require outside support}
+Every interior vertex $p$ of $R$ is off the walls. Otherwise starting a spanning path there reduces tree size or overlap. Apart from the adjacent vertices, $p$ has no further $G$-neighbor in the tree. A chord to $R$ shortens the tree. An edge to an arm out of an endpoint of $R$ can replace the arm segment back to that endpoint. The other path still traverses $R$, while tree size decreases or stays fixed with reduced overlap.
+
+At $p$, if the two path edges are noncollinear, equilibrium requires a ray outside their nonnegative cone. If collinear, fixedness requires a transverse ray since otherwise an individual transverse motion belongs to $\ker G$. Choose one outside neighbor giving such a ray at each interior vertex.
+
+Any exterior site $y$ is chosen at most twice. Otherwise two of three unit neighbor directions at $y$ are independent, so $y$ is fixed. A two-step path through $y$ can replace the tree segment between first and last selectors. Minimality makes the three consecutive. The middle selector and $y$ have two common unit neighbors forming two equilateral triangles. The sum of their direction vectors equals the vector to $y$, contradicting the outside-cone condition.
+
+\sub{Using a site that is not fixed}
+If a nonfixed site is chosen at most once, then $k\le2m$. Otherwise take one chosen twice. Its rays must be opposite. The selectors are distance two apart and their indices differ by at least three since a difference of two would occupy the midpoint. The two projections on this segment sum to at most $2\sqrt2$. Reduce the earlier upper bound by $\sqrt2$ and use $k\le2m+1$. Both cases give
+\[
+ 2L\le v-1+2m(\sqrt2-1)\le n-4+2\sqrt2.
+\]
+The last step uses $m\ge1$. Tree selection and counting use written proofs. See \code{spacing\_bound} in \code{FourthTree} for the final estimate.

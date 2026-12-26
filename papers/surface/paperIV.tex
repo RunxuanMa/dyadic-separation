@@ -1,0 +1,579 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice. The drawings are computed in this file.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,xcolor,titlesec,fancyhdr}
+\usepackage[font=small,labelfont={bf,color=sea},labelsep=period]{caption}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006C69}
+\definecolor{clay}{HTML}{A54221}
+\definecolor{fog}{HTML}{E9F4F3}
+\newcommand{\thetitle}{A sharp boundary term and stability for point packings in a square}
+\hypersetup{pdfauthor={Runxuan Ma},pdftitle={\thetitle},colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}Point packings in a square}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}Runxuan Ma}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{\thesubsection}{.7em}{}
+\newtheoremstyle{square}{6pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{square}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{inputlemma}[theorem]{Auxiliary result}
+
+\setlength{\emergencystretch}{2.25em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks[2]\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wn}{\overline C}
+\newcommand{\nn}{N_{\!*}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\note}[1]{\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/#1.md}{\texttt{#1.md}}}
+\newcommand{\scriptlink}{\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/scripts/check_wall_flux.cpp}{\texttt{check\_wall\_flux.cpp}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea}Paper IV\quad / \quad Discrete geometry\hfill Research manuscript}\par
+\vspace{4pt}{\color{sea}\hrule}\vspace{12pt}
+\noindent{\sffamily\bfseries\fontsize{22}{27}\selectfont\color{ink}A sharp boundary term and stability\\for point packings in a square\par}
+\medskip\noindent{\large Runxuan Ma}\quad Independent researcher, Sydney, Australia\par
+\medskip
+\noindent\textbf{\color{sea}Abstract.}
+Let $N(\ell)$ be the maximum number of points at mutual distances at least one in a square of side $\ell$. We prove the uniform upper bound
+$N(\ell)\le 2\ell^2/\sqrt3+(1+1/\sqrt3)\ell+O(1)$ and show that the linear coefficient is sharp. A packing within a bounded additive error of this bound determines two integers $M,k$ with $2\ell=M+O(\ell^{-1})=\sqrt3\,k+O(\ell^{-1})$. After removing boundedly many points on each side, the packing matches a staggered array with bounded total squared displacement. At the largest possible parity count the matching is complete and its maximum error tends to zero. We use two sums of directed edge weights on a clipped Voronoi diagram, followed by a periodic development of the reflected triangulation. Finite interval inequalities enter the edge estimates. Applications give eventual optimality and uniqueness along seven staggered families and four families of full rows.
+\par\smallskip
+\noindent{\small\textbf{Keywords.} Finite packings, triangular lattice, boundary term, rigidity\quad\textbf{MSC 2020.} 52C15, 52C05}
+\section{The square and its boundary}
+Write $Q_\ell=[0,\ell]^2$ and call a set \emph{separated} if its mutual distances are at least one. The square constrains the centres. For congruent disks of diameter one the physical container then has side $\ell+1$. Put
+\[
+ s=\sqrt3,\qquad \alpha=s/2,\qquad
+ P(\ell)=\ell^2/\alpha+(1+1/s)\ell.
+\]
+Oler's inequality \cite{Oler,FG} gives $N(\ell)\le\ell^2/\alpha+2\ell+1$. The leading term has the density of the triangular lattice. The boundary contribution depends on how the lattice meets the walls. With unit steps along the bottom, successive vertices on the left wall are $s$ apart. This suggests counting the two pairs of walls at different rates. A difficulty is that a general packing need not have an orientation, even locally.
+
+\begin{theorem}[Sharp upper bound]\label{thm:bound}
+An absolute constant $C$ satisfies
+\[
+ N(\ell)\le P(\ell)+C\quad(\ell>0),\qquad
+ \limsup_{\ell\to\infty}\frac{N(\ell)-\ell^2/\alpha}{\ell}=1+\frac1s .
+\]
+\end{theorem}
+The bounded remainder in the upper bound is one-sided. We will see that the deficit $P(\ell)-N(\ell)$ tends to infinity along any sequence for which $2\ell$ stays a fixed positive distance from the integers.
+
+\subsection{The reference array}
+For positive integers $M,k$ and $p\in\{0,1\}$ define
+\begin{equation}\label{eq:grid}
+ X_p=\left\{(i\ell/M,j\ell/k):\ 0\le i\le M,\ 0\le j\le k,\quad i+j\equiv p\pmod2\right\}.
+\end{equation}
+Indices are integral. The short edges $\G$ have index differences $(1,\pm1),(2,0)$ and their negatives. The reference array itself need not be separated. Define $\nn=\lceil(M+1)(k+1)/2\rceil$. All estimates below hold for arbitrary separated $Y\subset Q_\ell$ as $\ell\to\infty$, with $n=|Y|\ge P(\ell)-C_0$ for a fixed $C_0$. Implicit constants may depend on $C_0$.
+
+\begin{theorem}[Matching and cardinality]\label{thm:match}
+The nearest integers $M,k$ to $2\ell,2\ell/s$, respectively, are eventually unique and satisfy
+\begin{equation}\label{eq:period}
+ 2\ell=M+O(\ell^{-1})=sk+O(\ell^{-1}),\qquad |M^2-3k^2|=O(1).
+\end{equation}
+After a possible interchange of the axes, some $X_p$ and $Y$ admit a bijection $a\mapsto a+w_a$ after deleting $O(1)$ sites from each, with $\sum_a|w_a|^2=O(1)$. Eventually $n\le\nn$. If $n=\nn$, one may match the whole of a class of size $\nn$ with
+\begin{equation}\label{eq:strong}
+ \max_a|w_a|=o(1),\qquad \sum_{ab\in\G}|w_a-w_b|^2=o(1).
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \M/\K/\N/\dx in {5/3/12/0,19/11/120/4.9}{
+\begin{scope}[shift={(\dx,0)}]
+\fill[fog] (0,0) rectangle (3.64,3.64);
+\foreach \j in {0,...,\K}{
+\foreach \i in {0,...,\M}{
+\pgfmathtruncatemacro{\zz}{mod(\j+\i,2)}
+\ifnum\zz=0
+\ifnum\j<\K
+\ifnum\i<\M
+\draw[sea!80,line width=.46pt] ({3.64*\i/\M},{3.64*\j/\K})--({3.64*(\i+1)/\M},{3.64*(\j+1)/\K});
+\fi
+\ifnum\i>0
+\draw[sea!80,line width=.46pt] ({3.64*\i/\M},{3.64*\j/\K})--({3.64*(\i-1)/\M},{3.64*(\j+1)/\K});
+\fi\fi
+\fi}}
+\draw[ink,line width=.65pt] (0,0) rectangle (3.64,3.64);
+\foreach \j in {0,...,\K}{\foreach \i in {0,...,\M}{
+\pgfmathtruncatemacro{\zz}{mod(\j+\i,2)}
+\ifnum\zz=0
+\fill[ink] ({3.64*\i/\M},{3.64*\j/\K}) circle (1.15pt);
+\fi}}
+\node[below,align=center,font=\small] at (1.82,-.08){$n=\N$\quad$(\M,\K)$};
+\end{scope}}
+\begin{scope}[shift={(9.8,0)}]
+\fill[fog] (0,0) rectangle (3.64,3.64);
+\draw[clay,line width=.8pt] (0,0)--(0,3.64);
+\draw[sea,line width=.8pt] (0,0)--(3.64,0);
+\foreach \j in {0,...,2}{\foreach \i in {0,...,3}{
+\draw[sea!60] (\i,{1.73205*\j})--({min(3,\i+.5)},{1.73205*\j});
+\ifnum\i<3 \draw[sea!60] ({\i+.5},{1.73205*\j})--({\i+1},{1.73205*\j});\fi
+\ifnum\j<2
+\draw[sea!60] (\i,{1.73205*\j})--({\i+.5},{1.73205*\j+.866025})--(\i,{1.73205*(\j+1)});
+\ifnum\i<3
+\draw[sea!60] ({\i+1},{1.73205*\j})--({\i+.5},{1.73205*\j+.866025})--({\i+1},{1.73205*(\j+1)});
+\draw[sea!60] ({\i+.5},{1.73205*\j+.866025})--({\i+1.5},{1.73205*\j+.866025});
+\fi\fi}}
+\foreach \j in {0,...,4}{\foreach \i in {0,...,3}{
+\fill[ink] ({\i+.5*mod(\j,2)},{.866025*\j}) circle (1.52pt);}}
+\draw[clay,thick] (0,0)--(.5,.866025)--(0,1.73205)--(.5,2.598075)--(0,3.4641);
+\draw[clay,|<->|] (-.26,.01)--(-.26,1.722) node[midway,left] {$s$};
+\node[below] at (1.82,-.08){$\Lambda_0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two members of $M^2-3k^2=-2$ and the limiting corner of the triangular lattice. In the finite arrays the lines show contacts. In the limit the sparse wall sees alternate sites at depths $0$ and $1/2$, while all sites of the bottom chain touch the wall.}\label{fig:pell}
+\end{figure}
+
+Nurmela, \"Osterg{\aa}rd and aus dem Spring \cite[\S3]{NOS} singled out the continued-fraction sequence starting at $n=2,12,120,1512$ and conjectured optimality throughout it. Our first family in Section~\ref{sec:apps} gives optimality and uniqueness up to square symmetries for every sufficiently large member of that sequence. The proof supplies no numerical cutoff. Figure~\ref{fig:pell} illustrates the geometry.
+
+The proof combines the arguments of \cite{surface,matching,rows}. We give the counting and matching arguments here and identify the local results used from the supplementary proofs. The upper bound uses the finite inequalities of Lemma~\ref{lem:cert}. Complete matching also uses a replacement theorem for the triangular lattice. The two applications have distinct local isolation hypotheses, specified in Section~\ref{sec:apps}.
+
+\section{Counting with directed edges}\label{sec:count}
+\subsection{An identity on the clipped diagram}
+Extend $Y$ arbitrarily to a maximal separated set with $n'$ sites. Its covering radius in the square is strictly less than one by compactness. Move the walls outwards by a generic perturbation, keeping a square and increasing its side by at most $\ell^{-3}$. We retain the strict covering bound, and arrange that no wall contains a Voronoi vertex and each corner has a unique nearest site. We use $\ell$ for the new side until the original square is restored. The change in $P$ is $o(1)$.
+
+Clip the Voronoi diagram to the square. At each interior vertex triangulate the cyclic polygon of nearest sites. The resulting triangles $\T$ have disjoint interiors, sides in $[1,2)$ and circumradii below one. Orient them clockwise. On each wall, also traversed clockwise, record the directed site difference $e$ at every switch of nearest site. If the two depths are $A,B$, the tangential increment $y>0$ and $l=|e|$, then
+\begin{equation}\label{eq:step}
+ A+B\ge |A-B|,\qquad y\ge l^2/2 .
+\end{equation}
+Indeed the switch lies on the perpendicular bisector, at distance at most $\sqrt{1-l^2/4}$ from the midpoint. Its normal displacement $(A+B)/2$ is at most $(y/l)\sqrt{1-l^2/4}$. Squaring gives \eqref{eq:step}, hence $O(\ell)$ switches in all.
+
+Let $G$ be any weight changing sign when the directed edge is reversed. It may depend on the midpoint. Give each wall $W$ a number $\lambda_W$, and set
+\[
+ d(T)=4|T|/s-1,\quad E=\sum_{T\in\T}d(T),\quad
+ C_G(e)=\lambda_W y+2y(A+B)/s-1+G(e).
+\]
+For a corner with nearest site at horizontal and vertical depths $X,Y_0$ put $C_v=\lambda_{\rm horiz}X+\lambda_{\rm vert}Y_0+4XY_0/s$. Then
+\begin{equation}\label{eq:identity}
+\begin{aligned}
+ 2+4\ell^2/s+\sum_W\lambda_W|W|-2n'
+ &=\sum_{T\in\T}\left(d(T)-\sum_{e\subset\partial T}G(e)\right)\\
+ &\quad+\sum_{e\ {\rm wall}}C_G(e)+\sum_v C_v .
+\end{aligned}
+\end{equation}
+
+To see this, write $m$ for the number of switches. Euler's formula gives $2n'=2+m+|\T|$ because an interior vertex of degree $r$ contributes $r-2$ triangles. The oriented boundaries of these triangles add to the chain of wall switches. A clipped Voronoi edge with two interior ends cancels, one with a single interior end yields a wall step, and one with two wall ends gives opposite steps. Joining each step to its projection and filling the corners by rectangles now gives the signed area identity
+\[
+ \ell^2=\sum_T|T|+\tfrac12\sum_{e\ {\rm wall}}y(A+B)+\sum_v XY_0 .
+\]
+Combine these three identities and sum the projections on each wall to obtain \eqref{eq:identity}. This proof also covers repeated steps \cite[\S4]{flux}.
+
+\subsection{Local inequalities and the finite computation}
+All angles of a triangle under consideration lie between $30^\circ$ and $120^\circ$. Its largest angle and adjacent sides show $d(T)\ge0$. In the closure the zero shapes have lengths $(1,1,1)$ or $(1,1,s)$. With $G=0$ the area and Euler identities give $E=O(\ell)$ whenever $n\ge P(\ell)-C_0$. We next specify a weight that retains control of this excess while reducing the boundary term.
+
+Put $q=(1-1/s)/2$, $\mathcal F=\{1,5,7,11,13\}$, $u=(l-1)/(s-1)$ and let $T_j$ be the Chebyshev polynomial with $T_j(\cos t)=\cos jt$. For $e=l(\cos\theta,\sin\theta)$ use
+\begin{align*}
+ g(e)&=\sum_{f\in\mathcal F}H_f(l)\sin(f\theta),\qquad g^\perp(x,y)=g(y,x),\\
+ H_f(l)&=a_f[1+(2\cos(f\pi/6)-1)u]+u(1-u)\sum_{j=0}^5 c_{jf}T_j(2l-3),\\
+ (a_f)_{f\in\mathcal F}&=(q,q/2,-q/2,1/(24s),1/(24s)).
+\end{align*}
+The rows of the following array give $10^8(c_{0f},\ldots,c_{5f})$ in increasing order of frequency. The star is fixed by $\sum_{j,f}\sin(f\pi/2)c_{jf}T_j(2s-3)=0$.
+\[
+\begin{array}{rrrrrr}
+ *&18294230&-1283322&-12561567&-25344935&-16762132\\
+ -37402270&-54875237&-28398892&7304247&10401702&8364183\\
+ -44944436&64450306&43042067&20860862&5274903&-2133560\\
+ -12216274&15542043&10518541&828175&-7360324&770617\\
+ 19197675&32125068&69997487&32346815&16581834&-13768202
+\end{array}
+\]
+The role of this choice becomes apparent on unit vectors. Trigonometric addition gives
+\begin{equation}\label{eq:harmonic}
+\begin{split}
+ g(e)&=q(1-\cos6\theta)e_y+(\sin12\theta)e_x/(12s),\\
+ g^\perp(e)&=q(1+\cos6\theta)e_x-(\sin12\theta)e_y/(12s).
+\end{split}
+\end{equation}
+In each line the coefficients are constant on the three sides of an equilateral triangle in any orientation.
+
+\begin{inputlemma}[Interval inequalities]\label{lem:cert}
+Let $b_T^*=1$ if the longest side is at least $8/5$ and the largest angle has cosine at most $-1/3$, and $b_T^*=0$ otherwise. For sides at least one and circumradius at most one,
+\[
+ \left|\sum_{e\subset\partial T}g(e)\right|\le .92d(T)+.012b_T^* .
+\]
+On the left wall use $G=g,\lambda=1/s$ (sparse estimate). On the bottom wall use $G=\pm g,\lambda=1$ (dense estimate). In both cases $C_G(e)\ge0$ even with $A+B$ replaced by $|A-B|$. If $l\ge8/5$ and $A+B\ge y/3$, then $C_G(e)>.012$ with the actual depths. At $l=1$ zeros with the minimal depth sum can occur only for
+\[
+  (y,|A-B|)=(1,0),\quad(\alpha,1/2),\quad(1/2,\alpha).
+\]
+The middle pair is excluded for the dense estimate. At $(1,0)$ the one-sided inward angular derivative is positive.
+\end{inputlemma}
+These are the computer-assisted inputs of \cite[\S1]{surface} and \cite[\S\S1--3,7]{flux}, with the second coefficient set of \scriptlink. We specify the reduction because strictness near the zeros will be used below. For the wall, write $|A-B|=l\cos t,\ y=l\sin t$, so $\pi/6\le t\le\pi/2$, $1\le l\le2\sin t$. The certificate subdivides this domain using outward-rounded intervals. Near zeros it uses monotonicity in $l$, inward derivatives at angular endpoints and a positive second derivative at the interior minimum. For the triangle let the angles in increasing order be $U,V,Z$ and its circumdiameter be $D$. A box parametrization is
+\[
+ U=\pi(1+u_1)/6,\quad V=U+\pi(1-u_1)u_2/4,\quad
+ D=(1-u_3)/\sin U+2u_3,\qquad u_i\in[0,1].
+\]
+The sides are $D$ times the corresponding sines. For fixed shape the angular sum is a trigonometric polynomial. Linear interpolation on the half-circle with mesh $\pi/90$ uses a second derivative bound, with the other half supplied by odd frequencies. Trilinear interpolation in shape uses pure second derivative bounds and the exact zero on the equilateral edge of the parameter box. The integer interval arithmetic, treatment of equality and subdivision rules are given in \cite[\S7]{flux}. The sector computation records 36,957 and 686 wall boxes and 47,120 triangle boxes.
+
+\subsection{The excess available for summation}
+At the midpoint $m_e$ put $G(e)=a(m_e)g(e)-b(m_e)g^\perp(e)$ with $|a|+|b|\le1$. Let $G_0(T)$ denote the sum on $T$ after freezing $a,b$ at its centroid. The triangle bound holds for this frozen sum by reflection and convexity. If $b_T^*=1$ and its longest side borders another triangle $T'$, the opposite angle $\gamma$ of $T'$ satisfies $\cos\gamma\ge1/3$ by the empty-circle property and $\sin\gamma\ge4/5$ by the radius bound. In particular $b_{T'}^*=0$. The product $p$ of the adjacent sides satisfies $(8/5)^2\le1+p^2-2p/3$ by the cosine law and the lower side bound. Thus $p>1.62$ and $d(T')>.49$. Since $3(.012)<.075(.49)$, each neighbour can absorb the extra amounts from up to three such sides.
+
+If the longest side is a wall step, the circumcentre is inside. Its depth is $(A+B+y\cot\gamma_0)/2$ for the obtuse angle $\gamma_0$ of $T$, so $A+B\ge y/3$. Deduct $.012$ from that step's prescribed wall cost $C_e$ in either construction below and write $\wn_e$ for the remainder, leaving all other costs unchanged. If $m_b$ such deductions occur,
+\begin{equation}\label{eq:charge}
+ \sum_T(d(T)-G_0(T))\ge .005 E-.012m_b,\qquad \wn_e\ge0 .
+\end{equation}
+With $\eta_T=\max_{e\subset\partial T}(|e|-1)$ we have
+\begin{equation}\label{eq:eta}
+ \sum_T\eta_T=O(E+\ell),\qquad
+ \sum_T\eta_T=O\left(E+\sum_{e\ {\rm wall}}\wn_e\right).
+\end{equation}
+Near $(1,1,1)$ all three partial derivatives of area in the side lengths are positive. Near $(1,1,s)$ use the above neighbour or the wall step, which has uniformly positive remaining cost by compactness and Lemma~\ref{lem:cert}. Every remaining shape has $d$ bounded below. This proves both estimates since there are $O(\ell)$ wall steps and the multiplicities are bounded.
+
+\section{Selecting a common orientation}\label{sec:orient}
+\subsection{A first estimate with four identical walls}
+For this step put $W=\sqrt\ell$ and $\chi(t)=\max(-1,\min(t/W,1))$. Define
+\[
+ f=\chi(\ell-x-y),\qquad h=\chi(y-x),\qquad
+ a=(f+h)/2,\qquad b=(f-h)/2 .
+\]
+Then $|a|+|b|\le1$ and, almost everywhere, $a_x=b_y\le0,\ a_y=b_x$. Give all walls coefficient $1/s$. For $C_e$ use $g,-g,-g^\perp,g^\perp$ on the left, right, bottom and top, respectively. Each is the sparse estimate in the corresponding coordinates. At distance more than $2W+4$ from a corner these weights equal $G$ at the midpoint. The $O(W)$ remaining steps have uniformly bounded costs.
+
+Consider first a unit equilateral triangle away from the four lines where the formula changes. Both coefficients are affine and midpoint quadrature is exact. For $c=\cos6\theta$, $d_0=\sin12\theta/(12s)$, clockwise integration in \eqref{eq:harmonic} gives
+\begin{equation}\label{eq:green}
+\begin{aligned}
+ \sum_{e\subset\partial T}G(e)-G_0(T)
+ &= |T|\big[-q(1-c)a_x-q(1+c)b_y+d_0(a_y-b_x)\big]\\
+ &=-2qa_x |T|.
+\end{aligned}
+\end{equation}
+For any triangle avoiding these lines the error in this formula is $O(\eta_T/W)$. To see this, retain one side direction and replace side vectors and midpoints relative to the centroid by their unit equilateral counterparts. Their changes and the area change are $O(\eta_T)$ by the angle bounds and compactness of the shape space. Only the linear parts of $a,b$ contribute to the difference from the frozen value. Their slopes are $O(1/W)$ and the same affine formulas may be extended over the comparison triangle.
+
+At most $O(\ell)$ triangles meet a line of change, by their area and diameter bounds. For them the Lipschitz estimate is $O(1/W)$ per triangle. Since $-a_x\ge0$, the disjoint interiors, \eqref{eq:eta} and $E=O(\ell)$ yield
+\[
+ \sum_{T\in\T}\left(\sum_{e\subset\partial T}G(e)-G_0(T)\right)
+ \le\int_{Q_\ell}-2qa_x\dd x\dd y+O(\ell/W)
+ \le 4q\ell+O(\ell/W).
+\]
+Now $4/s+4q=2(1+1/s)$. Substitution into \eqref{eq:identity} with \eqref{eq:charge} gives
+\[
+ 2n'+.005E+\sum_{e\ {\rm wall}}\wn_e\le 2+2P(\ell)+O(\sqrt\ell).
+\]
+As $n'\ge P(\ell)-C_0-o(1)$, the second estimate in \eqref{eq:eta} gives
+\begin{equation}\label{eq:first}
+ D_1=1+E+\sum_T\eta_T+\sum_{e\ {\rm wall}}\wn_e=O(\sqrt\ell).
+\end{equation}
+
+\subsection{Two patterns on a wall}
+Choose an edge of each triangle and write $\xi_T=\exp(6\mathrm i\arg e)$. Changing the edge changes this quantity by $O(\eta_T)$. In a window of fixed length on a wall, far from corners, enlarge the window by twenty at either end and to depth twenty. Let $B_0$ be the sum of $\eta_T$ over triangles meeting the enlarged window and of $\wn_e$ over its switches.
+
+\begin{lemma}\label{lem:wall}
+For sufficiently small $B_0$ the original window has one of two patterns with error $O(B_0)$ in each depth and increment. The first has both depths zero and increment one. The second has depths alternating between zero and $1/2$ and increment $\alpha$. With the dense estimate, including convex combinations of its signs, only the first pattern occurs.
+\end{lemma}
+\begin{proof}
+Take a sequence with $B_0\to0$. The number of switches is bounded, and each switch edge has an adjacent interior triangle. Indeed, a Voronoi segment reaching two walls lies near a corner and cannot cross the same wall twice. Thus the edges converge to unit length and no deduction occurs. The term $2y(A+B-|A-B|)/s$ forces one endpoint to depth zero. By Lemma~\ref{lem:cert} the only additional candidate has increment $1/2$ and depth difference $\alpha$. A site of depth $\alpha$ would have two wall neighbours half a unit to either side of its projection. Measured from the first wall neighbour, the successive switch positions would be $1$ and $0$, contradicting their order.
+
+A boundary cell here touches just one wall. Following its interior boundary gives a fan of edge-adjacent triangles joining the incoming and outgoing switch edges. Triangulation of cyclic faces preserves the fan. In the limit the sixfold direction is constant on the fan. The two putative patterns have opposite sixfold directions and cannot meet. This compactness argument gives a uniform qualitative classification, with spare steps at the ends since tangential increments and wall intervals are at most two.
+
+For the first pattern, the strict angular derivative at the unit step bounds the depth difference by $O(B_0)$ using $l-1=O(B_0)$. The smaller depth is controlled by the extra trapezoid term. For the second pattern take three successive sites, shallow, deep, shallow. The fan at the middle vertex has bounded size, so the angle between the two rays there is $120^\circ+O(B_0)$ by adding triangle angles on the appropriate side. The two shallow sites are $s+O(B_0)$ apart at depths $O(B_0)$. The two unit circles about them meet transversely, giving the claimed linear errors at the middle site. This use of two steps avoids a square-root loss at the angular minimum.
+\end{proof}
+
+\subsection{Propagation across strips}
+Divide both coordinate intervals into strips of equal widths between one and two, omitting strips within fifty of the parallel walls. Enlarge each strip laterally by forty. Let $r_j,c_i$ be the sums of $\eta_T$ and remaining wall costs met by enlarged horizontal and vertical strips, respectively. Bounded overlap gives $\sum r_j+\sum c_i\le C D_1$. For small $r_j$, Lemma~\ref{lem:wall} on the left and propagation along the strip give a sign $\sigma_j=\pm1$ with
+\begin{equation}\label{eq:strip}
+ |\xi_T-\sigma_j|\le C r_j
+\end{equation}
+for all triangles within five of the original strip. The analogous statement holds vertically.
+
+For the path in this argument join circumcentres to the inner endpoint of a wall switch in the clipped Voronoi graph. Follow the cells met by a slightly perturbed line segment. Each has diameter at most two and touches at most one wall, so the boundary remaining after its wall segment is removed is connected. Walk along these boundaries. At a multiple vertex proceed through the triangulation of its cyclic face. This produces an edge-adjacent path of triangles in the enlarged strip. Remove loops and sum the changes of $\xi_T$ across common edges, counting each triangle a bounded number of times. The same diameter bound ensures that at a strip crossing the two enlarged-by-five regions contain a common triangle.
+
+By \eqref{eq:first} some horizontal and vertical strips have costs tending to zero. Comparing at intersections forces a common sign on every strip of sufficiently small cost. Increasing $C$ gives \eqref{eq:strip} with this sign even on the other strips. Interchange axes to make the sign positive. In each interior cell use the horizontal bound for one factor of $|\xi_T-1|^2$ and the vertical bound for the other. There are boundedly many centroids per cell, and $O(\ell)$ triangles within sixty of the boundary. Consequently
+\begin{equation}\label{eq:orient}
+ \sum_{T\in\T}|\xi_T-1|^2
+ \le C\ell+C\sum_{i,j}c_i r_j=O(\ell+D_1^2)=O(\ell).
+\end{equation}
+
+\section{Bounded excess and wall stability}\label{sec:stability}
+In the selected coordinates repeat the count with $a=1-2x/\ell,\ b=0$. On the left and right use $g,-g$, respectively, with $\lambda=1/s$. Replacing the midpoint coefficient by its wall value costs $O(1/\ell)$ per step, hence $O(1)$ altogether. On the horizontal walls use $a(m_e)g(e)$ with $\lambda=1$, a convex combination of the two dense estimates. There are no lines of change. By the first line of \eqref{eq:green} the equilateral correction is now
+\[
+ (2q/\ell)(1-\cos6\theta)|T|=(q/\ell)|\xi_T-1|^2|T|.
+\]
+Its sum is $O(1)$ by \eqref{eq:orient}. The error is at most $C\sum_T\eta_T/\ell=O(1)$. This time the wall terms themselves sum to $2(1+1/s)\ell$. Therefore \eqref{eq:identity} and \eqref{eq:charge} yield, with the new wall costs,
+\begin{equation}\label{eq:final}
+ 2n'+.005E+\sum_{e\ {\rm wall}}\wn_e\le 2P(\ell)+O(1).
+\end{equation}
+
+\begin{theorem}[Summable geometric errors]\label{thm:stability}
+In the regime of Theorem~\ref{thm:match}, any maximal extension has $n'-n=O(1)$ and $\sum_T\eta_T=O(1)$. Outside a bounded number of wall intervals of bounded total length, the horizontal walls have the first pattern of Lemma~\ref{lem:wall} and the vertical walls have the second. The sum of absolute errors in the two depths and the tangential increment over these steps is $O(1)$.
+\end{theorem}
+\begin{proof}
+The first claims follow from \eqref{eq:final} and \eqref{eq:eta}. Redo the strip argument using these costs. Their sum is $O(1)$. A low-cost vertical strip has the first pattern at the bottom and hence positive sixfold direction. Every low-cost horizontal strip must then meet the second pattern at both ends. Remove corners and strips above a fixed small cost, enlarging the removed intervals by a fixed amount. Only boundedly many are removed. The linear estimates in Lemma~\ref{lem:wall} and bounded overlap give the asserted sum.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:bound}]
+For the upper bound we need only consider $n\ge P(\ell)$, so we may set $C_0=0$ in \eqref{eq:final}. Bounded sides are covered by increasing the absolute constant. For sharpness iterate $(M,k)\mapsto(2M+3k,M+2k)$ from $(1,1)$. Both indices remain odd with $M^2-3k^2=-2$. At $\ell=Mk/\sqrt{M^2+k^2}$ the diagonals of $X_0$ have length one and the horizontal two-step lengths exceed one. This is a separated array. Since $2\ell=M+O(1/k)=sk+O(1/k)$, its size $(M+1)(k+1)/2$ equals $P(\ell)+O(1)$.
+\end{proof}
+
+\section{Reflecting and developing the triangulation}\label{sec:develop}
+Write $\ell'$ for the enlarged side, put $L=2\ell'$ and take the enlarged lower left corner as origin. For each wall project every site of depth below $1/4$ to that wall, projecting both coordinates when appropriate. Reflect in the four walls and extend periodically, identifying coincident copies. We use the resulting plane triangulation to obtain coordinates. Its point count will play no role.
+
+\subsection{The defect after reflection}
+Each site moves at most $\sqrt2/4$. Images of distinct sites are at least $1-\sqrt2/2$ apart, by folding back into the square. Distinct images of the same site are at least $1/2$ apart. The covering radius is below $1+\sqrt2/4$. In a periodic Delaunay triangulation, with cyclic faces triangulated periodically, diameters are below three and areas are bounded away from zero. For example, the latter follows from the circumradius formula and the lower side bound.
+
+\begin{lemma}\label{lem:reflection}
+Over one period of the new triangulation,
+\begin{equation}\label{eq:reflect}
+ \sum_T b_T=O(1),\qquad b_T=\max_{e\subset\partial T}\big||e|-1\big|.
+\end{equation}
+Outside a bounded number of disks of bounded radii, reflection preserves the triangulation and all vertices have degree six.
+\end{lemma}
+\begin{proof}
+Mark the corners, the exceptional wall intervals of Theorem~\ref{thm:stability}, and every triangle or step whose error exceeds a fixed small tolerance. Include mirror images. Any fixed enlargement of these marks contains only $O(1)$ sites per period. Elsewhere take as local error the sum of the old errors within ten units. These sums can be made uniformly small and have bounded total over all sites by bounded overlap.
+
+Before projection every site at depth below $1/2$ is strictly nearest at its perpendicular foot. Hence every projected site is shallow, with movement bounded by a constant times the local error. Each unprojected site has depth at least $1/2$ up to this error. The local separation after reflection is therefore at least one minus a constant times the local error, even for images of the same site.
+
+The old interior fans have six triangles. A dense wall fan has angle close to $180^\circ$ and three triangles. A sparse wall fan has angle close to $120^\circ$ at a shallow vertex and $240^\circ$ at a deep one, hence two and four triangles respectively. These angles follow from the order of the two switching edges and the side occupied by the fan. After projection and reflection, the two dense fans join. At each sparse wall step add the triangle formed by the shallow site, the deep site and its reflection. The mirror edge has length twice the deep site's depth. This adds two triangles at each shallow site and each deep site, completing six triangles there as well.
+
+All these triangles are forced Delaunay faces. Every point in the closed circumdisk of a unit equilateral triangle is within $1/\sqrt3$ of a vertex. By continuity and the local separation bound, their circumdisks strictly exclude all other sites. The cyclic order of each star persists under small perturbations. The new side errors are bounded by a constant times the local errors. Summing and including the bounded exceptional regions proves the assertion.
+\end{proof}
+
+\subsection{Continuation around holes and along periods}
+We detail the development argument of \cite[\S\S3--4]{reflect}. Work along a subsequence on the flat torus of side $L$. Group the marks so that each group has bounded diameter and distinct groups diverge in distance. This is possible by passing to limits of all pairwise distances in $[0,\infty]$. Take the centre of each group to be the mean in a local lift. As the marks are invariant under reflection, equal-radius holes about these centres respect both reflections.
+
+Map one unmarked triangle affinely and with positive orientation to a unit triangle of the triangular lattice. Continue across edges to define $F$. At a vertex of degree six the continuation is single valued locally. On each triangle $\dist(\nabla F,SO(2))\le C b_T$ and across a common edge the gradient change is at most $C(b_T+b_{T'})$. The latter estimate follows by comparing the rotations on the shared unit tangent.
+
+Choose $R\to\infty$ small compared with both the period and the distances between groups so that the sum of $b_T$ in all annuli of radii $R/2$ to $3R$ is $o(1)$. Average over geometrically spaced radii with ratio ten, using \eqref{eq:reflect}. Then choose a common radius in $[R,2R]$ whose circles meet triangles of total error $o(1/R)$. Indeed a triangle meets an interval of radii of length at most three, in a bounded number of arcs.
+
+Continuation around a circle acts by an orientation-preserving lattice isometry. Its rotational part is trivial since the gradient changes by $o(1/R)$ and the rotation group is discrete. Subtract the integral of a constant rotation around the closed curve. The resulting translation is $o(1)$, hence zero as a lattice vector. These loops generate the obstruction to single-valued continuation in the punctured plane. The holes can now be shrunk to fixed radii covering their groups, since the intervening vertices all have degree six.
+
+By averaging over offsets choose a horizontal and a vertical period line missing the holes, each meeting triangles with total $b_T=O(1/L)$. The two period actions are also translations, with vectors $A,B$. At the intersection choose an approximating rotation $U$. Along both lines $\nabla F=U+O(1/L)$. On the horizontal line the projection of $\partial_x F$ on $Ue_1$ is $1+O(b_T+L^{-2})$, since the projection loss of a nearby rotation is quadratic in its angle. The transverse component is $O(1/L)$. Integration gives
+\[
+ |A|=L+O(1/L),\qquad |B|=L+O(1/L).
+\]
+Reflection in each coordinate axis induces a lattice reflection. Its fixed axis is parallel to the period vector along the wall, while the other period vector changes sign. Hence $A\perp B$. A horizontal mirror axis contains an adjacent pair of dense wall sites away from the holes. Their edge develops to a unit lattice step parallel to $A$. Consequently $|A|=M$ and $|B|=sk$ for positive integers $M,k$. This proves \eqref{eq:period}, since $L-2\ell=O(\ell^{-3})$ for the original side.
+
+\subsection{A scale-independent displacement bound}
+Use the intersection of the two image axes as origin and take the coordinate directions along $A,B$. The lattice is $\Lambda_p=\{(i/2,\alpha j):i,j\in\Z,\ i+j\equiv p\bmod2\}$ for one parity $p$. Indeed the horizontal axis contains lattice points and the vertical reflection preserves their unit spacing. Put
+\[
+ B_*=\operatorname{diag}(M/L,sk/L),\qquad W(x)=F(x)-B_*x .
+\]
+This $W$ is periodic. Extend it inside each bounded hole coordinatewise by Lipschitz extension and average the extensions under the two reflections. The shorter boundary arc is at most $\pi/2$ times its chord, so the extension has uniformly bounded gradient. Now $W=(u,v)$ has $u$ odd in $x$ and $v$ odd in $y$. All integrals in this subsection are over a period unless otherwise specified. By \eqref{eq:reflect},
+\[
+ \int\dist(\nabla F,SO(2))\le C,\qquad
+ \|\nabla F\|_\infty\le C,\qquad \|B_*-I\|=O(L^{-2}).
+\]
+Identify $W$ with $u+\mathrm i v$ and put $\partial_{\bar z}=(\partial_x+\mathrm i\partial_y)/2$. The anti-holomorphic part vanishes on rotations. The integral of the determinant of a periodic gradient is zero, so
+\[
+ \int|\nabla W|^2=4\int|\partial_{\bar z}W|^2\le C,\qquad
+ \int|\nabla W+(\nabla W)^t|\le C.
+\]
+For the second estimate expand $(\nabla F)^t\nabla F-I$ at $I$, using the first bound for the quadratic terms. To control $W$ itself use the slicing argument of \cite[\S2]{boundary}. Put
+\[
+\begin{split}
+ A_0(y)&=\int_0^L |u_x(x,y)|\dd x,\qquad B_1(x)=\int_0^L|v_y(x,y)|\dd y,\\
+ C_1(t)&=\int_0^L\big(L^{-1}|u+v|+|(\partial_x+\partial_y)(u+v)|\big)(x,x+t)\dd x.
+\end{split}
+\]
+Oddness gives $|u|\le A_0(y)$ and $|v|\le B_1(x)$, so $\int |W|\le CL$. The three one-dimensional integrals of $A_0,B_1,C_1$ are bounded by the symmetric gradient estimate. On a diagonal $|u+v|\le C_1(y-x)$, and hence $|u|^2\le A_0(y)(B_1(x)+C_1(y-x))$. Integrating this and its counterpart for $v$ gives $\int|W|^2\le C$.
+
+At triangulation vertices at distance at least four from the holes, $\sum |W|^2=O(1)$ by the affine vertex estimate on each triangle and its area lower bound. Omit vertices closer to holes and vertices with $|W|>1/100$, losing $O(1)$ sites. For the others in the enlarged square, $F$ lies in $[0,M/2]\times[0,\alpha k]$ since an external lattice point is at distance at least $1/2$ from that rectangle. Two equal images would force two sites within $2\|B_*^{-1}\|/100$, contradicting separation after reflection. Thus $B_*^{-1}F$ gives an injection into the reference array for $\ell'$.
+
+Undoing the projections costs bounded total squared displacement by Theorem~\ref{thm:stability}. Remove added sites and restore the old origin and side, changing coordinates by $O(\ell^{-3})$ per site. Since $|X_p|=P(\ell)+O(1)$, only $O(1)$ reference sites are left unmatched. This proves the partial matching assertion. The subsequence proof is uniform, as failure would give a sequence on which the required constants diverged.
+
+\section{Removing local defects}\label{sec:defect}
+\subsection{The replacement input}
+\begin{inputlemma}[{Triangular lattice replacement \cite[\S\S4--6]{flux}}]\label{lem:replacement}
+Let $H$ be the plane, either coordinate half-plane or the first quadrant. From $\Lambda_p\cap H$ delete a finite set $D$, move each remaining site $z$ to $z+w(z)$ with $\sum_z|w(z)|^2<\infty$, and insert a finite set $A$ of additional sites. If the result is separated in $H$ and $|A|\ge|D|$, then $|A|=|D|$ and the resulting set is exactly $\Lambda_p\cap H$.
+\end{inputlemma}
+We invoke the full result, including its corner case. The supplementary proof compares expanding rectangles in \eqref{eq:identity} with the first coefficient set of \cite[\S1]{flux}. To indicate why the corner needs separate treatment, a missing corner in parity class one has cost $1/2$. On the bottom wall a phase $X+Y_0/s$ and the polynomial $B(Y_0)=Y_0(Y_0-\alpha)^2/5$ give the lower bound
+\[
+ X+Y_0/s+4XY_0/s+B(Y_0)+
+ \dist(p/2-X-Y_0/s,\Z)\ge p/2
+\]
+up to a vanishing error from the remote cut. The phase inequality has its own interval calculation in \cite[\S7]{flux}. This additional input is used only from this point on.
+
+\subsection{Completing the matching}
+Suppose $n\ge\nn$. Fix $0<\epsilon<1/10$. Mark the unmatched sites on both sides and the reference endpoints of pairs whose error exceeds $\epsilon$. There are boundedly many. As before, pass to a subsequence and group the marks by bounded distance. At each group take a local limit relative to a nearby lattice site, retaining the location of any wall at bounded distance. After translations and reflections the reference limit is $\Lambda_p$ in one of the four domains of Lemma~\ref{lem:replacement}, possibly with a new parity. Indeed $\ell/M\to1/2$ and $\ell/k\to\alpha$, and a nearby wall stays at its prescribed index.
+
+All matched displacements are uniformly bounded, so a site matched from infinity cannot enter a bounded set. Diagonal extraction on lattice indices and the partial matching bound give square-summable limiting displacements. Each group's count difference is the number of unmatched actual sites minus that of unmatched reference sites. Their sum is $n-|X_p|\ge0$. By Lemma~\ref{lem:replacement} no difference can be positive, so all are zero and all local limits reproduce the original lattices. In particular $n=|X_p|=\nn$.
+
+In any such limit, all but finitely many labels match themselves, since two different lattice sites are at least one apart. Transport the finite relabellings back to the original square. Distinct groups do not interfere, giving maximum error at most $2\epsilon$ eventually. If there were no marks the assertion would already hold. Applying this argument to any contrary subsequence and letting $\epsilon$ decrease proves the first half of \eqref{eq:strong}.
+
+\subsection{The short-edge energy}
+Fix this complete matching. No site can be added by the cardinality bound. Every elementary triangle of the array between consecutive rows gives an interior face of the clipped triangulation in $Y$. For the limiting equilateral triangles the circumcentres have a uniformly positive distance from the walls and all other sites strictly miss the closed circumdisks. There are finitely many local types and these properties persist. Each short edge lies in such a face. Therefore Theorem~\ref{thm:stability} bounds the sum of excesses of the new short-edge lengths over one by $O(1)$. Their maximum tends to zero, so their squares sum to $o(1)$.
+
+The same conclusion holds for the wall depth errors of indices $j=0,k$, $i=0,M$ and the deviations from $1/2$ at $i=1,M-1$. In fact the ideal switch positions on a dense wall are midpoints, and on a sparse wall are at tangential distance $1/(2\alpha)$ from the shallow site. The remaining sites have a strict gap there \cite[\S5]{flux}. The wall labels thus persist away from boundedly many end steps. Apply Theorem~\ref{thm:stability} and use uniform closeness at the exceptional steps.
+
+Project the points labelled on the walls to the original walls and reflect. The reflected reference array is an anisotropic triangular lattice. Interpolate to the projected reflected sites on its elementary triangles by $x+V(x)$. Here $V$ has period $2\ell$ in both coordinates and $\|\nabla V\|_\infty=o(1)$. The image edge length errors still have squared sum $o(1)$ per period. Projection costs at most a constant times the squared depth errors. The new edges crossing vertical walls have lengths twice the adjacent inner depths and there are no other crossing types. The reference lengths differ from one by $O(\ell^{-2})$ by \eqref{eq:period}. A quadratic form on each triangle is determined by its values on the three edges with uniformly bounded inverse. Thus
+\[
+ \int |(I+\nabla V)^t(I+\nabla V)-I|^2=o(1),\qquad
+ \int|\nabla V|^2=4\int|\partial_{\bar z}V|^2=o(1).
+\]
+For the last bound, the distance of $I+\nabla V$ to rotations is controlled by the metric error near $I$. Each edge displacement difference squared is bounded by a constant times the adjacent gradient energy. Undoing the projection costs $o(1)$ again. This proves the second half of \eqref{eq:strong} and completes Theorem~\ref{thm:match}.
+
+\section{Exact packing distances}\label{sec:apps}
+Let $T_n$ denote the largest minimum distance among $n$ sites in the unit square. Theorems below concern all sufficiently large members of each family. Uniqueness is understood up to the symmetries of the square and permutations of the sites.
+
+\subsection{Seven staggered families}
+Let $U(x,y)=(2x+3y,x+2y)$ and take $(M,k)=gU^r(x,y)$ as $r\to\infty$. The seven choices are taken from \cite[\S1]{residual}. Here $D_-=3k^2-M^2$.
+\[
+\begin{array}{ccl}
+\toprule
+ g&D_-&(x,y)\\ \midrule
+ 1&2&(-1,1)\\
+ 1&3&(0,1)\\
+ 1&11&(-1,2),\ (1,2)\\
+ 1&23&(-2,3)\\
+ 2&8&(-1,1)\\
+ 2&12&(0,1)\\ \bottomrule
+\end{array}
+\]
+
+\begin{theorem}\label{thm:seven}
+In each of these seven families, for $n=\nn$ and all sufficiently large $r$,
+\[
+ T_n=\frac{\sqrt{M^2+k^2}}{Mk}.
+\]
+The maximizer is unique and equals a largest parity class in \eqref{eq:grid} scaled to side one.
+\end{theorem}
+\begin{proof}
+Set $\ell=Mk/\sqrt{M^2+k^2}$. The array is separated and its diagonal length is one. Since $D_-$ is bounded, \eqref{eq:period} holds for these $M,k$ and $n=P(\ell)+O(1)$. If both indices are even only $p=0$ gives $\nn$, and otherwise a reflection interchanges the classes. We use the short-edge isolation theorem \cite[\S\S1--5]{modes}. Its hypothesis on a bijection from this array to a separated set of the same size in $Q_\ell$ is that every image of an edge in $\G$ has length at most $1+\varepsilon$ for a fixed absolute $\varepsilon>0$. Its conclusion for the seven families is that the bijection is the restriction of a square symmetry. By Theorem~\ref{thm:match} the maximum image length is $1+o(1)$, so isolation applies to every competitor. In particular no competitor can increase all distances beyond one. Scaling proves the claim.
+\end{proof}
+
+\begin{corollary}
+The conjectured sequence of \cite[\S3]{NOS} is eventually optimal and unique.
+\end{corollary}
+\begin{proof}
+The upper convergents $k/M$ to $1/\sqrt3$ start with $1/1$, $3/5$, $11/19$ and $41/71$. The two-step recurrence of $[0;1,1,2,1,2,\ldots]$ sends $(M,k)$ to $U(M,k)$, starting at $U(-1,1)=(1,1)$. Their construction has parameters $(a,b)=(k,M)$ in their notation, and is exactly the first family above.
+\end{proof}
+
+\subsection{Four families of full rows}
+\begin{theorem}\label{thm:four}
+Let $M=2m+1$, $D=M^2-3k^2\in\{1,6,9,13\}$ and $\ell=m+d=kh$ with $h=\sqrt{1-d^2},\ 0<d<1/2$. Put $n=(m+1)(k+1)$. For all sufficiently large $k$, we have $T_n=1/\ell$. The unique optimizer, scaled to $Q_\ell$, is
+\begin{equation}\label{eq:full}
+ (i+e_jd,jh),\qquad e_j=j\bmod2,\quad 0\le i\le m,\quad0\le j\le k.
+\end{equation}
+\end{theorem}
+
+For this application the second assertion of \eqref{eq:strong} matters. We reproduce the signed summation argument of \cite{rows} to exhibit the constant that separates these parameters.
+
+\begin{proof}
+Assume a sequence of inequivalent competitors and fix $D$ on a subsequence. The equation for $d$ has a unique solution in $(0,1/2)$ for large $k$ by monotonicity. Setting $\delta=1/2-d$ gives $D/4=(k^2+M)\delta-(k^2+1)\delta^2$ and hence $k^2\delta\to D/4$. Thus $2\ell=M+O(k^{-2})=sk+O(k^{-1})$ and $n=\nn=P(\ell)+O(1)$. By Theorem~\ref{thm:match}, after a reflection to choose the parity we may write
+\[
+ x_{ij}=i+e_jd+(-1)^j a_{ij},\qquad y_{ij}=jh+u_{ij},\qquad
+ \max_{ij}(|a_{ij}|+|u_{ij}|)=o(1).
+\]
+Indeed the horizontal reference coordinates $(2i+e_j)\ell/M$ differ from \eqref{eq:full} by $O(k^{-2})$. Set
+\[
+ H_{ij}=u_{i,j+1}-u_{ij},\quad v_{ij}=u_{i+1,j}-u_{ij},\quad
+ R_j=\sum_{i<m}v_{ij}^2,\quad R=\sum_j R_j=o(1).
+\]
+The last estimate follows from the horizontal edges in \eqref{eq:strong}. We invoke the small row variation theorem \cite[\S1]{two}. It asserts uniqueness for these four values of $D$ whenever the points are ordered in $k+1$ rows of $m+1$ sites with $\max_j R_j\le c_0/k$, for some absolute $c_0>0$. The matching gives this ordering, so on our contrary sequence $R\ge c_0/k$.
+
+\smallskip\noindent\textbf{Displacement bounds.}
+Write $g_{ij}=(x_{i+1,j}-x_{ij}-1)_+$. A horizontal increment is at least $\sqrt{1-v_{ij}^2}$. Starting from the left on even rows and the right on odd rows gives $a_{ij}\ge-R_j$. The same-column horizontal distance of adjacent rows is $d-a_{ij}-a_{i,j+1}$, so $H_{ij}\ge-C(R_j+R_{j+1})$. As $u_{i0}\ge0\ge u_{ik}$, summing the positive and negative parts down each column and using $a_{ij}+a_{i,j+1}\le C|H_{ij}|$ gives
+\begin{equation}\label{eq:columns}
+ \max_i\sum_j(|H_{ij}|+|a_{ij}|)+\max_{i,j}|u_{ij}|\le CR .
+\end{equation}
+All sums run over valid indices. On a row the total horizontal deficit is at most $R_j$ and the total excess at most $R_j+|a_{0j}|+|a_{mj}|$. Consequently
+\begin{equation}\label{eq:vari}
+ \sum_j\max_i |a_{ij}|+\sum_{i,j}\big(|a_{i+1,j}-a_{ij}|+g_{ij}\big)\le CR .
+\end{equation}
+
+\smallskip\noindent\textbf{Two paths through adjacent gaps.}
+Adjoin $H_{i,-1}=u_{i0}$ and $H_{i,k}=-u_{ik}$. These nonnegative gaps make each column sum zero. For $i<m$ and $0\le j\le k$ use
+\[
+\begin{aligned}
+ l&=i+e_j,\quad l'=i+1-e_j,\qquad t_{ij}=(-1)^jv_{ij}=u_{l',j}-u_{l,j},\\
+ P_{ij}&=H_{l,j-1}+H_{l,j},\qquad b_\pm=a_{l,j}+a_{l,j\pm1},\quad c=d/h,\\
+ b_0&=h-\sqrt{1-(1-d)^2}=(\beta+o(1))/k^2,\qquad \beta=D/(2s),\\
+ z_{ij}&=t_{ij}-c(b_+-b_-),\\
+ E_{ij}&=C\left(g_{ij}+b_-^2+b_+^2+k^{-2}(|b_-|+|b_+|)\right).
+\end{aligned}
+\]
+Set $b_\pm=0$ when the corresponding row is missing. For a suitable uniform $C$,
+\begin{equation}\label{eq:twopaths}
+ |z_{ij}|\le P_{ij}+b_0+E_{ij},\qquad
+ c|b_++b_-|\le P_{ij}+2b_0+E_{ij}.
+\end{equation}
+Indeed the upper gap has lower bounds $cb_+$ and $t_{ij}-cb_+-b_0$, each allowing a subtraction of $E_{ij}/2$. For the lower gap they are $cb_-$ and $-t_{ij}-cb_--b_0$. The corresponding horizontal distances are $d-b_\pm$ and at most $1-d+b_\pm+g_{ij}$. Expand $\sqrt{1-x^2}$ at $d$ and $1-d$, whose derivatives differ by $O(k^{-2})$. The two virtual gaps satisfy $u_{l,0}\ge\max(0,-t_{i0})$ and $-u_{l,k}\ge\max(0,t_{ik})$. Add the two different types of bounds to get the first inequality in \eqref{eq:twopaths}, and the same types for the second.
+
+\smallskip\noindent\textbf{Two estimates for the same positive part.}
+For $p=0,1$ define
+\[
+\begin{aligned}
+ B_{ip}&=\sum_{j:e_j=p}(P_{ij})_+,\qquad E^*_{ip}=\sum_{j:e_j=p}E_{ij},\qquad
+ R^*_{ip}=\sum_{j:e_j=p}v_{ij}^2,\\
+ Q_l&=\sum_{i<l}R^*_{i0}+\sum_{i\ge l}R^*_{i1},\qquad
+ Q_*=\max_{0\le l\le m}Q_l,\qquad R/2\le Q_*\le R.
+\end{aligned}
+\]
+For fixed $i,p$ the index $l=i+p$ is fixed. Each genuine gap is used once and the omitted virtual ones are nonnegative, so $\sum_{j:e_j=p}P_{ij}\le0$. The negative part in \eqref{eq:twopaths} gives the first bound below. For the second, start at the touching end of each reference row and use $1-\sqrt{1-v^2}=(1/2+o(1))v^2$ to obtain $\sum_j(a_{l,j})_-\le(1/2+o(1))Q_l$. The sum of positive gaps equals the sum of their negative parts in column $l$. Each negative part is bounded by $(1/s+o(1))((a_{l,j})_-+(a_{l,j+1})_-)$ by the same-column separation. Hence
+\begin{equation}\label{eq:budgets}
+ B_{ip}\le\frac{\beta+o(1)}{2k}+E^*_{ip},\qquad
+ B_{ip}\le (1/s+o(1))Q_l .
+\end{equation}
+Put $S=\sum_{i,j}(b_-^2+b_+^2)$. Equations \eqref{eq:columns}--\eqref{eq:vari} give $\sum E_{ij}=O(R+S)$ and $\max E_{ij}=O(R)$, since $\sum(|b_-|+|b_+|)=O(kR)$. Multiplying the two estimates in \eqref{eq:budgets} yields $\sum(P_{ij})_+^2\le\sum B_{ip}^2\le CR(1+R+S)$. Bound $c(b_++b_-)$ and $c(b_+-b_-)=t_{ij}-z_{ij}$ by \eqref{eq:twopaths}, square and sum. This gives $S\le C(R+k^{-2}+R(1+R+S))$. Since $c_0/k\le R=o(1)$, absorption gives
+\[
+ S=O(R),\qquad \sum E_{ij}=O(R),\qquad \sum(b_0+E_{ij})^2=o(R).
+\]
+
+\smallskip\noindent\textbf{The critical constant.}
+Choose $l_*$ attaining $Q_*$. For $i<l_*$ take $p_i=0$ and elsewhere $p_i=1$. A prime denotes summation over $e_j=p_i$. Thus $\sum' t_{ij}^2=Q_*$. On each row the selected indices form an interval or the empty set. Summing the signed first differences $t_{ij}$ by parts along that interval gives
+\[
+ \left|\sum{}' t_{ij}(b_+-b_-)\right|\le C R^2 .
+\]
+The endpoint terms and interior differences are bounded by $\max|u_{ij}|$ times a constant multiple of the left side of \eqref{eq:vari}. Each adjacent row enters a bounded number of times. Keeping the sign of this cross term in $z_{ij}^2$ and dropping the nonnegative square gives, by Cauchy--Schwarz and \eqref{eq:budgets},
+\[
+\begin{aligned}
+ Q_*&\le \sum{}' z_{ij}^2+O(R^2)
+ \le\sum{}' (P_{ij})_+^2+o(R)
+ \le\sum_i B_{i,p_i}^2+o(R)\\
+ &\le (1/s+o(1))Q_*
+ \left(\frac{m(\beta+o(1))}{2k}+\sum_{i,p}E^*_{ip}\right)+o(R).
+\end{aligned}
+\]
+Divide by $Q_*\ge R/2$ and use $m/k\to s/2$. The result is $1\le\beta/4=D/(8s)$, whereas $D^2\le169<192$. This contradiction proves uniqueness. Array \eqref{eq:full} is feasible, with unit horizontal and same-column diagonal edges. Its other diagonal edges are longer. Scaling gives the asserted endpoint.
+\end{proof}
+
+\subsection{A consequence for distance sums}
+In the unit square let $F_n(t)$ be the largest sum of unordered pairwise distances under minimum separation $t$. Call a feasible set a witness at $0<t<T_n$ if its sum exceeds $F_n(t+)$, the right limit. A rigid core is a subset isolated at that separation with the square fixed. Order the distinct heights of its sites. A contact skips a level if another core height lies strictly between the endpoint heights. Define skipping in the other coordinate in the same way.
+
+\begin{corollary}
+For every sufficiently large $n$, each rigid core of every witness has a contact skipping a level in each coordinate. The two contacts may differ.
+\end{corollary}
+\begin{proof}
+The classification in \cite[\S\S2--3]{population} implies that any contrary sequence with $n\to\infty$ has a subsequence of witnesses from the two lists in Theorems~\ref{thm:seven} and \ref{thm:four}. Their spacings equal $T_n$, contradicting the strict interior condition.
+\end{proof}
+
+\section{Scope and further questions}
+The square forces a common lattice direction when the deficit stays bounded. Equation~\eqref{eq:period} also puts a restriction on the side itself. For example, on $\ell=j+1/4$ with $j$ integral the deficit must diverge, since $2\ell$ is a half-integer. It remains to quantify the smallest possible deficit at sides away from the admissible arithmetic scales. Another question is how far the exact distance formulas can be extended beyond the eleven lists. The endpoint argument gives no restriction on other, smaller spacings at the same number of sites.
+
+\section*{Proof resources and declarations}
+The references below link to the analytical supplements and to the source of the interval calculation. Lemma~\ref{lem:cert} uses the second set of coefficients. Lemma~\ref{lem:replacement} additionally uses the first set, including its phase test. The isolation and classification results are invoked where indicated. This article does not claim a formal proof of the full chain of results.
+
+\noindent\textbf{Competing interests.} The author declares no competing financial or non-financial interests.
+
+\noindent\textbf{Author contributions and AI assistance.} Runxuan Ma set the research direction and posed the underlying questions. The author used OpenAI Codex (GPT-6) for mathematical exploration, proof development, programming, preparation of the figure, and drafting and translation of the manuscripts. The author takes responsibility for the content.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Oler} N. Oler. \emph{A finite packing problem}. Canad. Math. Bull. \textbf{4} (1961), 153--155. \href{https://doi.org/10.4153/CMB-1961-018-7}{doi:10.4153/CMB-1961-018-7}.
+\bibitem{FG} J. H. Folkman and R. L. Graham. \emph{A packing inequality for compact convex subsets of the plane}. Canad. Math. Bull. \textbf{12} (1969), 745--752.
+\bibitem{NOS} K. J. Nurmela, P. R. J. \"Osterg{\aa}rd and R. aus dem Spring. \emph{Asymptotic behavior of optimal circle packings in a square}. Canad. Math. Bull. \textbf{42} (1999), 380--385. \href{https://doi.org/10.4153/CMB-1999-044-4}{doi:10.4153/CMB-1999-044-4}.
+\bibitem{surface} R. Ma. Boundary term and stability for unit-separated points in a square. \note{SquareSurface}, §§1--5.
+\bibitem{matching} R. Ma. Global matching and seven packing endpoints near the square upper bound. \note{SurfaceMatching}, §§1--5.
+\bibitem{rows} R. Ma. Endpoints for full rows and eventual exclusion of witnesses without level skipping. \note{RowEndpoints}, §§1--5.
+\bibitem{flux} R. Ma. Directed edge weights and triangular lattice replacements at sparse walls and corners. \note{WallFlux}, §§1--7. Integer interval program \scriptlink.
+\bibitem{reflect} R. Ma. Counting after reflection and global comparison for seven staggered families. \note{ReflectedCapacity}, §§3--4.
+\bibitem{boundary} R. Ma. Local limits with bounded reflected deficit. \note{BoundaryReduction}, §§2--4.
+\bibitem{residual} R. Ma. Elimination of staggered families by mean squared displacements and first-order scores. \note{ResidualRows}, §§1, 6.
+\bibitem{modes} R. Ma. Local edge-length isolation for seven staggered families. \note{ResidualModes}, §§1--5.
+\bibitem{two} R. Ma. Two-gap comparisons and rigidity for the four remaining families. \note{TwoStep}, §§1--5.
+\bibitem{population} R. Ma. Witnesses without contacts skipping intermediate rows. \note{RowPopulation}, §§2--3.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,6 +1,6 @@
 # A directional obstruction to jumps of the maximum distance sum
 
-**Proof status.** The [Lean theorem](../../Separation/JumpDirections.lean) proves the directional bound by a finite argument, with $m+1$ in place of $m+\sqrt 2$. See [Sections 8 and 9 of the Chinese proof](FiniteProof.md). The analytic argument below gives a separate proof through a central face and a continuum density. Its claims about the exact location of the hole and nearly straight contact chains are outside the Lean result. The existence of jumps for arbitrarily large populations remains open.
+**Proof status.** The [Lean theorem](../../Separation/JumpDirections.lean) proves the directional bound by a finite argument, with $m+1$ in place of $m+\sqrt 2$. See [Sections 8 and 9 of the Chinese proof](FiniteProof.md). The analytic argument below gives a separate proof through a central face and a continuum density. Its claims about the exact location of the hole and nearly straight contact chains are outside the Lean result. [The Pell construction](InfiniteJumps.md) proves that infinitely many distinct populations have a genuine jump. Whether $J(n)$ is unbounded remains open.
 
 Write $Q=[-1/2,1/2]^2$, $\alpha=\sqrt3/2$, $a=\alpha n t^2$, and let $F_n(t)$ be the maximum of the sum of pairwise Euclidean distances with minimum separation at least $t$. Write $T_n$ for the largest feasible separation. A contact is a pair at distance exactly $t$. Directions are unoriented, so opposite vectors count as one direction. For a tuple $X$ let $m(X)$ count the directions of its contacts.
 

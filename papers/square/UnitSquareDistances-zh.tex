@@ -1204,6 +1204,15 @@ XII & $T$ & $0.388730126323$ & 两组 $L_3$ & 装填极限\\
 \paragraph{删除深度与单侧斜率}在 $(0,T)$ 内，每个最优构型的删除深度在上述四个平方根起点等于一，其余位置等于零。五个双解点的斜率均上升，$s_4,s_{11}$ 处的斜率均下降。以上十一处恰为全部不可微点。Lean 证明以补篇的最优分支分类、局部正则性、可行延拓、拼接恒等式及区间界为输入，并为论文 II 中每个首项系数的优化问题给出达到最小值的向量。
 
 \paragraph{证明与复核}完整坐标、代数根隔离和全部等号情形见\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/TwelveSites-zh.pdf}{《单位正方形内十二点的最大距离和》}。其全局覆盖将极大值点定位到所列邻域，局部割线不等式与临界点枚举排除其余构型。另对装填端点的全体可行构型作独立覆盖。仓库根目录下运行 \texttt{bash scripts/twelve.sh} 可复核整数计算。本补篇独立于二至九点分类，不涉及十点或十一点。
+\section*{声明}
+\noindent\textbf{资助。} 本研究未获得公共、商业或非营利机构的专项资助。
+
+\noindent\textbf{利益冲突。} 作者声明没有与本文相关的经济或非经济利益冲突。
+
+\noindent\textbf{作者贡献与人工智能使用。} Runxuan Ma 确定研究方向并提出研究思路。作者使用 OpenAI 的 ChatGPT（Astra 6.3）辅助数学推导、论文写作、编程和核验，并对全文负责。
+
+\noindent\textbf{数据与代码。} 论文源码、证明程序、整数证书和核验记录见\href{https://github.com/RunxuanMa/dyadic-separation}{项目仓库}。
+
 \begin{thebibliography}{99}\small\setlength{\itemsep}{3pt}
 \bibitem{Alex} Alexander, R.: Generalized sums of distances. Pac. J. Math. \textbf{56}, 297--304 (1975). \url{https://doi.org/10.2140/pjm.1975.56.297}
 \bibitem{AS} Alexander, R., Stolarsky, K.B.: Extremal problems of distance geometry related to energy integrals. Trans. Am. Math. Soc. \textbf{193}, 1--31 (1974). \url{https://doi.org/10.1090/S0002-9947-1974-0350629-3}

@@ -1,0 +1,581 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice. The drawings are computed in this file.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{Noto Serif CJK SC}[AutoFakeSlant=.13]\setsansfont{Noto Sans CJK SC}[AutoFakeSlant=.13]
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\renewcommand{\figurename}{图}\renewcommand{\refname}{参考文献}
+\linespread{1.10}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,xcolor,titlesec,fancyhdr}
+\usepackage[font=small,labelfont={bf,color=sea},labelsep=period]{caption}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006C69}
+\definecolor{clay}{HTML}{A54221}
+\definecolor{fog}{HTML}{E9F4F3}
+\newcommand{\thetitle}{正方形内点堆积的尖锐边界项与稳定性}
+\hypersetup{pdfauthor={Runxuan Ma},pdftitle={\thetitle},colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}正方形内的点堆积}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}Runxuan Ma}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{sea}}{\thesubsection}{.7em}{}
+\newtheoremstyle{square}{6pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{square}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{inputlemma}[theorem]{辅助结果}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2.25em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks[2]\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wn}{\overline C}
+\newcommand{\nn}{N_{\!*}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\note}[1]{\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/#1.md}{\texttt{#1.md}}}
+\newcommand{\scriptlink}{\href{https://github.com/RunxuanMa/dyadic-separation/blob/main/scripts/check_wall_flux.cpp}{\texttt{check\_wall\_flux.cpp}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea}Paper IV\quad / \quad 离散几何\hfill 研究论文}\par
+\vspace{4pt}{\color{sea}\hrule}\vspace{12pt}
+\noindent{\sffamily\bfseries\fontsize{20}{27}\selectfont\color{ink}\thetitle\par}
+\medskip\noindent{\large Runxuan Ma}\quad 独立研究者，澳大利亚悉尼\par
+\medskip
+\noindent\textbf{\color{sea}摘要。}
+设 $N(\ell)$ 为边长 $\ell$ 的正方形中两两距离至少为一的点数最大值。我们证明一致上界 $N(\ell)\le 2\ell^2/\sqrt3+(1+1/\sqrt3)\ell+O(1)$，其中一次项系数最优。凡点数与此上界相差有界的堆积，均确定整数 $M,k$，满足 $2\ell=M+O(\ell^{-1})=\sqrt3\,k+O(\ell^{-1})$。双方各去掉有界多个点后，原堆积可与交错阵列逐点匹配，位移平方和有界。达到较大奇偶类的点数时，匹配完整且最大误差趋于零。证明对截断的 Voronoi 图作两次有向边权求和，再展开经反射得到的周期剖分。局部边权估计使用有限区间计算。作为应用，七族交错阵列与四族满排构型的充分大成员都最优，且在正方形对称下唯一。
+\par\smallskip
+\noindent{\small\textbf{关键词。} 有限堆积，三角格，Voronoi 图，边界项，刚性\quad\textbf{MSC 2020.} 52C15, 52C05}
+\section{正方形及其边界}
+记 $Q_\ell=[0,\ell]^2$。若点集内任意两点相距至少一，称它为分离点集。正方形约束的是点心。若每点代表一个直径为一的圆盘，则实际容器的边长为 $\ell+1$。置
+\[
+ s=\sqrt3,\qquad \alpha=s/2,\qquad
+ P(\ell)=\ell^2/\alpha+(1+1/s)\ell.
+\]
+Oler 不等式 \cite{Oler,FG} 给出 $N(\ell)\le\ell^2/\alpha+2\ell+1$。首项对应三角格的点密度。边界项取决于晶格与墙的相对方向。若底墙上的格点相距一，左墙上的相邻格点就相距 $s$，于是两组对边宜采用不同的计数系数。困难在于一般堆积即使在局部也未必有确定的晶向。
+
+\begin{theorem}[尖锐上界]\label{thm:bound}
+存在绝对常数 $C$，使得
+\[
+ N(\ell)\le P(\ell)+C\quad(\ell>0),\qquad
+ \limsup_{\ell\to\infty}\frac{N(\ell)-\ell^2/\alpha}{\ell}=1+\frac1s .
+\]
+\end{theorem}
+这里的有界余项出现在单侧估计中。下文将说明，沿着 $2\ell$ 与整数的距离有一致正下界的任何序列，亏损 $P(\ell)-N(\ell)$ 都趋于无穷。
+
+\subsection{参照阵列}
+对正整数 $M,k$ 及 $p\in\{0,1\}$，定义
+\begin{equation}\label{eq:grid}
+ X_p=\left\{(i\ell/M,j\ell/k):\ 0\le i\le M,\ 0\le j\le k,\quad i+j\equiv p\pmod2\right\}.
+\end{equation}
+指标均取整数。短边集 $\G$ 的指标差为 $(1,\pm1),(2,0)$ 及其相反数。参照阵列自身未必满足间距要求。记 $\nn=\lceil(M+1)(k+1)/2\rceil$。下述估计适用于 $\ell\to\infty$ 时任意满足 $n=|Y|\ge P(\ell)-C_0$ 的分离点集 $Y\subset Q_\ell$。常数 $C_0$ 固定，隐含常数可依赖于它。
+
+\begin{theorem}[匹配与点数]\label{thm:match}
+充分大时，分别离 $2\ell,2\ell/s$ 最近的整数 $M,k$ 唯一，且
+\begin{equation}\label{eq:period}
+ 2\ell=M+O(\ell^{-1})=sk+O(\ell^{-1}),\qquad |M^2-3k^2|=O(1).
+\end{equation}
+允许交换两坐标轴后，存在一个 $X_p$，使得 $X_p$ 与 $Y$ 各去掉 $O(1)$ 个点后有双射 $a\mapsto a+w_a$，满足 $\sum_a|w_a|^2=O(1)$。充分大时 $n\le\nn$。若 $n=\nn$，可对大小为 $\nn$ 的奇偶类作完整匹配，满足
+\begin{equation}\label{eq:strong}
+ \max_a|w_a|=o(1),\qquad \sum_{ab\in\G}|w_a-w_b|^2=o(1).
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \M/\K/\N/\dx in {5/3/12/0,19/11/120/4.9}{
+\begin{scope}[shift={(\dx,0)}]
+\fill[fog] (0,0) rectangle (3.64,3.64);
+\foreach \j in {0,...,\K}{
+\foreach \i in {0,...,\M}{
+\pgfmathtruncatemacro{\zz}{mod(\j+\i,2)}
+\ifnum\zz=0
+\ifnum\j<\K
+\ifnum\i<\M
+\draw[sea!80,line width=.46pt] ({3.64*\i/\M},{3.64*\j/\K})--({3.64*(\i+1)/\M},{3.64*(\j+1)/\K});
+\fi
+\ifnum\i>0
+\draw[sea!80,line width=.46pt] ({3.64*\i/\M},{3.64*\j/\K})--({3.64*(\i-1)/\M},{3.64*(\j+1)/\K});
+\fi\fi
+\fi}}
+\draw[ink,line width=.65pt] (0,0) rectangle (3.64,3.64);
+\foreach \j in {0,...,\K}{\foreach \i in {0,...,\M}{
+\pgfmathtruncatemacro{\zz}{mod(\j+\i,2)}
+\ifnum\zz=0
+\fill[ink] ({3.64*\i/\M},{3.64*\j/\K}) circle (1.15pt);
+\fi}}
+\node[below,align=center,font=\small] at (1.82,-.08){$n=\N$\quad$(\M,\K)$};
+\end{scope}}
+\begin{scope}[shift={(9.8,0)}]
+\fill[fog] (0,0) rectangle (3.64,3.64);
+\draw[clay,line width=.8pt] (0,0)--(0,3.64);
+\draw[sea,line width=.8pt] (0,0)--(3.64,0);
+\foreach \j in {0,...,2}{\foreach \i in {0,...,3}{
+\draw[sea!60] (\i,{1.73205*\j})--({min(3,\i+.5)},{1.73205*\j});
+\ifnum\i<3 \draw[sea!60] ({\i+.5},{1.73205*\j})--({\i+1},{1.73205*\j});\fi
+\ifnum\j<2
+\draw[sea!60] (\i,{1.73205*\j})--({\i+.5},{1.73205*\j+.866025})--(\i,{1.73205*(\j+1)});
+\ifnum\i<3
+\draw[sea!60] ({\i+1},{1.73205*\j})--({\i+.5},{1.73205*\j+.866025})--({\i+1},{1.73205*(\j+1)});
+\draw[sea!60] ({\i+.5},{1.73205*\j+.866025})--({\i+1.5},{1.73205*\j+.866025});
+\fi\fi}}
+\foreach \j in {0,...,4}{\foreach \i in {0,...,3}{
+\fill[ink] ({\i+.5*mod(\j,2)},{.866025*\j}) circle (1.52pt);}}
+\draw[clay,thick] (0,0)--(.5,.866025)--(0,1.73205)--(.5,2.598075)--(0,3.4641);
+\draw[clay,|<->|] (-.26,.01)--(-.26,1.722) node[midway,left] {$s$};
+\node[below] at (1.82,-.08){$\Lambda_0$};
+\end{scope}
+\end{tikzpicture}
+\caption{$M^2-3k^2=-2$ 中两个成员及三角格的极限角部。前两图的线段为接触边。极限中，稀墙最近站点的深度在 $0$ 与 $1/2$ 间交替，底墙最近站点均贴墙。}\label{fig:pell}
+\end{figure}
+
+Nurmela、\"Osterg{\aa}rd 和 aus dem Spring 在文献 \cite[第 3 节]{NOS} 中提出以 $n=2,12,120,1512$ 开头的连分数序列，猜测全序列均最优。第~\ref{sec:apps} 节的第一族给出这条序列所有充分大成员的最优性及在正方形对称下的唯一性。证明未给出数值截点。图~\ref{fig:pell} 展示其几何结构。
+
+本文整合文献 \cite{surface,matching,rows} 的论证。在此给出计数和匹配证明，并列出所用补充证明中的局部结果。上界用到引理~\ref{lem:cert} 的有限区间不等式。完整匹配还用到三角格替换定理。两个应用各有不同的局部隔离条件，见第~\ref{sec:apps} 节。
+
+\section{有向边计数}\label{sec:count}
+\subsection{截断剖分的恒等式}
+任意将 $Y$ 补到极大分离点集，点数记为 $n'$。由紧性，方形内的覆盖半径严格小于一。将墙向外作一般位置微扰，保持正方形，边长增加至多 $\ell^{-3}$。这样可保持严格覆盖界，并使墙不经过 Voronoi 顶点、角有唯一最近站点。在恢复原方形前仍以 $\ell$ 表示新边长。$P$ 的改变量为 $o(1)$。
+
+把 Voronoi 图截到方形内。对每个内顶点，将其最近站点构成的共圆多边形三角化。所得三角形集 $\T$ 中各片内部不交，边长属于 $[1,2)$，外接半径小于一。各片按顺时针定向。沿墙也按顺时针走，在最近站点每次切换时记录站点差向量 $e$。若两站点的深度为 $A,B$、沿墙投影增量为 $y>0$，且 $l=|e|$，则
+\begin{equation}\label{eq:step}
+ A+B\ge |A-B|,\qquad y\ge l^2/2 .
+\end{equation}
+切换点在垂直平分线上，离中点至多为 $\sqrt{1-l^2/4}$。其法向位移 $(A+B)/2$ 至多为 $(y/l)\sqrt{1-l^2/4}$。平方即得 \eqref{eq:step}，从而总切换次数为 $O(\ell)$。
+
+给有向边指定反向时变号的权 $G$，允许它依赖边的中点。给每面墙 $W$ 指定系数 $\lambda_W$，记
+\[
+ d(T)=4|T|/s-1,\quad E=\sum_{T\in\T}d(T),\quad
+ C_G(e)=\lambda_W y+2y(A+B)/s-1+G(e).
+\]
+若角的最近站点沿横纵两坐标方向的深度为 $X,Y_0$，置 $C_v=\lambda_{\rm horiz}X+\lambda_{\rm vert}Y_0+4XY_0/s$。则
+\begin{equation}\label{eq:identity}
+\begin{aligned}
+ 2+4\ell^2/s+\sum_W\lambda_W|W|-2n'
+ &=\sum_{T\in\T}\left(d(T)-\sum_{e\subset\partial T}G(e)\right)\\
+ &\quad+\sum_{e\ {\rm wall}}C_G(e)+\sum_v C_v .
+\end{aligned}
+\end{equation}
+
+设 $m$ 为切换次数。由于 $r$ 价内顶点贡献 $r-2$ 个三角形，Euler 公式给出 $2n'=2+m+|\T|$。各片有向边界之和即墙切换链。截断的 Voronoi 边若有两个内端点，则两端贡献抵消。只有一个内端点时留下一个墙步，两端都在墙上时产生相反的两步。把每步与其投影连起来并在角部补矩形，得到有向面积恒等式
+\[
+ \ell^2=\sum_T|T|+\tfrac12\sum_{e\ {\rm wall}}y(A+B)+\sum_v XY_0 .
+\]
+联立这三个恒等式并在各墙累加投影即得 \eqref{eq:identity}。该论证也包括重复步 \cite[第 4 节]{flux}。
+
+\subsection{局部不等式与有限计算}
+上述三角形的角介于 $30^\circ$ 与 $120^\circ$ 之间。考察最大角和两邻边可知 $d(T)\ge0$，闭包中等号形状的三边为 $(1,1,1)$ 或 $(1,1,s)$。当 $n\ge P(\ell)-C_0$ 时，面积恒等式及 Euler 公式给出 $E=O(\ell)$。下面选取边权，在控制该余量的同时缩小边界项。
+
+置 $q=(1-1/s)/2$，$\mathcal F=\{1,5,7,11,13\}$，$u=(l-1)/(s-1)$，以 $T_j$ 表示满足 $T_j(\cos t)=\cos jt$ 的 Chebyshev 多项式。对 $e=l(\cos\theta,\sin\theta)$ 取
+\begin{align*}
+ g(e)&=\sum_{f\in\mathcal F}H_f(l)\sin(f\theta),\qquad g^\perp(x,y)=g(y,x),\\
+ H_f(l)&=a_f[1+(2\cos(f\pi/6)-1)u]+u(1-u)\sum_{j=0}^5 c_{jf}T_j(2l-3),\\
+ (a_f)_{f\in\mathcal F}&=(q,q/2,-q/2,1/(24s),1/(24s)).
+\end{align*}
+下表各行依频率递增顺序给出 $10^8(c_{0f},\ldots,c_{5f})$。星号由 $\sum_{j,f}\sin(f\pi/2)c_{jf}T_j(2s-3)=0$ 确定。
+\[
+\begin{array}{rrrrrr}
+ *&18294230&-1283322&-12561567&-25344935&-16762132\\
+ -37402270&-54875237&-28398892&7304247&10401702&8364183\\
+ -44944436&64450306&43042067&20860862&5274903&-2133560\\
+ -12216274&15542043&10518541&828175&-7360324&770617\\
+ 19197675&32125068&69997487&32346815&16581834&-13768202
+\end{array}
+\]
+选取这些系数的原因可从单位向量的情形看出。三角加法给出
+\begin{equation}\label{eq:harmonic}
+\begin{split}
+ g(e)&=q(1-\cos6\theta)e_y+(\sin12\theta)e_x/(12s),\\
+ g^\perp(e)&=q(1+\cos6\theta)e_x-(\sin12\theta)e_y/(12s).
+\end{split}
+\end{equation}
+在任意朝向的正三角形上，每行的系数对三条边都相同。
+
+\begin{inputlemma}[区间不等式]\label{lem:cert}
+若最长边至少 $8/5$ 且最大角的余弦至多为 $-1/3$，取 $b_T^*=1$，其余情形取零。对各边至少一、外接半径至多一的三角形，
+\[
+ \left|\sum_{e\subset\partial T}g(e)\right|\le .92d(T)+.012b_T^* .
+\]
+左墙取 $G=g,\lambda=1/s$（稀墙估计），底墙取 $G=\pm g,\lambda=1$（密墙估计）。两种情形即使用 $|A-B|$ 代替 $A+B$ 仍有 $C_G(e)\ge0$。若 $l\ge8/5$ 且 $A+B\ge y/3$，代入实际深度时有 $C_G(e)>.012$。在 $l=1$ 时，将深度和取为其最小值后，零点只可能满足
+\[
+  (y,|A-B|)=(1,0),\quad(\alpha,1/2),\quad(1/2,\alpha).
+\]
+密墙估计排除中间一对。在 $(1,0)$ 处向内的单侧角导数为正。
+\end{inputlemma}
+有限计算见 \cite[第 1 节]{surface} 和 \cite[第 1--3、7 节]{flux}。采用 \scriptlink{} 的第二组系数。由于后文用到零点附近的严格性，现说明归约方式。墙步用 $|A-B|=l\cos t,\ y=l\sin t$ 参数化，则 $\pi/6\le t\le\pi/2$，$1\le l\le2\sin t$。证书用向外舍入的区间细分此域。在零点附近，利用关于 $l$ 的单调性、角端点的向内导数和内部极小点处的正二阶导数。对三角形，将角递增排列为 $U,V,Z$，外接圆直径记为 $D$。取立方体参数
+\[
+ U=\pi(1+u_1)/6,\quad V=U+\pi(1-u_1)u_2/4,\quad
+ D=(1-u_3)/\sin U+2u_3,\qquad u_i\in[0,1].
+\]
+边长为 $D$ 乘对应角的正弦。固定形状时，角度和式是三角多项式。在半圆上用步长 $\pi/90$ 线性插值，以二阶导数界控制误差，另一半圆由奇频率给出。形状参数的三线性插值利用各纯二阶导数界及参数盒中正三角形对应棱上的精确零值。整数区间运算、等号处理及细分规则见 \cite[第 7 节]{flux}。第二组计算记录的两种墙盒数为 36,957 和 686，三角形盒数为 47,120。
+
+\subsection{可用于求和的余量}
+在中点 $m_e$ 处取 $G(e)=a(m_e)g(e)-b(m_e)g^\perp(e)$，其中 $|a|+|b|\le1$。将 $a,b$ 冻结在三角形重心处后，记三边和为 $G_0(T)$。反射与凸性保证冻结后的和仍满足三角形界。若 $b_T^*=1$ 且最长边有邻片 $T'$，由空圆性及外接半径界，邻片的对应角 $\gamma$ 满足 $\cos\gamma\ge1/3$，$\sin\gamma\ge4/5$，特别地 $b_{T'}^*=0$。由余弦定理和边长下界，两邻边之积 $p$ 满足 $(8/5)^2\le1+p^2-2p/3$。从而 $p>1.62$ 且 $d(T')>.49$。因为 $3(.012)<.075(.49)$，每个邻片可承担至多三条这样的边所需的附加量。
+
+若最长边为墙步，其外心在墙内。以 $\gamma_0$ 记 $T$ 的钝角，外心深度为 $(A+B+y\cot\gamma_0)/2$，故 $A+B\ge y/3$。下文两次给出墙步费用 $C_e$ 时，均从该步扣除 $.012$，记余额为 $\wn_e$，其余费用保持不变。若共扣除 $m_b$ 次，则
+\begin{equation}\label{eq:charge}
+ \sum_T(d(T)-G_0(T))\ge .005 E-.012m_b,\qquad \wn_e\ge0 .
+\end{equation}
+令 $\eta_T=\max_{e\subset\partial T}(|e|-1)$，则
+\begin{equation}\label{eq:eta}
+ \sum_T\eta_T=O(E+\ell),\qquad
+ \sum_T\eta_T=O\left(E+\sum_{e\ {\rm wall}}\wn_e\right).
+\end{equation}
+在 $(1,1,1)$ 附近，面积对三边的偏导均为正。在 $(1,1,s)$ 附近，用上述邻片或墙步。由紧性和引理~\ref{lem:cert}，此时墙步余额有一致正下界。其余形状的 $d$ 有正下界。因墙步为 $O(\ell)$ 个且计入次数有界，两式得证。
+
+\section{确定共同晶向}\label{sec:orient}
+\subsection{四面墙采用同一估计}
+本节取 $W=\sqrt\ell$，$\chi(t)=\max(-1,\min(t/W,1))$。定义
+\[
+ f=\chi(\ell-x-y),\qquad h=\chi(y-x),\qquad
+ a=(f+h)/2,\qquad b=(f-h)/2 .
+\]
+此时 $|a|+|b|\le1$，且几乎处处有 $a_x=b_y\le0,\ a_y=b_x$。四墙系数均取 $1/s$。定义 $C_e$ 时，左、右、下、上墙的边权依次取 $g,-g,-g^\perp,g^\perp$。这些都是相应坐标下的稀墙估计。在距角超过 $2W+4$ 处，它们与中点处的 $G$ 一致。其余 $O(W)$ 步的费用一致有界。
+
+先取不遇到四条分段线的单位正三角形。两个系数都是仿射函数，中点求积恰好精确。置 $c=\cos6\theta$，$d_0=\sin12\theta/(12s)$，将 \eqref{eq:harmonic} 沿顺时针积分得
+\begin{equation}\label{eq:green}
+\begin{aligned}
+ \sum_{e\subset\partial T}G(e)-G_0(T)
+ &= |T|\big[-q(1-c)a_x-q(1+c)b_y+d_0(a_y-b_x)\big]\\
+ &=-2qa_x |T|.
+\end{aligned}
+\end{equation}
+对不遇分段线的一般三角形，上式的误差为 $O(\eta_T/W)$。固定一边的方向，将三条边向量和相对于重心的中点位置换成单位正三角形的对应量。由角度界和形状空间的紧性，各项改变量和面积改变量均为 $O(\eta_T)$。与冻结值之差只涉及 $a,b$ 的线性部分，其斜率为 $O(1/W)$，比较时可将同一仿射公式延伸到整个正三角形。
+
+由面积和直径界，至多有 $O(\ell)$ 片遇到分段线。对这些片直接使用每片 $O(1/W)$ 的 Lipschitz 界。因 $-a_x\ge0$，利用各片内部不交、\eqref{eq:eta} 和 $E=O(\ell)$ 得
+\[
+ \sum_{T\in\T}\left(\sum_{e\subset\partial T}G(e)-G_0(T)\right)
+ \le\int_{Q_\ell}-2qa_x\dd x\dd y+O(\ell/W)
+ \le 4q\ell+O(\ell/W).
+\]
+由 $4/s+4q=2(1+1/s)$，将上述估计和 \eqref{eq:charge} 代入 \eqref{eq:identity} 得
+\[
+ 2n'+.005E+\sum_{e\ {\rm wall}}\wn_e\le 2+2P(\ell)+O(\sqrt\ell).
+\]
+因 $n'\ge P(\ell)-C_0-o(1)$，由 \eqref{eq:eta} 第二式可知
+\begin{equation}\label{eq:first}
+ D_1=1+E+\sum_T\eta_T+\sum_{e\ {\rm wall}}\wn_e=O(\sqrt\ell).
+\end{equation}
+
+\subsection{墙边的两种排列}
+每片任选一边，记 $\xi_T=\exp(6\mathrm i\arg e)$。换边使该量改变 $O(\eta_T)$。在远离角的墙上取固定长度的窗口，向两端各扩二十，向内取深度二十。令 $B_0$ 为与扩大窗口相交各片的 $\eta_T$ 及窗口内各切换步的 $\wn_e$ 之和。
+
+\begin{lemma}\label{lem:wall}
+若 $B_0$ 充分小，则原窗口中出现下述两种排列之一，每个深度和步长的误差均为 $O(B_0)$。第一种两端深度均为零，步长为一。第二种深度在零与 $1/2$ 间交替，步长为 $\alpha$。若采用密墙估计，包括两种符号的凸组合，则只可能出现第一种。
+\end{lemma}
+\begin{proof}
+取 $B_0\to0$ 的序列。窗口内切换次数有界，每条切换边均有相邻内片。实际上，接触两面墙的 Voronoi 边位于角附近，且不可能两次穿过同一墙。故切换边长趋于一，不再发生扣款。项 $2y(A+B-|A-B|)/s$ 迫使至少一端深度趋于零。由引理~\ref{lem:cert}，两种排列以外的候选步长为 $1/2$，深度差为 $\alpha$。深度为 $\alpha$ 的站点两侧必各有一个墙上邻点，沿墙与其投影相距半个单位。从前一个墙点起算，前后切换位置分别为 $1$ 和 $0$，次序矛盾。
+
+此处的边界胞元只接触一面墙。沿胞元的内侧边界可得连接前后两条切换边的共边三角形扇。共圆面的细分保持此性质。在极限中，整扇的六倍角方向相同，而两类排列的六倍角方向相反，因此不能相接。这一紧性论证给出一致的定性分类。沿墙投影步长及最近站点区间长至多为二，故窗口两端可预留数步。
+
+对第一种排列，由单位步处严格的角导数及 $l-1=O(B_0)$，深度差为 $O(B_0)$，较小深度由梯形附加项控制。对第二种排列，取连续的浅、深、浅三个点。中间顶点的扇形片数有界，在相应一侧累加三角形内角可知两射线夹角为 $120^\circ+O(B_0)$。两浅点深度为 $O(B_0)$，相距 $s+O(B_0)$。以两点为圆心的单位圆横截相交，故中点深度和投影步长都有上述线性误差。合用两步避免了角度极小点处的平方根损失。
+\end{proof}
+
+\subsection{沿条带传递方向}
+沿横纵坐标分别等分成宽度在一与二之间的条带，略去距平行墙不足五十的条带。每条带两侧各扩四十。以 $r_j,c_i$ 分别记扩大后的横带和竖带所遇的 $\eta_T$ 及墙步余额之和。有界重叠给出 $\sum r_j+\sum c_i\le C D_1$。若 $r_j$ 充分小，从左墙的引理~\ref{lem:wall} 出发沿带传递，得到符号 $\sigma_j=\pm1$，使得
+\begin{equation}\label{eq:strip}
+ |\xi_T-\sigma_j|\le C r_j
+\end{equation}
+对离原条带不超过五的三角形均成立。竖带同理。
+
+为构造传递路径，在截断的 Voronoi 图上将外心与墙切换边的内端点相连。沿略作扰动的线段逐个经过胞元。每个胞元直径至多二且至多接触一面墙，去掉墙段后的边界仍连通。沿这些边界行走，在多重顶点处沿共圆面的三角剖分行走。这样可在扩大条带内得到共边邻接路径。删除环路并沿公共边累加 $\xi_T$ 的改变量，每片计入有界次。由同一直径界，条带交叉处在各自扩大五后有共同的三角形。
+
+由 \eqref{eq:first}，存在费用趋零的横带和竖带。在交叉处比较，所有费用足够小的条带必有共同的符号。扩大 $C$ 后，其他条带也满足同一符号的 \eqref{eq:strip}。必要时交换坐标轴使之为正。在每个内部小格中，对 $|\xi_T-1|^2$ 的两个因子分别使用横带和竖带的界。每格内重心数有界，距边界六十以内有 $O(\ell)$ 片。于是
+\begin{equation}\label{eq:orient}
+ \sum_{T\in\T}|\xi_T-1|^2
+ \le C\ell+C\sum_{i,j}c_i r_j=O(\ell+D_1^2)=O(\ell).
+\end{equation}
+
+\section{有界余量与墙边稳定性}\label{sec:stability}
+在已选坐标中取 $a=1-2x/\ell,\ b=0$ 重新计数。左、右墙分别使用 $g,-g$ 及 $\lambda=1/s$。将中点系数改为墙上系数，每步误差 $O(1/\ell)$，总误差 $O(1)$。两面水平墙取 $a(m_e)g(e)$ 和 $\lambda=1$，对应密墙两种估计的凸组合。此时没有分段线。由 \eqref{eq:green} 第一行，正三角形的校正项为
+\[
+ (2q/\ell)(1-\cos6\theta)|T|=(q/\ell)|\xi_T-1|^2|T|.
+\]
+由 \eqref{eq:orient}，校正项之和为 $O(1)$。误差至多为 $C\sum_T\eta_T/\ell=O(1)$。此次墙长项之和已为 $2(1+1/s)\ell$。因此对新的墙步费用，\eqref{eq:identity} 和 \eqref{eq:charge} 给出
+\begin{equation}\label{eq:final}
+ 2n'+.005E+\sum_{e\ {\rm wall}}\wn_e\le 2P(\ell)+O(1).
+\end{equation}
+
+\begin{theorem}[几何误差可求和]\label{thm:stability}
+在定理~\ref{thm:match} 的条件下，任意极大扩充均满足 $n'-n=O(1)$ 和 $\sum_T\eta_T=O(1)$。除数目及总长度有界的墙段外，水平墙为引理~\ref{lem:wall} 的第一种排列，竖直墙为第二种。对这些步，两端深度及投影增量的绝对误差之和为 $O(1)$。
+\end{theorem}
+\begin{proof}
+前两项由 \eqref{eq:final} 和 \eqref{eq:eta} 得出。用这些费用重作条带论证，条带费用之和为 $O(1)$。低费用竖带在底墙为第一种排列，六倍角方向为正。因此每个低费用横带在两端都只能有第二种排列。删去角部及费用超过固定小量的条带，再将删去的区间扩大固定长度。删去的段数有界。由引理~\ref{lem:wall} 的线性估计和有界重叠得所求总和。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:bound} 的证明收尾]
+为证上界只需考虑 $n\ge P(\ell)$，故在 \eqref{eq:final} 中可取 $C_0=0$。将绝对常数增大即可覆盖有界边长。为证尖锐性，从 $(1,1)$ 起迭代 $(M,k)\mapsto(2M+3k,M+2k)$。两指标保持奇数且 $M^2-3k^2=-2$。在 $\ell=Mk/\sqrt{M^2+k^2}$ 时，$X_0$ 斜边长为一，水平两步长大于一，故阵列可行。因 $2\ell=M+O(1/k)=sk+O(1/k)$，点数 $(M+1)(k+1)/2$ 为 $P(\ell)+O(1)$。
+\end{proof}
+
+\section{反射剖分及其展开}\label{sec:develop}
+以 $\ell'$ 记外移后的边长，令 $L=2\ell'$，原点取在新方形左下角。对每面墙，把深度小于 $1/4$ 的站点投到该墙。若适用则两个坐标都投影。关于四墙反射并周期延拓，合并重合的像。下文利用所得平面剖分构造坐标，无需计算反射后的点数。
+
+\subsection{反射后的畸变}
+各点移动至多 $\sqrt2/4$。折回方形不增距，故不同站点的像至少相距 $1-\sqrt2/2$。同一站点的不同像至少相距 $1/2$。覆盖半径小于 $1+\sqrt2/4$。取周期 Delaunay 剖分，对共圆面按周期细分。所有三角形直径小于三，由外接半径公式和边长下界可知面积有一致正下界。
+
+\begin{lemma}\label{lem:reflection}
+对新剖分的一个周期有
+\begin{equation}\label{eq:reflect}
+ \sum_T b_T=O(1),\qquad b_T=\max_{e\subset\partial T}\big||e|-1\big|.
+\end{equation}
+除有界多个半径有界的圆盘外，反射保持剖分，所有顶点的度均为六。
+\end{lemma}
+\begin{proof}
+标记角部、定理~\ref{thm:stability} 的例外墙段以及误差超过固定小容差的每一片或墙步，同时计入镜像。这些标记的任意固定宽邻域每周期只含 $O(1)$ 个站点。在其余地方，取十个单位内的原误差之和为局部误差。因重叠次数有界，这些量可一致地取得充分小，且对所有站点的总和有界。
+
+投影前，深度小于 $1/2$ 的每个站点在其垂足处严格最近。所以被投影的都是浅点，移动量由局部误差的常数倍控制。未投影点的深度至少为 $1/2$ 减去同阶误差。于是反射后局部点距至少为一减去局部误差的常数倍，同一站点的不同像也如此。
+
+原内点的扇形有六片。密墙处扇角接近 $180^\circ$，有三片。稀墙处的浅点和深点扇角分别接近 $120^\circ$ 和 $240^\circ$，各有两片和四片。这些角度由两条切换边的次序和扇形所在一侧确定。投影反射后，两扇密墙三角形合起。在每个稀墙步处，加上浅点、深点及深点镜像所成的三角形，镜像边长度是深点深度的两倍。这样每个浅点和每个深点各增加两片，也都围成六片。
+
+上述三角形都是必然出现的 Delaunay 面。单位正三角形闭外接圆盘内每一点离某顶点至多 $1/\sqrt3$。由连续性和局部分离界，所得三角形的外接圆盘严格排除其他站点。小扰动保持各星形的循环次序。新边长误差由局部误差的常数倍控制。求和并计入有界的例外区域即得结论。
+\end{proof}
+
+\subsection{绕孔与沿周期的延拓}
+下面给出文献 \cite[第 3--4 节]{reflect} 的展开论证。取子列，在边长 $L$ 的平坦环面上把标记分组，使每组直径有界而不同组间的距离趋于无穷。只需在 $[0,\infty]$ 中对所有两两距离取极限即可。每组中心取局部提升后的平均位置。因标记关于反射不变，以各中心所作的等半径圆孔保持两种反射对称。
+
+将一个无标记三角形保向仿射映到三角格的单位片，跨边延拓所得坐标记为 $F$。在六度顶点处延拓局部单值。每片满足 $\dist(\nabla F,SO(2))\le C b_T$，相邻两片的梯度差至多为 $C(b_T+b_{T'})$。后一界可由两片的近似旋转在公共边单位切向上的作用得到。
+
+取趋于无穷且相对周期及组间距离为小量的 $R$，使所有中心处半径 $R/2$ 到 $3R$ 的环带中 $b_T$ 总和为 $o(1)$。这可用 \eqref{eq:reflect} 对比为十的等比半径列取平均。再在 $[R,2R]$ 中取共同半径，使各圆周所遇三角形的误差总和为 $o(1/R)$，因为每片涉及的半径区间长至多三，所截弧段数有界。
+
+绕圆延拓产生一个保向格等距变换。由于梯度变化为 $o(1/R)$ 且旋转群离散，旋转部分为恒等。减去固定旋转沿闭曲线的积分，所得平移量为 $o(1)$，作为格向量只能为零。平面挖去周期圆孔后，绕各孔的环路生成全部单值性障碍。因此展开单值，并可把孔缩到覆盖各组的固定半径，因为中间各顶点均为六度。
+
+对截线偏移量取平均，可选取避开各孔的横、竖周期线各一条，使每条所遇的 $b_T$ 之和均为 $O(1/L)$。两周期的作用也都是平移，向量记为 $A,B$。在交点取近似旋转 $U$，沿两线有 $\nabla F=U+O(1/L)$。在横线上，$\partial_x F$ 沿 $Ue_1$ 的投影为 $1+O(b_T+L^{-2})$，因为小角度旋转的投影亏损是角度的二次量。垂直于它的分量为 $O(1/L)$。积分得
+\[
+ |A|=L+O(1/L),\qquad |B|=L+O(1/L).
+\]
+关于两坐标轴的反射分别诱导格反射。镜轴平行于沿墙的周期向量，另一周期向量则变号，故 $A\perp B$。在水平镜轴上，孔外有一对相邻的密墙站点。其连边展开成平行于 $A$ 的单位格步。因此 $|A|=M$，$|B|=sk$，其中 $M,k$ 为正整数。因原边长满足 $L-2\ell=O(\ell^{-3})$，得到 \eqref{eq:period}。
+
+\subsection{与尺度无关的位移界}
+以两条像镜轴的交点为原点，沿 $A,B$ 取坐标。水平镜轴含格点，竖直反射保持该轴上的单位点列，故格子为某个奇偶类 $p$ 对应的 $\Lambda_p=\{(i/2,\alpha j):i,j\in\Z,\ i+j\equiv p\bmod2\}$。置
+\[
+ B_*=\operatorname{diag}(M/L,sk/L),\qquad W(x)=F(x)-B_*x .
+\]
+$W$ 为周期函数。逐分量将它作 Lipschitz 延拓至各有界圆孔内，再对两种反射取平均。因较短圆弧长至多为弦长的 $\pi/2$ 倍，延拓的梯度一致有界。此时 $W=(u,v)$ 中 $u$ 关于 $x$ 为奇函数，$v$ 关于 $y$ 为奇函数。本节未注明的积分均在一个周期内。由 \eqref{eq:reflect}，
+\[
+ \int\dist(\nabla F,SO(2))\le C,\qquad
+ \|\nabla F\|_\infty\le C,\qquad \|B_*-I\|=O(L^{-2}).
+\]
+将 $W$ 视为 $u+\mathrm i v$，记 $\partial_{\bar z}=(\partial_x+\mathrm i\partial_y)/2$。旋转的反全纯部分为零。周期梯度的行列式积分也为零，故
+\[
+ \int|\nabla W|^2=4\int|\partial_{\bar z}W|^2\le C,\qquad
+ \int|\nabla W+(\nabla W)^t|\le C.
+\]
+第二式由 $(\nabla F)^t\nabla F-I$ 在 $I$ 处展开并用第一式控制二次项得到。为控制 $W$ 本身，使用文献 \cite[第 2 节]{boundary} 的截线方法，置
+\[
+\begin{split}
+ A_0(y)&=\int_0^L |u_x(x,y)|\dd x,\qquad B_1(x)=\int_0^L|v_y(x,y)|\dd y,\\
+ C_1(t)&=\int_0^L\big(L^{-1}|u+v|+|(\partial_x+\partial_y)(u+v)|\big)(x,x+t)\dd x.
+\end{split}
+\]
+奇性给出 $|u|\le A_0(y)$，$|v|\le B_1(x)$，故 $\int |W|\le CL$。由对称梯度界，$A_0,B_1,C_1$ 的一维积分均有界。沿斜线有 $|u+v|\le C_1(y-x)$，从而 $|u|^2\le A_0(y)(B_1(x)+C_1(y-x))$。对该式及关于 $v$ 的类似不等式积分可得 $\int|W|^2\le C$。
+
+对距孔至少四的剖分顶点，利用每片上仿射函数的顶点估计和面积下界得 $\sum |W|^2=O(1)$。略去孔附近及 $|W|>1/100$ 的顶点，损失 $O(1)$ 个点。对其余位于扩大方形中的点，$F$ 值必在 $[0,M/2]\times[0,\alpha k]$ 内，因外侧格点距该矩形至少 $1/2$。若两像相等，则两站点距离至多为 $2\|B_*^{-1}\|/100$，与反射后点距下界矛盾。因此 $B_*^{-1}F$ 给出到边长 $\ell'$ 所对应参照阵列的单射。
+
+由定理~\ref{thm:stability}，撤销投影所需的位移平方和有界。去掉补点并恢复原点和边长，每点坐标改变 $O(\ell^{-3})$。因 $|X_p|=P(\ell)+O(1)$，参照格中也只余 $O(1)$ 个未配点，部分匹配得证。上述子列证明给出一致估计，否则可取所需常数趋于无穷的反例序列。
+
+\section{消去局部缺口}\label{sec:defect}
+\subsection{局部替换定理}
+\begin{inputlemma}[{三角格替换 \cite[第 4--6 节]{flux}}]\label{lem:replacement}
+设 $H$ 为全平面、任一坐标半平面或第一象限。从 $\Lambda_p\cap H$ 删除有限集 $D$，将其余点 $z$ 移到 $z+w(z)$，其中 $\sum_z|w(z)|^2<\infty$，再加入有限集 $A$。若结果仍为 $H$ 内的分离点集且 $|A|\ge|D|$，则 $|A|=|D|$，所得点集恰为 $\Lambda_p\cap H$。
+\end{inputlemma}
+此处引用包括角部情形在内的完整定理。补充证明用文献 \cite[第 1 节]{flux} 的第一组系数，在 \eqref{eq:identity} 中比较逐渐扩大的矩形。说明角部需单独处理的原因如下。奇偶类一的缺角费用为 $1/2$。在底墙上利用相位 $X+Y_0/s$ 及多项式 $B(Y_0)=Y_0(Y_0-\alpha)^2/5$，角部和底墙费用合计的下界为
+\[
+ X+Y_0/s+4XY_0/s+B(Y_0)+
+ \dist(p/2-X-Y_0/s,\Z)\ge p/2
+\]
+其中远端截断带来的误差趋于零。相位不等式有独立的区间计算，见 \cite[第 7 节]{flux}。从本节起才用到这一附加结果。
+
+\subsection{完成匹配}
+设 $n\ge\nn$。固定 $0<\epsilon<1/10$。将双方未匹配的点和误差超过 $\epsilon$ 的每对中的参照点标出，数量有界。如前取子列并按距离有界分组。以各组附近的格点为参照取局部极限，保留距该组有界的墙的位置。经平移和反射后，参照极限是引理~\ref{lem:replacement} 四种区域之一内的 $\Lambda_p$，奇偶类允许改变。实际上 $\ell/M\to1/2$，$\ell/k\to\alpha$，而近墙始终处在指定的指标位置。
+
+匹配位移一致有界，故不会有从无穷远配来的点进入有界区域。对格点指标作对角抽取，由部分匹配界得极限位移平方可和。各组的计数差为未配实际点数减去未配参照点数，总和为 $n-|X_p|\ge0$。由引理~\ref{lem:replacement}，没有一组可为正差，所以每组均为零差，每个局部极限都恢复原格。因此 $n=|X_p|=\nn$。
+
+每个这样的极限中，除有限多个标号外都配到自身，因为不同格点至少相距一。将有限重编号搬回原方形，各组互不干扰，充分大时最大误差至多为 $2\epsilon$。若无标记，结论直接成立。对任意假想反例子列作此论证并令 $\epsilon$ 趋零，得到 \eqref{eq:strong} 第一式。
+
+\subsection{短边位移差的平方和}
+固定上述完整匹配。由点数界，已无法补入新点。阵列相邻排之间的每个基本三角形在 $Y$ 中都对应截断剖分的内片。对极限正三角形，外心距各墙有一致正下界，其他站点严格位于闭外接圆盘外。局部类型有限，小扰动保持这些性质。每条短边都属于这样的片。因此由定理~\ref{thm:stability}，新短边长度超过一的量之和为 $O(1)$。最大值趋于零，故平方和为 $o(1)$。
+
+对于 $j=0,k$ 和 $i=0,M$ 各点的实际墙深，以及 $i=1,M-1$ 各点墙深偏离 $1/2$ 的量，同样有平方和趋零。事实上，理想密墙的切换位置为中点，稀墙切换位置距浅点沿墙为 $1/(2\alpha)$，其余点在这些位置有严格间隙 \cite[第 5 节]{flux}。故除有界多个端步外，墙上标号保持不变。应用定理~\ref{thm:stability}，对例外步另用一致接近性即可。
+
+将墙上标号对应的点投到原墙并反射。反射后的参照阵列为各向异性缩放的三角格。在其基本三角形上向投影反射后的实际点作仿射插值，记为 $x+V(x)$。这里 $V$ 对两坐标均有周期 $2\ell$ 且 $\|\nabla V\|_\infty=o(1)$。每周期内像边长度误差平方和仍为 $o(1)$。投影代价由深度误差平方和的常数倍控制。新增的跨竖墙边长度为相邻内列深度的两倍，且无其他跨墙类型。由 \eqref{eq:period}，参照边长与一相差 $O(\ell^{-2})$。每片上二次型由其在三条边上的值确定，逆算子一致有界。因此
+\[
+ \int |(I+\nabla V)^t(I+\nabla V)-I|^2=o(1),\qquad
+ \int|\nabla V|^2=4\int|\partial_{\bar z}V|^2=o(1).
+\]
+最后一式利用 $I$ 附近到旋转群的距离受度量误差控制。各条边的位移差平方由相邻片的梯度能量乘常数控制。撤销投影又只需 $o(1)$。这证明了 \eqref{eq:strong} 第二式，定理~\ref{thm:match} 得证。
+
+\section{精确堆积间距}\label{sec:apps}
+记 $T_n$ 为单位正方形内 $n$ 点可达到的最大最小间距。以下各定理均针对每族充分大的成员，唯一性允许正方形对称与点的重编号。
+
+\subsection{七族交错阵列}
+设 $U(x,y)=(2x+3y,x+2y)$，取 $(M,k)=gU^r(x,y)$，令 $r\to\infty$。下列七种选择来自文献 \cite[第 1 节]{residual}，其中 $D_-=3k^2-M^2$。
+\[
+\begin{array}{ccl}
+\toprule
+ g&D_-&(x,y)\\ \midrule
+ 1&2&(-1,1)\\
+ 1&3&(0,1)\\
+ 1&11&(-1,2),\ (1,2)\\
+ 1&23&(-2,3)\\
+ 2&8&(-1,1)\\
+ 2&12&(0,1)\\ \bottomrule
+\end{array}
+\]
+
+\begin{theorem}\label{thm:seven}
+对这七族中的每一族，若 $n=\nn$ 且 $r$ 充分大，则
+\[
+ T_n=\frac{\sqrt{M^2+k^2}}{Mk}.
+\]
+最优构型唯一，等于 \eqref{eq:grid} 的较大奇偶类缩放到边长一所得的点集。
+\end{theorem}
+\begin{proof}
+取 $\ell=Mk/\sqrt{M^2+k^2}$。阵列满足分离要求，斜边长为一。由于 $D_-$ 有界，\eqref{eq:period} 对原参数 $M,k$ 成立且 $n=P(\ell)+O(1)$。若两指标均偶，则只有 $p=0$ 达到 $\nn$，否则可反射互换两类。这里调用短边隔离定理 \cite[第 1--5 节]{modes}。该定理要求从阵列到 $Q_\ell$ 内同点数分离点集的双射将 $\G$ 中所有边映到长度至多 $1+\varepsilon$ 的边，其中 $\varepsilon>0$ 为固定绝对常数。其对七族的结论是双射必为正方形对称的限制。由定理~\ref{thm:match}，最大像边长为 $1+o(1)$，故任一竞争者均满足隔离定理的条件。特别地，不存在将所有点距严格增至一以上的竞争者。缩放即得结论。
+\end{proof}
+
+\begin{corollary}
+文献 \cite[第 3 节]{NOS} 所猜测序列的充分大成员均最优，且最优构型唯一。
+\end{corollary}
+\begin{proof}
+该序列采用的 $1/\sqrt3$ 的上侧渐近分数 $k/M$ 依次为 $1/1,3/5,11/19,41/71,\ldots$。连分数 $[0;1,1,2,1,2,\ldots]$ 的两步递推把 $(M,k)$ 送至 $U(M,k)$，起点为 $U(-1,1)=(1,1)$。其构造参数按原文记号为 $(a,b)=(k,M)$，恰为上述第一族。
+\end{proof}
+
+\subsection{四族满排}
+\begin{theorem}\label{thm:four}
+设 $M=2m+1$，$D=M^2-3k^2\in\{1,6,9,13\}$，$\ell=m+d=kh$，其中 $h=\sqrt{1-d^2},\ 0<d<1/2$。取 $n=(m+1)(k+1)$。充分大时 $T_n=1/\ell$。唯一最优构型放大到 $Q_\ell$ 后为
+\begin{equation}\label{eq:full}
+ (i+e_jd,jh),\qquad e_j=j\bmod2,\quad 0\le i\le m,\quad0\le j\le k.
+\end{equation}
+\end{theorem}
+
+这个应用需要 \eqref{eq:strong} 的第二式。下面给出文献 \cite{rows} 的带符号求和论证，说明区分这些参数的临界常数从何而来。
+
+\begin{proof}
+假设有不等价的竞争者序列，取子列固定 $D$。由单调性，充分大时关于 $d$ 的方程在 $(0,1/2)$ 有唯一解。置 $\delta=1/2-d$，得 $D/4=(k^2+M)\delta-(k^2+1)\delta^2$，从而 $k^2\delta\to D/4$。故 $2\ell=M+O(k^{-2})=sk+O(k^{-1})$，且 $n=\nn=P(\ell)+O(1)$。由定理~\ref{thm:match}，反射选定奇偶类后可写成
+\[
+ x_{ij}=i+e_jd+(-1)^j a_{ij},\qquad y_{ij}=jh+u_{ij},\qquad
+ \max_{ij}(|a_{ij}|+|u_{ij}|)=o(1).
+\]
+事实上参照格横坐标 $(2i+e_j)\ell/M$ 与 \eqref{eq:full} 相差 $O(k^{-2})$。记
+\[
+ H_{ij}=u_{i,j+1}-u_{ij},\quad v_{ij}=u_{i+1,j}-u_{ij},\quad
+ R_j=\sum_{i<m}v_{ij}^2,\quad R=\sum_j R_j=o(1).
+\]
+末项估计来自 \eqref{eq:strong} 中的水平边。调用小起伏定理 \cite[第 1 节]{two}。对这四个 $D$，若各点可按横坐标递增分成 $k+1$ 排，每排 $m+1$ 点，且 $\max_j R_j\le c_0/k$，其中 $c_0>0$ 为某个绝对常数，则构型唯一。匹配已给出该次序，所以反例序列必有 $R\ge c_0/k$。
+
+\smallskip\noindent\textbf{位移界。}
+记 $g_{ij}=(x_{i+1,j}-x_{ij}-1)_+$。排内横距至少为 $\sqrt{1-v_{ij}^2}$。偶排从左端、奇排从右端起算，得 $a_{ij}\ge-R_j$。同列相邻排的横距为 $d-a_{ij}-a_{i,j+1}$，故 $H_{ij}\ge-C(R_j+R_{j+1})$。因 $u_{i0}\ge0\ge u_{ik}$，对各列的正负部求和并用 $a_{ij}+a_{i,j+1}\le C|H_{ij}|$，得
+\begin{equation}\label{eq:columns}
+ \max_i\sum_j(|H_{ij}|+|a_{ij}|)+\max_{i,j}|u_{ij}|\le CR .
+\end{equation}
+各和均在有效指标内取值。每排横距不足一的总量至多为 $R_j$，超出一的总量至多为 $R_j+|a_{0j}|+|a_{mj}|$。于是
+\begin{equation}\label{eq:vari}
+ \sum_j\max_i |a_{ij}|+\sum_{i,j}\big(|a_{i+1,j}-a_{ij}|+g_{ij}\big)\le CR .
+\end{equation}
+
+\smallskip\noindent\textbf{相邻间隔中的两条路径。}
+添加 $H_{i,-1}=u_{i0}$ 及 $H_{i,k}=-u_{ik}$。这两项非负，使每列之和为零。对 $i<m$ 和 $0\le j\le k$，置
+\[
+\begin{aligned}
+ l&=i+e_j,\quad l'=i+1-e_j,\qquad t_{ij}=(-1)^jv_{ij}=u_{l',j}-u_{l,j},\\
+ P_{ij}&=H_{l,j-1}+H_{l,j},\qquad b_\pm=a_{l,j}+a_{l,j\pm1},\quad c=d/h,\\
+ b_0&=h-\sqrt{1-(1-d)^2}=(\beta+o(1))/k^2,\qquad \beta=D/(2s),\\
+ z_{ij}&=t_{ij}-c(b_+-b_-),\\
+ E_{ij}&=C\left(g_{ij}+b_-^2+b_+^2+k^{-2}(|b_-|+|b_+|)\right).
+\end{aligned}
+\]
+若相应邻排不存在，取对应的 $b_\pm=0$。对适当的一致常数 $C$，有
+\begin{equation}\label{eq:twopaths}
+ |z_{ij}|\le P_{ij}+b_0+E_{ij},\qquad
+ c|b_++b_-|\le P_{ij}+2b_0+E_{ij}.
+\end{equation}
+上间隔的两个下界是 $cb_+$ 及 $t_{ij}-cb_+-b_0$，各允许减去 $E_{ij}/2$。下间隔对应为 $cb_-$ 及 $-t_{ij}-cb_--b_0$。所用横距分别为 $d-b_\pm$ 和至多 $1-d+b_\pm+g_{ij}$。在 $d,1-d$ 展开 $\sqrt{1-x^2}$，两处导数相差 $O(k^{-2})$。两个虚间隔满足 $u_{l,0}\ge\max(0,-t_{i0})$ 及 $-u_{l,k}\ge\max(0,t_{ik})$。上下选不同类型的下界相加得 \eqref{eq:twopaths} 第一式，选同类型得第二式。
+
+\smallskip\noindent\textbf{同一正部的两个估计。}
+对 $p=0,1$ 定义
+\[
+\begin{aligned}
+ B_{ip}&=\sum_{j:e_j=p}(P_{ij})_+,\qquad E^*_{ip}=\sum_{j:e_j=p}E_{ij},\qquad
+ R^*_{ip}=\sum_{j:e_j=p}v_{ij}^2,\\
+ Q_l&=\sum_{i<l}R^*_{i0}+\sum_{i\ge l}R^*_{i1},\qquad
+ Q_*=\max_{0\le l\le m}Q_l,\qquad R/2\le Q_*\le R.
+\end{aligned}
+\]
+固定 $i,p$ 后 $l=i+p$ 固定。每个真实间隔恰用一次，漏掉的虚间隔非负，故 $\sum_{j:e_j=p}P_{ij}\le0$。由 \eqref{eq:twopaths} 控制负部得到下列第一界。为得第二界，从原阵列每排贴墙端起算，利用 $1-\sqrt{1-v^2}=(1/2+o(1))v^2$ 得 $\sum_j(a_{l,j})_-\le(1/2+o(1))Q_l$。第 $l$ 列各间隔的正部之和等于负部之和。由同列间距，每项负部至多为 $(1/s+o(1))((a_{l,j})_-+(a_{l,j+1})_-)$。因此
+\begin{equation}\label{eq:budgets}
+ B_{ip}\le\frac{\beta+o(1)}{2k}+E^*_{ip},\qquad
+ B_{ip}\le (1/s+o(1))Q_l .
+\end{equation}
+置 $S=\sum_{i,j}(b_-^2+b_+^2)$。由 \eqref{eq:columns}--\eqref{eq:vari} 得 $\sum E_{ij}=O(R+S)$ 和 $\max E_{ij}=O(R)$，其中 $\sum(|b_-|+|b_+|)=O(kR)$。将 \eqref{eq:budgets} 两式相乘，得 $\sum(P_{ij})_+^2\le\sum B_{ip}^2\le CR(1+R+S)$。用 \eqref{eq:twopaths} 控制 $c(b_++b_-)$ 及 $c(b_+-b_-)=t_{ij}-z_{ij}$，平方求和得 $S\le C(R+k^{-2}+R(1+R+S))$。因 $c_0/k\le R=o(1)$，吸收右端含 $S$ 的项可得
+\[
+ S=O(R),\qquad \sum E_{ij}=O(R),\qquad \sum(b_0+E_{ij})^2=o(R).
+\]
+
+\smallskip\noindent\textbf{临界常数。}
+取达到 $Q_*$ 的 $l_*$。当 $i<l_*$ 时取 $p_i=0$，其余取 $p_i=1$。用撇号表示对 $e_j=p_i$ 求和，故 $\sum' t_{ij}^2=Q_*$。在每排中，选中指标构成一个区间或空集。沿区间对带符号的一阶差 $t_{ij}$ 分部求和，得到
+\[
+ \left|\sum{}' t_{ij}(b_+-b_-)\right|\le C R^2 .
+\]
+端点项及内部差分均受 $\max|u_{ij}|$ 乘 \eqref{eq:vari} 左端常数倍的控制。各邻排被计入有界次。在 $z_{ij}^2$ 中保留此交叉项的符号，去掉非负平方项，再用 Cauchy 不等式及 \eqref{eq:budgets} 得
+\[
+\begin{aligned}
+ Q_*&\le \sum{}' z_{ij}^2+O(R^2)
+ \le\sum{}' (P_{ij})_+^2+o(R)
+ \le\sum_i B_{i,p_i}^2+o(R)\\
+ &\le (1/s+o(1))Q_*
+ \left(\frac{m(\beta+o(1))}{2k}+\sum_{i,p}E^*_{ip}\right)+o(R).
+\end{aligned}
+\]
+除以 $Q_*\ge R/2$ 并用 $m/k\to s/2$，得到 $1\le\beta/4=D/(8s)$，但 $D^2\le169<192$，矛盾。故构型唯一。阵列 \eqref{eq:full} 可行，水平边及同列相邻排的斜边长为一，另一类斜边更长。缩放即得端点公式。
+\end{proof}
+
+\subsection{对距离和的推论}
+在单位正方形中，记 $F_n(t)$ 为最小间距至少为 $t$ 时无序点对距离和的最大值。若在 $0<t<T_n$ 处有可行构型的得分高于右极限 $F_n(t+)$，称该构型为见证。刚核指在此间距和固定方形下孤立的点子集。将核内各点的不同高度排序。若一条接触边的端点高度之间严格夹着另一个核内点的高度，称该边跨层。另一坐标同样定义。
+
+\begin{corollary}
+对每个充分大的 $n$，任意见证的每个刚核在两个坐标方向上都各有跨层接触边。两条边可以不同。
+\end{corollary}
+\begin{proof}
+由文献 \cite[第 2--3 节]{population} 的分类，若有 $n\to\infty$ 的反例序列，可取子列使见证属于定理~\ref{thm:seven} 和~\ref{thm:four} 所列的两类名单。所得间距均为 $T_n$，与严格内部条件矛盾。
+\end{proof}
+
+\section{结论范围与后续问题}
+当亏损有界时，正方形迫使晶格方向一致，式 \eqref{eq:period} 还限制了边长本身。例如在整数 $j$ 给出的 $\ell=j+1/4$ 上，$2\ell$ 为半整数，故亏损必趋于无穷。对远离容许算术尺度的边长，最小亏损有多大，值得进一步定量研究。另一个问题是精确间距公式能在上述十一族之外推广到什么范围。端点论证并未限制同一点数下其他更小的间距。
+
+\section*{证明资源与声明}
+下列文献给出分析证明补充材料和区间计算源码的链接。引理~\ref{lem:cert} 使用第二组系数。引理~\ref{lem:replacement} 还使用第一组系数及相位检验。隔离和分类结果在相应位置明确引用。本文未主张整个证明链已形式化。
+
+\noindent\textbf{利益冲突。} 作者声明不存在相关经济或非经济利益冲突。
+
+\noindent\textbf{作者贡献与人工智能辅助。} Runxuan Ma 确定研究方向并提出基本问题。作者使用 OpenAI Codex（GPT-6）进行数学探索、证明推导、程序编写、插图制作、文稿起草与翻译。作者对本文内容负责。
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Oler} N. Oler. \emph{A finite packing problem}. Canad. Math. Bull. \textbf{4} (1961), 153--155. \href{https://doi.org/10.4153/CMB-1961-018-7}{doi:10.4153/CMB-1961-018-7}.
+\bibitem{FG} J. H. Folkman and R. L. Graham. \emph{A packing inequality for compact convex subsets of the plane}. Canad. Math. Bull. \textbf{12} (1969), 745--752.
+\bibitem{NOS} K. J. Nurmela, P. R. J. \"Osterg{\aa}rd and R. aus dem Spring. \emph{Asymptotic behavior of optimal circle packings in a square}. Canad. Math. Bull. \textbf{42} (1999), 380--385. \href{https://doi.org/10.4153/CMB-1999-044-4}{doi:10.4153/CMB-1999-044-4}.
+\bibitem{surface} R. Ma. 正方形内单位分离点数的边界项和稳定性。 \note{SquareSurface}, 第 1--5 节。
+\bibitem{matching} R. Ma. 接近正方形点数上界时的整体匹配与七族端点。 \note{SurfaceMatching}, 第 1--5 节。
+\bibitem{rows} R. Ma. 满排端点与单方向不跨层见证的有限性。 \note{RowEndpoints}, 第 1--5 节。
+\bibitem{flux} R. Ma. 用有向边权排除稀墙和角部的三角格替换。 \note{WallFlux}, 第 1--7 节。整数区间程序 \scriptlink.
+\bibitem{reflect} R. Ma. 反射后的点数上限与七族交错格的全局比较。 \note{ReflectedCapacity}, 第 3--4 节。
+\bibitem{boundary} R. Ma. 反射计数只差常数时，异常能否来自内部。 \note{BoundaryReduction}, 第 2--4 节。
+\bibitem{residual} R. Ma. 用斜边平均平方和得分的一阶项排除交错格余族。 \note{ResidualRows}, 第 1、6 节。
+\bibitem{modes} R. Ma. 七族交错格的局部边长隔离与严格竞争者的缺边条件。 \note{ResidualModes}, 第 1--5 节。
+\bibitem{two} R. Ma. 两排间隔的比较与剩余四族的刚性。 \note{TwoStep}, 第 1--5 节。
+\bibitem{population} R. Ma. 不跨中间排的跳跃见证至多出现在对数多个点数上。 \note{RowPopulation}, 第 2--3 节。
+\end{thebibliography}
+\endgroup
+\end{document}

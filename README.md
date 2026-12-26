@@ -1,12 +1,59 @@
-# Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint
+# Separation, distance sums and point packings · 间距、距离和与点堆积
 
-**[paperIII · Revised draft · 第三篇修订稿](papers/jamming/)** · [中文导读](papers/jamming/README-zh.md)
+Runxuan Ma · Research manuscripts · 研究稿
 
-*The Number and Density Spectrum of Jammed Equal-Disk Packings in a Square* · 正方形内等圆卡塞堆积的数量与密度谱
+The starting problem is to maximize the sum of pairwise Euclidean distances in a square as the required minimum separation increases. Papers I and II give exact examples and a general theory. Papers III and IV study the geometry of the feasible packings. Paper V returns to the global maximum at large populations.
 
-[English PDF](papers/jamming/paperIII.pdf) · [中文 PDF](papers/jamming/paperIII-zh.pdf) · [English LaTeX](papers/jamming/paperIII.tex) · [中文 LaTeX](papers/jamming/paperIII-zh.tex) · [Proofs and checks](papers/jamming/VERIFICATION.md) · [First draft](https://github.com/RunxuanMa/dyadic-separation/tree/f175dffaf162cacb98ca041145f76b69e67605af/papers/jamming)
+本系列从正方形内的距离和最大化出发。论文 I 与 II 给出精确分类和一般理论。论文 III 研究固定容器内完全卡塞的构型数量与密度，论文 IV 研究近最密堆积。论文 V 利用这些几何问题中发展出的工具，研究大点数下全局最优值的跳跃和连续下折。
 
-**Paper I · 最小间距约束下单位正方形内点的最大欧氏距离和**
+| Paper · 论文 | English | 中文 |
+|:--|:--|:--|
+| I | [Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint](papers/square/UnitSquareDistances.pdf) · [TeX](papers/square/UnitSquareDistances.tex) | [最小间距约束下单位正方形内点的最大欧氏距离和](papers/square/UnitSquareDistances-zh.pdf) · [TeX](papers/square/UnitSquareDistances-zh.tex) |
+| II | [Dyadic Singularities in Distance Maximization under Separation Constraints](papers/polytopes/SeparationPolytopes.pdf) · [TeX](papers/polytopes/SeparationPolytopes.tex) | [间距约束下距离最大化问题的二进幂奇异性](papers/polytopes/SeparationPolytopes-zh.pdf) · [TeX](papers/polytopes/SeparationPolytopes-zh.tex) |
+| III | [The Number and Density Spectrum of Jammed Equal-Disk Packings in a Square](papers/jamming/paperIII.pdf) · [TeX](papers/jamming/paperIII.tex) | [正方形内等圆卡塞堆积的数量与密度谱](papers/jamming/paperIII-zh.pdf) · [TeX](papers/jamming/paperIII-zh.tex) |
+| IV | [A sharp boundary term and stability for point packings in a square](papers/surface/paperIV.pdf) · [TeX](papers/surface/paperIV.tex) | [正方形内点堆积的尖锐边界项与稳定性](papers/surface/paperIV-zh.pdf) · [TeX](papers/surface/paperIV-zh.tex) |
+| V | [Jumps and Downward Turns in the Maximum Distance Sum in a Square](papers/jumps/paperV.pdf) · [TeX](papers/jumps/paperV.tex) | [正方形内最大距离和的跳跃与向下折点](papers/jumps/paperV-zh.pdf) · [TeX](papers/jumps/paperV-zh.tex) |
+
+Both editions of Paper V use the [shared manuscript source](papers/jumps/paperV-body.tex). The [build instructions](#building-the-manuscripts) cover the five papers, two supplements and two research notes. In both languages the author declares no relevant financial or non-financial competing interests. Manuscripts and supplements distinguish written proofs from computational checks and Lean results. See the [verification record](VERIFICATION.md).
+
+论文 V 的两种语言共用同一份正文和公式。五篇论文、两份补充材料和两份研究札记均提供中英文 PDF 与源码。作者声明无与论文相关的经济或非经济利益冲突。解析论证、有限计算和 Lean 证明的范围见[核验记录](VERIFICATION.md)。
+
+| Supplements and notes · 补充材料与札记 | English | 中文 |
+|:--|:--|:--|
+| I · Local comparisons for six through nine sites · 六至九点的局部比较 | [PDF](papers/square/OnlineResource1.pdf) · [TeX](papers/square/OnlineResource1.tex) | [PDF](papers/square/OnlineResource1-zh.pdf) · [TeX](papers/square/OnlineResource1-zh.tex) |
+| I · Twelve sites · 十二点全区间分类 | [PDF](papers/square/TwelveSites.pdf) · [TeX](papers/square/TwelveSites.tex) | [PDF](papers/square/TwelveSites-zh.pdf) · [TeX](papers/square/TwelveSites-zh.tex) |
+| II · Local fourth roots in the square · 正方形内的局部四次根 | [PDF](papers/fourth-root/SquareFourthLean-en.pdf) · [TeX](papers/fourth-root/tex/SquareFourthLean-en.tex) | [PDF](papers/fourth-root/SquareFourthLean.pdf) · [TeX](papers/fourth-root/tex/SquareFourthLean.tex) |
+| V · Jumps and downward turns · 跳跃与向下折点 | [PDF](papers/square/SquareJumps.pdf) · [TeX](papers/square/SquareJumps.tex) | [PDF](papers/square/SquareJumps-zh.pdf) · [TeX](papers/square/SquareJumps-zh.tex) |
+
+## Paper IV · Boundary term and stability · 边界项与稳定性
+
+For unit-separated points in a square of side $\ell$, Paper IV proves the one-sided bound
+$$
+N(\ell)\le \frac{2}{\sqrt3}\ell^2+\left(1+\frac1{\sqrt3}\right)\ell+O(1).
+$$
+The linear coefficient is sharp along a sequence. [Boundary estimates](papers/square/SquareSurface.md) and [global matching](papers/square/SurfaceMatching.md) constrain packings within a bounded deficit. Applications include unique optimal packings up to symmetry for sufficiently large members of seven staggered families and [four full-row families](papers/square/RowEndpoints.md).
+
+这里的边长按点心所在的正方形计。一次项系数沿一列边长达到最优。上式是统一上界，逐个边长的双侧有界误差渐近式仍需另证。接近上界时，整体匹配将任意可行构型与交错格联系起来。文中区分了充分大成员的结论与尚未确定的有限截点。
+
+## Paper V · What is known about jumps? · 跳跃问题进展
+
+Let $J(n)$ count interior spacings with a strict right drop of the optimal value, and $K(n)$ count continuous downward turns, including an infinite negative right derivative.
+
+| Question · 问题 | Status · 结论 |
+|:--|:--|
+| Do arbitrarily large populations have a jump? · 是否有无穷多个不同点数发生真跳跃？ | **Yes.** The [parameter-39 sequence](papers/square/InfiniteJumps.md) has $J(n)>0$ for every sufficiently large member. **已证明。** |
+| How many jumps and downward turns occur together? · 两类事件的总数如何增长？ | [Joint lower bound](papers/square/FiniteProof.md) $J(n)+K(n)\ge c n^{1/4}$ for every sufficiently large $n$. **对所有充分大的点数成立。** |
+| Can a single population have arbitrarily many different jump spacings as $n$ varies? · 同一点数下的真跳跃次数能否任意大？ | **Open · 未决。** Whether $\sup_n J(n)=\infty$ remains unknown. The same separate question for $K(n)$ is open. |
+
+A disappearing feasible component causes a jump only if no globally maximizing configuration is accessible from larger spacings. The [rigid-cell construction](papers/square/CentralRoom.md) illustrates why counting jammed arrangements alone cannot settle the last question. Paper V's distribution law weights events by widths of supporting slope intervals.
+
+全局最优值发生真跳跃的充要条件是，在临界间距处，没有任何一个全局最优构型可以由更大间距的构型逼近。论文 III 的卡塞构型数、卡塞半径数和论文 V 的真跳跃次数分别计数不同对象。分布定理按支撑斜率区间的宽度加权。
+
+## Paper III · Revised draft · 第三篇修订稿
+
+[English guide](papers/jamming/README.md) · [中文导读](papers/jamming/README-zh.md) · [Proofs and checks](papers/jamming/VERIFICATION.md) · [First draft](https://github.com/RunxuanMa/dyadic-separation/tree/f175dffaf162cacb98ca041145f76b69e67605af/papers/jamming)
+
+## Paper I · 最小间距约束下单位正方形内点的最大欧氏距离和
 
 [Read Paper I (PDF)](papers/square/UnitSquareDistances.pdf) · [LaTeX](papers/square/UnitSquareDistances.tex) · [Online Resource 1 (English proofs)](papers/square/OnlineResource1.pdf) · [Supplement source](papers/square/OnlineResource1.tex) · [Programs and transcripts](papers/square/supplement) · [Integer certificates](papers/square/certificates)
 
@@ -68,7 +115,7 @@ node scripts/test12.mjs
 
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
-[Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
+[Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
 
 Let $J(n)$ count interior spacings with $F_n(t)>F_n(t+)$ and $K(n)$ count continuous points where the left derivative exceeds the right derivative, including right derivative $-\infty$.
 
@@ -84,7 +131,7 @@ For every sufficiently large $j$, an explicit interior spacing $t_j<T_n$ satisfi
 * **Local test in Lean.** In a fixed dense range the [localized bound](Separation/JumpWindows.lean) holds on every subinterval. It counts each finite loss of slope $\Delta$ with weight $\min(1,\Delta/(B n^{9/4}))$. A [sufficient condition on one interval](Separation/JumpSubsequence.lean) implies $J(n_k)\to\infty$ along a strictly increasing subsequence. The two global little-o conditions would imply this condition on every fixed subinterval of the range.
 * **Distribution in Lean.** For each spacing take the slopes of lines supporting the graph from above on one fixed band. Sum their widths over jumps and over continuous downward turns in a subinterval, using slope unit $n^2/d_n$ where $d_n=\sqrt{\rho/n}$. The [combined mass](Separation/JumpLaw.lean) converges uniformly over all subintervals of an interior band, with error $O(n^{-1/4})$. The limit is additive and comparable to interval length. [Four samples](Separation/JumpSamples.lean) recover this limit. If $J=o(n^{1/4})$ along a subsequence, continuous turns alone converge to the same law. [Sections 10 and 11](papers/square/FiniteProof.md) explain the deficit criterion and why every optimizer at a counted spacing has an oblique contact for $n\ge10^{22}$.
 * **Directions in Lean.** At an interior jump with $(\sqrt3/2)nt^2\le 1-\varepsilon$ for fixed $\varepsilon>0$, every rigid core of every optimizer needs $\Omega_\varepsilon(\sqrt n)$ distinct unoriented contact directions. The [quantitative theorem](Separation/JumpDirections.lean) uses a [finite exchange](Separation/JumpSwapDisk.lean) and [vertical cuts](Separation/JumpSlicePair.lean). The [alternative analytic proof](papers/square/Directions.md) uses a central face and also treats nearly straight chains.
-* **Analytic tests for a single jump.** [Local exchanges](papers/square/PopulationThreshold.md) estimate the gain from adding a point for both the maximum and its right limit. On a fixed interior band close to saturation, the [combined width with triangular weights](papers/square/TurnTransport.md) grows strictly from $n$ to $n+1$ at the same physical spacings and slope units for large $n$. If the continuous contribution fails to grow, $n+1$ has a jump there. A [finite test](papers/square/LocalJumpTest.md) also detects jumps missed by a supporting line on the band. These proofs have no Lean formalization. The existence of infinitely many qualifying populations remains open.
+* **Analytic tests for a single jump.** [Local exchanges](papers/square/PopulationThreshold.md) estimate the gain from adding a point for both the maximum and its right limit. On a fixed interior band close to saturation, the [combined width with triangular weights](papers/square/TurnTransport.md) grows strictly from $n$ to $n+1$ at the same physical spacings and slope units for large $n$. If the continuous contribution fails to grow, $n+1$ has a jump there. A [finite test](papers/square/LocalJumpTest.md) also detects jumps missed by a supporting line on the band. These proofs have no Lean formalization. It is open whether these particular tests succeed for infinitely many populations.
 * **Contact motion near the packing limit.** The [force balance](papers/square/ContactFlow.md) gives monotone contact paths between opposite walls. Comparing [successive packing limits](papers/square/TerminalWindows.md) accounts for the value lost in the last interval for each population. The [rotation bound](papers/square/ContactRotation.md) shows that, for every sufficiently large $n$, the final $O(1/n)$ in physical spacing must contain a jump or a smooth interval on which every optimizing branch has a contact angle with $|d\theta/d\log t|>1$. A feasible family shows why near-hexagonal order and full rank alone allow such motion. These results have analytic proofs.
 * **Global comparisons near maximum spacing.** A [disk rearrangement](papers/square/SurfaceExchange.md) proves an empty disk of radius at least a constant times $n^{-1/4}$ for every optimizer at $t=(1-L/\sqrt n)d_n$, $10\le L\le2000$, including optimizers on the right limit set. This gives a uniform upper bound $(0.07700815)n^{3/2}$ on individual jumps there for sufficiently large $n$. The [rotation estimates](papers/square/RotationBudget.md) imply at least 141 jumps **if** the total loss on rapid rotation intervals in $[(1-2000/\sqrt n)d_n,T_n)$ is at most $7n^{3/2}$. They also give a test for a single jump on a movable interval of length 17 in $L$. Whether infinitely many populations pass either test remains open.
 * **Motion near the central disk and the walls.** Over any length 17 in $10\le L\le2000$, the [empty radius](papers/square/CentralChains.md) grows by more than $0.06 n^{-1/4}$ between the two ends, even for independent choices of optimizers. The [exterior rotation estimate](papers/square/ExteriorRotation.md) removes all angular rates in the central square. In the absence of jumps, a small exterior contribution forces $\Omega(\sqrt n)$ switches between distinct configurations with equal scores. A [wall test](papers/square/WallChains.md) uses contact paths within 7% of the sides. Section 6 of the exterior estimate gives a sufficient condition for unbounded $J(n)$ using distinct windows from nearby populations. These conditions remain to be verified for the optimizers.
@@ -102,7 +149,7 @@ For nearly saturated **horizontal full rows** with enlarged side $m+d$ and $0<d<
 
 For any fixed triangular lattice of spacing $t$, [a rigid core](papers/square/Vacancy.md) has at least $1/(100t)-2$ sites off that lattice. For $t<1/2$ at least one such site lies within $5t/2$ of a wall. [The cyclic moving fronts](papers/square/FrontLock.md) contain no rigid subcore even when they use all the height available.
 
-Order the distinct horizontal levels of a core. Suppose each contact joins sites on one level or on two consecutive levels, possibly after interchanging the axes. The [classification](papers/square/MixedRows.md) allows arbitrary gaps and row lengths and leads to [full rows](papers/square/UnequalRows.md) or a [checkerboard](papers/square/TightRows.md). A [periodic displacement along the diagonals](papers/square/DiagonalWave.md) leaves 34 candidate checkerboard sequences for large populations. [Averaging the squared displacements](papers/square/ResidualRows.md) reduces this list to seven. The [population bound](papers/square/RowPopulation.md) gives at most one jump with such a witness for each sufficiently large $n$, and $O(\log N)$ in total through $N$. It does not cover cores with contacts skipping levels in both directions. Infinitude remains open.
+Order the distinct horizontal levels of a core. Suppose each contact joins sites on one level or on two consecutive levels, possibly after interchanging the axes. The [classification](papers/square/MixedRows.md) allows arbitrary gaps and row lengths and leads to [full rows](papers/square/UnequalRows.md) or a [checkerboard](papers/square/TightRows.md). A [periodic displacement along the diagonals](papers/square/DiagonalWave.md) leaves 34 candidate checkerboard sequences for large populations. [Averaging the squared displacements](papers/square/ResidualRows.md) reduces this list to seven. The [population bound](papers/square/RowPopulation.md) gives at most one jump with such a witness for each sufficiently large $n$, and $O(\log N)$ in total through $N$. It does not cover cores with contacts skipping levels in both directions. The [endpoint results](papers/square/RowEndpoints.md) below reduce this class to finitely many populations. The [infinite sequence](papers/square/InfiniteJumps.md) requires contacts skipping levels along both axes.
 
 [Nine further rational packings](papers/square/WaveExamples.md) improve on the corresponding minimum distances in the same table. Each also beats the original checkerboard in both spacing and distance sum. See the [reproduction commands](VERIFICATION.md#vacancies-and-unequal-rows).
 
@@ -110,7 +157,7 @@ Order the distinct horizontal levels of a core. Suppose each contact joins sites
 
 [Alternating folds in both directions](papers/square/CrossFold.md) give rigid configurations at interior spacings for $\Theta(\sqrt N)$ distinct populations up to $N$ within the specified family. A positive stress certificate reduces the infinite family to 288 symbolic cases. At each sufficiently large member a moving front has strictly larger separation and score. [Four direct checks](scripts/check_cross_nodes.py) also verify the equilibrium and score comparison at 672, 780, 1672 and 2900 sites. A [corner vacancy](papers/square/CrossDomain.md) gives a second infinite family with room for an extra point. The strict competitor wins for every feasible placement of that point.
 
-[Deletion and rearrangement](papers/square/CrossExchange.md) extend the score exclusion to a neighborhood of selected folded arrays, with a separation window for every large population. [Boundary defects](papers/square/LatticeBoundary.md) must reach the interior even if any number of wall sites can be changed, assuming the core itself is within a perimeter term of triangular density. The [endpoint comparison](papers/square/CrossScore.md) gives a sufficient test for a genuine jump using the geometric median. Whether infinitely many populations have jumps remains open. See [verification](VERIFICATION.md#contacts-that-skip-levels-in-both-directions).
+[Deletion and rearrangement](papers/square/CrossExchange.md) extend the score exclusion to a neighborhood of selected folded arrays, with a separation window for every large population. [Boundary defects](papers/square/LatticeBoundary.md) must reach the interior even if any number of wall sites can be changed, assuming the core itself is within a perimeter term of triangular density. The [endpoint comparison](papers/square/CrossScore.md) gives a sufficient test for a genuine jump using the geometric median. Infinitude follows by a [different construction](papers/square/InfiniteJumps.md). See [verification](VERIFICATION.md#contacts-that-skip-levels-in-both-directions).
 
 ### Central cavities and the geometric median · 中央空洞与几何中位点
 
@@ -120,7 +167,7 @@ For **every sufficiently large** $n$, [a square array of rigid cells](papers/squ
 
 [A different central deletion](papers/square/HollowCore.md) admits a free site at the geometric median. [Continuing a moving front into a second round](papers/square/TwoWaves.md) excludes the full alternating arrays throughout the angle range, including the central deletions and fillings specified there. [A bound from pair distances](papers/square/DistanceDefect.md) also applies to perturbed skeletons. [The geometry of a central face](papers/square/HoleRigidity.md) gives necessary conditions on a core in an actual optimum near triangular density.
 
-[Removing two or more sites](papers/square/MedianGain.md) gives an endpoint jump test. The proof uses a [sharp local insertion bound from a regular nonagon](papers/square/Nonagon.md). [Counting in rectangles](papers/square/MedianRectangles.md) rules out meeting the original radial threshold by taking the number of deletions to infinity when the two capacities differ by a bounded amount. Infinitely many populations with genuine jumps remain unproved. See [verification](VERIFICATION.md#central-cavities-and-endpoint-tests).
+[Removing two or more sites](papers/square/MedianGain.md) gives an endpoint jump test. The proof uses a [sharp local insertion bound from a regular nonagon](papers/square/Nonagon.md). [Counting in rectangles](papers/square/MedianRectangles.md) rules out meeting the original radial threshold by taking the number of deletions to infinity when the two capacities differ by a bounded amount. The [Pell comparison](papers/square/InfiniteJumps.md) establishes infinitude without this deletion test. See [verification](VERIFICATION.md#central-cavities-and-endpoint-tests).
 
 ## Where can large populations jump?
 
@@ -128,7 +175,7 @@ For every sufficiently large $n$, **every global maximizer has no rigid core whe
 
 For the remaining densities, [local replacements at the walls](papers/square/EndpointObstruction.md) force chains of any prescribed fixed length or distortions in two successive steps. At a fixed interior density, [propagation of contact directions](papers/square/TraceClasses.md) gives a lower bound on the number of faces with at least five sides along a curved central boundary. Along any nonstraight smooth arc of the limiting central face inside the square, [a local count of neighbors](papers/square/GrainBoundary.md) forces $\Omega(\sqrt n/\log n)$ original sites outside that face to have fewer than six neighbors within $1.01t$. These estimates allow nonperiodic configurations. [Verification and scope](VERIFICATION.md#midpoint-and-remaining-candidates)
 
-The midpoint threshold concerns the continuous density. No discrete jump there has been proved. The infinite sequence below approaches the packing limit.
+The midpoint threshold concerns the continuous density. The existence of discrete jumps approaching that particular threshold remains open. The infinite sequence below approaches the packing limit.
 
 ## Defect exchanges and the seven checkerboard families
 
@@ -160,7 +207,7 @@ The [final comparison](papers/square/InfiniteJumps.md) includes the tangential s
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
 
-[Chinese research note (PDF)](papers/fourth-root/SquareFourthLean.pdf) · [Lean proofs and certificates](papers/fourth-root/) · [Verification scope](VERIFICATION.md#square-fourth-roots)
+[English research note](papers/fourth-root/SquareFourthLean-en.pdf) · [Chinese research note (PDF)](papers/fourth-root/SquareFourthLean.pdf) · [Lean proofs and certificates](papers/fourth-root/) · [Verification scope](VERIFICATION.md#square-fourth-roots)
 
 The maximum over a sufficiently small fixed neighborhood has a fourth-root loss in the ordinary spacing increment $h$. The [sixteen-site example](papers/fourth-root/Separation/Fourth16Jet.lean) at $s=\sqrt{8}/(6+2\sqrt{3})$ has leading coefficient $1.1441725686\ldots$. The [nineteen-site example](papers/fourth-root/Separation/Fourth19Coeff.lean) at $s=2-\sqrt{3}$ has coefficient $6.848535750175\ldots$. Both coefficients are proved exactly in Lean.
 
@@ -170,7 +217,7 @@ The maximum over a sufficiently small fixed neighborhood has a fourth-root loss 
 
 **Paper II · 间距约束下距离最大化问题的二进幂奇异性**
 
-[Read Paper II (PDF)](papers/polytopes/SeparationPolytopes.pdf) · [LaTeX](papers/polytopes/SeparationPolytopes.tex) · [Literature and proof audit](papers/polytopes/AUDIT.md) · [Numbered results and Lean proofs](papers/polytopes/AUDIT.md#numbered-results-in-sections-15)
+[Read Paper II (PDF)](papers/polytopes/SeparationPolytopes.pdf) · [中文全文 PDF](papers/polytopes/SeparationPolytopes-zh.pdf) · [中文 LaTeX](papers/polytopes/SeparationPolytopes-zh.tex) · [LaTeX](papers/polytopes/SeparationPolytopes.tex) · [Literature and proof audit](papers/polytopes/AUDIT.md) · [Numbered results and Lean proofs](papers/polytopes/AUDIT.md#numbered-results-in-sections-15)
 
 The companion paper treats a compact full-dimensional polytope in dimension at least two. For a positive interior spacing $s$, let $D(h)=F(s+)-F(s+h)$. Either $D$ vanishes locally, or its leading exponent is $2^{-k_*}$, with $k_*$ the least deletion depth among all maximizers on the right trace. The bound $k_*\le n-1$ is attained by a unique global orbit in dimension $n-1$ for every $n\ge3$. This construction varies the dimension. The general rate proof is independent of the square computations.
 
@@ -236,12 +283,39 @@ The [proof index](papers/polytopes/AUDIT.md#numbered-results-in-sections-15) cov
 
 ### Building the manuscripts
 
-The two articles and Online Resource 1 each have a self-contained TeX source. See the [proof and reference checks](REVIEW.md). Run `bash scripts/papers.sh` with pdfLaTeX, Latin Modern, microtype, titlesec and TikZ installed. No data download is needed for the figures.
+Run the following commands from the repository root using TeX Live with pdfLaTeX, XeLaTeX, Latin Modern, Noto Serif CJK SC, Noto Sans CJK SC, DejaVu Sans Mono, TikZ and the standard LaTeX packages. The [Paper III instructions](papers/jamming/README.md) also cover its BibTeX files and figure sources.
 
+在仓库根目录运行下列命令。论文 IV 的两版各自含图。论文 V 的两个入口必须与 `paperV-body.tex` 保存在同一目录。两份四次根札记共用图形源码，保留原中文 PDF 名称。编译文稿不会运行证明程序。
 
-For the Chinese edition, install XeLaTeX, fontspec, Noto Serif CJK SC and Noto Sans CJK SC in addition to the LaTeX packages above. Compile twice from `papers/square` to resolve the contents and references.
-
-```sh
-xelatex -halt-on-error UnitSquareDistances-zh.tex
-xelatex -halt-on-error UnitSquareDistances-zh.tex
+```bash
+bash scripts/papers.sh
+(
+  set -e
+  build_tex() {
+    local engine="$1" src="$2"
+    (
+      cd "$(dirname "$src")"
+      for pass in 1 2 3; do
+        "$engine" -no-shell-escape -halt-on-error -interaction=nonstopmode "$(basename "$src")"
+      done
+    )
+  }
+  build_tex pdflatex papers/square/TwelveSites.tex
+  for src in papers/square/{UnitSquareDistances-zh,OnlineResource1-zh,TwelveSites-zh,SquareJumps,SquareJumps-zh}.tex \
+             papers/polytopes/SeparationPolytopes-zh.tex \
+             papers/surface/paperIV{,-zh}.tex papers/jumps/paperV{,-zh}.tex; do
+    build_tex xelatex "$src"
+  done
+  for stem in SquareFourthLean SquareFourthLean-en; do
+    build_tex xelatex "papers/fourth-root/tex/$stem.tex"
+    mv "papers/fourth-root/tex/$stem.pdf" "papers/fourth-root/$stem.pdf"
+  done
+  cd papers/jamming
+  for stem in paperIII paperIII-zh; do
+    xelatex -no-shell-escape -halt-on-error "$stem.tex"
+    bibtex "$stem"
+    xelatex -no-shell-escape -halt-on-error "$stem.tex"
+    xelatex -no-shell-escape -halt-on-error "$stem.tex"
+  done
+)
 ```

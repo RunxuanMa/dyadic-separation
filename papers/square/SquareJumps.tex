@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=.87]
+
+
+\definecolor{ink}{HTML}{142F47}\definecolor{sea}{HTML}{00786C}\definecolor{hot}{HTML}{99471C}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Jumps and Downward Turns of the Distance Sum},pdfauthor={Runxuan Ma}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}Discrete geometry\quad /\quad The unit square}
+\fancyhead[R]{\sffamily\small\color{ink}Research note\qquad 27 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink!75}Minimum separation\quad / \quad Global values and local configurations}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.12}
+\newcommand{\head}[2]{{\sffamily\bfseries\fontsize{18}{24}\selectfont\color{sea}#1\quad\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Q}{Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\w}[1]{\lVert #1\rVert}
+\newcommand{\lean}[1]{\par\smallskip{\sffamily\small\color{sea}Lean results\quad}\texttt{\small #1}\par}
+\begin{document}
+\head{01}{Jumps and downward turns of the distance sum}
+In the unit square $Q$ place $n\ge2$ sites. Write $\delta(X)=\min_{i<j}\w{x_i-x_j}$ and $T_n=\max_X\delta(X)$. We study
+\[
+ S(X)=\sum_{i<j}\w{x_i-x_j},\qquad F_n(t)=\max_{\delta(X)\ge t}S(X),
+ \qquad J_n(t)=F_n(t)-F_n(t+).
+\]
+We count distinct spacings in $0<t<T_n$. Let $J(n)$ count those where $J_n(t)>0$. Let $K(n)$ count spacings where $F_n$ is continuous but $F'_{n,-}(t)>F'_{n,+}(t)$, allowing a right derivative of $-\infty$. Both slopes are signed in the direction of increasing spacing.
+
+\sub{Two questions and three counts}
+Infinitely many $n$ satisfy $J(n)>0$, by Paper V and the \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/InfiniteJumps.md}{global comparison for parameter 39}. It remains open whether $\sup_n J(n)=\infty$. The classified cases give $J(6)=2$ and $J(7)=1$, while $J(2),\ldots,J(5),J(8),J(9),J(12)$ all vanish.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Result\\ \midrule
+Genuine jumps $J(n)$ & Mean loss per pair tends uniformly to zero\\
+Events $J(n)+K(n)$ & At least $c\,n^{1/4}$ distinct spacings for all large $n$\\
+Loss of isolated configurations & Arbitrarily many spacings at one population\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The mechanism behind the global bound}
+Put $\alpha=\sqrt3/2$ and use the rescaled spacing $s=t\sqrt{\alpha n}$. Near $1$, on a fixed closed interval $I\subset(0,1)$, the normalized maximum $G_n(s)=2F_n(s/\sqrt{\alpha n})/n^2$ differs from a uniformly strongly concave function by $O(n^{-1/2})$. Yet every smooth optimal branch is convex. Each interval of length a sufficiently large constant times $n^{-1/4}$ must therefore contain a jump or downward turn. Upward changes of slope cannot account for this curvature.
+
+\sub{Scope of verification}
+Lean covers the finite configurations in Sections 2--4 and the joint lower bound in Theorem 6, Section 7. Its independent finite-grid argument is described in \code{FiniteProof.md}. The continuum analysis in Sections 5--6, the estimates in Sections 8--9 and the energy comparison at the end of Section 4 use written proofs.
+
+{\small\color{ink!80}This note draws on Paper I, its twelve-site addendum and the finite partition and branch convexity theorems of Paper II. Runxuan Ma used ChatGPT for derivations and manuscript preparation. The author declares no relevant financial or non-financial interests.}
+
+\newpage
+\head{02}{Location and size of an individual jump}
+\key{Theorem 1}\quad If $J_n(t)>0$, then
+\[
+ \frac1{100}<t\sqrt n\le 2+t,\qquad
+ 0<\frac{J_n(t)}{\binom n2}\le24t\le\frac{96}{\sqrt n}.
+\]
+The second upper bound holds at every interior spacing. Discrete matching improves the earlier estimate $38t$.
+
+\sub{Replacement near a corner}
+Fix the other $n-1$ sites. Let $U$ be mean distance to them and $M$ the maximum of $U$ at the corners. Both midlines satisfy $U\le M-1/30$. By convexity it suffices to check side midpoints. For the bottom side, let $p=(x,u)$ have distances $a,b$ to the two lower corners. Put $A=(a+b)/2$, write $B$ for mean distance to the upper corners and $D$ for distance to the lower midpoint. With $z=D^2-1/4$ we have
+\[
+ A^2-D^2=(\sqrt{z^2+u^2}-z)/2,\qquad z\le u^2,\qquad A+D\le 5/4+9/8.
+\]
+Hence $A-D\ge u/12$ and, for $u\le4/5$, even $A-D\ge u/10$. Also $D\le1/2+2u/3$. Projecting the distances to the top corners gives $B\ge\max(1/2,11/10-22u/25)$. Splitting at $u=4/5$ yields $17A+B-18D\ge3/5$. Average to obtain the midline bound.
+
+If $t\sqrt n\le1/100$, place a grid of pitch $2t$ with $\lfloor\sqrt n\rfloor+1$ sites per side at the best corner. Each open disk of radius $t$ excludes at most one grid site, leaving a feasible position within $2\sqrt2\,t\sqrt n$ of that corner. Since $2\sqrt2\,t\sqrt n+t/2<1/30$, every optimal site is farther than $t/2$ from either midline. Contacts lie within quadrants. Dilating each quadrant about its corner opens contacts at first order and gives deletion depth zero. The opposite bound follows by encoding sites by $\lfloor 2x/t\rfloor,\lfloor2y/t\rfloor$. Equal codes would give distance below $t$.
+
+\sub{From a feasible to a strictly feasible configuration}
+Let $t\le1/6$ and $k=\lfloor1/(2t)\rfloor$, so $kt\ge3/8$. Remove the least populated of $k$ disjoint vertical strips of width $2t$, then do the same horizontally. This removes at most $16nt/3$ sites. Dilate the remaining groups about their respective corners by $1+t/8$. Sites move at most $t/4$. Within each group separation is now strict. Different groups started at least $2t$ apart in one coordinate. All sites stay in the square.
+
+Take a packing $P$ of maximum cardinality at separation strictly above $t$, so $|P|\ge n$. For any expanded subset $A$, the sites of $P$ within distance $t$ of $A$ number at least $|A|$. Otherwise replacing these neighbors by $A$ would enlarge $P$. Hall's theorem gives an injection. Match deleted sites to unused sites of $P$. Total movement is at most $(5/4+32/3)nt<12nt$. If $t>1/6$ any strictly feasible tuple meets the bound. Each unit of motion costs at most $n-1$ in total score, proving the result.
+\lean{Square.jumpCorner\_depth, Square.Jump.window, mean\_drop, vanishing}
+
+\newpage
+\head{03}{Strict improvements on large square grids}
+\key{Theorem 2}\quad For every integer $k\ge10^{12}$ set $n=k^2$. The full $k\times k$ grid $X$ is isolated at $t=1/(k-1)$. A configuration with $\delta(Y)>t$ exists such that
+\[
+ S(Y)-S(X)\ \ge\ \frac{n^2}{2\cdot10^{11}} .
+\]
+The threshold is sufficient. We give the finite construction used in the formal proof so that finite inequalities do not rely on convergence of empirical measures.
+
+\sub{Isolation}
+In each row, horizontal components of a first-order feasible velocity are nondecreasing. The left component is nonnegative and the right component nonpositive, so all vanish. Argue similarly in columns. A sequence of distinct feasible tuples converging to the grid would give a nonzero feasible velocity by normalizing displacements and taking a limit. Thus the grid also lies outside the closure of the strictly feasible set.
+
+\sub{Staggered perturbation for an even side count}
+For $k=2m$ use a square of side $L=2m-1$. Take the $m^2$ sites at bottom left and replace the integer positions $(i,j)$ by
+\[
+ \bigl(0.98i+0.21(j\bmod 2),\ 0.98j+0.21(i\bmod 2)\bigr).
+\]
+Reflect to the other corners and divide by $L$. Before scaling, one axial step within a quadrant has squared length $0.98^2+0.21^2>1.001^2$. When both indices change, both coordinate gaps are at least $0.77$. Longer axial steps and pairs across quadrants have distances exceeding $1.001$ as well.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.65]
+\foreach \u in {0,1.37}{\draw[ink!45] (\u,0) rectangle ++(1,1);}
+\foreach \i in {0,...,5}{\foreach \j in {0,...,5}{
+ \foreach \a in {0,1}{\foreach \b in {0,1}{
+  \fill[ink] ({\a+(1-2*\a)*\i/11},{\b+(1-2*\b)*\j/11}) circle (.017);
+  \fill[sea] ({1.37+\a+(1-2*\a)*(.98*\i+.21*mod(\j,2))/11},{\b+(1-2*\b)*(.98*\j+.21*mod(\i,2))/11}) circle (.017);
+ }}}}
+\node[below,font=\sffamily\small] at (.5,-.04) {Regular grid};
+\node[below,font=\sffamily\small] at (1.87,-.04) {Staggered sites};
+\end{tikzpicture}
+\end{center}
+{\small\color{ink!80}The diagram illustrates the local rule at a size below the theorem's threshold.}
+
+\sub{Comparing distance sums}
+Fix $q\in Q$ and compare distances from the four reflected sites to $q$. Moving the normalized lower-left coordinates $(x,y)$ to $(0.98x,0.98y)$ gains at least $x^2/10^8$ by the tangent remainder for the Euclidean norm. The parity perturbation costs at most $4/L$. Pairing $i$ with $m-1-i$ gives a net potential gain of at least $n/10^{11}$. Replacing both endpoints in turn gives at least $n^2/10^{11}$ in unordered score. For an odd side count, remove one row and one column from the next even grid and its competitor, then rescale the regular grid. Explicit polynomial bounds absorb the $O(k^3)$ loss.
+\lean{Square.JumpGrid.grid\_example, Square.JumpOdd.every\_large\_grid}
+
+\newpage
+\head{04}{Many local disappearances at one population}
+\key{Theorem 3}\quad For any integer $r,L\ge1$ there exists a single $n\ge L$ with at least $r$ distinct interior spacings at which an isolated feasible configuration disappears. The labelled configurations lie in the same space $Q^n$.
+
+\sub{Staggered rows\quad {\small See Gensane (2009), $P_2(k,2m+1)$}}
+Take $1\le m<k$ and $9k\le10m$. There exist $0<d<1/2$ and $h>0$ such that
+\[
+ d^2+h^2=1,\qquad m+d=kh.
+\]
+Indeed $k^2d^2+(m+d)^2-k^2$ is negative at $0$ and positive at $1/2$. Put $W=m+d$ and take
+\[
+ p_{ij}=W^{-1}\bigl(i+d(j\bmod2),jh\bigr),\qquad 0\le i\le m,\quad 0\le j\le k .
+\]
+Horizontal and same-column consecutive neighbors have distance $1/W$. Other pairs on adjacent rows have horizontal gap at least $(1-d)/W>d/W$. Nonadjacent rows have vertical gap at least $2h/W>1/W$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.265]
+\pgfmathsetmacro{\d}{(-9+10*sqrt(20))/101}
+\pgfmathsetmacro{\hh}{(9+\d)/10}
+\draw[ink!70] (0,0) rectangle (9+\d,9+\d);
+\foreach \j in {0,...,10}{
+  \draw[ink!40] ({\d*mod(\j,2)},{\j*\hh}) -- ({9+\d*mod(\j,2)},{\j*\hh});
+  \foreach \i in {0,...,9}{
+  \ifnum\j<10\draw[sea!50] ({\i+\d*mod(\j,2)},{\j*\hh})--({\i+\d*mod(\j+1,2)},{(\j+1)*\hh});\fi
+  \fill[ink] ({\i+\d*mod(\j,2)},{\j*\hh}) circle (.108);
+}}
+\node[anchor=west,text width=9.3cm,font=\small] at (11,4.7) {Here $m=9,k=10$. Even rows meet the left wall and have nonnegative horizontal velocities. Odd rows meet the right wall and have nonpositive horizontal velocities. Green contacts alternate in slope down each column.};
+\end{tikzpicture}
+\end{center}
+On a same-column contact the horizontal contribution to the distance derivative is nonpositive. Vertical velocities are therefore nondecreasing up each column and vanish by the top and bottom walls. Since $d>0$, horizontal velocities on adjacent rows must both vanish. This proves isolation.
+
+\sub{A common population at distinct widths}
+Let $B=42(r+1)$, $A=(L+1)B!$ and $b_i=41(r+1)+i$, where $0\le i\le r$. Take
+\[
+ m_i+1=A b_i,\qquad k_i+1=A B^2/b_i,\qquad n=(AB)^2.
+\]
+Divisibility follows from $b_i\mid B!$. By $41B\le42b_i$ we get $19B^2\le20b_i^2$, hence $m_i<k_i$ and $9k_i\le10m_i$. The integers $m_i$ increase strictly and $0<d_i<1/2$, so spacings decrease strictly. The largest spacing makes the remaining $r$ interior.
+
+\key{Global comparison}\quad As both counts grow, this family tends to uniform measure and $n/W^2\le10/9+o(1)$. Removing a central square of side $1/8$ leaves area $63/64>\alpha\cdot10/9$. Count triangular cells as in Section 5 using pitch $\sqrt{(63/64)/(\alpha n)}(1-n^{-1/4})$ in this region, dropping $o(n)$ excess sites. This attains the uniform limit there at greater spacing. The small square is a central contraction. For any absolutely continuous probability measure its strictly convex potential therefore has higher mean on the remainder. Replacing both endpoints in turn yields a strict energy gain. This comparison is analytic.
+\lean{Square.Stagger.grid\_isolated, populations, many}
+\newpage
+\head{05}{A continuum limit with uniform error}
+We give an analytic proof of the global count. Translate $Q$ to center it at the origin. Set $\alpha=\sqrt3/2$, $s=t\sqrt{\alpha n}$ and $a=s^2$. For finite signed measures define
+\[
+ \E(\mu,\nu)=\iint\w{x-y}\dd\mu(x)\dd\nu(y),\quad
+ \E(\mu)=\E(\mu,\mu),\quad V_\mu(x)=\int\w{x-y}\dd\mu(y).
+\]
+Identify a density with its measure. Put
+\[
+ f(a)=\max_{0\le p\le1,\ \int_Q p=a}\E(p),\quad
+ G(s)=f(s^2)/s^4,\qquad G_n(s)=2F_n\bigl(s/\sqrt{\alpha n}\bigr)/n^2 .
+\]
+\key{Lemma 4}\quad Uniformly on every compact interval $I\subset(0,1)$,
+$\sup_I |G_n-G|\le C_I n^{-1/2}$. The same estimate holds with $F_n(t)$ replaced by $F_n(t+)$.
+
+\sub{Shape of a maximizing density}
+Weak compactness and continuity of the bounded kernel give attainment. For any feasible $q$, taking the right derivative along $(1-u)p+u q$ gives $\int V_p(q-p)\le0$. Since $p$ is not carried on a line, $V_p$ is strictly convex with level sets of zero area. Choose $\lambda$ by continuity of the distribution so that $|\{V_p>\lambda\}|=a$. Testing the indicator of this set gives
+\[
+ p=\mathbf1_{\{V_p>\lambda\}}\quad\text{almost everywhere}.
+\]
+Thus the vacancy is the intersection of $Q$ with a convex sublevel set and has uniformly bounded perimeter.
+
+\sub{Upper bound}
+Take any $t$-separated configuration. Intersect each planar Voronoi cell with the disk of radius $R=t/\sqrt3$ at its site. The area is at least $\alpha t^2$. Each bisector cuts off an arc of angle at most $\pi/3$. Arc interiors are disjoint, since otherwise a disk of radius $R$ would contain three sites at pairwise distances at least $t$ with one interior. Ordering by angle forces an equilateral triple on the circle, a contradiction. The ratio of cap area $R^2(\theta-\sin\theta)/2$ to $\theta$ increases with $\theta$. Six maximal caps therefore bound the loss and leave a regular hexagon of area $\alpha t^2$.
+
+In each truncated cell spread mass $1/n$ uniformly over area $a/n$. The resulting density is at most $1/a$ with transport at most $R$. The mass outside $Q$ is $O_I(t)$. Move it back into unused capacity. The total mean displacement is $O_I(t)$, and energy changes by at most twice this amount.
+
+\sub{Lower bound}
+Use a triangular lattice of pitch $t(1+1/n)$. Its cells have area $(a/n)(1+1/n)^2$ and diameter $O_I(t)$. Take lattice sites in $\{p=1\}$. Cells crossing the square or convex hole boundary have total area $O_I(t)$ by the perimeter bound or parallel body formula. There are $n+O_I(\sqrt n)$ sites. The whole square has $n/a+O_I(\sqrt n)$, enough to fill a shortfall. Adjust the count to $n$ arbitrarily. The error is $O_I(n^{-1/2})$, since boundary cells, count corrections and cell area corrections change this much mass and the rest moves by $O_I(t)$. The resulting packing has strict slack, giving the right-limit bound as well.
+
+\newpage
+\head{06}{Strong concavity at the dense end}
+\key{Lemma 5}\quad There exist $s_0<1$ and $\kappa>0$ such that $G(s)+\kappa s^2/2$ is concave on $(s_0,1)$. We use the shrinking vacancy to control differences of optimizers of different masses.
+
+\sub{Shrinking vacancy and endpoint derivative}
+Set $U=V_{\mathbf1_Q}$, $U_0=U(0)$, $D=\E(\mathbf1_Q)$ and $b=1-a$. Strict convexity and central symmetry give $U$ a unique minimum at the origin. Every maximizing density $p$ satisfies $\|V_p-U\|_\infty\le\sqrt2\,b$. For fixed small $R>0$, on $Q\setminus B_R$ the potential $U$ exceeds its minimum by a fixed positive gap. Choose a smaller central ball on which the gap is less than a third of this. Small $b$ cannot leave this ball empty. By the threshold condition of Section 5 the vacancy $1-p$ is supported in $\overline B_R$. Hence
+\[
+ f(1-b)=D-2\int U(1-p)+\E(1-p)
+       =D-2U_0 b+o(b).
+\]
+
+\sub{Projection of a signed measure}
+Let $\sigma$ be supported on $\overline B_R$ with signed mass $v$. In direction $\theta$ let the projected distribution function be $H_\theta$. Expressing line distance as an integral over separating cuts gives projected energy
+\[
+ 2\int_{-R}^{R} H_\theta(z)\bigl(v-H_\theta(z)\bigr)\dd z\le Rv^2 .
+\]
+Integrate over $\theta\in[0,\pi]$, divide by $2$ and use $\int_0^\pi|\cos\theta|\dd\theta=2$. This gives $\E(\sigma)\le K v^2$ with $K=\pi R/2$. For masses $a_1,a_2$ near $1$ take optimizers $p_1,p_2$. Their difference is supported on the same small ball. Testing a convex combination and expanding the quadratic form gives
+\[
+ g(a):=f(a)-Ka^2\quad\text{concave in a left neighborhood of one}.
+\]
+
+\sub{Strict negative curvature after reparametrization}
+At interior $a$ take any upper support of $g$ of the form $A+B u$. By the endpoint expansion and the secant bounds for concave functions, as $a\uparrow1$ all such slopes $B$ tend uniformly to $2U_0-2K$ and intercepts $A$ to $D-2U_0+K$. The corresponding upper support function $K+A/s^4+B/s^2$ has second derivative $20A/s^6+6B/s^4$. As both contact parameter and argument tend to $1$, this tends to $20D-28U_0+8K$.
+
+Write $c_0=\log(1+\sqrt2)$. Polar integration on an octant gives
+\[
+ U_0=\frac13\int_0^{\pi/4}\sec^3\theta\dd\theta=\frac{\sqrt2+c_0}{6},
+\]
+\[
+ D=8\int_0^{\pi/4}\int_0^{\sec\theta} r^2(1-r\cos\theta)(1-r\sin\theta)\dd r\dd\theta
+ =\frac{2+\sqrt2+5c_0}{15}.
+\]
+Thus $20D-28U_0=(8-10\sqrt2+6c_0)/3<0$. First take $R$ sufficiently small, then restrict both parameter intervals so that the second derivative stays uniformly below $-\kappa$. The function $G$ is the pointwise infimum of these supports since each point has a contact. After adding $\kappa s^2/2$ to each support, the infimum preserves concavity.
+
+\newpage
+\head{07}{How many downward events are necessary?}
+\key{Theorem 6}\quad There exist $c>0$ and $n_0$ such that for all $n\ge n_0$,
+\[
+ \boxed{\quad J(n)+K(n)\ \ge\ c\, n^{1/4}.\quad}
+\]
+We may count only events in any fixed positive-length closed subinterval of the strong concavity interval of Section 6, with constants depending on that subinterval. Thus the number of nondifferentiabilities tends to infinity with $n$.
+
+\sub{Why the discrete function must repeatedly violate convexity}
+Fix such an interval $I$. Put $\varepsilon=C_I n^{-1/2}$. For any triple $s-w,s,s+w\in I$,
+\[
+ G_n(s-w)+G_n(s+w)-2G_n(s)
+ \ \le\ -\kappa w^2+4\varepsilon .
+\]
+Take $w=M n^{-1/4}$ with $\kappa M^2>4C_I$. This difference is strictly negative. Thus every interval of length $2w$ violates the convex midpoint inequality.
+
+By Paper II, for fixed $n$ the global maximum has a finite partition with convex smooth branches. Both axis normalizations preserve convexity. Without jumps or strict downward slope changes inside an interval, the pieces join to a convex function. Left continuity preserves its bound at the right endpoint. At the left endpoint a right jump can only raise the endpoint value, preserving the midpoint upper bound. Every such open interval must therefore contain a counted event. Fit $\lfloor |I|/(2w)\rfloor$ intervals with disjoint interiors to conclude.
+\lean{Square.Jump.combined\_lower\_bound, local\_growth, crosses\_size}
+{\small Lean defines the scale by maximum strict packing and uses finite-grid concavity and uniform error. This proof requires neither Lemmas 4 and 5 nor an explicit packing density.}
+
+\sub{Geometric restrictions on every optimizer}
+At each counted spacing $t$ no optimizer $X$ admits a velocity $v$ with
+\[
+ \langle x_i-x_j,v_i-v_j\rangle=t\ \text{on all contacts},\qquad
+ v_i\cdot \nu=0\ \text{on all active walls}.
+\]
+Otherwise Cauchy's inequality gives $\w{v_i-v_j}\ge1$, so $X+u v$ meets spacing $t+u$ for small $u$ of both signs. Convexity of $S(X+u v)$ gives an affine lower support at zero, excluding jumps and downward slope changes.
+
+If no contact component meets opposite walls, its incident walls share a point $p$. Choose $p$ arbitrarily when no wall is incident. Setting $v_i=(x_i-p)/t$ satisfies the system, a contradiction. Thus each optimizer has a component spanning opposite walls with at least $1+1/t$ sites.
+
+\key{Separating the two counts}\quad A spanning component can accompany a square root or a continuous slope drop. A subsequence with $K(n)=o(n^{1/4})$ would give unbounded $J(n)$ by Theorem 6. This estimate remains open.
+
+\newpage
+\head{08}{Jump heights at adjacent populations}
+\key{Proposition 7}\quad For every fixed compact interval $I\subset(0,1)$, uniformly when $t\sqrt{\alpha n}\in I$,
+\[
+                 |J_{n+1}(t)-J_n(t)|=O_I(n^{3/4}).
+\]
+This gives a sufficient condition for propagation of jumps to nearby populations. We handle the value and right limit together.
+
+\sub{Stability of the potential}
+Put $a=\alpha nt^2$. Let $\rho=p/a$ be the optimal probability density in Section 5, $V=V_\rho$ and $\tau$ its threshold. For a signed measure $\eta$ of mass zero, the projection formula in Section 6 gives $\E(\eta)\le0$. Equality forces zero projections in almost every direction, hence $\eta=0$ by continuity and uniqueness of Fourier transforms. Thus $\rho$ is unique. It varies weakly continuously with $a$. The density bound passes to limits, and as capacity tightens, mixing with uniform measure approximates each feasible density. Potentials vary continuously in uniform norm. Strict convexity, null level sets and the area condition give continuity of $\tau$.
+
+Let $\mu$ be an optimal empirical measure of $n$ or $n+1$ sites, including an optimizer on the closure of the strictly feasible set. Section 5 gives a feasible probability density $\tilde\rho\le 1/a$ with mean transport $O_I(n^{-1/2})$. For $n+1$ sites the spread density is bounded by $n/((n+1)a)$ and the lower construction admits an extra site on the same lattice. Thus
+\[
+ O_I(n^{-1/2})\ \ge\ \E(\rho)-\E(\tilde\rho)
+ =2\int_Q |V-\tau|\,|\rho-\tilde\rho|-\E(\rho-\tilde\rho)\ \ge0.
+\]
+Both terms on the right are nonnegative. Apply Cauchy's inequality for $-\E$ on measures of mass zero, test against $\delta_x-\rho$, and bound $\int V(\rho-\tilde\rho)$ by the preceding estimate. This gives $\w{V_\mu-V}_\infty=O_I(n^{-1/4})$.
+
+\sub{Insertion and deletion}
+Put $w=M n^{-1/4}$. On either side of the threshold the band at potential distance $[2w,3w]$ has area at least $c_Iw$. The threshold is strictly between the extrema. Take a bundle of parallel interior segments with endpoints strictly below and above it. The potential is $1$-Lipschitz, so each crossing takes length at least $w$. Continuity and compactness make the width and endpoint margins uniform.
+
+At distance at least $w$ from threshold, total density error is $O_I(n^{-1/2}/w)$. Mass transported farther than $w$ has the same order. For fixed sufficiently large $M$ the upper band thus supplies a site of potential at most $\tau+4w$. Within the $t$-neighborhood of the lower band $[2w,3w]$, empirical mass is $O_I(n^{-1/2}/w)$ by $t<w/2$ and the same transport bound. The total area of closed exclusion disks is at most a fixed multiple of that mass, smaller than the band area. We can insert a site with potential at least $\tau-3w$.
+
+Delete a site from an $n+1$-site optimizer for the upper bound. Insert one into an $n$-site optimizer for the lower bound. Deletion preserves the right trace, as does insertion with strict slack. Both increments are $n\tau+O_I(n^{3/4})$. Subtract to conclude. On any sequence in this regime satisfying $J_n(t)/n^{3/4}\to\infty$, the same $t$ must be a jump spacing for a growing number of adjacent populations. Existence of such a sequence is not assumed.
+
+\newpage
+\head{09}{An asymptotic jump-free range}
+\key{Corollary 8}\quad For $n_j\to\infty$ with interior jump spacings $t_j$,
+\[
+ \liminf_j t_j\sqrt{n_j}\ \ge\
+ \sqrt{A/\alpha}=0.2380818\ldots,\qquad
+ A=1-\frac{9\pi}{25}
+   +4\left(\frac9{25}\arccos\frac56-\frac{\sqrt{11}}{20}\right).
+\]
+Here $A$ is the area at distance at least $3/5$ from the center. Section 2 applies to all $n$. The new constant is asymptotic.
+
+\sub{Averaging over quarter turns}
+Center the square at the origin. For a quarter-turn invariant probability measure, potential at radius at least $3/5$ strictly exceeds its maximum on the midlines. By even convexity along diameters it suffices to compare side midpoints and radius $3/5$.
+
+Let $R$ be the source radius, $r$ the observation radius and $\theta$ the relative angle. Put $q=R^2+r^2$. Averaging over four rotations of the source gives, in terms of $z=\cos^2\theta$,
+\[
+ \frac{g(z)+g(1-z)}{4},\qquad
+ g(z)=\sqrt{2q+2\sqrt{q^2-4R^2r^2z}} .
+\]
+Since $g$ is concave, the mean is smallest at $z=0$ and largest at $z=1/2$. The bounds are
+\[
+ \frac{\sqrt{q+\sqrt2 rR}+\sqrt{q-\sqrt2 rR}}{2},\qquad
+ \frac{\max(r,R)+\sqrt q}{2}.
+\]
+Compare the lower bound at $r=3/5$ with the upper bound at $r=1/2$. Put $x=R^2$ and $u=9/25$. Doubling each bound and subtracting their squares gives
+\[
+ \begin{cases}
+ 2u-\tfrac12-x+2\sqrt{u(u+x)}-2\sqrt{x^2+1/16},& x\le u,\\
+ u-\tfrac12+2\sqrt{x(x+u)}-2\sqrt{x^2+1/16},&x\ge u.
+ \end{cases}
+\]
+Differentiation gives decrease on the first piece and increase on the second, with minimum at $x=u$ equal to
+$u(1+2\sqrt2)-1/2-2\sqrt{u^2+1/16}>0$. Integrate to conclude.
+
+\sub{Excluding outliers near midlines}
+Suppose on a subsequence $t_j\sqrt{n_j}\to\ell<\sqrt{A/\alpha}$. Section 2 gives $\ell>0$. Sections 5 and 8 give uniqueness and rotational symmetry of the limiting optimizer, uniform convergence of discrete potentials and weak convergence of optimal empirical measures. The last claim also follows by spreading any weak limit as in Section 5. Since $\alpha\ell^2<A$, the limiting threshold strictly exceeds all midline potentials.
+
+Choose a closed disk between the maximum midline potential and threshold. Enlarge slightly while remaining in this region. The larger disk contains $o(n_j)$ sites whose radius-$t_j$ exclusion area totals $o(1)$. Thus a feasible vacancy exists in the smaller disk. Relocating a site approaching a midline would strictly improve its mean potential, since omitting itself costs at most $\sqrt2/n_j$. Optimal sites therefore stay uniformly away from the midlines. Dilating quadrants excludes the jump.
+
+{\small\color{ink!80}\textbf{Subsequent results.} The \href{https://github.com/RunxuanMa/dyadic-separation/blob/main/papers/square/MidpointTransition.md}{midpoint theorem} raises the lower bound on the limit inferior of $t_j\sqrt{n_j}$ to $0.40105$. The parameter-39 jumps approach the packing endpoint.}
+\end{document}

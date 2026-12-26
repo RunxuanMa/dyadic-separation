@@ -7,10 +7,10 @@
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip=0pt plus 1pt
 \definecolor{ink}{HTML}{152F43}\definecolor{sea}{HTML}{00796F}\definecolor{hot}{HTML}{C34C25}
-\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={单位正方形中的四次根奇异性}}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={单位正方形中的四次根奇异性},pdfauthor={Runxuan Ma}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}离散几何\quad /\quad 正方形内的距离和}
-\fancyhead[R]{\sffamily\small\color{ink}Lean 核验版\qquad 2026.12.26}
+\fancyhead[R]{\sffamily\small\color{ink}Lean 核验版\qquad 2026.12.27}
 \fancyfoot[L]{\sffamily\small\color{ink!75}最小间距约束\quad ·\quad 局部渐近与全局排除}
 \fancyfoot[R]{\sffamily\small\color{sea}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
@@ -281,7 +281,7 @@ $J_X$ 是按平方间距参数定义的两轮可行展开的首向量集合。�
 \sub{验证口径}
 Lean 版本为 4.24.0。各定理的验证基于实数精确比较，文中的小数用于阅读。项目内核回放和公理审计的输出保存在源码包中。方向族的穷尽枚举单独以 \code{python3 -I NextAngles.py} 运行。
 
-\key{全局问题的缺口。} 若要给出肯定答案，必须找到某个间距，证明右侧极限中的所有获胜者至少需要两轮，且其中一个恰需两轮。若要给出否定答案，则必须排除任意点数和方向下的这一组合。当前的局部例子与必要条件均未完成这一步。
+\key{全局问题的缺口。} 若要给出肯定答案，必须找到某个间距，证明右侧极限中的所有获胜者至少需要两轮，且其中一个恰需两轮。若要给出否定答案，则必须排除任意点数和方向下的这一组合。当前的局部例子与必要条件均未完成这一步。\par\smallskip{\small Runxuan Ma 使用 ChatGPT 辅助推导与写作。作者声明无相关经济或非经济利益冲突。}
 \newpage
 \input{relocation}
 \end{document}

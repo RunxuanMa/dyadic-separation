@@ -1,5 +1,16 @@
 # Verification record
 
+## Papers IV and V proof dependencies
+
+The [bilingual index](README.md) links both editions of each paper. The references below identify the underlying arguments and the scope of existing checks. Typesetting either edition runs no mathematical verification.
+
+| Manuscript | Main inputs and scope |
+|:--|:--|
+| IV · [English](papers/surface/paperIV.pdf) · [中文](papers/surface/paperIV-zh.pdf) | The [boundary estimate](papers/square/SquareSurface.md), [orientation and replacement inequalities](papers/square/WallFlux.md), and [global matching](papers/square/SurfaceMatching.md) are written arguments with the finite inequalities documented [below](#defect-exchanges-and-reflected-counts). The [seven staggered families](papers/square/ResidualRows.md) and [four full-row families](papers/square/RowEndpoints.md) concern sufficiently large members. The bound is one-sided. |
+| V · [English](papers/jumps/paperV.pdf) · [中文](papers/jumps/paperV-zh.pdf) | The [joint count](#square-jumps) and weighted distribution have finite-grid proofs in Lean. Section 3 presents an analytic treatment of the distribution. Sections 5–7 use Paper IV, [two peaks](papers/square/TwoPeaks.md), [phase separation](papers/square/PeakSeparation.md), [localization](papers/square/PeakLocalization.md) and [the final comparison](papers/square/InfiniteJumps.md). The [infinite sequence](#infinitely-many-populations-with-jumps) has a written proof with finite checks and a partial Lean development. |
+
+论文 IV 的尖锐一次项针对统一上界，端点唯一性结论针对指定族中充分大的成员。论文 V 的分布定理统计支撑斜率的宽度。参数 39 的一列点数给出无穷多个不同的 $n$ 满足 $J(n)>0$。对单个点数计数时，$J(n)$ 与 $K(n)$ 分别是否无界仍未解决。两篇均未声称全文已由 Lean 验证。
+
 ## paperIII · Jammed equal disks
 
 The [English manuscript](papers/jamming/paperIII.pdf) and [Chinese manuscript](papers/jamming/paperIII-zh.pdf) study isolation with all disks retained in a fixed square. The [verification guide](papers/jamming/VERIFICATION.md) records the source digests, theorem scopes and independent checks. See also the [contribution and literature audit](papers/jamming/refs/Contributions.md) and [reproduction instructions](papers/jamming/README.md#reproduction).
@@ -8,7 +19,7 @@ The [134-module check](https://github.com/RunxuanMa/dyadic-separation/actions/ru
 
 ## Paper I
 
-The [square manuscript](papers/square/UnitSquareDistances.pdf) and its [English supplement](papers/square/OnlineResource1.pdf) form one argument. The manuscript gives the optimizing coordinates, their domains and all transitions. The supplement gives the longer comparisons and explains the [finite computations](papers/square/supplement). See the [proof and reference checks](REVIEW.md) for their dependencies.
+The [square manuscript](papers/square/UnitSquareDistances.pdf) and its [English supplement](papers/square/OnlineResource1.pdf) form one argument. See also the [Chinese article](papers/square/UnitSquareDistances-zh.pdf) and [Chinese supplement](papers/square/OnlineResource1-zh.pdf). The manuscript gives the optimizing coordinates, their domains and all transitions. The supplement gives the longer comparisons and explains the [finite computations](papers/square/supplement). See the [proof and reference checks](REVIEW.md) for their dependencies.
 
 Running `bash scripts/square.sh` from the repository root performed the following checks.
 
@@ -107,7 +118,7 @@ The [nine-page note](papers/square/SquareJumps-zh.pdf) uses $S$ for the unordere
 
 **Contact chains.** [Central chains](papers/square/CentralChains.md), [exterior rotation](papers/square/ExteriorRotation.md) and [wall paths](papers/square/WallChains.md) are analytic notes. Motion along a connected chain requires the stated connectivity assumptions. A change of contacts, a switch between equal scores and a jump of the optimum have separate roles. Run `python3 -I scripts/check_central_chains.py` after the surface checks. The script verifies constant margins with rational intervals, tests four feasible zigzags and checks finite projection and energy identities. It does not solve for global maximizers or verify the asymptotic proofs. No Lean results were added.
 
-**Central motion and angular rates.** The [disk area estimate](papers/square/HoleRate.md), [radial motion](papers/square/RadialMotion.md), [transport formula](papers/square/HoleTransport.md), [angular growth](papers/square/AngularGrowth.md), [switch costs](papers/square/SwitchLocalization.md), [velocity inequality](papers/square/VelocityGap.md) and [projection estimate](papers/square/ProjectionGap.md) are analytic proofs outside the Lean replay. Run `python3 -I scripts/check_projection_gap.py` after the surface checks. It computes rational lower sums for two integrals on a $256\times256$ grid, with cell error bounds, and checks the numerical margins. It leaves the geometric and asymptotic arguments to the proofs. The angular growth conclusion requires a bound on switching and permits singular endpoint velocities. The existence of infinitely many populations with true jumps remains open.
+**Central motion and angular rates.** The [disk area estimate](papers/square/HoleRate.md), [radial motion](papers/square/RadialMotion.md), [transport formula](papers/square/HoleTransport.md), [angular growth](papers/square/AngularGrowth.md), [switch costs](papers/square/SwitchLocalization.md), [velocity inequality](papers/square/VelocityGap.md) and [projection estimate](papers/square/ProjectionGap.md) are analytic proofs outside the Lean replay. Run `python3 -I scripts/check_projection_gap.py` after the surface checks. It computes rational lower sums for two integrals on a $256\times256$ grid, with cell error bounds, and checks the numerical margins. It leaves the geometric and asymptotic arguments to the proofs. The angular growth conclusion requires a bound on switching and permits singular endpoint velocities. The motion criteria in these notes are sufficient conditions. The separate [Pell construction](#infinitely-many-populations-with-jumps) proves that infinitely many populations admit a jump. The unboundedness of the number of jumps at a single population remains open.
 
 ### Static certificates and moving fronts
 

@@ -1,0 +1,33 @@
+\head{09}{Appendix\quad The scale of global singularities}
+\key{Theorem 5 (analytic proof).} Let $X\in M_s^+$ with nonzero nonnegative stress on active rows. Put
+\[
+ A=\frac{1+\sqrt2-\sqrt5}{2},\quad B=\frac{\sqrt5-1}{2},\quad
+ C=\frac2{\sqrt5}+\frac1{\sqrt2},\qquad c_0=AB/C\approx0.0343733 .
+\]
+Then for arbitrary contact directions and $n\ge2$,
+\[
+ \boxed{\qquad s\ge \frac{c_0}{2\sqrt{n-1}+c_0}.\qquad}
+\]
+Any sequence of global fourth roots at growing populations must occur at separation $\Theta(n^{-1/2})$. For the upper bound take $b=\lfloor\sqrt{n-1}\rfloor$ and partition into $b^2$ equal squares. Two sites share a cell, so $s\le\sqrt2/b$. We prove the lower bound, which also holds for other positive-depth winners.
+
+\sub{A uniform gap between a midpoint and the best corner}
+For any probability distribution on the square let $V(p)$ be mean distance from $p$ to a random site. Let $M$ be the maximum of $V$ over corners. We first prove $V(1/2,0)\le M-c_0$.
+
+Fix the random site at $(u,y)$. Write $f(t)=\sqrt{t^2+y^2}$. Subtract the bottom midpoint distance from the bottom corner average to get $D=(f(u)+f(1-u))/2-f(u-1/2)$. Set $r=|u-1/2|$. When $y>0$,
+\[
+ \frac{dD}{dr}
+ =\frac12\left(\frac{1/2+r}{f(1/2+r)}-\frac{1/2-r}{f(1/2-r)}\right)-\frac r{f(r)}
+ \le \frac r{f(1/2+r)}-\frac r{f(r)}\le0.
+\]
+Hence the minimum occurs at an endpoint. There
+\[
+ \frac{D}{y}=\frac12-\frac{3/2}{\sqrt{1+y^{-2}}+\sqrt{4+y^{-2}}}\ge A .
+\]
+Continuity gives $D\ge Ay$ for $0\le y\le1$. By convexity the upper corner average is at least $\sqrt{1/4+(1-y)^2}\ge\sqrt5/2-2y/\sqrt5$. The lower corner average is at most $1/2+y/\sqrt2$ by taking endpoint values in $u$ then a chord bound in $y$. Hence the upper average exceeds the lower by at least $B-Cy$.
+
+Give weight $A/C$ to the upper average and the balance to the lower. This exceeds the bottom midpoint distance by at least $Ay+(A/C)(B-Cy)=c_0$. Take expectations, reflect and interpolate by convexity along both axes to obtain $V(x,y)\le M-2c_0\min\{x,1-x\}$.
+
+\sub{Relocating a site on a spanning path}
+Coordinate flow, interchanging axes if necessary, gives a stress path from left to right. It has a site $p$ satisfying $|p_x-1/2|\le s/2$. Use uniform probability on the other $n-1$ sites to obtain $V(p)\le M-(1-s)c_0$.
+
+Otherwise choose $2s\sqrt{n-1}<r<(1-s)c_0$. A quarter disk of radius $r$ at the best corner exceeds the combined area of disks of radius $s$ at the other sites. Choose $q$ at distances strictly above $s$ from all of them. The Lipschitz bound gives $V(q)\ge M-r>V(p)$. Replace the same label by this site in a strictly feasible sequence approaching $X$. For large indices $q$ has strict slack. The new limit remains in $K_s^+$ with strictly higher score, a contradiction.

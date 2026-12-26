@@ -1,6 +1,6 @@
 # Proof and reference checks
 
-This record accompanies the two manuscripts by Runxuan Ma. It distinguishes paper arguments, exact computations and Lean proofs. These are author-side checks. No external referee report is implied.
+This record covers Papers I and II by Runxuan Ma. For the other manuscripts see [Paper III](papers/jamming/VERIFICATION.md) and [Papers IV and V](VERIFICATION.md#papers-iv-and-v-proof-dependencies). It distinguishes paper arguments, exact computations and Lean proofs. These are author-side checks. No external referee report is implied.
 
 ## Paper I
 

@@ -1,6 +1,6 @@
 # 单位正方形内的四次根奇异性 · Lean 4.24.0
 
-[十页中文报告](SquareFourthLean.pdf) · [TeX 源码](tex/SquareFourthLean.tex) · [关键定理](AuditFourth.lean) · [内核回放](logs/kernel.log) · [公理审计](logs/allaxioms.log)
+[English report](SquareFourthLean-en.pdf) · [English TeX](tex/SquareFourthLean-en.tex) · [十页中文报告](SquareFourthLean.pdf) · [中文 TeX](tex/SquareFourthLean.tex) · [关键定理](AuditFourth.lean) · [内核回放](logs/kernel.log) · [公理审计](logs/allaxioms.log)
 
 目标函数是所有无序点对的欧氏距离和。全局问题问是否存在点数和内部间距，使最优距离和相对于右极限的损失以正系数乘以间距增量的四次根为首项。**全局存在性未决。** 已经严格证明两个具体构型的局部最优值出现四次根，并且两个构型均被全局竞争者严格超过。
 
@@ -49,4 +49,4 @@ python3 -I NextAngles.py
 
 NextAngles.py 对边与坐标轴夹角均为 30° 整数倍的相应应力分量，覆盖 s>2/(4+3√3) 的所有间距。程序重新枚举 2,121 个候选点集，其中 560 个秩排除、764 个刚性排除、703 个速度排除、94 个分数排除。NextAngles.json 存储八组有理竞争构型和逐例证书。几何化简见中文报告，枚举和核验是独立 Python 整数证明，不属于 Lean 内核回放。
 
-notes 中有两组系数的原推导、轴向与 45° 排除、双方向排除、投影秩和环路判据等书面补充。TreeRefinement 是路径计数更尖锐的书面推导，未纳入 Lean 定理。Relocation 是第 10 页单点移动论证的英文版本。tex 目录是中文报告的 XeLaTeX 源码。需要 Noto Serif CJK SC、Noto Sans CJK SC 和 DejaVu Sans Mono 字体。
+notes 中有两组系数的原推导、轴向与 45° 排除、双方向排除、投影秩和环路判据等书面补充。TreeRefinement 是路径计数更尖锐的书面推导，未纳入 Lean 定理。Relocation 是第 10 页单点移动论证的英文版本。tex 目录包含中英文报告的 XeLaTeX 源码。需要 Noto Serif CJK SC、Noto Sans CJK SC 和 DejaVu Sans Mono 字体。
