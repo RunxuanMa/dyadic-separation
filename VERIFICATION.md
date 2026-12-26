@@ -215,6 +215,8 @@ Run `python3 -I scripts/check_vacancy_score.py` for [the score comparison with o
 
 The [macroscopic location and conditional reduction](papers/square/VacancyLocation.md) use an analytic argument. No program verifies the one-vacancy hypothesis.
 
+Run `python3 -I scripts/check_vacancy_degrees.py` for the two triangle inequalities in [the degree bounds](papers/square/VacancyDegrees.md). The integer interval check visits 205, 2123, 179 and 61 boxes by number of long sides. The exact area sum and the transport argument are analytic.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.

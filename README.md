@@ -136,6 +136,8 @@ With one fewer site, [the vacancy location](papers/square/VacancyPhase.md) chang
 
 [Locating the deficit](papers/square/VacancyLocation.md) excludes every macroscopic location except the center. If removing one site from the full triangular lattice permits no nontrivial repacking with a square-summable tail, then this sequence gives **infinitely many genuine jumps**. This is a conditional result. The hypothesis includes the finite rearrangements of the one-vacancy strong solidity problem.
 
+In any counterexample to this hypothesis the [Delaunay degree deviations](papers/square/VacancyDegrees.md) can be paired along paths of total length at most six edges. At most six edges have length at least $\sqrt2$.
+
 [Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. Finiteness of the populations with jumps remains open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
