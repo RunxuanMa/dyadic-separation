@@ -37,3 +37,8 @@ import Separation.JumpWindow
 import Separation.JumpLocal
 import Separation.JumpOdd
 import Separation.JumpTriples
+import Separation.JumpGaps
+import Separation.JumpCrossWindow
+import Separation.JumpLoss
+import Separation.JumpHole
+import Separation.JumpBalance
