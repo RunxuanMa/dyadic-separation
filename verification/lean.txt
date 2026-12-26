@@ -1,100 +1,99 @@
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
-Checking Separation.Hoffman
-Checking Separation.Chain
-Checking Separation.Upper
-Checking Separation.Generic
-Checking Separation.Arc
-Checking Separation.Opening
 Checking Separation.Deletion
-Checking Separation.Geometry
-Checking Separation.Trace
-Checking Separation.Obstruction
-Checking Separation.Parallel
+Checking Separation.Chain
+Checking Separation.Hoffman
+Checking Separation.Generic
+Checking Separation.Upper
+Checking Separation.Arc
 Checking Separation.Sharpness
+Checking Separation.Opening
 Checking Separation.Distance
+Checking Separation.Geometry
 Checking Separation.Rates
+Checking Separation.Trace
+Checking Separation.Parallel
 Checking Separation.Envelope
-Checking Separation.Param
-Checking Separation.Maxima
 Checking Separation.Exclusion
-Checking Separation.Main
-Checking Separation.Limits
+Checking Separation.Obstruction
+Checking Separation.Maxima
+Checking Separation.Param
 Checking Separation.Family
+Checking Separation.Main
 Checking Separation.Path
+Checking Separation.Limits
 Checking Separation.Jets
 Checking Separation.Recovery
+Checking Separation.Alternative
 Checking Separation.Comparison
+Checking Separation.Monomials
 Checking Separation.Coefficient
+Checking Separation.Persistence
+Checking Separation.QuadraticRank
 Checking Separation.Polytope
+Checking Separation.SecondVariation
 Checking Separation.Faces
+Checking Separation.LeftModel
 Checking Separation.Branch
 Checking Separation.Terminal
+Checking Separation.LeftCompact
 Checking Separation.OffFace
 Checking Separation.Domination
-Checking Separation.GlobalFamily
-Checking Separation.Dimension
-Checking Separation.SecondVariation
-Checking Separation.LeftModel
-Checking Separation.LeftCompact
 Checking Separation.LeftExpansion
+Checking Separation.GlobalFamily
 Checking Separation.LeftPlateau
+Checking Separation.Dimension
 Checking Separation.Collision
+Checking Separation.Bezout
 Checking Separation.Vertex
+Checking Separation.IndependentRows
 Checking Separation.ZeroLimit
 Checking Separation.ZeroExpansion
 Checking Separation.Clusters
+Checking Separation.Reduction
+Checking Separation.Halfspaces
 Checking Separation.EnvelopeFormula
 Checking Separation.Value
+Checking Separation.PathWalls
 Checking Separation.Interior
-Checking Separation.LocalDimension
-Checking Separation.Margin
-Checking Separation.Components
 Checking Separation.Curvature
 Checking Separation.RightSlope
-Checking Separation.Alternative
 Checking Separation.Multipliers
 Checking Separation.Coexistence
-Checking Separation.Reduction
-Checking Separation.Stress
-Checking Separation.StressCount
-Checking Separation.CubeGrowth
-Checking Separation.CubeEquality
-Checking Separation.Cube
-Checking Separation.Monomials
-Checking Separation.QuadraticRank
-Checking Separation.Persistence
-Checking Separation.Bezout
-Checking Separation.IndependentRows
-Checking Separation.MaximaCount
-Checking Separation.SquareCost
-Checking Separation.SquareExchange
-Checking Separation.SquarePacking
-Checking Separation.SquareGrowth
-Checking Separation.TrapezoidBase
-Checking Separation.TrapezoidComparison
-Checking Separation.Trapezoid
-Checking Separation.Continuation
-Checking Separation.Field
-Checking Separation.Descriptions
-Checking Separation.ValueGraphs
-Checking Separation.Descent
-Checking Separation.Radial
-Checking Separation.LocalPaths
-Checking Separation.SingularZero
-Checking Separation.Homology
 Checking Separation.RegularRight
-Checking Separation.LocalGraph
-Checking Separation.RankLoss
-Checking Separation.Halfspaces
-Checking Separation.PathWalls
 Checking Separation.Prefix
 Checking Separation.PathDepth
 Checking Separation.Localization
-Checking Separation.ResidualStress
 Checking Separation.SignedJumps
 Checking Separation.CauchyIndex
 Checking Separation.SignTests
 Checking Separation.RootPatterns
+Checking Separation.LocalDimension
+Checking Separation.CubeGrowth
+Checking Separation.Margin
+Checking Separation.Components
+Checking Separation.CubeEquality
+Checking Separation.Stress
+Checking Separation.Cube
+Checking Separation.StressCount
+Checking Separation.SquareCost
+Checking Separation.MaximaCount
+Checking Separation.SquareExchange
+Checking Separation.Continuation
+Checking Separation.Field
+Checking Separation.SquarePacking
+Checking Separation.Descriptions
+Checking Separation.SquareGrowth
+Checking Separation.ValueGraphs
+Checking Separation.Descent
+Checking Separation.TrapezoidBase
+Checking Separation.TrapezoidComparison
+Checking Separation.Radial
+Checking Separation.LocalPaths
+Checking Separation.Trapezoid
+Checking Separation.SingularZero
+Checking Separation.LocalGraph
+Checking Separation.RankLoss
+Checking Separation.ResidualStress
 Checking Separation.SignSampling
 Checking Separation.Projection
 Checking Separation.Elimination
@@ -103,44 +102,69 @@ Checking Separation.Selections
 Checking Separation.Nash
 Checking Separation.EnvelopePartition
 Checking Separation.AnalyticPolynomial
+Checking Separation.Homology
 Checking Separation.RootLimit
 Checking Separation.WeightedScale
+Checking Separation.ProjectionDimension
 Checking Separation.NewtonEdge
 Checking Separation.ScaleBound
+Checking Separation.ActivePartition
 Checking Separation.Puiseux
+Checking Separation.BranchShape
 Checking Separation.ValuePuiseux
 Checking Separation.Ground
-Checking Separation.AlgebraicWalls
-Checking Separation.Transcendental
-Checking Separation.AlgebraicLimits
-Checking Separation.ProjectionDimension
-Checking Separation.ActivePartition
-Checking Separation.BranchShape
 Checking Separation.LocalLength
 Checking Separation.OrdinaryOpening
+Checking Separation.AlgebraicWalls
+Checking Separation.Transcendental
 Checking Separation.Characterizations
 Checking Separation.SquareRates
+Checking Separation.AlgebraicLimits
+Checking Separation.SquareBranch
 Checking Separation.SquareRadicals
+Checking Separation.WorkedJets
 Checking Separation.SquareReadout
 Checking Separation.SquareLinear
-Checking Separation.SquareBranch
 Checking Separation.SquareDepth
-Checking Separation.WorkedJets
 Checking Separation.TwelveLift
-Checking Separation.TwelveCost
 Checking Separation.TwelveFirst
+Checking Separation.TwelveCost
 Checking Separation.TwelveMiddle
-Checking Separation.TwelveWeight
-Checking Separation.TwelveSecond
 Checking Separation.TwelveTail
-Checking Separation.TwelveSlope
-Checking Separation.TwelveSeventh
-Checking Separation.TwelveRelease
+Checking Separation.TwelveWeight
 Checking Separation.TwelveAtlas
+Checking Separation.TwelveSecond
 Checking Separation.TwelveKinks
-Checking Separation.TwelveClassification
+Checking Separation.TwelveSlope
+Checking Separation.TwelveRelease
 Checking Separation.TwelveOrbit
+Checking Separation.TwelveSeventh
+Checking Separation.TwelveClassification
 Checking Separation.TwelveAll
+Checking Separation.JumpCuts
+Checking Separation.JumpCornerGap
+Checking Separation.JumpHall
+Checking Separation.JumpCornerGrid
+Checking Separation.JumpSize
+Checking Separation.JumpCorner
+Checking Separation.JumpStaggerBase
+Checking Separation.JumpPopulation
+Checking Separation.JumpWindow
+Checking Separation.JumpStagger
+Checking Separation.JumpStaggerRigid
+Checking Separation.JumpGridPacking
+Checking Separation.JumpLocal
+Checking Separation.JumpOddRigid
+Checking Separation.JumpGridRigid
+Checking Separation.JumpOddBounds
+Checking Separation.JumpOddTrim
+Checking Separation.JumpGridRadius
+Checking Separation.JumpOddTransfer
+Checking Separation.JumpOddFamily
+Checking Separation.JumpGridOrbit
+Checking Separation.JumpGrid
+Checking Separation.JumpOdd
+Checking Separation.JumpTriples
 'Separation.cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_add_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_le_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -410,4 +434,33 @@ Checking Separation.TwelveAll
 'Separation.Square.Twelve.rounds_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Square.Twelve.at_cut_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Square.Twelve.all_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 269 declaration audits.
+'Separation.Square.jumpCorner_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.jumpCorner_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.jumpCorner_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.jumpCorner_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.jumpCorner_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.upper_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.right_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.drop_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.mean_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpGrid.grid_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpOdd.grid_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpOdd.every_large_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Stagger.shape_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Stagger.grid_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Stagger.grid_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Stagger.grid_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Stagger.populations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Stagger.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpTriples.midpoint_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpTriples.many_breaks_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpTriples.many_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 298 declaration audits.

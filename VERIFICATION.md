@@ -63,9 +63,23 @@ The projections at $s_1,s_2$ use the actual site lists in [TwelveWeight](Separat
 
 Run `python3 -I scripts/check_twelve.py` to recompute the interval tests in [jets.py](papers/square/twelve/jets.py) and compare the output with the saved transcript, the two coefficient tables and the numerical Lean statements. This consistency test is separate from the Lean proofs and the global cover.
 
+## Square jumps
+
+The [nine-page note](papers/square/SquareJumps-zh.pdf) uses $S$ for the unordered sum. The Lean function [Square.value](Separation/SquareGrowth.lean) divides the ordered score by two. [Jump.right_limit](Separation/JumpSize.lean) identifies the right limit at an interior spacing. The following statements use the actual square constraints and require no numerical atlas, optimizer classification, or asymptotic hypothesis.
+
+| Result | Checked statements relative to Separation.Square |
+|---|---|
+| For $n\ge2$ and $0<t\sqrt n\le1/100$, every optimizer opens at first order and has depth zero. Continuity also holds at zero. | [jumpCorner_open, jumpCorner_depth, jumpCorner_continuousOn](Separation/JumpCorner.lean) |
+| Every feasible tuple can be matched to a strictly feasible tuple with mean displacement at most $12t$ when a strict tuple exists. | [Jump.cut](Separation/JumpCuts.lean), [Jump.representatives](Separation/JumpHall.lean), [Jump.transport](Separation/JumpSize.lean) |
+| Each jump satisfies the spacing window and mean-loss bound. Any sequence of mean losses at jumps tends to zero as the population tends to infinity. | [Jump.mean_drop](Separation/JumpSize.lean), [Jump.window, Jump.uniform, Jump.vanishing, Jump.total](Separation/JumpWindow.lean) |
+| Complete $k$ by $k$ grids with $k\ge10^{12}$ are isolated at spacing $1/(k-1)$ and lose to a competitor with greater spacing by at least $n^2/(2\cdot10^{11})$, where $n=k^2$. | [Even grids](Separation/JumpGrid.lean), [odd grids and JumpOdd.every_large_grid](Separation/JumpOdd.lean), [witness definition](Separation/JumpOddFamily.lean) |
+| For any $r,L$ there is a single $n\ge L$ with $r$ distinct positive interior spacings each losing an isolated feasible configuration. No maximizing condition occurs in this statement. | [Stagger.populations](Separation/JumpPopulation.lean), [Stagger.grid_ok](Separation/JumpStagger.lean), [Stagger.grid_isolated](Separation/JumpStaggerRigid.lean), [Stagger.many](Separation/JumpLocal.lean) |
+
+[JumpTriples.many_breaks_on](Separation/JumpTriples.lean) proves the finite counting step of Theorem 6 given the error, midpoint curvature and interval hypotheses. The continuum argument on pages 5–7, the adjacent-population estimate on page 8, the asymptotic bound on page 9 and the comparison after Theorem 3 are analytic arguments outside the formal proof. The count in Theorem 6 includes continuous downward turns.
+
 ## Paper II
 
-The development has 142 Lean modules under [Separation](Separation), with 269 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.
+The development has 166 Lean modules under [Separation](Separation), with 298 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.
 
 ### Clean build
 
@@ -73,11 +87,11 @@ The [first clean run](https://github.com/RunxuanMa/dyadic-separation/actions/run
 
 The [workflow](.github/workflows/lean.yml) runs on pushes to main or a Lean verification branch, on pull requests and on manual dispatch. [Run history](https://github.com/RunxuanMa/dyadic-separation/actions/workflows/lean.yml) shows the result for each tested commit. It checks out the source without persisted credentials and rejects an existing Lake build directory or project object files. The Linux Lean 4.24.0 release is checked by SHA-256. Mathlib v4.24.0 must resolve to `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Its external compiled dependencies are obtained with the Mathlib cache tool. The workflow neither restores nor publishes a cache of project objects.
 
-The [build script](scripts/recheck.sh) also runs locally with Lean and the matching external packages on `LEAN_PATH`. It excludes project object paths and builds the 142 modules and root in a new temporary directory with warnings as errors. It checks for proof placeholders and compares the names, order and axiom dependencies of the audited declarations. With `--kernel`, it replays these same objects before removing the temporary directory. The live index check compares the actual declarations with the proof index, verifies the kernel counts against the saved record and checks the axiom union. An archived log alone cannot satisfy this workflow.
+The [build script](scripts/recheck.sh) also runs locally with Lean and the matching external packages on `LEAN_PATH`. It excludes project object paths and builds the 166 modules and root in a new temporary directory with warnings as errors. It checks for proof placeholders and compares the names, order and axiom dependencies of the audited declarations. With `--kernel`, it replays these same objects before removing the temporary directory. The live index check compares the actual declarations with the proof index, verifies the kernel counts against the saved record and checks the axiom union. An archived log alone cannot satisfy this workflow.
 
 ### Kernel replay
 
-[KernelReplay.lean](scripts/KernelReplay.lean) reads the project object files as data and builds a fresh environment from the external imports. It rejects project imports in that environment, duplicate names, new axioms, placeholders, partial definitions and unsafe declarations. The one explicit exclusion is the compiler-generated executable helper `Separation.Deletion.iterate._unsafe_rec`. Its logical definition `Separation.Deletion.iterate` is included. Lean's `Environment.replay` checks the declarations and compares generated constructors and recursors with their stored versions. A final pass traverses the dependencies of every reconstructed logical constant with Lean's axiom collector. The [kernel log](verification/kernel.txt) reports 2,842 logical constants, including 1,972 theorem declarations. These counts include generated declarations. Their axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
+[KernelReplay.lean](scripts/KernelReplay.lean) reads the project object files as data and builds a fresh environment from the external imports. It rejects project imports in that environment, duplicate names, new axioms, placeholders, partial definitions and unsafe declarations. The one explicit exclusion is the compiler-generated executable helper `Separation.Deletion.iterate._unsafe_rec`. Its logical definition `Separation.Deletion.iterate` is included. Lean's `Environment.replay` checks the declarations and compares generated constructors and recursors with their stored versions. A final pass traverses the dependencies of every reconstructed logical constant with Lean's axiom collector. The [kernel log](verification/kernel.txt) reports 3,158 logical constants, including 2,245 theorem declarations. These counts include generated declarations. Their axiom union is exactly `propext`, `Classical.choice` and `Quot.sound`.
 
 ### Theorem map
 

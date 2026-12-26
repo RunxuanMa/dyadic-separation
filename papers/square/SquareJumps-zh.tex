@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tikz,fancyhdr,hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=.87]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142F47}\definecolor{sea}{HTML}{00786C}\definecolor{hot}{HTML}{99471C}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={正方形距离和的跳跃与向下折点}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}离散几何\quad /\quad 单位正方形距离和}
+\fancyhead[R]{\sffamily\small\color{ink}研究札记\qquad 2026.12.26}
+\fancyfoot[L]{\sffamily\small\color{ink!75}最小间距约束\quad ·\quad 全局最优值与局部构型}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\baselinestretch}{1.12}
+\newcommand{\head}[2]{{\sffamily\bfseries\fontsize{18}{24}\selectfont\color{sea}#1\quad\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Q}{Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\w}[1]{\lVert #1\rVert}
+\newcommand{\lean}[1]{\par\smallskip{\sffamily\small\color{sea}Lean 核验\quad}\texttt{\small #1}\par}
+\begin{document}
+\head{01}{正方形距离和的跳跃与向下折点}
+在单位正方形 $Q$ 内放 $n\ge2$ 个点，写 $\delta(X)=\min_{i<j}\w{x_i-x_j}$，$T_n=\max_X\delta(X)$。考察
+\[
+ S(X)=\sum_{i<j}\w{x_i-x_j},\qquad F_n(t)=\max_{\delta(X)\ge t}S(X),
+ \qquad J_n(t)=F_n(t)-F_n(t+).
+\]
+全文计数限于 $0<t<T_n$。记 $J(n)$ 为满足 $J_n(t)>0$ 的不同间距数。再记 $K(n)$ 为 $F_n$ 连续、但 $F'_{n,-}(t)>F'_{n,+}(t)$ 的不同间距数，允许右导数为 $-\infty$。单侧导数以相同的横轴方向计算。
+
+\sub{两个问题与三个不同的计数}
+是否有无穷多个 $n$ 使 $J(n)>0$？是否 $\sup_n J(n)=\infty$？第二个命题蕴含第一个。根据论文 I 及十二点增补，已完成分类的点数中 $J(6)=2$，$J(7)=1$，而 $J(2),\ldots,J(5),J(8),J(9),J(12)$ 都为零。本文将两个问题保留为开放问题。
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+计数对象 & 本文结论\\ \midrule
+最优值的向下跳跃 $J(n)$ & 每次跳跃引起的平均点对损失一致趋零\\
+全局曲线上的 $J(n)+K(n)$ & 对所有充分大的 $n$，至少有 $c\,n^{1/4}$ 个不同位置\\
+可行域中孤立构型消失的不同位置 & 在任意大的点数中可取到任意多处\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{全局结论的关键}
+引入 $\alpha=\sqrt3/2$ 和归一化间距 $s=t\sqrt{\alpha n}$。在接近 $1$ 的某个固定闭区间 $I\subset(0,1)$ 上，归一化最优值 $G_n(s)=2F_n(s/\sqrt{\alpha n})/n^2$ 与一个一致强凹函数相差 $O(n^{-1/2})$。另一方面，每段光滑的最优分支都是凸的。二者相容的方式，是让曲线在长度约为 $n^{-1/4}$ 的每个小区间内至少有一次跳跃或向下折转。向上换支无法承担这个作用。
+
+\sub{核验范围}
+第 2、3 页给出位置、跳幅和规则网格反例。第 4 页证明同一点数下的局部计数无界。这些有限维结论均附有 Lean 证明。第 5 至 9 页给出连续极限、全局计数及相邻点数的解析推导。第 7 页从有限个三点不等式得到计数的步骤也经过 Lean 核验。连续极限及其误差、强凹性、相邻点数和渐近位置估计尚未形式化。
+
+{\small\color{ink!80}依赖文献为同仓库论文 I \textnormal{Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint}、十二点增补及论文 II \textnormal{Dyadic Singularities in Distance Maximization under Separation Constraints} 的有限分段与分支凸性定理。本文为 AI 辅助推导的研究草稿。}
+
+\newpage
+\head{02}{跳跃位置与单次跳幅}
+\key{定理 1}\quad 若 $J_n(t)>0$，则
+\[
+ \frac1{100}<t\sqrt n\le 2+t,\qquad
+ 0<\frac{J_n(t)}{\binom n2}\le24t\le\frac{96}{\sqrt n}.
+\]
+第二个上界对所有内部间距成立。这里使用离散匹配证明，改进了早期札记的 $38t$。
+
+\sub{角附近的替换}
+固定其余 $n-1$ 个点，令 $U$ 为到它们的平均距离，$M$ 为 $U$ 在四角的最大值。两条中线上均有 $U\le M-1/30$。只需由凸性检查四个边中点。以底边为例，对 $p=(x,u)$ 记到底边两角的距离为 $a,b$，令 $A=(a+b)/2$，$B$ 为到顶边两角的平均距离，$D$ 为到底边中点的距离。置 $z=D^2-1/4$，则
+\[
+ A^2-D^2=(\sqrt{z^2+u^2}-z)/2,\qquad z\le u^2,\qquad A+D\le 5/4+9/8.
+\]
+由此 $A-D\ge u/12$，在 $u\le4/5$ 时还有 $A-D\ge u/10$。又 $D\le1/2+2u/3$，将顶边两个距离分别投影可得 $B\ge\max(1/2,11/10-22u/25)$。在 $u=4/5$ 处分情形即得 $17A+B-18D\ge3/5$。平均后得到中线界。
+
+若 $t\sqrt n\le1/100$，从最佳角向内布置间距 $2t$、每边 $\lfloor\sqrt n\rfloor+1$ 点的方格。每个半径 $t$ 的开禁区至多排除一个格点，故存在可行替换位置，离角至多 $2\sqrt2\,t\sqrt n$。因 $2\sqrt2\,t\sqrt n+t/2<1/30$，最优点到两条中线的距离都大于 $t/2$。所有接触均发生在同一象限内。各象限绕所属角同时放大，接触一阶打开，最优构型的删除深度为零。反向上界来自给每个点编码 $\lfloor 2x/t\rfloor,\lfloor2y/t\rfloor$，同码点距必小于 $t$。
+
+\sub{从任意可行构型到严格可行构型}
+设 $t\le1/6$，$k=\lfloor1/(2t)\rfloor$，则 $kt\ge3/8$。在 $k$ 条宽 $2t$ 的不交竖带中删去点数最少的一条，横向同做。两次合计至多删去 $16nt/3$ 个点。余点分成四组，分别绕相应角放大 $1+t/8$。每点移动至多 $t/4$，同组严格分离，不同组原先在某坐标上相隔至少 $2t$。各点仍在方形内。
+
+取间距严格大于 $t$ 的最大点数堆积 $P$，有 $|P|\ge n$。对放大后的任意子集 $A$，$P$ 中距 $A$ 不超过 $t$ 的点至少有 $|A|$ 个，否则删去这些邻居、插入 $A$ 即可增大 $P$。由 Hall 定理有一一匹配。被删点配到 $P$ 中剩余的点位。总位移至多 $(5/4+32/3)nt<12nt$。若 $t>1/6$，任取严格可行构型即满足此界。每单位位移造成的总损失至多 $n-1$，故得结论。
+\lean{Square.jumpCorner\_depth, Square.Jump.window, mean\_drop, vanishing}
+
+\newpage
+\head{03}{每个充分大的方格都有严格更优的对手}
+\key{定理 2}\quad 对每个整数 $k\ge10^{12}$，令 $n=k^2$。完整的 $k\times k$ 方格 $X$ 在 $t=1/(k-1)$ 处孤立。存在 $\delta(Y)>t$ 的构型满足
+\[
+ S(Y)-S(X)\ \ge\ \frac{n^2}{2\cdot10^{11}} .
+\]
+阈值为证明中的充分值。下面描述形式化使用的有限构造，避免由经验分布收敛推断有限点数的不等式。
+
+\sub{为什么孤立}
+沿每行从左至右，任何一阶可行速度的水平分量非减。左端速度非负、右端非正，所以全行水平分量为零。列方向同理。若有不同的可行构型趋向该方格，归一化位移取极限将得到非零可行速度，矛盾。故方格也不属于严格可行集的闭包。
+
+\sub{偶数边长的交错扰动}
+设 $k=2m$，在边长 $L=2m-1$ 的方形内先看左下角的 $m^2$ 个点。把整数坐标 $(i,j)$ 替换为
+\[
+ \bigl(0.98i+0.21(j\bmod 2),\ 0.98j+0.21(i\bmod 2)\bigr).
+\]
+向另外三个角镜像，再除以 $L$。同一象限内相邻行或列的轴向一步对应平方距离 $0.98^2+0.21^2>1.001^2$。双坐标均改变时，每轴差至少 $0.77$。轴向两步以上和跨象限点对的距离也大于 $1.001$，以上距离均以缩放前为准。
+
+\begin{center}
+\begin{tikzpicture}[scale=2.65]
+\foreach \u in {0,1.37}{\draw[ink!45] (\u,0) rectangle ++(1,1);}
+\foreach \i in {0,...,5}{\foreach \j in {0,...,5}{
+ \foreach \a in {0,1}{\foreach \b in {0,1}{
+  \fill[ink] ({\a+(1-2*\a)*\i/11},{\b+(1-2*\b)*\j/11}) circle (.017);
+  \fill[sea] ({1.37+\a+(1-2*\a)*(.98*\i+.21*mod(\j,2))/11},{\b+(1-2*\b)*(.98*\j+.21*mod(\i,2))/11}) circle (.017);
+ }}}}
+\node[below,font=\sffamily\small] at (.5,-.04) {规则方格};
+\node[below,font=\sffamily\small] at (1.87,-.04) {按奇偶交错的点位};
+\end{tikzpicture}
+\end{center}
+{\small\color{ink!80}图示为局部坐标规则。图中的小网格不满足定理的规模假设。}
+
+\sub{距离和比较}
+固定任意 $q\in Q$，先比较四个镜像点到 $q$ 的距离和。把左下角归一化坐标 $(x,y)$ 变为 $(0.98x,0.98y)$ 时，用欧氏范数的切线余项得到增益至少 $x^2/10^8$。奇偶扰动使该增益至多减少 $4/L$。将 $i$ 与 $m-1-i$ 配对求和，得到势的净增益至少 $n/10^{11}$。依次替换点对的两个端点，无序距离和增益至少 $n^2/10^{11}$。奇数边长时，从下一偶数网格及其对手同时裁去一行一列，并把规则网格放回单位方形。所损失的 $O(k^3)$ 项由显式多项式界控制。
+\lean{Square.JumpGrid.grid\_example, Square.JumpOdd.every\_large\_grid}
+
+\newpage
+\head{04}{同一点数下，局部消失的间距数无界}
+\key{定理 3}\quad 任给整数 $r,L\ge1$，存在同一个 $n\ge L$，使至少 $r$ 个不同的内部间距各有孤立可行构型消失。所有构型均可标号在同一个空间 $Q^n$ 中。
+
+\sub{交错行构造}
+取 $1\le m<k$ 且 $9k\le10m$。存在 $0<d<1/2$、$h>0$ 使
+\[
+ d^2+h^2=1,\qquad m+d=kh.
+\]
+这是因为 $k^2d^2+(m+d)^2-k^2$ 在 $0$ 处为负，在 $1/2$ 处为正。令 $W=m+d$，取
+\[
+ p_{ij}=W^{-1}\bigl(i+d(j\bmod2),jh\bigr),\qquad 0\le i\le m,\quad 0\le j\le k .
+\]
+同一行相邻点以及同一列相邻行的点距均为 $1/W$。相邻行的其他横向差至少为 $(1-d)/W>d/W$，隔行纵向差至少为 $2h/W>1/W$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.265]
+\pgfmathsetmacro{\d}{(-9+10*sqrt(20))/101}
+\pgfmathsetmacro{\hh}{(9+\d)/10}
+\draw[ink!70] (0,0) rectangle (9+\d,9+\d);
+\foreach \j in {0,...,10}{
+  \draw[ink!40] ({\d*mod(\j,2)},{\j*\hh}) -- ({9+\d*mod(\j,2)},{\j*\hh});
+  \foreach \i in {0,...,9}{
+  \ifnum\j<10\draw[sea!50] ({\i+\d*mod(\j,2)},{\j*\hh})--({\i+\d*mod(\j+1,2)},{(\j+1)*\hh});\fi
+  \fill[ink] ({\i+\d*mod(\j,2)},{\j*\hh}) circle (.108);
+}}
+\node[anchor=west,text width=9.3cm,font=\small] at (11,4.7) {示例取 $m=9,k=10$。偶数行左端顶住左墙，全行的水平速度非负。奇数行右端顶住右墙，全行的水平速度非正。绿色接触边沿列交替倾斜。};
+\end{tikzpicture}
+\end{center}
+同列的相邻行接触中，水平相对速度对距离的一阶贡献非正，故竖直速度沿列非减。底部和顶部的墙界迫使整列竖直速度为零。因 $d>0$，相邻行的水平速度也只能同为零。因此整个构型孤立。
+
+\sub{让不同宽度对应同一个点数}
+令 $B=42(r+1)$，$A=(L+1)B!$，$b_i=41(r+1)+i$，其中 $0\le i\le r$。取
+\[
+ m_i+1=A b_i,\qquad k_i+1=A B^2/b_i,\qquad n=(AB)^2.
+\]
+整除性来自 $b_i\mid B!$。由 $41B\le42b_i$ 可得 $19B^2\le20b_i^2$，从而 $m_i<k_i$ 且 $9k_i\le10m_i$。整数 $m_i$ 严格递增，$0<d_i<1/2$，故间距严格递减。最大间距证明其余 $r$ 个均在可行域内部。
+
+\key{与全局问题的区别}\quad 此族趋于均匀分布，且 $n/W^2\le10/9+o(1)$。取去掉边长 $1/8$ 的中心方块后的区域，其面积 $63/64>\alpha\cdot10/9$。用下页的三角格单元计数（在固定区域取格距 $\sqrt{(63/64)/(\alpha n)}(1-n^{-1/4})$ 并删去 $o(n)$ 个多余格点），可在更大间距下趋于该区域的均匀分布。中心小方块是全方形绕中心的缩小，故由严格凸性，对任一有密度的概率分布，其严格凸势在余区的均值严格提高，再替换两个端点即得严格能量优势。此段是解析比较。
+\lean{Square.Stagger.grid\_isolated, populations, many}
+\newpage
+\head{05}{连续极限与一致误差}
+以下给出全局计数的解析证明。平移 $Q$ 使中心为原点，令 $\alpha=\sqrt3/2$，$s=t\sqrt{\alpha n}$，$a=s^2$。对有限带符号测度定义
+\[
+ \E(\mu,\nu)=\iint\w{x-y}\dd\mu(x)\dd\nu(y),\quad
+ \E(\mu)=\E(\mu,\mu),\quad V_\mu(x)=\int\w{x-y}\dd\mu(y).
+\]
+密度与对应的测度共用符号。令
+\[
+ f(a)=\max_{0\le p\le1,\ \int_Q p=a}\E(p),\quad
+ G(s)=f(s^2)/s^4,\qquad G_n(s)=2F_n\bigl(s/\sqrt{\alpha n}\bigr)/n^2 .
+\]
+\key{引理 4}\quad 在任意紧区间 $I\subset(0,1)$ 上，一致有
+$\sup_I |G_n-G|\le C_I n^{-1/2}$。将 $F_n(t)$ 换成 $F_n(t+)$ 也成立。
+
+\sub{极大密度的形状}
+可行测度弱紧，核连续有界，故极大值达到。对任意可行 $q$，沿 $(1-u)p+u q$ 求右导数得 $\int V_p(q-p)\le0$。由于 $p$ 不集中在直线上，$V_p$ 严格凸，等值集面积为零。由连续分布取 $\lambda$ 使 $|\{V_p>\lambda\}|=a$，再以上式测试该集合的示性函数，得
+\[
+ p=\mathbf1_{\{V_p>\lambda\}}\quad\text{几乎处处}.
+\]
+因此未占区域是 $Q$ 与凸次水平集之交，周长一致有界。
+
+\sub{上界}
+取任意 $t$ 分离构型。把每个点的平面 Voronoi 区域与以该点为圆心、半径 $R=t/\sqrt3$ 的圆盘相交，所得面积至少为 $\alpha t^2$。事实上，每条垂直平分线至多截掉圆心角 $\pi/3$ 的弧，且被截弧的内部两两不交。否则同一半径 $R$ 的圆盘中包含三个两两相距至少 $t$ 的点且有点在内部。按圆心角排序可见三点必须在圆周上等分圆周，矛盾。弓形面积 $R^2(\theta-\sin\theta)/2$ 与 $\theta$ 的比值随 $\theta$ 递增，故六个最大弓形给出损失上界。余下的正六边形面积正是 $\alpha t^2$。
+
+在每个截断区域取面积 $a/n$，将质量 $1/n$ 均匀摊开。所得概率密度至多 $1/a$，位移至多 $R$。落在 $Q$ 外的质量为 $O_I(t)$，可搬回方形内未用的密度容量。总平均位移为 $O_I(t)$，距离核使能量之差至多为其两倍。这给出上界。
+
+\sub{下界}
+取格距 $t(1+1/n)$ 的三角格。单元面积为 $(a/n)(1+1/n)^2$，直径为 $O_I(t)$。在 $\{p=1\}$ 中取格点，跨越方形或凸洞边界的单元总面积为 $O_I(t)$，由周长界或凸集平行体面积公式即得。故点数为 $n+O_I(\sqrt n)$。整个方形有 $n/a+O_I(\sqrt n)$ 个格点，足够补足。任意补删至 $n$ 个点，误差为 $O_I(n^{-1/2})$，因为边界单元、补删点和单元面积修正合计改变该量级的质量，其余单元内搬运距离为 $O_I(t)$。所得构型严格可行，故下界也适用于右极限。
+
+\newpage
+\head{06}{为什么极限曲线在密集端强凹}
+\key{引理 5}\quad 存在 $s_0<1$ 和 $\kappa>0$，使 $G(s)+\kappa s^2/2$ 在 $(s_0,1)$ 上为凹函数。核心是利用最优构型留下的空洞正在收缩，控制不同质量的最优测度之差。
+
+\sub{空洞收缩与端点导数}
+记 $U=V_{\mathbf1_Q}$，$U_0=U(0)$，$D=\E(\mathbf1_Q)$，$b=1-a$。由于 $U$ 严格凸且中心对称，唯一最小值在原点。对任一最优密度 $p$ 有 $\|V_p-U\|_\infty\le\sqrt2\,b$。给定小 $R>0$，在 $Q\setminus B_R$ 上 $U$ 比最小值大一个固定正量。取中心小球使球内势差不到该量的三分之一。充分小的 $b$ 不能使小球全空。由第 5 页的阈值条件，空洞 $1-p$ 的支撑必在 $\overline B_R$ 内。于是
+\[
+ f(1-b)=D-2\int U(1-p)+\E(1-p)
+       =D-2U_0 b+o(b).
+\]
+
+\sub{带符号测度的投影估计}
+设 $\sigma$ 支撑在 $\overline B_R$，总质量 $v$ 可正可负。把它投影到方向 $\theta$ 上，记投影的累积分布为 $H_\theta$。 一维距离是两点间截面的积分，故该方向的能量为
+\[
+ 2\int_{-R}^{R} H_\theta(z)\bigl(v-H_\theta(z)\bigr)\dd z\le Rv^2 .
+\]
+对 $\theta\in[0,\pi]$ 积分并除以 $2$，利用 $\int_0^\pi|\cos\theta|\dd\theta=2$，得 $\E(\sigma)\le K v^2$，其中 $K=\pi R/2$。取质量 $a_1,a_2$ 接近 $1$ 的最优密度 $p_1,p_2$，两者之差支撑在同一小球内。以其凸组合作竞争者、展开二次型，立即得到
+\[
+ g(a):=f(a)-Ka^2\quad\text{在某个左邻域内为凹函数}.
+\]
+
+\sub{改变参数后得到严格负曲率}
+在内点 $a$ 取 $g$ 的任一上支撑线 $A+B u$。由端点展开及凹函数的割线夹逼，$a\uparrow1$ 时所有这类斜率 $B$ 一致趋于 $2U_0-2K$，截距 $A$ 趋于 $D-2U_0+K$。对应的上支撑函数为 $K+A/s^4+B/s^2$，二阶导数为 $20A/s^6+6B/s^4$。在接触参数和自变量同时趋于 $1$ 时，其极限为 $20D-28U_0+8K$。
+
+写 $c_0=\log(1+\sqrt2)$。由八分区极坐标积分，
+\[
+ U_0=\frac13\int_0^{\pi/4}\sec^3\theta\dd\theta=\frac{\sqrt2+c_0}{6},
+\]
+\[
+ D=8\int_0^{\pi/4}\int_0^{\sec\theta} r^2(1-r\cos\theta)(1-r\sin\theta)\dd r\dd\theta
+ =\frac{2+\sqrt2+5c_0}{15}.
+\]
+所以 $20D-28U_0=(8-10\sqrt2+6c_0)/3<0$。先选足够小的 $R$，再缩小接触参数和自变量的区间，使上述二阶导数一致小于 $-\kappa$。$G$ 是这些上支撑函数的逐点下确界，因为每点都有接触。加上同一项 $\kappa s^2/2$ 后取下确界保持凹性，证毕。
+
+\newpage
+\head{07}{全局曲线至少有多少处向下变化}
+\key{定理 6}\quad 存在常数 $c>0$ 和 $n_0$，使任意 $n\ge n_0$ 都满足
+\[
+ \boxed{\quad J(n)+K(n)\ \ge\ c\, n^{1/4}.\quad}
+\]
+可以把这些位置全部选在第 6 页强凹区间内任意一个预先固定、正长度的闭子区间中，常数依赖所选区间。由此，全局最优值的不可微点数随 $n$ 趋于无穷。
+
+\sub{离散函数为何必须反复偏离凸性}
+取这样的区间 $I$，令 $\varepsilon=C_I n^{-1/2}$。在任意三点 $s-w,s,s+w\in I$ 上，
+\[
+ G_n(s-w)+G_n(s+w)-2G_n(s)
+ \ \le\ -\kappa w^2+4\varepsilon .
+\]
+取 $w=M n^{-1/4}$，其中 $\kappa M^2>4C_I$。该差严格为负。因而每个长 $2w$ 的区间都违反凸函数的中点不等式。
+
+论文 II 证明了对每个固定 $n$，全局最优值有有限分段，在每个光滑分支上为凸函数。归一化横轴与纵轴都是正线性变换，保留凸性。若一个开区间内既无跳跃，也无严格向下的单侧斜率变化，分段可以拼成凸函数。左连续性使其在右端点保留此界。在左端点，可能的右跳只会抬高端点函数值，凸性给出的中点上界依然成立。因此上述每个开区间内必有至少一个所计位置。排入 $\lfloor |I|/(2w)\rfloor$ 个内点不交的区间即得结论。
+\lean{Square.JumpTriples.many\_breaks\_on}
+{\small 有限个三点不等式到互异位置的推论已形式化。此处代入的引理 4、引理 5 和分段拼接为解析证明。}
+
+\sub{对每个最优构型的几何限制}
+在每个所计位置 $t$，任一最优构型 $X$ 都不可能有速度 $v$ 同时满足
+\[
+ \langle x_i-x_j,v_i-v_j\rangle=t\ \text{对全部接触对成立},\qquad
+ v_i\cdot \nu=0\ \text{对全部活跃墙法向成立}.
+\]
+若有，柯西不等式给出 $\w{v_i-v_j}\ge1$，故 $X+u v$ 在正负充分小的 $u$ 下均满足间距 $t+u$。凸函数 $S(X+u v)$ 在零点提供两侧仿射下支撑，排除了跳跃及严格向下的斜率变化。
+
+若接触图的各连通分量都没有碰到一对相对的墙，则每个分量所接触的墙都通过某个公共点 $p$，无墙可任取 $p$。取 $v_i=(x_i-p)/t$ 即满足上式，矛盾。因此每个最优构型都有一个分量横跨两条对边，含至少 $1+1/t$ 个点。
+
+\key{尚需区分的情形}\quad 这种横跨可以伴随右侧平方根损失或连续的斜率下降。若能证明沿某一子序列 $K(n)=o(n^{1/4})$，定理 6 就会直接推出 $J(n)$ 无界。目前没有这个估计。
+
+\newpage
+\head{08}{同一间距下，相邻点数的跳幅相差多少}
+\key{命题 7}\quad 对任一固定紧区间 $I\subset(0,1)$，当 $t\sqrt{\alpha n}\in I$ 时，一致有
+\[
+                 |J_{n+1}(t)-J_n(t)|=O_I(n^{3/4}).
+\]
+这给出跳跃向邻近点数传播的充分条件。证明同时处理值和右极限。
+
+\sub{势函数的稳定性}
+记 $a=\alpha nt^2$，$\rho=p/a$ 为第 5 页的最优概率密度，$V=V_\rho$，阈值为 $\tau$。对总质量为零的带符号测度 $\eta$，第 6 页投影公式给出 $\E(\eta)\le0$。等号时几乎所有方向的投影都为零，由傅里叶变换连续性与唯一性，$\eta=0$。故 $\rho$ 唯一。它随 $a$ 弱连续，因为密度上界在极限中保持，任一可行概率密度在容量收紧时可与均匀分布作趋于自身的混合。于是势一致连续地依赖参数，且由严格凸性、等值集零面积及阈值分割的面积条件，$\tau$ 也连续。
+
+令 $\mu$ 为 $n$ 或 $n+1$ 个点的最优经验测度，允许取严格可行集闭包上的最优者。用第 5 页的办法得到可行概率密度 $\tilde\rho\le 1/a$，平均搬运距离 $O_I(n^{-1/2})$。对 $n+1$ 个点，摊开后密度上界甚至是 $n/((n+1)a)$，下界构造可在同一格上多补一点。因此
+\[
+ O_I(n^{-1/2})\ \ge\ \E(\rho)-\E(\tilde\rho)
+ =2\int_Q |V-\tau|\,|\rho-\tilde\rho|-\E(\rho-\tilde\rho)\ \ge0.
+\]
+右端两项均非负。对零质量测度使用 $-\E$ 的柯西不等式，测试 $\delta_x-\rho$，并用上式控制 $\int V(\rho-\tilde\rho)$，得到 $\w{V_\mu-V}_\infty=O_I(n^{-1/4})$。
+
+\sub{增加或删除一个点}
+令 $w=M n^{-1/4}$。阈值两侧高度在 $[2w,3w]$ 的势带都有面积至少 $c_Iw$。确实，阈值严格介于极值之间，可在方形内部取一束平行线段，两端分别严格低于和高于阈值。沿各段势为 $1$-Lipschitz，跨越该带至少需长度 $w$。参数连续性和紧致性使束宽与两端的裕量可统一选取。
+
+距阈值至少 $w$ 处的密度误差总量为 $O_I(n^{-1/2}/w)$。搬运超过 $w$ 的质量也在此量级。取固定而足够大的 $M$，高势带中的正质量因此能提供一个点，其势至多为 $\tau+4w$。低势带 $[2w,3w]$ 的 $t$ 邻域内，经验质量为 $O_I(n^{-1/2}/w)$，由 $t<w/2$ 及同一搬运界可得。其闭禁区总面积至多是该质量的固定常数倍，小于低势带面积，故可插入一点，势至少为 $\tau-3w$。
+
+从 $n+1$ 点最优者删点给上界，向 $n$ 点最优者加点给下界。删除保持右迹，插入点具有严格余量，因而也保持右迹。于是两种增量均为 $n\tau+O_I(n^{3/4})$，相减证毕。若某序列在该范围内满足 $J_n(t)/n^{3/4}\to\infty$，则同一个 $t$ 必在越来越多的相邻点数上跳跃。这里没有假设这种序列已经存在。
+
+\newpage
+\head{09}{无跳跃区间的渐近加强}
+\key{推论 8}\quad 若存在 $n_j\to\infty$ 及内部跳跃点 $t_j$，则
+\[
+ \liminf_j t_j\sqrt{n_j}\ \ge\
+ \sqrt{A/\alpha}=0.2380818\ldots,\qquad
+ A=1-\frac{9\pi}{25}
+   +4\left(\frac9{25}\arccos\frac56-\frac{\sqrt{11}}{20}\right).
+\]
+这里 $A$ 是单位方形内距中心至少 $3/5$ 的区域面积。第 2 页的有限界对所有 $n$ 成立，本页常数给出渐近排除区间。
+
+\sub{四次旋转的势比较}
+仍以方形中心为原点。对任意在四分之一转动下不变的概率测度，其势在半径至少 $3/5$ 处严格大于两条中线上的最大值。中线只需看边中点，外圈只需看半径 $3/5$，因为沿直径的势为偶凸函数。
+
+为证此点，将源点半径记为 $R$，观测半径记为 $r$，相对夹角为 $\theta$，令 $q=R^2+r^2$。把源点的四次旋转取平均，用 $z=\cos^2\theta$ 写成
+\[
+ \frac{g(z)+g(1-z)}{4},\qquad
+ g(z)=\sqrt{2q+2\sqrt{q^2-4R^2r^2z}} .
+\]
+$g$ 凹，故平均值在 $z=0$ 处最小、在 $z=1/2$ 处最大。上下界分别为
+\[
+ \frac{\sqrt{q+\sqrt2 rR}+\sqrt{q-\sqrt2 rR}}{2},\qquad
+ \frac{\max(r,R)+\sqrt q}{2}.
+\]
+比较 $r=3/5$ 的下界与 $r=1/2$ 的上界。置 $x=R^2$、$u=9/25$，二者乘二后平方之差为
+\[
+ \begin{cases}
+ 2u-\tfrac12-x+2\sqrt{u(u+x)}-2\sqrt{x^2+1/16},& x\le u,\\
+ u-\tfrac12+2\sqrt{x(x+u)}-2\sqrt{x^2+1/16},&x\ge u.
+ \end{cases}
+\]
+求导可见前段递减、后段递增，在 $x=u$ 处最小值为
+$u(1+2\sqrt2)-1/2-2\sqrt{u^2+1/16}>0$。积分即得所需比较。
+
+\sub{排除中线附近的离群点}
+反设存在子序列使 $t_j\sqrt{n_j}\to\ell<\sqrt{A/\alpha}$。第 2 页保证 $\ell>0$。第 5、8 页给出极限最优密度的唯一性、旋转对称性、离散势一致收敛及最优经验测度的弱收敛。最后一项也可直接用第 5 页的摊开方法对任一弱极限证明。因 $\alpha\ell^2<A$，极限阈值严格高于所有中线势值。
+
+在势介于中线最大值与阈值之间的区域内取小闭圆盘，稍微扩大仍在该区域。扩大盘内只有 $o(n_j)$ 个点，故它们的 $t_j$ 禁区面积总和为 $o(1)$。圆盘中必有可行空位。若有点趋近中线，移到空位将使平均势严格增加，去掉该点自身造成的误差至多 $\sqrt2/n_j$，矛盾。因此最优构型最终一致远离中线。按象限放大即可排除跳跃。
+\end{document}

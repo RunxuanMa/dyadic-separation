@@ -1,5 +1,5 @@
 Excluded compiler-generated executable helper: Separation.Deletion.iterate._unsafe_rec
-Project modules: 142 plus the root module
-Logical constants: 2842 including 1972 theorem declarations
+Project modules: 166 plus the root module
+Logical constants: 3158 including 2245 theorem declarations
 Kernel replay passed. All logical constants are present in the reconstructed environment.
 Axiom union across all logical declarations: #[Classical.choice, propext, Quot.sound]

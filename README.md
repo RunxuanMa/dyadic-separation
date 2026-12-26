@@ -60,6 +60,15 @@ python3 -I scripts/check_twelve.py
 node scripts/test12.mjs
 ```
 
+## Jumps for large populations · 大点数下的跳跃与向下折点
+
+[Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Proof scope](VERIFICATION.md#square-jumps)
+
+Let $J(n)$ count interior spacings with $F_n(t)>F_n(t+)$ and $K(n)$ count continuous points where the left derivative exceeds the right derivative, including right derivative $-\infty$. Whether $J(n)>0$ for infinitely many $n$ and whether $J(n)$ is unbounded are both open here.
+
+* **Lean results.** At any jump, $1/100<t\sqrt n\le 2+t$. The loss per unordered pair is at most $24t\le96/\sqrt n$. The [transport proof](Separation/JumpSize.lean) uses a pair of thin strips and a maximum-cardinality packing. For every sufficiently large square grid a strictly feasible competitor gains at least $n^2/(2\cdot10^{11})$ in the unordered sum. [Staggered rows](Separation/JumpLocal.lean) give arbitrarily many distinct internal spacings with disappearing isolated configurations at a single population.
+* **Analytic results.** For every sufficiently large $n$, $J(n)+K(n)\ge c n^{1/4}$ for some absolute $c>0$. The note proves uniform convergence at rate $O(n^{-1/2})$ on compact subintervals of the scaled domain and strong concavity near its dense end. Smooth discrete branches are convex by Paper II. Continuous downward turns count toward this lower bound. Pages 8–9 give an adjacent-population estimate and an asymptotic exclusion interval for actual jumps.
+
 ## Dyadic Singularities in Distance Maximization under Separation Constraints
 
 **Paper II · 间距约束下距离最大化问题的二进幂奇异性**
@@ -87,7 +96,7 @@ python3 -I scripts/check_paper_ii.py
 python3 -I scripts/check_paper_ii.py --live /tmp/dyadic-lean.log
 ```
 
-The workflow uses an Ubuntu runner with a fresh checkout and read-only repository access. It verifies the Lean 4.24.0 distribution digest and Mathlib v4.24.0 revision, then retrieves only the imported external modules and their dependencies. Project objects are built from source. The script uses an empty temporary directory, treats warnings as errors, audits 269 declarations and runs the kernel on the objects just built. The optional `--live` input to the index checker connects this run to the paper and the saved counts.
+The workflow uses an Ubuntu runner with a fresh checkout and read-only repository access. It verifies the Lean 4.24.0 distribution digest and Mathlib v4.24.0 revision, then retrieves only the imported external modules and their dependencies. Project objects are built from source. The script uses an empty temporary directory, treats warnings as errors, audits 298 declarations and runs the kernel on the objects just built. The optional `--live` input to the index checker connects this run to the paper and the saved counts.
 
 | Result | Main file |
 |---|---|

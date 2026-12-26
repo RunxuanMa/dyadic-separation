@@ -33,3 +33,7 @@ import Separation.Characterizations
 import Separation.SquareDepth
 import Separation.WorkedJets
 import Separation.TwelveAll
+import Separation.JumpWindow
+import Separation.JumpLocal
+import Separation.JumpOdd
+import Separation.JumpTriples
