@@ -270,6 +270,8 @@ The [finite curvature proof](papers/square/FiniteCurvature.md) uses supporting l
 
 [Depth](papers/square/lean/Depth.lean) proves divergence of the negative minimum using the slope drop at walls. [Probe](papers/square/lean/Probe.lean) and [Mix](papers/square/lean/Mix.lean) control the distribution of the conjugate phase against slowly varying weights. The tests include [the cost above the minimum](papers/square/lean/CostMix.lean) and [arbitrary intervals](papers/square/lean/Segments.lean).
 
+The [finite binary-window proof](papers/square/FiniteBinary.md) uses [WindowVariation](papers/square/lean/WindowVariation.lean), [Mask](papers/square/lean/Mask.lean) and [RowMean](papers/square/lean/RowMean.lean) to bound the negative parts of the horizontal and oblique windows in mean. [WindowLower](papers/square/lean/WindowLower.lean) and [Contraction](papers/square/lean/Contraction.lean) control the negative penalty. With [MeanLoss](papers/square/lean/MeanLoss.lean), [Binary](papers/square/lean/Binary.lean) proves vanishing total negative density for challengers and asymptotically binary window masses for challengers with bounded expense.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
