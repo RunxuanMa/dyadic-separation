@@ -235,6 +235,41 @@ Checking Separation.JumpDirections
 Checking Separation.JumpBand
 Checking Separation.JumpWindows
 Checking Separation.JumpSubsequence
+Checking Separation.JumpAxisChain
+Checking Separation.JumpSymmetric
+Checking Separation.JumpMixBase
+Checking Separation.JumpMixCycle
+Checking Separation.JumpNormalize
+Checking Separation.JumpMix
+Checking Separation.JumpAxis
+Checking Separation.JumpTilt
+Checking Separation.JumpAxisPatch
+Checking Separation.JumpLowerGrid
+Checking Separation.JumpAxisTurn
+Checking Separation.JumpExposed
+Checking Separation.JumpAxisExchange
+Checking Separation.JumpTiltCover
+Checking Separation.JumpAxisOblique
+Checking Separation.JumpExposedBudget
+Checking Separation.JumpTiltBend
+Checking Separation.JumpSupport
+Checking Separation.JumpSupportSequence
+Checking Separation.JumpCeiling
+Checking Separation.JumpWidth
+Checking Separation.JumpWidthUpper
+Checking Separation.JumpSpan
+Checking Separation.JumpMass
+Checking Separation.JumpMassBounds
+Checking Separation.JumpMassLower
+Checking Separation.JumpComparison
+Checking Separation.JumpSecantLower
+Checking Separation.JumpSecantUpper
+Checking Separation.JumpDistribution
+Checking Separation.JumpDeficit
+Checking Separation.JumpSamples
+Checking Separation.JumpStability
+Checking Separation.JumpProfile
+Checking Separation.JumpLaw
 'Separation.cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_add_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Deletion.depth_le_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -623,4 +658,70 @@ Checking Separation.JumpSubsequence
 'Separation.Square.Jump.SmallLosses.window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Square.Jump.SmallLosses.every_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Separation.Square.Jump.SmallLosses.jumps_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 388 declaration audits.
+'Separation.Square.Jump.axis_straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.axis_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.axis_break' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.axis_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.dense_break_oblique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Straight.no_advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.finite_turn_oblique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.AxisPatch.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.AxisPatch.grid_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.AxisPatch.corner_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.break_oblique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.exposed_first_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.exposed_slope_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.exposed_slope_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.exposed_local_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.MidError.valley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.MidError.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.tilt_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.tilt_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.curve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Curve.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.support_band_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.SupportBand.toBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.SupportBand.jumps_in_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.SupportBand.jumps_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.SupportBand.bounded_forces_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpWeights.Mix.move_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpWeights.Mix.overlap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpWeights.Mix.overlap_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpWeights.grid_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.JumpWeights.paired_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.normalize_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.ceiling_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.width_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.width_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.supports_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.width_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.secant_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.combined_width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Shape.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Shape.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Shape.sum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Shape.sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.distribution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Distribution.local_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Distribution.bounded_forces_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Distribution.moving_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Distribution.moving_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Distribution.fixed_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.inner_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.outer_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Shape.four_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.benchmark_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.scaled_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.stable_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Stable.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Stable.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Stable.limit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Stable.sample_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.Stable.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.limit_law_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.LimitLaw.turn_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.LimitLaw.turn_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.Square.Jump.LimitLaw.jumps_of_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 454 declaration audits.

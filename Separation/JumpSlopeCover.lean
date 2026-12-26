@@ -73,7 +73,7 @@ theorem slope_cover (hn : 2 ≤ n) (ha : 0 < a) (ham : a < m) (hmb : m < b)
 
 /-- Finite interval cover bound by removing an interval that reaches the
 left endpoint. No measure-theoretic assumptions enter this estimate. -/
-private lemma cover_length {ι : Type*} (s : Finset ι) (u v : ι → ℝ)
+lemma cover_length {ι : Type*} (s : Finset ι) (u v : ι → ℝ)
     (h : ∀ i ∈ s, u i ≤ v i)
     (hc : ∀ p ∈ Ioo a b, ∃ i ∈ s, u i ≤ p ∧ p < v i) :
     b-a ≤ ∑ i ∈ s, (v i-u i) := by

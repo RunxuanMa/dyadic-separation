@@ -43,3 +43,6 @@ import Separation.JumpLoss
 import Separation.JumpHole
 import Separation.JumpBalance
 import Separation.JumpSubsequence
+import Separation.JumpAxisOblique
+import Separation.JumpSupportSequence
+import Separation.JumpLaw
