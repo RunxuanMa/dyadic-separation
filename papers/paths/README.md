@@ -40,6 +40,8 @@ $$
 $$
 取该文第 1 节的移动参数 $h$。在 $.46<h<.48$ 内，仅计跳幅严格大于 $100/k$ 的间距就有 $\Theta(k)$ 个。这些跳幅之和大于 $1/100$。其证明使用两段总长 $2-7z$ 的可选相位区间来限制可取得分的覆盖数。所有更小跳幅的个数尚无同阶上界。
 
+[一般相位问题的分类](PhaseFrontier.md)适用于任意固定互素初值。对每个初值，极限最优质量在正参数内部至多有一个不连续点。一个整数递推给出它是否出现及其所在位置。在另一族显式初值上，相应的等权原子数趋于无穷。这里的极限是先固定初值，再令 Pell 序号趋于无穷。极限的不连续点数量没有给出有限点数下真跳跃次数的上界。
+
 ## 论证结构与核验范围
 
 1. [整体匹配](../square/SurfaceMatching.md)、[两峰定理](../square/TwoPeaks.md)、[相位间隔](../square/PeakSeparation.md)、[定位](../square/PeakLocalization.md)及[得分原函数](../square/InfiniteJumps.md)适用于任意全局竞争者。对得分足够高且严格超过 $a$ 的间距，四个质量团离墙有固定物理距离。可以用一对相差 $T$ 的参考编号及其反射来表示，实际质量只要求一阶矩有界。
@@ -60,6 +62,7 @@ python3 scripts/check_split_peaks.py
 python3 scripts/peak_paths/wall.py
 python3 scripts/peak_paths/chain.py
 python3 scripts/peak_paths/corner_windows.py
+python3 scripts/peak_paths/frontier.py
 python3 scripts/check_vacancy_score.py
 ~~~
 
@@ -68,6 +71,7 @@ python3 scripts/check_vacancy_score.py
 * [check_split_peaks.py](../../scripts/check_split_peaks.py) is a separate rank check for the longer construction used for the first jump. It is unnecessary for the count in the smaller window.
 * [Endpoint](Endpoint.md) uses four additional checks. They treat horizontal starts crossing a wall, reflected groups, three or four successive sites, and the exact corner construction. Its last comparison uses the integer bounds on the score primitive. This endpoint result is independent of the count in the moving window.
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
+* [frontier.py](../../scripts/peak_paths/frontier.py) enumerates the three arithmetic exceptions in [PhaseFrontier §4](PhaseFrontier.md) and checks sample recurrences and population residues using only integer arithmetic.
 * The optional [generator](../../scripts/peak_paths/generate.py) uses SciPy to search for weights. To generate a fresh certificate in a separate directory, copy the Python files there before running it. Its floating point proposals have no role in the acceptance criteria.
 
 作者马润轩提出研究问题和方向。作者使用 OpenAI Codex（GPT-6）探索数学方法、推导证明、编写程序和整理文稿。作者对稿件内容负责。作者声明无相关经济或非经济利益冲突。

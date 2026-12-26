@@ -218,3 +218,15 @@ $$
                      d_n(s)>90/\sqrt n\}\ \ge c\sqrt n
 $$
 is $\Theta_C(\log X)$. Indeed $100\sqrt n/k\to100\sqrt{\sqrt3/2}>90$. Every spacing of (10) has $1/s=\ell+O(k^{-3})$ and hence the same limiting capacity difference as the first jump in Paper V §8. The lower bound follows by counting the geometric sequence of populations and the upper bound by the matching and arithmetic argument there. This does not bound the number of smaller jumps, or the number of populations with jumps outside the specified capacity window.
+
+### Congruence classes and parity
+
+Both $J(2m)$ and $J(2m+1)$ are unbounded, even when one counts only jumps above the threshold in (10). Indeed the recurrence
+$$
+ \binom{M_{j+1}}{k_{j+1}}
+   =\begin{pmatrix}7&12\\4&7\end{pmatrix}
+                      \binom{M_j}{k_j},\qquad (M_0,k_0)=(3,4)
+$$
+keeps $4\mid k_j$ and alternates $M_j$ between $3$ and $1$ modulo four. Thus $n_j$ is even for even $j$ and odd for odd $j$. In fact it alternates between $2$ and $3$ modulo four by the same calculation modulo eight. The first three populations are $10,1435,268474$. The asymptotic theorem does not assert its conclusions for these initial examples.
+
+More generally fix $m\ge1$. Each residue of $n_j$ modulo $m$ that occurs at all occurs periodically, since the matrix has determinant one and permutes the state space modulo $2m$. Thus for every such residue the limsup of $J(n)/\sqrt n$ is strictly positive even within that class. This does not imply that every residue occurs or that the liminf of $J(n)$ over the integers is positive.
