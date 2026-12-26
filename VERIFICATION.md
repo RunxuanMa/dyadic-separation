@@ -103,6 +103,24 @@ The [nine-page note](papers/square/SquareJumps-zh.pdf) uses $S$ for the unordere
 
 **Central motion and angular rates.** The [disk area estimate](papers/square/HoleRate.md), [radial motion](papers/square/RadialMotion.md), [transport formula](papers/square/HoleTransport.md), [angular growth](papers/square/AngularGrowth.md), [switch costs](papers/square/SwitchLocalization.md), [velocity inequality](papers/square/VelocityGap.md) and [projection estimate](papers/square/ProjectionGap.md) are analytic proofs outside the Lean replay. Run `python3 -I scripts/check_projection_gap.py` after the surface checks. It computes rational lower sums for two integrals on a $256\times256$ grid, with cell error bounds, and checks the numerical margins. It leaves the geometric and asymptotic arguments to the proofs. The angular growth conclusion requires a bound on switching and permits singular endpoint velocities. The existence of infinitely many populations with true jumps remains open.
 
+### Static certificates and moving fronts
+
+Run the following from the repository root with standard Python 3 and assertions enabled.
+
+~~~sh
+python3 -I scripts/check_mirror_competitors.py
+python3 -I scripts/check_resonant_rows.py
+python3 -I scripts/check_moving_front.py
+python3 -I scripts/check_front_examples.py
+~~~
+
+* [Mirror and deletion certificates](papers/square/MirrorCompetitors.md) use geometric exclusions proved in the note and integer box subdivision on all remaining strict competitors. The jump lower bounds are 0.075, 0.035 and 0.115.
+* [Resonant cores](papers/square/ResonantCores.md), [phases](papers/square/RowPhase.md), [zigzags](papers/square/ZigzagTest.md) and [independent bends](papers/square/BentRows.md) have rational constant checks and finite tests. The arguments for large arrays and the [two-gap rigidity bound](papers/square/TwoStep.md) are analytic.
+* [Moving fronts](papers/square/MovingFront.md) use a cyclic growth rule. The script checks 1978 instances, four Pell samples and uniform rational bounds in Section 5. The combinatorial and gradient arguments are in the proof.
+* [Finite constructions](papers/square/FrontExamples.md) have a separate, self-contained integer check of all 28 configurations. The first set for each size is compared with a stored decimal from the linked table. The second is compared with the analytic straight array. Export either set with the commands in the note.
+
+The [capacity comparison](papers/square/StaticCapacity.md) uses the surface estimates. These new results are outside the Lean replay. No claim of infinitely many true jumps is made.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.
