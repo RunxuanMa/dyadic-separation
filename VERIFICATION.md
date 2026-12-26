@@ -219,6 +219,8 @@ Run `python3 -I scripts/check_vacancy_degrees.py` for the two triangle inequalit
 
 Run `python3 -I scripts/check_two_peaks.py` for the [two spacing peaks](papers/square/TwoPeaks.md). The first part checks the strict constant comparisons by rational bounds. The second reproduces the finite two-length construction numerically on seven Pell samples. Existence of the exact solution uses the implicit function theorem. The score bounds use the same primitive as the single-vacancy comparison.
 
+The same rational bounds include the last strict inequality in [the four-atom gap test](papers/square/PeakSeparation.md). The two limiting arguments are analytic.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.

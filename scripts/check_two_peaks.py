@@ -19,6 +19,7 @@ assert 4-r*E > 0 and r*L > 1
 assert T0*(2+r*U)-r-t*(4-r*E)*(r*L-1)/4 < F(1052, 100)
 assert 39*hi/128*F(2, 5)*r < F(14, 10)
 assert 39*lo/128*F(31, 100)*4/E > F(64, 10)
+assert L > E and t*(1-4*E) > 2
 print("rational bounds passed")
 
 # The rest is a numerical reproduction, separate from the proof.

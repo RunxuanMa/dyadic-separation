@@ -140,6 +140,8 @@ In any counterexample to this hypothesis the [Delaunay degree deviations](papers
 
 An independent [two-peak construction](papers/square/TwoPeaks.md) keeps the full population and takes $3k^2-M^2=39$. Two packing classes have different limiting separation maxima after rescaling. Near the lower peak the score falls by more than five over a spacing range of width $o(k^{-5})$. A continuous decline over this range is still possible. The remaining competitors at the lower peak have four equal atoms in the limiting phase measure.
 
+Among these competitors a [second limiting argument](papers/square/PeakSeparation.md) forces a consecutive phase gap of exactly $(9+\sqrt3)/39$. The equally spaced four-atom construction therefore cannot be strictly improved in separation in its own neighborhood.
+
 [Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. Finiteness of the populations with jumps remains open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
