@@ -48,7 +48,9 @@ $$
 
 [带权边界项](WeightedSurface.md)使用连续最优势的正部，允许中央有占固定正面积的空洞。[外圈共振](OuterResonance.md)证明，对任意固定正整数 $r$，每个充分大的 $n$ 都有 $r$ 个互不相交的内部间距区间，各宽 $O_r(n^{-2})$，且每段最优值至少下降 $n$。也可取任意 $0<\epsilon<1/5$，使每个大点数有 $\gg_\epsilon n^{\epsilon/2}$ 段各宽 $O(n^{-3/2})$、下降量 $\gg n^{11/10}$。这些下降量包括连续变化。要在这些区间内推出真跳跃仍需进一步论证。
 
-[Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage.
+[斜向路径与中央空洞](DiagonalChannels.md)处理另一侧的近共振。若 $M=2m$ 和 $k$ 均为偶数，$0<g=\sqrt3 k/2-m=O(1/m)$，空洞半径取在文中的指定区间，则得分距带权上界为 $O(n)$ 时所需的最小边长，其首项修正为 $\sqrt3 qg/(p+\sqrt3 q)$，其中 $3p^2-q^2=2$。显式构造与全局竞争者的路径下界相差 $O(m^{-2})$。对应的间距区间宽 $O(m^{-4})$。这里的边长以最小点距为一来度量，得分按单位正方形计算。
+
+[Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage. [Diagonal channels](DiagonalChannels.md) gives an explicit construction and a matching first order bound on the other side of the near coincidence. The integer tests of the steps and the reflected paths are in [channels.py](../../scripts/weighted_flux/channels.py).
 
 ## 论证结构与核验范围
 
@@ -88,6 +90,7 @@ To replay the local inequalities used for the sharp weighted surface estimate, u
 cd scripts/weighted_flux
 g++ -std=c++17 -O3 check.cpp -o /tmp/weighted-check
 /tmp/weighted-check wall.txt diag.txt mixed.txt
+python3 channels.py
 ~~~
 
 作者马润轩提出研究问题和方向。作者使用 OpenAI Codex（GPT-6）探索数学方法、推导证明、编写程序和整理文稿。作者对稿件内容负责。作者声明无相关经济或非经济利益冲突。
