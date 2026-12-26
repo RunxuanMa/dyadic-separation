@@ -207,6 +207,8 @@ For [the square packing bound](papers/square/SquareSurface.md) the same command 
 
 The [matching theorem and packing endpoints](papers/square/SurfaceMatching.md) use both sets through the preceding results. The remaining steps are analytic. The reflection used for matching moves sites within depth $1/4$ and permits short edges. The count estimate for the earlier separation-preserving reflection is not needed.
 
+The [full row endpoints](papers/square/RowEndpoints.md) use the matching theorem and the two-gap estimate. The signed summation and the treatment of the first and last rows are analytic. The final strict comparison is $13^2<192$. The conclusion for witnesses uses the classification and both arithmetic lists in [the population bound](papers/square/RowPopulation.md).
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.

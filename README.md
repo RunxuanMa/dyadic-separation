@@ -130,6 +130,8 @@ The [square packing estimate](papers/square/SquareSurface.md) bounds the number 
 
 [Global matching](papers/square/SurfaceMatching.md) uses this estimate without a hypothesis on the reflection shortfall. Within a bounded deficit the side satisfies $2\ell=M+O(1/\ell)=\sqrt3 k+O(1/\ell)$ for integers $M,k$, and the population is at most $\lceil(M+1)(k+1)/2\rceil$. At equality every packing matches the corresponding checkerboard with maximum displacement tending to zero. Consequently **all seven checkerboard families attain the packing endpoint** for every sufficiently large member, uniquely up to symmetry. These spacings are excluded from the interior jump count.
 
+The [full row endpoint proof](papers/square/RowEndpoints.md) also settles the four remaining values $1,6,9,13$ without imposing a row condition on competitors. Together these results strengthen the logarithmic bound above to **finitely many populations with a jump witness having a core that skips no levels along one axis**. For every sufficiently large population, each core of each jump witness must have contacts skipping levels in both coordinate directions.
+
 [Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. Finiteness of the populations with jumps remains open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
