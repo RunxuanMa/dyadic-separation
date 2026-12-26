@@ -7,7 +7,9 @@ from geometry import (B, Q, W, glo, Khi, bound, allowed_corner, corners, split,
                       geometry, special, vertices)
 from check import UNIT, PATH, leaf
 
-def propose(t,mid,table,box):
+def propose(t,mid,table,box,*,target=None):
+    if target is None:
+        target=bound(t)
     G=np.array([row for block,_ in table for row in block],dtype=float).T
     C=G[0]
     U,V=G[1:mid+1],G[mid+1:]
@@ -39,7 +41,7 @@ def propose(t,mid,table,box):
         for j,(s,h) in enumerate(zip(x,x[2:])):
             c=c+(U,V)[j%2][j//2]*(((s-h)/B)**2-h/B*(1-s/B))
         mat.append(np.r_[c,1,1][None,:])
-        rhs.append(bound(t)/Q-2e-7)
+        rhs.append(target/Q-2e-7)
     obj=np.r_[np.ones(m),0,0]
     sol=linprog(-obj,np.vstack(mat),rhs,bounds=(0,None),method='highs')
     if not sol.success or -sol.fun<Khi/Q+2e-6:

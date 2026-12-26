@@ -16,10 +16,14 @@ $$
 $$
 因此 $\sup_n J(n)=\infty$。这里每一项都在同一整数点数下计数。尚未由此推出 $J(n)$ 沿全部自然数趋于无穷，或所有充分大的点数都有跳跃。
 
-记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)及[有限网格定位](../square/PeakLocalization.md)，
+记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
+$K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$
-       b-a=\Theta(k^{-7}),\qquad F_n(a)-F_n(a+)=\Theta(k^{-1}).
+ b-a\sim\frac{39QD_0}{192\sqrt3}\,k^{-7},\qquad
+ F_n(a)-F_n(a+)=\Theta(k^{-1}).
 $$
+高峰类在 $b$ 处的间距最大者具有连续四团的极限轮廓，各团的物理位置趋于角点，得分低于 $S(X)$。事实上当 $(s-a)/(b-a)$ 高于 $2(2-\sqrt2)^2$ 一个固定正量且 $s\le b$ 时，全局最优者均属于低峰类。特别地 $F_n(b)\le S(X)+1.4$。是否恰在 $b$ 发生另一次小跳跃仍需比较低峰类的右迹。
+
 [主证明](MovingPeak.md)在 $(a,b)$ 内取宽度为 $\Theta(k^{-8})$ 的开区间 $I_k$。令 $d(s)=F_n(s)-F_n(s+)$。存在常数 $D_*>0$ 使
 $$
  \sum_{s\in I_k}d(s)\longrightarrow D_*,
@@ -45,11 +49,16 @@ python3 scripts/peak_paths/check.py
 python3 scripts/peak_paths/audit.py
 python3 scripts/peak_paths/moving.py
 python3 scripts/check_split_peaks.py
+python3 scripts/peak_paths/wall.py
+python3 scripts/peak_paths/chain.py
+python3 scripts/peak_paths/corner_windows.py
+python3 scripts/check_vacancy_score.py
 ~~~
 
 * [check.py](../../scripts/peak_paths/check.py) verifies [the saved integer weights](../../scripts/peak_paths/paths.json.gz), including the phase subdivision, every branch, the corner checks, and the 48 auxiliary interval tests. It imports [geometry.py](../../scripts/peak_paths/geometry.py) and [anchor.py](../../scripts/peak_paths/anchor.py). The checker uses the standard library. There are 1,890 phase vertices, 9,941 strict leaves, and 60 corner leaves.
 * [audit.py](../../scripts/peak_paths/audit.py) repeats the line intersections and labelled columns by a second implementation at two rational bounds for $z$. Both agree on all 19,601 pooled columns. [moving.py](../../scripts/peak_paths/moving.py) checks the short and long window indices at 28 placements on seven Pell grids, accounting for every constant block. These additional checks test the arithmetic in the proof. The uniform construction in §5 is analytic.
 * [check_split_peaks.py](../../scripts/check_split_peaks.py) is a separate rank check for the longer construction used for the first jump. It is unnecessary for the count in the smaller window.
+* [Endpoint](Endpoint.md) uses four additional checks. They treat horizontal starts crossing a wall, reflected groups, three or four successive sites, and the exact corner construction. Its last comparison uses the integer bounds on the score primitive. This endpoint result is independent of the count in the moving window.
 * The optional [generator](../../scripts/peak_paths/generate.py) uses SciPy to search for weights. To generate a fresh certificate in a separate directory, copy the Python files there before running it. Its floating point proposals have no role in the acceptance criteria.
 
 作者马润轩提出研究问题和方向。作者使用 OpenAI Codex（GPT-6）探索数学方法、推导证明、编写程序和整理文稿。作者对稿件内容负责。作者声明无相关经济或非经济利益冲突。

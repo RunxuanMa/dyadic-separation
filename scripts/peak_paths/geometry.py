@@ -63,7 +63,7 @@ def vertices():
         push((q-p)//2,(p+q)//2)
     return sorted(v)
 
-def geometry(t,y):
+def geometry(t,y,*,cross=False):
     lo,hi=(-t)%W,(t-Z)%W
     assert hi <= lo
     first, last = W-t-2*Z, t+Z
@@ -73,11 +73,11 @@ def geometry(t,y):
     yr=[(y+j*Z)%W for j in range(-N,N+1)]
     groups=[]
     for j,x in enumerate(yr):
-        if j and high(yr[j-1]):
+        if j and (high(yr[j-1]) or (cross and yr[j-1]==W-t-Z)):
             groups[-1].append(x)
         else:
             groups.append([x])
-    assert max(map(len,groups)) <= 2
+    assert max(map(len,groups)) <= (4 if cross else 2)
     mid=next(j for j,p in enumerate(groups) if y in p)
     # Reorder by pivot, left from near to far, right from near to far.
     groups=groups[mid:mid+1]+groups[:mid][::-1]+groups[mid+1:]

@@ -10,7 +10,9 @@ if not __debug__:
 UNIT=10**10
 PATH=Path(__file__).with_name('paths.json.gz')
 
-def leaf(t,mid,table,box,hint):
+def leaf(t,mid,table,box,hint,*,target=None):
+    if target is None:
+        target=bound(t)
     values=dict(hint)
     assert len(values)==len(hint)
     assert all(type(v)==int and v>0 and type(i)==int and i>=0 for i,v in hint)
@@ -45,7 +47,7 @@ def leaf(t,mid,table,box,hint):
         cost=weights[0]*((B-a-b)**2-a*b)
         for j,(s,h) in enumerate(zip(x,x[2:])):
             cost+=(left,right)[j%2][j//2]*((s-h)**2-h*(B-s))
-        if (cost+tail)*Q >= bound(t)*UNIT*B*B:
+        if (cost+tail)*Q >= target*UNIT*B*B:
             return False
     return True
 

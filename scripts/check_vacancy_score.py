@@ -112,6 +112,11 @@ for name, number in [('tail', tail), ('error', error), ('norm', norm),
                      ('center_hi', center_hi), ('rise_hi', rise_hi),
                      ('drop_hi', drop_hi)]:
     print(name, float(number))
+# Wall exclusion in papers/paths/Endpoint.md. Both quadratures in each
+# difference have an absolute error of at most ep.
+assert a0-mean-2*ep > F(126, 1000)
+assert ac-mean-2*ep > -F(72, 1000)
+assert norm+error < F(67, 1000)
 assert error < F(803, 100000)
 assert -F(37, 100) < center_lo < center_hi < -F(31, 100)
 assert rise_hi < F(114, 100)
