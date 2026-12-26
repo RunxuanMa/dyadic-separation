@@ -274,6 +274,8 @@ The [finite binary-window proof](papers/square/FiniteBinary.md) uses [WindowVari
 
 [ModMass](papers/square/lean/ModMass.lean) and [ModShift](papers/square/lean/ModShift.lean) propagate the modulo-amplitude estimate to every shift. [Envelope](papers/square/lean/Envelope.lean), [Stairs](papers/square/lean/Stairs.lean) and [Rounding](papers/square/lean/Rounding.lean) construct a monotone integer approximation with four levels per period. [GapBound](papers/square/lean/GapBound.lean) proves the macroscopic gap bounds directly on the grid. The error at this stage may still grow with the period.
 
+The [finite contraction at the scale of the error](papers/square/FiniteFeedback.md) uses [Scale](papers/square/lean/Scale.lean) and [StrictScale](papers/square/lean/StrictScale.lean) to bound the residual in the plateau interiors and prove positivity of its normalization. [LowMean](papers/square/lean/LowMean.lean), [Feedback](papers/square/lean/Feedback.lean), [CoreLink](papers/square/lean/CoreLink.lean) and [Transfer](papers/square/lean/Transfer.lean) quantify the four-window argument on a clipped profile. [GapForced](papers/square/lean/GapForced.lean) proves that strict improvement requires a positive discrepancy relative to this normalization.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
