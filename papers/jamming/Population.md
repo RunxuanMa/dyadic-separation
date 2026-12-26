@@ -119,7 +119,7 @@ For a vacant site in the square array, the hub can be inserted and no tip is alr
 The unconditional theorem `checkerboard_inventory` applies to any $m>0$ and $k\ge0$. It constructs a finite set $D$ of pairwise inequivalent fully jammed packings of $s+k$ disks of physical radius $r_m$ in the unit square satisfying
 
 $$
-8|D|\ \ge\ 2^F [z^k](1+40z^4+93z^5+38z^6+2z^7)^H .
+8|D|\ \ge\ 2^F [z^k]\left(1+40z^4+93z^5+38z^6+2z^7\right)^H .
 $$
 
 For the original array, `original_inventory` gives the same statement with $F=m^2$, $H=(m-1)^2$ and $s=23m^2+4m$. More generally, `array_inventory` allows every layout accepted by `Layout`.

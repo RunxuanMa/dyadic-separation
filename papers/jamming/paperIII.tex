@@ -50,7 +50,7 @@
 \allowdisplaybreaks[2]
 \raggedbottom
 \begin{document}
-\noindent{\sffamily\small\color{accent}\bfseries paperIII \enspace / \enspace First draft \hfill Discrete geometry}\par
+\noindent{\sffamily\small\color{accent}\bfseries paperIII \enspace / \enspace Revised draft \hfill Discrete geometry}\par
 \vspace{4pt}\hrule\vspace{1pt}
 \begin{center}
 {\LARGE\bfseries The Number and Density Spectrum of\\[3pt]
@@ -61,7 +61,7 @@ Sydney, Australia \quad Correspondence to \href{mailto:1817671010@qq.com}{181767
 \end{center}
 
 \begin{abstract}
-How many different radii can jam $n$ equal disks in a fixed unit square, and which densities can occur in the limit? We count a packing only if the entire configuration is isolated at its radius. For every sufficiently large $n$ we construct linearly many different radii strictly below the optimum, each with exponentially many such packings up to relabeling and square symmetries. In any compact subinterval of the open band from $0.549793\ldots$ to $0.845835\ldots$ the densities form an $O(1/n)$-net. Both endpoints are limits along all population sizes. Along subsequences the resulting interval extends to the hexagonal density. The construction inserts strips of variable integer width in a tiling with regular dodecagons. Two conserved sums of angular velocities give rigidity for every choice of widths. We also bound the total number of packings by encoding contact graphs as rooted maps, count weak local maximum values in the presence of movable disks, and prove exponential bounds and density intervals for balls in fixed-dimensional cubes.
+How many different radii can jam $n$ equal disks in a fixed unit square, and which densities can occur in the limit? We count a packing only if the entire configuration is isolated at its radius. For every sufficiently large $n$ we construct linearly many different radii strictly below the optimum, each with exponentially many such packings up to relabeling and square symmetries. In any nondegenerate compact subinterval of the open band from $0.549793\ldots$ to $0.845835\ldots$ the densities form an $O(1/n)$-net. Both endpoints are limits as the population tends to infinity through all integers. Along subsequences the resulting interval extends to the hexagonal density. The construction inserts strips of variable integer width in a tiling with regular dodecagons. Two conserved sums of angular velocities give rigidity for every choice of widths. We prove that the exponential growth rate exists when the entire underlying frame is retained. Rooted maps bound the total count and a reduction to stressed contacts gives a separate bound on local maximum values with movable disks. For balls in fixed-dimensional cubes we obtain exponential counts and density intervals.
 \end{abstract}
 \noindent\textbf{Keywords}\quad Equal disks $\cdot$ Collective jamming $\cdot$ Rigidity $\cdot$ Planar maps $\cdot$ Packing density\par
 \noindent\textbf{Mathematics Subject Classification (2020)}\quad 52C15, 52C25, 05C30, 05B40\par
@@ -88,16 +88,16 @@ Let $I$ be a nondegenerate compact interval contained in $(\philo,\phihi)$. Ther
  B(n,r)\ge \exp(c_I n)\quad(r\in D_n),\qquad
  \sup_{\phi\in I}\min_{r\in D_n}|n\pi r^2-\phi|\le C_I/n .
 \end{equation}
-For $I\subseteq[\philo,\phihi]$ the same assertion holds with $c_I\sqrt n$ radii and error $C_I/\sqrt n$, still with $\exp(c_I n)$ packings per radius.
+For every nondegenerate compact interval $I\subseteq[\philo,\phihi]$ the same assertion holds with $c_I\sqrt n$ radii and error $C_I/\sqrt n$, still with $\exp(c_I n)$ packings per radius.
 \end{theorem}
 
 \begin{theorem}[Counting]\label{thm:count}
 For all sufficiently large $n$ the total number is bounded by
 \begin{equation}\label{eq:count}
- 1.35199237^n < B(n) = O\bigl(n^{-2}\lambda^n\bigr),
+ 1.35381830^n < B(n) = O\bigl(n^{-2}\lambda^n\bigr),
  \qquad \lambda=18.87811086\ldots .
 \end{equation}
-In particular $B(n)=\exp(\Theta(n))$. The same upper bound holds for the number of distinct positive local maximum values of $G$, allowing non-strict maxima. For at least a linear number of distinct interior values $r$, we have $B(n,r)>1.35199237^n$ and there is also a weak local maximum at $r$ with a positive proportion of independently movable disks.
+In particular $B(n)=\exp(\Theta(n))$. The number of distinct positive local maximum values of $G$, allowing non-strict maxima, is $O(n^{-5/2}(9+4\sqrt5)^n)$. For at least a linear number of distinct interior values $r$, we have $B(n,r)>1.35381830^n$ and there is also a weak local maximum at $r$ with a positive proportion of independently movable disks.
 \end{theorem}
 
 \begin{theorem}[Limits]\label{thm:limits}
@@ -119,15 +119,15 @@ Write $M(r)=\{x:G(x)\ge r\}$. Weak local maxima at height $r$ form
 $M(r)\setminus\overline{\bigcup_{s>r}M(s)}$.
 Strict local maxima at $r$ are exactly the isolated points of $M(r)$.
 We use the neighbourhood interpretation of \cite[Lemma~1]{Hinow}, with the union over higher levels as above.\footnote{The display for $C(r)$ in \cite[Section~2]{Hinow} has an intersection under the closure. Taken over all $s>r$ that intersection would always be empty.}
-We count values of $G$ at local maxima. A net change in the number of connected components across a level would involve possible splittings elsewhere as well.
+The set of weak maxima at level $r$ is relatively open in $M(r)$, so its isolated points are also isolated in $M(r)$. We interpret the final question in \cite{Hinow} in this fixed-cube sense. We count values of $G$ at local maxima. A net change in the number of connected components across a level would involve possible splittings elsewhere as well.
 
-In the terminology of \cite{TS01,DTSC04,DTSC04LP,TS10}, our test is collective jamming at fixed walls with no rattlers discarded. \emph{Local} jamming tests a single moving disk at a time. The sparse examples of Kahle \cite{Kahle12} use that test. \emph{Strict} jamming in the deformation sense admits volume-nonincreasing changes of the container. A strict local maximum of $G$ tests only the fixed container. Here a packing with a fully jammed subpacking may be partially jammed, with other disks free to move. Saturation concerns the possibility of inserting another disk. Many fully jammed packings below admit insertions.
+We use the fixed-wall collective test of \cite{TS01,DTSC04,DTSC04LP,TS10}, retaining every disk and including packings in which all disks touch the boundary. \emph{Local} jamming tests a single moving disk at a time. The sparse examples of Kahle \cite{Kahle12} use that test. \emph{Strict} jamming in the deformation sense admits volume-nonincreasing changes of the container. A strict local maximum of $G$ tests only the fixed container. Here a packing with a fully jammed subpacking may be partially jammed, with other disks free to move. Saturation concerns the possibility of inserting another disk. Many fully jammed packings below admit insertions.
 
 The infinitesimal criterion and rigid subpacking argument go back to Connelly \cite[Theorems~5.2 and~9.1]{Connelly1988}, \cite[Section~2]{Connelly2008}. Hinow's active-function comparison \cite[Proposition~1]{Hinow} and the support comparison in \cite[Section~3]{MaPoly} lead directly to uniqueness for a named contact graph. We give the short proofs, including the transfer of a rigid subpacking back to its original positions. An exponential planar upper bound can already be deduced from the plane encoding and polynomial-system bound in \cite{MaNotes}. Here we exploit the restrictions at vertices of degree three to obtain the constant in \eqref{eq:count}. For periodic finiteness results with fixed orbit counts see \cite[Theorems~6.1 and~6.4]{CSS14}.
 
 \subsection{Patterns, entropy and density}
 
-Vacancy counts in lattices, including reinforcement of the Kagom\'e arrangement, were studied in \cite{SST03,DTSC04,Donev06}. Donev, Stillinger and Torquato \cite{DST06,DST07} argued for exponential multiplicity over a density range in binary mixtures. Ashwin and Bowles \cite{AB09T,AB09,BA11} used tiles and transfer matrices, in particular for a channel of bounded width in disk diameters. For additional channel states see \cite{ZGM20}. Counts for constrained families and numerical estimates of entropy motivate a question which is also important here. How much of the configuration space does a proposed list of local choices exhaust? We prove completeness only for fillings inside an individual fixed dodecagon, then use the list for a lower bound on the unrestricted count.
+Vacancy counts in lattices, including reinforcement of the Kagom\'e arrangement, were studied in \cite{SST03,DTSC04,Donev06}. Donev, Stillinger and Torquato \cite{DST06,DST07} argued for exponential multiplicity over a density range in binary mixtures. Ashwin and Bowles \cite{AB09T,AB09,BA11} used tiles and transfer matrices, in particular for a channel of bounded width in disk diameters. For additional channel states see \cite{ZGM20}. Counts for constrained families and numerical estimates of entropy motivate a question which is also important here. How much of the configuration space does a proposed list of local choices exhaust? We classify fillings inside a fixed dodecagon. For all jammed fillings retaining the unextended frame we prove existence of a limiting entropy by joining square blocks inside rings of full cells. Both results give lower bounds for the unrestricted count.
 
 Two precedents concern the geometry especially closely. Connelly, Shen and Smith \cite[Section~9.1]{CSS14} used regular dodecagonal holes, the stress from face centres and angle propagation to prove consistent collective jamming on a torus. Their period has 16 sites and area $11+6\sqrt3$. Klatt et al.\ \cite[Section~V and Appendices G, I]{KARGT26} describe a periodic packing admitting independent two- and three-disk fillings. Thus independent choices at different populations are already present in the literature. Periodic assignments need not have the reflections required for square walls.
 
@@ -137,7 +137,7 @@ Our starting square with 27 sites, its assembly with 23 sites per bulk period an
 
 \subsection{The contact test}
 
-For balls of radius $r$, subtract $r$ in each coordinate and divide by $2r$. In these units the centres $p_i$ are in $[0,W]^d$, with separation at least one, and
+For balls of radius $r>0$, subtract $r$ in each coordinate and divide by $2r$. In these units the centres $p_i$ are in $[0,W]^d$, with separation at least one, and
 \begin{equation}\label{eq:physical}
  W=\frac{1}{2r}-1,\qquad r=\frac1{2(W+1)}.
 \end{equation}
@@ -149,7 +149,7 @@ The unit cube is the \emph{physical} container. Its centre box in diameter units
 on the corresponding contacts. A bar motion requires equality in the specified pair constraints. Throughout, the one-ball case at $W=0$ is rigid and can be treated separately.
 
 \begin{lemma}\label{lem:contact}
-Full jamming is equivalent to triviality of the cone \eqref{eq:cone}, and also to the absence of a nonconstant feasible continuous path starting at the packing. Suppose $p$ is fully jammed and every contact of $p$ is a contact of $q$ in a centre box of width $U\ge W$. Then $p=q$ and $U=W$.
+Full jamming is equivalent to triviality of the cone \eqref{eq:cone}, and also to the absence of a nonconstant feasible continuous path starting at the packing. Suppose $p$ is fully jammed and on the same labels and with the same wall names every contact of $p$ is a contact of $q$ in a centre box of width $U\ge W$. Then $p=q$ and $U=W$.
 \end{lemma}
 \begin{proof}
 Any admissible $v$ gives a short feasible straight motion $p+tv$, $t\ge0$, by the nonnegative quadratic term in each squared distance. Inactive inequalities persist by continuity. Conversely, from distinct feasible points tending to $p$, take a limit of normalized displacement vectors. Dividing the active constraints by the displacement norm gives \eqref{eq:cone} for this unit vector. An isolated point cannot be left by a continuous path.
@@ -165,7 +165,7 @@ Thus $p=q$. Every connected component of the ball contact graph touches every wa
 A packing of positive radius is a weak local maximum of $G$ at that radius if and only if it contains a nonempty fully jammed subpacking at the same radius. In particular, writing $B_d(k)$ for the analogue of $B(k)$ in dimension $d$, the number of such values at size $n$ is at most $\sum_{k=1}^n B_d(k)$.
 \end{proposition}
 \begin{proof}
-Restriction to the subpacking proves sufficiency. Assume $W>0$ and weak maximality. Work at fixed $W$ in a small open neighbourhood in which all originally inactive inequalities stay strict and a larger physical radius is excluded. No feasible configuration there can have every pair distance strictly larger than one. Indeed, a slight contraction towards the box centre would preserve these strict inequalities and make all wall clearances strict in physical units.
+Restriction to the subpacking proves sufficiency. Assume $W>0$ and weak maximality. In the coordinates obtained using the original $r$, work at fixed $W$ in a small open neighbourhood in which all originally inactive inequalities stay strict and a larger physical radius is excluded. No feasible configuration there can have every pair distance strictly larger than one. Indeed, a slight contraction towards the box centre would preserve these strict inequalities and make all wall clearances strict in physical units.
 
 Among feasible points of this neighbourhood take $q$ with the fewest contacting pairs. A short step along any admissible velocity at $q$ must preserve all its pair contacts. In particular, the velocities at the ends of each such pair agree, since unequal velocities give a strictly positive quadratic term. Take all pair endpoints. A motion on them extends by zero to the other labels. If some endpoint has velocity $w\ne0$, choose one maximizing $q_i\cdot w$ among those with that velocity. Moving just this ball at velocity $w$ satisfies the wall signs and all pair signs, since all its neighbours belonged to the same velocity class. This contradicts agreement on its incident pairs. Thus the endpoints form a fully jammed subpacking. All its contacts held at the original configuration. Lemma~\ref{lem:contact} restores the original positions. If $W=0$, the sole ball itself suffices.
 \end{proof}
@@ -192,7 +192,7 @@ For a fully jammed packing, $\Gamma$ is simple and $3$-connected, with a plane e
 \begin{proof}
 Draw contacts as straight segments. A point at parameter $t$ on a unit segment is at squared distance at least $1-t(1-t)\ge 3/4$ from a third centre, by expanding the square. It cannot lie on a disjoint contact segment, whose nearer endpoint would be at most $1/2$ away. Contacts sharing an endpoint have distinct directions. Outside each side draw a fan from the corresponding wall vertex to its contacts. The four fans occupy disjoint exterior strips and the wall cycle can run outside them.
 
-If only walls are deleted, every ball component reaches every surviving wall. If at least one disk is deleted, the surviving walls stay connected after at most two deletions. Seek $u\in\R^2$ and $s\in\R$ such that $u\cdot p_i=s$ for every deleted disk and $u$ is parallel to every deleted wall. There are at most two homogeneous equations, so a nonzero solution exists and $u\ne0$. In a surviving component missing the walls, reverse signs if necessary so that the largest projection onto $u$ is at least $s$. A maximizing disk could move alone with velocity $u$. Its contacts with surviving disks are in that component and the deleted disks have projection $s$. This contradicts \eqref{eq:cone}.
+If only walls are deleted, every ball component reaches every surviving wall. If at least one disk is deleted, the surviving walls stay connected after at most two deletions. Seek $u\in\R^2$ and $s\in\R$ such that $u\cdot p_i=s$ for every deleted disk and $u$ is parallel to every deleted wall. There are at most two homogeneous equations, so a nonzero solution exists and $u\ne0$. In a surviving component missing the walls, reverse signs if necessary so that the largest projection onto $u$ is at least $s$. A maximizing disk could move alone with velocity $u$. Its contacts with surviving disks are in that component and the deleted disks have projection $s$. This contradicts triviality of the cone in Lemma~\ref{lem:contact}.
 
 At a disk use the directions towards its touching neighbours, taking outward unit normals for walls. They must positively span the plane, or the disk could move alone. Two neighbours joined by an edge give directions at $60^\circ$ for two disks and $90^\circ$ for a wall and a disk or two walls. With three directions, all three circular gaps are strictly below $180^\circ$. Two such adjacencies would give two gaps at most $90^\circ$ each, an impossibility.
 \end{proof}
@@ -235,7 +235,37 @@ Let $\rho$ be the unique root in $(0,1/3)$ of $\rho(1-\rho)^2=1/\tau$ and take $
  \qquad \rho^j(1-\rho)^{2j+s}=\tau^{-j}(1-\rho)^s .
 \]
 As $s/(3j+s)=\Theta(1)$, Lemma~\ref{lem:trees} and \eqref{eq:maps} yield the upper bound in Theorem~\ref{thm:count} with
-$\lambda=\tau(1-\rho)^2=1/\rho$. Summing the bound for $k\le n$ preserves its order by geometric decay, so Proposition~\ref{prop:weak} gives the same estimate for weak maximum values.
+$\lambda=\tau(1-\rho)^2=1/\rho$. Summing the bound for $k\le n$ preserves its order by geometric decay, so Proposition~\ref{prop:weak} already gives the same estimate for weak maximum values. The next argument improves it.
+
+\subsection{A smaller bound for the number of radii}\label{sec:stress-values}
+
+A single equilibrium often determines the radius even when it leaves positions unspecified. Let $V(n)$ count the distinct positive weak local maximum values for $n$ disks.
+
+\begin{proposition}\label{prop:values}
+For the unit square,
+\[
+ V(n)=O\bigl(n^{-5/2}(9+4\sqrt5)^n\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Suppose $n>1$. At such a maximum take a fully jammed subpacking by Proposition~\ref{prop:weak}. A \emph{stress} is a nonzero nonnegative linear dependence among the rows of \eqref{eq:cone}, writing all inequalities with the same sign. One exists, since otherwise the convex hull of the rows could be strictly separated from zero, giving an admissible nonzero velocity. Choose a stress of minimal support and discard all unused disks. The supported rows have just one independent dependence. Otherwise a second dependence would allow a change of the positive coefficients until one first vanishes. Similarly the supported disk graph is connected, since a component would supply a dependence by itself.
+
+Translation in each axis shows that opposite walls are used together. Testing dilation shows that some wall is used. If an axis has no supported wall, scale just that coordinate. Every supported pair must then have zero difference in that coordinate. The disks form a straight chain between the two used walls, so $W$ is a positive integer at most $n-1$.
+
+Suppose all four walls are used. At each disk the supported directions have positive weights summing vectorially to zero. They either positively span the plane or are two opposite directions. Suppress the $v$ disks of the latter kind, recording the number suppressed along each edge. Write $u$ for the remaining number of disks. Every suppressed chain is straight and one ending on a wall is normal to that wall. A chain from wall to wall would be a whole component, impossible here. Thus $u\ge1$. Straightness and uniqueness of the normal ray exclude loops and parallel edges. With the wall cycle restored, the resulting graph is a simple plane map by suppression in the original drawing. It is $3$-connected by the projection argument in Lemma~\ref{lem:planar}. Indeed the surviving disk graph is connected to all four walls, and that argument after deleting one or two disks uses only positive spanning at the maximizing disk, the directions of edges to disk neighbours and the normals to incident walls.
+
+Let $\ell$ count its edges other than the wall cycle. The $v$ independent single-site transverse velocities belong to the kernel of the supported rows before suppression. Their rank is at most $2(u+v)-v$. There is just one dependence and suppression removes $v$ edges, giving $\ell\le2u+1$.
+
+The rooted map and the edge counts determine $W$. Expand the chains and compare two realizations of widths $W\le U$. For the displacement $p-q$ at the first, every supported rate is nonnegative by the common-contact identity in Lemma~\ref{lem:contact}. At a supported upper wall the rate is $U-W$. The weighted sum vanishes, forcing equality.
+
+By Tutte's count of rooted $3$-connected maps with $e$ edges \cite[Eq.~(8.17)]{Tutte63}, their number is $O(4^e e^{-5/2})$. Summing up to $e=2u+5$ gives $O(16^u u^{-5/2})$. The $\ell$ edge counts sum to at most $n-u$, giving at most $\binom{n+u+1}{n-u}$ choices. For $u<n/2$ the resulting sum over $u$ is $O(n(8\sqrt2)^n)$ by the binomial theorem. For $u\ge n/2$ take out $O(n^{-5/2})$ and use
+\[
+ \sum_{u=0}^n 16^u\binom{n+u+1}{n-u}
+ =[z^n]\sum_{u\ge0}\frac{(16z)^u}{(1-z)^{2u+2}}
+ =[z^n]\frac1{1-18z+z^2}.
+\]
+The two simple poles give the asserted bound.
+\end{proof}
 
 \section{The dodecagonal array}\label{sec:array}
 
@@ -277,7 +307,7 @@ It has $(s_i+1)(s_j+1)$ squares. Complete the strip above a horizontal band by j
  (c_i+h+k,c_j+\tfrac12)\quad(0\le k\le s_i),\qquad
  (c_i+a+k,c_j+a)\quad(0\le k\le s_i+1) .
 \]
-The rows differ in height by $\sigma/2$, with horizontal offset $1/2$. Their unit intervals and the new edges form $2s_i+1$ equilateral triangles. Use the reflected strip below and the transposed strips on vertical bands. At $s_i=0$ the two facing sides coincide, with one triangle on each side. These pieces tile the plane. Indeed the end edges of each strip are the two sloping dodecagon sides adjoining that gap, and the long sides coincide with the patch and band boundaries. This also partitions each rectangle $[c_i,c_{i+1}]\times[c_j,c_{j+1}]$ into the patch, four strips, four half-bands and four quarter dodecagons.
+The rows differ in height by $\sigma/2$, with horizontal offset $1/2$. Their unit intervals and the new edges form $2s_i+1$ equilateral triangles. Use the reflected strip below and the transposed strips on vertical bands. At $s_i=0$ the two facing sides coincide, with one triangle on each side. These pieces tile the plane. Indeed the end edges of each strip are the two sloping dodecagon sides adjoining that gap, and the two rows coincide with the patch and band boundaries. This also partitions each rectangle $[c_i,c_{i+1}]\times[c_j,c_{j+1}]$ into the patch, four strips, four half-bands and four quarter dodecagons.
 
 \begin{figure}[htbp]
 \centering
@@ -356,10 +386,10 @@ Reflect the scaffold successively in the four walls, reflecting each prescribed 
 
 Start with an admissible velocity. At wall sites temporarily project it onto the tangent line. This can only increase each edge rate $(p_i-p_j)\cdot(v_i-v_j)$, since the removed velocity points into the box. There are no sites at the corners. Reflect the projected field as vectors. The values agree on the seams, so the resulting periodic field has nonnegative rates on all tiling edges.
 
-Give each side a positive weight equal to the sum of the apothems of its incident faces. These apothems are $\sigma/6,1/2,h$. At each vertex the sum of the weighted vectors to its neighbours vanishes. In fact rotating each such vector by a quarter turn gives the difference of the two face centres in cyclic order, and these differences telescope. Sum the scalar products with the velocities over one period, pairing the two ends of every edge modulo the period. This gives zero for the weighted sum of the nonnegative edge rates. Thus they all vanish. In particular every original projection removed zero normal velocity, since at each wall site at least one edge goes strictly inside. Hence the original velocity already satisfies the wall equalities.
+Give each side a positive weight equal to the sum of the apothems of its incident faces. These apothems are $\sigma/6,1/2,h$. At each vertex the sum of the weighted vectors to its neighbours vanishes. In fact rotating each such vector by a quarter turn gives the difference of the two face centres in cyclic order, and these differences telescope. Sum the scalar products with the velocities over one period, pairing the two ends of every edge modulo the period. This gives zero for the weighted sum of the nonnegative edge rates. Thus they all vanish. On $u=v$ each wall site has both coordinates equal to $c_i+a+k$ for $0\le k\le s_i+1$. An incident square side enters the interior. Increase $u$ by one if $k<s_i+1$ and otherwise decrease $v$ by one. The other walls follow by reflection. Any nonzero normal component removed at a wall would have strictly increased the rate on such a side, which is impossible. Hence the original velocity already satisfies the wall equalities.
 
 \smallskip\noindent\textbf{Rates on the frame.}
-Write $J(u,v)=(-v,u)$. For an edge vector $d$ the velocity difference is $\lambda_d Jd$. Its angular rate $\lambda_d$ is independent of the choice of direction. Summing around a triangle gives one rate for all three edges. Around a square it equates the rates on opposite sides. These assertions follow from linear independence of any two consecutive sides.
+Write $J(u,v)=(-v,u)$. For an edge $e$ with vector $d_e$ the velocity difference is $\lambda_e Jd_e$. Its angular rate $\lambda_e$ is independent of the choice of direction. Summing around a triangle gives one rate for all three edges. Around a square it equates the rates on opposite sides. These assertions follow from linear independence of any two consecutive sides.
 
 Write $\alpha_{ij},\beta_{ij}$ for the rates of the horizontal and vertical edges, respectively, of the patch northeast of $(i,j)$. All horizontal edges along its lower boundary have the same rate, since the adjacent triangular strip is a chain of edge-sharing triangles. Opposite sides propagate this rate through the patch, and likewise for vertical edges. A single triangle suffices at zero band width. Let $\xi_{ij}$ denote the rate of the right vertical edge of dodecagon $(i,j)$ and $\eta_{ij}$ that of its top horizontal edge. The rates pass across the bands to the facing dodecagons by the opposite-side rule, or by coincidence.
 
@@ -373,7 +403,7 @@ Starting at $(h,1/2)$ relative to the centre and going counterclockwise, the twe
  \end{array}
 \end{equation}
 Here the oblique edges use the adjoining triangular strips. Put
-$U_{ij}=\alpha_{ij}+\sigma\beta_{ij}$ and $V_{ij}=\sigma\alpha_{ij}+\beta_{ij}$. The sum of $\lambda_d d$ along a rim is zero by telescoping velocity differences and applying $J^{-1}$. The northeast pair of edges has vectors $(-1/2,\sigma/2),(-\sigma/2,1/2)$ and contributes $(-U_{ij},V_{ij})/2$. Reflecting the signs in the other three quadrants gives the two conservation laws
+$U_{ij}=\alpha_{ij}+\sigma\beta_{ij}$ and $V_{ij}=\sigma\alpha_{ij}+\beta_{ij}$. The sum of $\lambda_e d_e$ along a rim is zero by telescoping velocity differences and applying $J^{-1}$. The northeast pair of edges has vectors $(-1/2,\sigma/2),(-\sigma/2,1/2)$ and contributes $(-U_{ij},V_{ij})/2$. Reflecting the signs in the other three quadrants gives the two conservation laws
 \begin{equation}\label{eq:invariants}
  C_i=\eta_{ij}+\frac{U_{ij}+U_{i-1,j}}{2},
  \qquad
@@ -534,11 +564,11 @@ In this cavity a filling is fully jammed relative to the rim if and only if no i
 \end{equation}
 \end{proposition}
 \begin{proof}
-Let $x$ be an added centre, $b=\|x\|$. The nearest angular rim direction differs by at most $15^\circ$. As $R\cos15^\circ=h$, separation implies
+Let $x$ be an added centre, $b=\|x\|$. For $b>0$ the nearest angular rim direction differs by at most $15^\circ$. As $R\cos15^\circ=h$, separation implies
 \[
  1\le b^2+H-Hb,\qquad (b-1)(b-(H-1))\ge0.
 \]
-Since $b\le R<H-1$, we have $b\le1$. Equality forces the direction to be a tip. Conversely two rim contacts require a tie for the nearest direction, so $b=1$ and the site is a tip.
+Since $b\le R<H-1$, we have $b\le1$, also true at the origin. Equality forces the direction to be a tip. Conversely two rim contacts require a tie for the nearest direction, so $b=1$ and the site is a tip.
 
 Suppose no disk can move alone. Each noncentral $x$ has a rim contact. Otherwise moving it radially outwards is admissible, since on a contact with another added centre $y$,
 $2x\cdot(x-y)=1+\|x\|^2-\|y\|^2>0$.
@@ -580,14 +610,14 @@ With only population sizes $0,4,7$ allowed the factor $6/7$ can be replaced by $
 The unfilled frame has $28m^2$ contacts and $8m$ wall incidences. Each twenty-site cell has twelve rim and sixteen further edges, with none shared or crossing the seams. There are no unlisted unit contacts. In the full tiling a vertex is at distance at least $\sqrt3/2$ from every nonincident side of each face containing it, by the segment estimate in Lemma~\ref{lem:planar}. Vertices with no common face thus have separation at least $\sqrt3$ by their disjoint open face neighbourhoods of that radius. In a common face only neighbours touch.
 
 Let $f$ be the number of seven-site wheels and $E_*$ the total number of active rows, including walls. One wheel together with its rim has $19$ sites and $36$ bars. Besides the three rigid motions there is a fourth bar motion. In coordinates relative to the wheel centre take
-$(u,v)\mapsto(\bar v,\bar u)$, where the bar denotes conjugation in $\mathbb Q(\sqrt3)$. On the unit edge directions $0,60,120$ degrees this gives $Jd$ and on the directions $30,90,150$ degrees it gives $-Jd$. Thus the rank is at most $34$. Each wheel supplies two independent row relations. Their restrictions to the added edges remain independent, since the rim cycle alone has independent rows by the nonparallel directions at each vertex. These sets of added edges are disjoint. There is also a relation nonzero at a given wall row, since otherwise its coordinate vector would belong to the column space and give a nonzero admissible motion. The matrix has rank $2n$ by jamming, whence $2n+2f+1\le E_*$.
+$(u,v)\mapsto(\bar v,\bar u)$, where the bar denotes conjugation in $\mathbb Q(\sqrt3)$. On the unit edge directions $0,60,120$ degrees this gives $Jd$ and on the directions $30,90,150$ degrees it gives $-Jd$. The two distinct angular rates exclude a rigid motion. Thus the rank is at most $34$. Each wheel supplies two independent row relations. Their restrictions to the added edges remain independent, since the rim cycle alone has independent rows by the nonparallel directions at each vertex. These sets of added edges are disjoint. There is also a relation nonzero at a given wall row, since otherwise its coordinate vector would belong to the column space and give a nonzero admissible motion. The matrix has rank $2n$ by jamming, whence $2n+2f+1\le E_*$.
 
 A filling with $s$ added disks and $e$ added contacts contributes $e-2s-2\mathbf1_{s=7}$ to the surplus, which must total at least $4m^2+1$. Proposition~\ref{prop:alphabet} applies since even a single-disk motion would be forbidden. For the centre and $k$ tips, $e=3k+j$ where $j$ counts gaps of size two. For $k=3,4,5,6$ the maximum $j$ is respectively $1,2,4,6$ by the gap sum. The hollow six has $e=18$. Hence the surplus is at most $7s/6$ in general and at most $8s/7$ in the restricted case. Summation proves the result.
 \end{proof}
 
 \subsection{Independent choices at a prescribed mean}
 
-The coefficient argument applies to any rigid array admitting independent choices of fillings with disjoint regions of recovery. Suppose the array has $S$ compulsory sites with $W_0$ distinguishable realizations, and $M$ equivalent optional cavities. A filling type $j$ has population $w_j$ and $b_j>0$ realizations. If restriction to the regions recovers the choices, the number of point sets at population $S+k$ is
+The coefficient argument applies to any rigid array admitting independent choices of fillings with disjoint regions of recovery. Suppose the array has $S$ compulsory sites with $W_0$ distinguishable realizations, and $M$ equivalent optional cavities. A filling type $j$ has population $w_j$ and $b_j>0$ realizations. Assume all combinations are feasible and locked, and that the point set recovers the compulsory realization as well as every filling. The number of point sets so constructed at population $S+k$ is
 \[
  W_0[z^k]Z(z)^M,\qquad Z(z)=\sum_j b_j z^{w_j}.
 \]
@@ -631,9 +661,9 @@ Indeed the left side decreases and the right side increases from $1$. In the inf
 \[
  \liminf_{n\to\infty} B(n)^{1/n}\ge\mu .
 \]
-There is a uniform version for the linear family of radii. For every compact interval $I$ as in the open-band assertion of Theorem~\ref{thm:main} and every $c<\min_I s_{\rm arr}$, one can require $B(n,r)\ge\exp(cn)$ throughout the selected set, allowing the mesh constants to depend on $c$. Indeed one may decrease $\varepsilon$ in \eqref{eq:constants}. If no positive choice sufficed, there would be counterexamples to this coefficient bound in \eqref{eq:inventory} with $n\to\infty$, $p/\sqrt n\to0$ and, after extraction, $n\pi r^2\to\phi\in I$. Then $m/\sqrt n\to\sqrt{P/\phi}$, $E/n\to0$ and $(n-S)/M\to(2\phi/P-39)/3\in(0,7)$. By Lemma~\ref{lem:entropy} the logarithm of the right side of \eqref{eq:inventory} divided by $n$ tends to $s_{\rm arr}(\phi)>c$, a contradiction.
+There is a uniform version for the linear family of radii. For every compact interval $I$ as in the open-band assertion of Theorem~\ref{thm:main} and every $c<\min_I s_{\rm arr}$, one can require $B(n,r)\ge\exp(cn)$ throughout the selected set, allowing the mesh constants to depend on $c$. Indeed one may decrease $\varepsilon$ in \eqref{eq:constants}. If no positive choice sufficed, the right side of \eqref{eq:inventory} would fall below $\exp(cn)$ along a sequence with $n\to\infty$, $p/\sqrt n\to0$ and, after extraction, $n\pi r^2\to\phi\in I$. Then $m/\sqrt n\to\sqrt{P/\phi}$, $E/n\to0$ and $(n-S)/M\to(2\phi/P-39)/3\in(0,7)$. By Lemma~\ref{lem:entropy} the logarithm of the right side of \eqref{eq:inventory} divided by $n$ tends to $s_{\rm arr}(\phi)>c$, a contradiction.
 
-Take a small closed interval around the maximizing fraction and $c>\log 1.35199237$ below the minimum there. The movable-disk construction still applies to these same parameters, completing Theorem~\ref{thm:count}. The calculation concerns a specified family and does not identify the entropy of all jammed packings.
+Take a small closed interval around the maximizing fraction and $c>\log 1.35199237$ below the minimum there. The movable-disk construction still applies to these same parameters. Section~\ref{sec:join} improves this numerical bound. The calculation concerns a specified family and does not identify the entropy of all jammed packings.
 
 \begin{figure}[htbp]
 \centering
@@ -641,6 +671,86 @@ Take a small closed interval around the maximizing fraction and $c>\log 1.351992
 \caption{Left, proven intervals of limiting fractions, with the original 23-site bulk prescription shown for comparison. Right, the exponential rate per disk in \eqref{eq:rate} for the checkerboard. The upper endpoint of this curve refers to the largest population per array.}
 \label{fig:spectrum}
 \end{figure}
+
+\section{Entropy with the entire frame retained}\label{sec:join}
+
+Does the count at a given density have a limiting exponential rate when no set of compulsory wheels is specified? We prove this for all fully jammed fillings of the unextended frame. The argument requires a way to replace the fixed walls around a smaller packing.
+
+For $p=0$ retain the entire frame. Permit arbitrary additions inside the interior dodecagons and no others. Write
+\[
+ U(m)=30m^2-10m+7.
+\]
+By Proposition~\ref{prop:alphabet}, this is the maximum population. Let $A_m(d)$ count fully jammed point sets of population $U(m)-d$ in this family, in fixed coordinates. We call $d$ the deficit. No particular wheels are required.
+
+\begin{lemma}[Replacement inside a ring]\label{lem:ring}
+In an array with a wheel in every cell, select disjoint square blocks of cells. Each block must have a surrounding one-cell ring inside the array, disjoint from every block. Rings may overlap. In each block of side $a$ one may independently install any packing counted by $A_a(d)$. Junctions outside the strict interiors of the blocks may receive arbitrary letters of \eqref{eq:alphabet}. The result is fully jammed. This also holds for expanded arrays provided each block and its ring lie in a translated copy of the ordinary unextended geometry.
+\end{lemma}
+
+\begin{proof}
+For now leave the exterior junctions empty, including those on block boundaries. Given an admissible velocity, restrict to the frame and the wheels outside the blocks. The reflection and stress step of Theorem~\ref{thm:steel} uses no covering assumption and gives bar equations everywhere on this restriction.
+
+On any ordinary full cell the velocity at each of its 27 points $z$ in the $u,v$ coordinates is of the form
+\begin{equation}\label{eq:ring}
+ b+\lambda Jz+\nu\,(\bar z_2,\bar z_1),\qquad b\in\R^2,\quad\lambda,\nu\in\R,
+\end{equation}
+where the bar is conjugation in $\mathbb Q(\sqrt3)$. Indeed the rim rates alternate by the wheel argument. Their two values determine the rates on the wheel and on the eight triangles attaching the side points to the rim. All edges of a given direction modulo $60^\circ$ have the same rate. The last two fields in \eqref{eq:ring} have rate pairs $(1,1)$ and $(1,-1)$ on these two classes. Matching the rates leaves only a translation. All coordinates in the array belong to the indicated field.
+
+Two adjacent full cells have the same parameters. The shared points differ by $(q,\pm q)$ with $q\ne0$. The two additive maps in the last two terms send this vector to a perpendicular and a nonzero parallel vector, respectively. Equality of the velocity differences determines $\lambda,\nu$, then one shared value determines $b$. Thus every ring has one formula on the entire boundary of its block.
+
+Temporarily replace each block interior by the ordinary frame with a wheel in each cell, extending the velocities by that ring's formula. In the ordinary geometry every frame edge lies in a cell and no contact crosses the seam. Each wheel touches only its own rim. The extended velocity is admissible on the fully prescribed array, hence vanishes by Theorem~\ref{thm:steel}. This fixes all block boundaries and the whole exterior in the original field. Restriction to each original block now satisfies its fixed-wall constraints, giving zero everywhere. The remaining junctions can be filled once the frame is locked.
+\end{proof}
+
+Define $K$ to be the closed convex hull of the pairs
+\begin{equation}\label{eq:hull}
+ \left(\frac d{(a+1)^2},\ \frac{\log A_a(d)}{(a+1)^2}\right)
+ \quad (a\ge1,\ A_a(d)>0).
+\end{equation}
+The extra unit allows for shared rings. Write $[0,y_*]$ for its horizontal projection and $f(y)$ for its upper boundary. This set is compact by the finite alphabet. The checkerboard and Proposition~\ref{prop:sparse} give
+\[
+ 21/2\le y_*\le74/7 .
+\]
+The function $f$ is concave and upper semicontinuous, hence continuous also at the endpoints by comparison with chords. Moreover $f(0)=2\log 2$. All wheels give the lower bound. For $0<z<1$, the inequality
+$A_a(d)z^d\le(2+172z)^{2a^2}$
+gives $f(y)+y\log z\le2\log(2+172z)$ by passage to the closed convex hull. Take $y=0$ and let $z$ decrease to zero.
+
+\begin{theorem}\label{thm:frame-rate}
+For any integers $d_m$ with $d_m/m^2\to y\in(0,y_*)$, the counts are eventually positive and
+\[
+ m^{-2}\log A_m(d_m)\longrightarrow f(y).
+\]
+If $A(n)$ counts these packings at population $n$ over all $m$, modulo the square symmetries, then
+\[
+ \lim_{n\to\infty}\frac{\log A(n)}n
+ =\max_{0\le y\le y_*}\frac{f(y)}{30-y}.
+\]
+\end{theorem}
+
+\begin{proof}
+The upper estimate on each sequence follows from \eqref{eq:hull} and continuity. For a lower estimate choose any $\delta>0$. Some finite convex combination in \eqref{eq:hull} has first coordinate exactly $y$ and second coordinate greater than $f(y)-\delta$. Indeed approximate the upper boundary point, then mix with a fixed point on the opposite side of $y$ to correct the first coordinate at arbitrarily small cost.
+
+Divide the index square into strips with widths proportional to the coefficients of this combination, rounded to integers. In the strip of weight $w$ assigned to a block of side $a$, use grids of pitch $a+1$ in both directions and leave a one-cell margin at each strip boundary. This gives $wm^2/(a+1)^2+O(m)$ blocks. Each uses $(a-1)^2$ internal junctions. Since the list of sizes is fixed, at least $\xi m^2$ exterior junctions remain for some $\xi>0$.
+
+Omit a fraction $\eta$ of each group of blocks, rounded to integers, with $0<\eta y<\xi$ and $\eta<1$. Outside the installed blocks start with all wheels. The deficit contributed by a block is exactly its local deficit, since the frame is unchanged and its boundary junctions are counted outside. The total deficit is $(1-\eta)ym^2+O(m)$. To reach $d_m$ hollow one wheel at each of the requisite $\eta ym^2+o(m^2)$ exterior junctions. This is possible for all large $m$. By Lemma~\ref{lem:ring} all block choices coexist and are recovered in their own regions. The lower limit is at least $(1-\eta)(f(y)-\delta)$. Let $\eta$ and then $\delta$ tend to zero.
+
+At fixed $n$ there are $O(\sqrt n)$ possible side indices. Taking a subsequence of largest terms in the sum and a convergent subsequence of their normalized deficits gives the asserted upper bound, including when the limiting deficit is an endpoint. Conversely for any interior $y$ choose $m$ nearest to $\sqrt{n/(30-y)}$ and $d=U(m)-n$. The same block proof applies along this sequence of pairs. The symmetry quotient costs at most eight. Continuity gives the result.
+\end{proof}
+
+The argument also transports the rate to a linear mesh. On any nondegenerate compact interval of fractions $\phi=P(30-y)$ with $0<y<y_*$, one may require an exponent per disk strictly below the minimum of $f(y)/(30-y)$, uniformly in \eqref{eq:display}, with adjusted constants. To see this, concentrate the extra width in $s_{m-1}=p$. In the cell indices $i=b+e+1$, $j=b-e$, only a bounded number of diagonals meet a stretched gap. In fact the nonzero gaps have indices congruent to $m-1,m$ modulo $2m$. Exclude blocks whose rings or interiors meet those diagonals or their immediate neighbours. This costs $O(m)$ blocks for fixed sizes. Along a sequence with $p/\sqrt n\to0$ and $n\pi r_{m,p}^2\to P(30-y)$, the required deficit
+$U(m)+E-n$ divided by $m^2$ still tends to $y$. Thus the block proof gives the same lower rate. The compactness argument following \eqref{eq:rate} supplies a common small positive $\varepsilon$, and Lemma~\ref{lem:pell} gives the mesh. Interiority follows from $n< U(m-1)$ for sufficiently small $\varepsilon$ and large $n$, since the limiting deficits stay away from zero.
+
+\subsection{A computable improvement}
+
+There is a simple choice of compulsory wheels that varies from row to row. In the unextended array prescribe the perimeter cells as before. In each row of interior dodecagons with fixed even $i$, forbid two consecutive nonwheels in the $j$ order. All other choices are free. Keep every wheel as part of the scaffold. The proof of Theorem~\ref{thm:steel} applies unchanged once each patch meets a wheel. Indeed every index square strictly inside the diamond meets a selected row in a consecutive pair. If it meets a wall, an index sum or difference at one corner is one step from that wall and hence gives a perimeter wheel. Reflection covers the plane. This argument allows wheels at junctions as well as cell centres.
+
+Write $Z_7(z)=2z^7$ and
+\[
+ \Lambda(z)=\tfrac12\left(Z_7(z)+\sqrt{Z_7(z)^2+4Z_7(z)(Z(z)-Z_7(z))}\right).
+\]
+For $z>0$ the total weight $z^{\text{number of added disks}}$ summed over a constrained row of length $l$ grows as $\Theta_z(\Lambda(z)^l)$. Without endpoint conditions the sums satisfy
+$T_l=Z_7T_{l-1}+Z_7(Z-Z_7)T_{l-2}$ by considering the initial wheel or initial nonwheel followed by a wheel. Here $T_0=1$ and $T_1=Z$. Since $\Lambda^2=Z_7\Lambda+Z_7(Z-Z_7)$, the ratios $T_l/\Lambda^l$ are convex combinations of the preceding two ratios. For $l\ge2$ forcing both ends to be wheels gives $Z_7^2 T_{l-2}$, changing only bounded factors. Each row has endpoints at perimeter cells, and the even and odd rows each contain $m^2+O(m)$ positions in total. The logarithm of the sum of $z^n$ over this family divided by $m^2$ therefore tends to
+$16\log z+\log \Lambda(z)+\log Z(z)$.
+
+Let $\nu>1$ solve $Z(1/\nu)\Lambda(1/\nu)=\nu^{16}$. Monotonicity gives uniqueness. Testing the sign of $x^2-Z_7x-Z_7(Z-Z_7)$ at $x=\nu^{16}/Z$ with $z=1/\nu$ gives $1.35381830<\nu<1.35381831$. At $z=1/\nu$ the last logarithmic limit is zero. Among the $O(m^2)$ populations select a largest weighted term and pass to a subsequence with converging normalized deficit $y$. At least $m^2/2-O(m)$ wheels are required, so $0\le y\le21/2$. For this term $A_m(d)\nu^{-(U(m)-d)}\ge\exp(-o(m^2))$. By \eqref{eq:hull}, $f(y)/(30-y)\ge\log\nu$. By continuity some nondegenerate closed interval strictly inside $0<y<21/2$ gives rates strictly above $\log 1.35381830$. The linear mesh just proved and the movable-disk construction on the same parameters complete Theorem~\ref{thm:count}.
 
 \section{Balls in fixed cubes}\label{sec:cube}
 
@@ -765,7 +875,7 @@ The hexagonal endpoint in Theorem~\ref{thm:limits} cannot be increased. Translat
 
 Let $R(n)$ count the distinct interior fully jammed radii. We have proved $R(n)=\Omega(n)$ and an exponential upper bound. The construction gives many geometries for one side length. A bound on how many different side lengths can arise from an entire class of graphs could help reduce this gap.
 
-Finally, does $n^{-1}\log B(n)$ converge? A density-dependent version is to count only fractions within $\varepsilon$ of a fixed $\phi$, take the upper and lower exponential rates in $n$, then let $\varepsilon\downarrow0$. Do the two rates agree, and on which intervals are they continuous? Equation~\eqref{eq:rate} gives an explicit continuous lower bound on one closed interval. A general concatenation argument would have to match both the radius and the mechanical conditions on each shared boundary.
+Finally, does $n^{-1}\log B(n)$ converge? A density-dependent version is to count only fractions within $\varepsilon$ of a fixed $\phi$, take the upper and lower exponential rates in $n$, then let $\varepsilon\downarrow0$. Do the two rates agree, and on which intervals are they continuous? Equation~\eqref{eq:rate} gives an explicit continuous lower bound on one closed interval. Theorem~\ref{thm:frame-rate} establishes the limit in the family retaining the unextended frame. A general concatenation argument would have to match both the radius and the mechanical conditions on each shared boundary.
 
 \appendix
 \section{Computational verification}\label{sec:verification}
@@ -774,15 +884,17 @@ The proofs in the text do not require numerical rank estimates. The repository \
 
 \subsection{Independent finite checks}
 
-The cell certificate uses coordinates in $\Z[\sqrt3]$ with squared diameter eight. Its integer-pair arithmetic compares $a+b\sqrt3$ with zero using signs and squared magnitudes. The checker reconstructs all contacts. The open and full cells have $28$ and $52$ contacts. It checks positive equilibria, two wheel phases and the four-dimensional space of bar motions of the full cell before wall constraints. A rank of $50$ modulo $13$ using $\sqrt3\mapsto4$ certifies real rank at least $50$, since a nonzero minor after reduction was nonzero before reduction. The four independent displayed motions give the opposite inequality. The checker also enumerates tip sets and verifies the numerical bounds on $\mu$ and $\lambda$ by integer comparisons.
+The cell certificate uses coordinates in $\Z[\sqrt3]$ with squared diameter eight. Its integer-pair arithmetic compares $a+b\sqrt3$ with zero using signs and squared magnitudes. The checker reconstructs all contacts. The open and full cells have $28$ and $52$ contacts. It checks positive equilibria, two wheel phases and the four-dimensional space of bar motions of the full cell before wall constraints. A rank of $50$ modulo $13$ using $\sqrt3\mapsto4$ certifies real rank at least $50$, since a nonzero minor after reduction was nonzero before reduction. The three rigid motions and the additional certified field give the opposite inequality. The checker also enumerates tip sets and verifies the numerical bounds on $\mu$, $\nu$ and $\lambda$ by exact comparisons.
 
-A separate checker constructs the expanded arrays from faces using doubled $u,v$ coordinates, now with squared diameter four. It compares all contacts with the edges of those faces, verifies wall and interior equilibrium, and tests full column rank with wall rows. Its seven samples include zero widths, repeated widths and mixed wheel phases. The tests check the implementation on finite examples. The arbitrary-width proof is Theorem~\ref{thm:steel}.
+A separate checker constructs the expanded arrays from faces using doubled $u,v$ coordinates, now with squared diameter four. It compares all contacts with the edges of those faces, verifies wall and interior equilibrium, and tests full column rank with wall rows. Its nine samples include zero widths, repeated widths, mixed wheel phases, a row prescription and a block with a surrounding ring. The tests check the implementation on finite examples. The arbitrary-width proof is Theorem~\ref{thm:steel}.
 
 \subsection{Formal scope}
 
 The fixed-box library proves the contact test, the subpacking criterion, named-graph uniqueness and the dimension-dependent exponential bound. It also proves geometric restrictions on the graph used in Lemma~\ref{lem:planar}. The planar embedding and map enumeration, including the insertion argument, remain ordinary mathematical proofs. The separate unextended construction proves the closed-band result with the square-root estimates, including the symmetry quotient and the interior-radius witness. It uses explicit local bar motions and transfer across seams. It also includes the fixed-rim classification and the coefficient bound. The staggered limits and lattice-vacancy arguments use the volume of the unit ball as a positive real parameter.
 
-The Lean development is built from source in a fresh directory. A cumulative kernel replay checks the resulting project declarations against the external dependencies. Its axiom audit allows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. For this first draft the public verification record distinguishes the modules already checked together from work in progress on the linear mesh, the entropy estimates and the movable-disk variant. The external sphere-packing theorems are used only in the text.
+The Lean development is built from source in a fresh directory. A cumulative kernel replay checks the resulting project declarations against the external dependencies. Its axiom audit allows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The modules for the linear mesh use a reflected velocity field and cancellation of face contributions over a period. The geometric realization takes all the extra width in one gap per half-period. The checkerboard coefficient limit uses a second-moment estimate and adjustment of the weight by a short suffix. The uniform checkerboard bound gives the explicit base $1.35199237$. Summing the corresponding disjoint classes over radii gives $B(n)\ge c n(1.35199237)^n$ in the formal development. The movable-disk result gives a second mesh with independent open disks of allowable positions and exponentially many inequivalent fixed cores.
+
+The separate estimate on stressed maps, the sparse-frame obstruction, Section~\ref{sec:join} including the improved base $1.35381830$, and the external sphere-packing theorems are outside the formalization. No single Lean statement combines that improved base with the movable-disk conclusion.
 
 \section{Coding and the eight-dimensional cube}\label{sec:cube-extra}
 

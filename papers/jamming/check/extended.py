@@ -107,7 +107,7 @@ def sparse_rank(rows):
     return len(basis)
 
 
-def grid(m, widths, mask):
+def grid(m, widths, mask, wheels=None):
     assert len(widths) == m and all(type(s) is int and s >= 0 for s in widths)
     sizes = widths + widths[::-1]
     def step(i):
@@ -146,7 +146,11 @@ def grid(m, widths, mask):
         for j in range(-m-1,m+1):
             y = c[j]
             kind = None
-            if (i+j)%2 and 0 < i+j < 2*m and 0 < i-j < 2*m:
+            if wheels is not None and (i, j) in wheels:
+                assert 0 < i+j < 2*m and 0 < i-j < 2*m
+                kind = (mask >> full) & 1
+                full += 1
+            elif wheels is None and (i+j)%2 and 0 < i+j < 2*m and 0 < i-j < 2*m:
                 a,b = (i+j-1)//2, (i-j-1)//2
                 if (a+b)%2 or min(a,b)==0 or max(a,b)==m-1:
                     kind = (mask >> full)&1
@@ -158,10 +162,11 @@ def grid(m, widths, mask):
     return pts, data, clear, full, polygons
 
 
-def check(widths, mask):
+def check(widths, mask, wheels=None):
     m,p = len(widths), sum(widths)
-    pts, data, clear, f, _ = grid(m, widths, mask)
-    assert f == m*m - ((max(m-2,0)**2+1)//2)
+    pts, data, clear, f, _ = grid(m, widths, mask, wheels)
+    expected = m*m - ((max(m-2,0)**2+1)//2) if wheels is None else len(wheels)
+    assert f == expected
     assert len(pts) == 16*m*m + 16*m*p + 2*p*p + 4*m+2*p + 7*f
     assert distances(pts) == set(data)
     g = defaultdict(lambda: O)
@@ -170,6 +175,10 @@ def check(widths, mask):
     for (u,v), coeff in data.items():
         assert len(coeff) == 2 and all(w.pos() for w in coeff)
         normal = minus(v,u)
+        # Conjugate and interchange the two rotated coordinates. The two
+        # angular classes have rates +1 and -1 under this additive map.
+        conj_swap = tuple(Z(t.a, -t.b) for t in reversed(normal))
+        assert conj_swap in (turn(normal), mult(-1,turn(normal)))
         load = mult(sum(coeff,zero),normal)
         g[u] = plus(g[u],load)
         g[v] = minus(g[v],load)
@@ -198,6 +207,21 @@ def main():
         sys.exit("Run without optimization: assertions are part of the checker.")
     for i,widths in enumerate(([0], [1], [0,2], [1,0,1], [0,3,0], [1,0,0,2], [0,1,1,0,3])):
         check(list(widths), (0, -1, 0x342d3d)[i%3])
+    # A row prescription can have compulsory wheels at junctions. The
+    # middle of the selected rows alternates the position of skipped sites.
+    m = 5
+    rows = {(i,j) for i in range(1,2*m) for j in range(-m+1,m)
+            if 0 < i+j < 2*m and 0 < i-j < 2*m
+            and (min(i+j,i-j,2*m-i-j,2*m-i+j) == 1 or
+                 (i%2 == 0 and (j+i//2)%3 != 1))}
+    assert any((i+j)%2 == 0 for i,j in rows)
+    check([0]*m, 0x3a53da, rows)
+    # One 3-by-3 replacement with its connected exterior ring. Inside
+    # the block all four junctions carry wheels, the nine cell centres
+    # carry perimeter wheels only. No exterior junction is filled.
+    ring = {(a+b+1,a-b) for a in range(m) for b in range(m) if (a,b) != (2,2)}
+    ring.update((a+b,a-b) for a in (2,3) for b in (2,3))
+    check([0]*m, 0xabc5d, ring)
 
 
 if __name__ == "__main__":

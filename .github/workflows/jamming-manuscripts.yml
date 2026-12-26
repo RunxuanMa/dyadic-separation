@@ -1,0 +1,78 @@
+name: Paper III · bilingual manuscripts
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/jamming/paperIII*.tex'
+      - 'papers/jamming/paperIII*.pdf'
+      - 'papers/jamming/figures/**'
+      - 'papers/jamming/refs/*.bib'
+      - 'papers/jamming/check/*.py'
+      - 'papers/jamming/check/cell.json'
+      - '.github/workflows/jamming-manuscripts.yml'
+  pull_request:
+    paths:
+      - 'papers/jamming/paperIII*.tex'
+      - 'papers/jamming/paperIII*.pdf'
+      - 'papers/jamming/figures/**'
+      - 'papers/jamming/refs/*.bib'
+      - 'papers/jamming/check/*.py'
+      - 'papers/jamming/check/cell.json'
+      - '.github/workflows/jamming-manuscripts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jamming-tex-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  manuscripts:
+    name: Cross-check sources and typeset both editions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check bilingual displays, references and regenerated drawings
+        run: |
+          set -euo pipefail
+          cd papers/jamming
+          python3 -I -B check/manuscripts.py
+          python3 -I -B figures/draw.py --check
+      - name: Install XeLaTeX and the simplified Chinese fonts
+        run: |
+          set -euo pipefail
+          sudo apt-get -q update
+          sudo apt-get -q install -y --no-install-recommends \
+            texlive-xetex texlive-latex-extra texlive-pictures texlive-bibtex-extra \
+            texlive-fonts-recommended lmodern fonts-noto-cjk poppler-utils
+      - name: Typeset from source in a new directory
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cp -r papers/jamming/{paperIII*.tex,figures,refs} "$work/"
+          cd "$work"
+          for stem in paperIII paperIII-zh; do
+            runtex() {
+              xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error \
+                -file-line-error "$stem.tex" > "$stem.stdout" || { tail -n 60 "$stem.stdout"; return 1; }
+            }
+            runtex
+            bibtex "$stem"
+            runtex
+            runtex
+            if grep -E 'Warning--|undefined (references|citations)|Citation .* undefined|Missing character:' "$stem.blg" "$stem.log"; then
+              exit 1
+            fi
+            test -s "$stem.pdf"
+            pdfinfo "$stem.pdf" | grep -E '^(Title|Author|Pages|File size)'
+            pdftotext "$stem.pdf" "$stem.txt"
+            grep -q 'Runxuan Ma' "$stem.txt"
+          done

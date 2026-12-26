@@ -304,6 +304,18 @@ def check_numbers(p):
         return a**60 - 2*sum(c*b**j*a**(7-j) for j,c in p.items())**3*b**39
 
     assert entropy_test(135199237,10**8) < 0 < entropy_test(135199238,10**8)
+    # At z=1/x, compare x^16/Z with the positive root R of
+    # R^2-W R-W(Z-W)=0. The other root is negative.
+    def row_test(a, b):
+        from fractions import Fraction
+        x = Fraction(a, b)
+        z = 1/x
+        total = sum(c*z**j for j, c in p.items())
+        wheel = p[7]*z**7
+        y = x**16/total
+        return y*y-wheel*y-wheel*(total-wheel)
+
+    assert row_test(135381830,10**8) < 0 < row_test(135381831,10**8)
     # x^3/(x-1)^2 is strictly increasing on (3,infinity).
     # Compare 27 x^3/(x-1)^2 exactly with 272+112 sqrt(7).
     def map_test(a,b):
@@ -314,6 +326,12 @@ def check_numbers(p):
         return t*t - 7*(112*scale)**2
 
     assert map_test(1887811086,10**8) < 0 < map_test(1887811087,10**8)
+    # Suppressed-chain decoration count. Verify initial coefficients in
+    # the expansion of 1/(1-18z+z^2) by the direct binomial sum.
+    prev, curr = 0, 1
+    for n in range(60):
+        assert curr == sum(16**u * comb(n+u+1, n-u) for u in range(n+1))
+        prev, curr = curr, 18*curr-prev
     # Samples from every residue class in the first six Pell grids.
     e,d = 0,1
     for _ in range(6):

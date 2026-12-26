@@ -2,7 +2,9 @@
 
 ## paperIII · Jammed equal disks
 
-The [English draft](papers/jamming/paperIII.pdf) and [Chinese draft](papers/jamming/paperIII-zh.pdf) study isolation with all disks retained in a fixed square. See the [proof index and reproduction instructions](papers/jamming/README.md), [fixed-wall references](papers/jamming/refs/Fixed.md) and [periodic precedents](papers/jamming/refs/Periodic.md). The [Linux check at 1fc6da5](https://github.com/RunxuanMa/dyadic-separation/actions/runs/51972768884) rebuilt and replayed 134 Lean modules including the closed-band square-root estimate. The linear mesh and quantitative entropy arguments in the first draft go beyond that revision. The map enumeration and the planar growth constant are mathematical arguments outside the kernel check.
+The [English manuscript](papers/jamming/paperIII.pdf) and [Chinese manuscript](papers/jamming/paperIII-zh.pdf) study isolation with all disks retained in a fixed square. The [verification guide](papers/jamming/VERIFICATION.md) records the source digests, theorem scopes and independent checks. See also the [contribution and literature audit](papers/jamming/refs/Contributions.md) and [reproduction instructions](papers/jamming/README.md#reproduction).
+
+The [134-module check](https://github.com/RunxuanMa/dyadic-separation/actions/runs/51974715064) includes the closed-band square-root estimate. The [217-module check](https://github.com/RunxuanMa/dyadic-separation/actions/runs/51978462582) adds the linear mesh and checkerboard entropy. The extended proof tree connects these results to [the quotient count and radius sets](papers/jamming/lean/Jammed/Totals.lean), [uniform multiplicity](papers/jamming/lean/Jammed/Uniform.lean) and [movable disks](papers/jamming/lean/Jammed/MovableBand.lean). The sharper planar map bounds, the rank obstruction and the entropy theorem for arbitrary fillings of the intact frame are mathematical arguments outside the Lean proof. The separate [manuscript workflow](.github/workflows/jamming-manuscripts.yml) checks both languages and regenerates the figures and PDFs.
 
 ## Paper I
 

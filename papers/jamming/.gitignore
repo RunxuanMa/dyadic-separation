@@ -1,0 +1,24 @@
+# Local TeX and Python intermediates
+__pycache__/
+*.pyc
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.xdv
+*.fls
+*.fdb_latexmk
+
+# Optional local instances of the Noto SC fonts
+/Serif400.ttf
+/Serif700.ttf
+/Sans400.ttf
+/Sans700.ttf
+
+# The published Lean tree is source-only
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
