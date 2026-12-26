@@ -262,6 +262,8 @@ The [finite four-wave proof](papers/square/FiniteFour.md) solves both edge equat
 
 The [finite curvature proof](papers/square/FiniteCurvature.md) uses supporting lines for the Euclidean norm to bound each parity sum, then evaluates the signed contribution from all sixteen target corners. [Curvature](papers/square/lean/Curvature.lean) proves `weightBound` for the original nonlinear scores. Its theorem `infinite_of_pairs` still assumes the estimate for arbitrary strictly better-spaced competitors.
 
+[Residues](papers/square/lean/Residues.lean), [Density](papers/square/lean/Density.lean) and [DualScore](papers/square/lean/DualScore.lean) prove an exact signed expansion of the first variation for any odd periodic profile. [Fiber](papers/square/lean/Fiber.lean) and [Uniform](papers/square/lean/Uniform.lean) bound the unit increment and the horizontal second difference including at the walls. [PhaseCover](papers/square/lean/PhaseCover.lean) and [Minimum](papers/square/lean/Minimum.lean) establish sublinear oscillation relative to the period, and find a pair in the required phase arc within bounded cost of the minimum.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
