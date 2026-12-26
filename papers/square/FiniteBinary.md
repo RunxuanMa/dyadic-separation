@@ -57,3 +57,23 @@ $$
  \sum_i R(i)G_{Yi}= N d_* \big(\overline G+o(1)\big).
 $$
 另一方面，第一式乘 $R(i)$ 再求和，所得上界至多 $N D+100B\max R\sum_i|x_i|$。故 $\overline G\le o(1)$，与第 2 节合并即得 $\overline{|G|}=o(1)$。见 [MeanLoss](lean/MeanLoss.lean)。
+
+## 4. 从窗口到四个位置
+
+下面仍直接针对有限网格，见 [ModMass](lean/ModMass.lean) 至 [GapBound](lean/GapBound.lean)。定义
+$$
+ F(i)=f(i)+4Ai/N,\qquad \rho(u)=\min_{q\in\mathbb Z}|u-qA|,\qquad
+ d(t)=\sum_{i\bmod N}\rho(F(i+t)-F(i)).
+$$
+则 $F(i+N)=F(i)+4A$。由三角不等式，$|d(t+1)-d(t)|\le\sum|x_i|=O(1)$，而第 3 节给出 $|d(t+Y)-d(t)|\le\sum|G_i|=o(N)$。$d$ 本身以 $N$ 为周期。任给正数 $\delta$，各相位都可以先走有界步数的正反 $Y$，再走至多 $\delta N$ 个单步到达。这由无理极限及[有限覆盖](lean/PhaseCover.lean)得到。因此一致地 $d(t)=o(N)$。交换两重求和次序，得到某个 $b=F(i_0)$ 使得 $\sum_i \rho(F(i)-b)=o(N)$。
+
+取 $U(i)=\max_{i-N<l\le i} F(l)$。平移一格时丢掉的左端项由新右端项加上整周期增长量取代。因而 $U$ 单调不减，且 $0\le U(i)-F(i)\le\sum x_i^-=o(1)$。把 $(U(i)-b)/A$ 四舍五入为整数 $q(i)$，则 $q$ 单调，$q(i+N)=q(i)+4$。余量 $w(i)=F(i)-b-Aq(i)$ 满足
+$$
+ \sum_i |w(i)|=o(N),\qquad |w(i)|\le A/2+\sum x_i^-.
+$$
+
+令 $c_n$ 为 $q(i)\le n$ 的最后一个整数下标。有 $c_{n+4}=c_n+N$。若 $c_{n+1}-c_n>Y$，则 $c_n<i\le c_{n+1}-Y$ 上 $q(i+Y)=q(i)$，从而
+$$
+ A\le |w(i+Y)|+|w(i)|+H_i^- .
+$$
+求和得 $c_{n+1}-c_n\le Y+o(N)$。其余三个间隔也满足同一上界，故每个间隔至少 $N-3Y-o(N)$。特别地，每周期恰有四个不同的跨层位置。这还不提供有界整数步数的定位。

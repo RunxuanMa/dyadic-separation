@@ -272,6 +272,8 @@ The [finite curvature proof](papers/square/FiniteCurvature.md) uses supporting l
 
 The [finite binary-window proof](papers/square/FiniteBinary.md) uses [WindowVariation](papers/square/lean/WindowVariation.lean), [Mask](papers/square/lean/Mask.lean) and [RowMean](papers/square/lean/RowMean.lean) to bound the negative parts of the horizontal and oblique windows in mean. [WindowLower](papers/square/lean/WindowLower.lean) and [Contraction](papers/square/lean/Contraction.lean) control the negative penalty. With [MeanLoss](papers/square/lean/MeanLoss.lean), [Binary](papers/square/lean/Binary.lean) proves vanishing total negative density for challengers and asymptotically binary window masses for challengers with bounded expense.
 
+[ModMass](papers/square/lean/ModMass.lean) and [ModShift](papers/square/lean/ModShift.lean) propagate the modulo-amplitude estimate to every shift. [Envelope](papers/square/lean/Envelope.lean), [Stairs](papers/square/lean/Stairs.lean) and [Rounding](papers/square/lean/Rounding.lean) construct a monotone integer approximation with four levels per period. [GapBound](papers/square/lean/GapBound.lean) proves the macroscopic gap bounds directly on the grid. The error at this stage may still grow with the period.
+
 With dependencies resolved, run the following in the project root.
 
 ~~~sh
