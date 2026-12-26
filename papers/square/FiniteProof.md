@@ -568,6 +568,14 @@ $$
 
 尚需处理 $r$ 无界的竞争者，以及不属于七族的刚核。上述判据都不假设七族的间距严格小于 $T_n$。[核验说明](../../VERIFICATION.md#defect-exchanges-and-reflected-counts)列出整数检查的范围，未新增 Lean 形式化。
 
+## 23. 正方形堆积的边界项
+
+[正方形点数上界](SquareSurface.md)证明，边长 $\ell$ 的正方形内容纳的单位分离点数至多为
+$$
+              P(\ell)+O(1),\qquad P(\ell)=2\ell^2/\sqrt3+(1+1/\sqrt3)\ell .
+$$
+一列交错格达到这个一次项。若 $n\ge P(\ell)-O(1)$，则任意补点至极大后，截断 Voronoi 图的内三角形最长边超出一的总量有界，四面墙的步长和深度也有总误差界。证明不要求反射计数亏损有界。第 22 节的整数程序同时核验这次所用的第二组系数。
+
 ## 相关工作
 
 - [Gensane (2009)，第 4 节](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v16i1r24/pdf) 的 $P_2(k,2m+1)$ 给出了原札记第 4 页所用的交错排列。该页的计数需要同一总点数下的多组整数分解与孤立性。

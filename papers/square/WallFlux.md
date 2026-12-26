@@ -182,7 +182,7 @@ clang++ -std=c++17 -O3 scripts/check_wall_flux.cpp -o wall
 ./wall
 ~~~
 
-输出为
+第一组系数的输出为（此后还有[正方形点数上界](SquareSurface.md)的第二组核验）
 
 ~~~
 wall 0: 10949

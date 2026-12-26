@@ -97,7 +97,7 @@ Poly powers(I t){
 }
 Vec a,lin;
 array<Vec,6> c;
-void init(){
+void init(bool sector=false){
     int tab[m][7]={
         {0,0,-2648260,8132188,-3604945,2748259,-15056918},
         {0,-22255656,-33888836,-12474761,-1028044,5013876,-1263008},
@@ -113,6 +113,19 @@ void init(){
     a[0]=q+a[3]-a[4];
     a[1]=is/12+q/2-a[3]-a[4];
     a[2]=a[1]-q;
+    if(sector){
+        // A second calibration for SquareSurface.md. The same exact
+        // interpolation constraints apply. Reset every coefficient.
+        int t[m][6]={
+            {0,18294230,-1283322,-12561567,-25344935,-16762132},
+            {-37402270,-54875237,-28398892,7304247,10401702,8364183},
+            {-44944436,64450306,43042067,20860862,5274903,-2133560},
+            {-12216274,15542043,10518541,828175,-7360324,770617},
+            {19197675,32125068,69997487,32346815,16581834,-13768202}
+        };
+        a={q,q/2,-q/2,is/24,is/24};
+        for(int k=0;k<m;k++)for(int j=0;j<6;j++) c[j][k]=rat(t[k][j],100000000);
+    }
     for(int k=0;k<m;k++) lin[k]=(((k==1||k==2)?-s:s)-1)*a[k];
     I p=1,t=2*s-3,r=t;
     for(int j=0;j<6;j++){
@@ -398,5 +411,12 @@ int main(){
     }
     bottom(hull(1,2),hull(0,pi/3));
     printf("phase: %lld\n",phaseCount);fflush(stdout);
+    triangles();
+    init(true);
+    wallCount[0]=wallCount[1]=leaves=nodes=maxdepth=0;
+    for(int i=0;i<2;i++){
+        for(I l:{hull(1,s),hull(s,2)}) for(I t:{hull(pi/6,pi/3),hull(pi/3,pi/2)}) wall(l,t,i);
+        printf("sector wall %d: %lld\n",i,wallCount[i]);fflush(stdout);
+    }
     triangles();
 }

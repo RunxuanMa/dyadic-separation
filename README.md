@@ -126,6 +126,8 @@ For the seven families, a feasible rival must [break some short edges under ever
 
 The [directed edge inequality](papers/square/WallFlux.md) rules out both remaining half-plane and corner replacements, including square-summable tails. The bottom wall recovers the half unit lost at a missing corner by measuring a phase modulo one. Consequently every sequence of inequivalent feasible rivals to the seven families must have reflection shortfall tending to infinity.
 
+The [square packing estimate](papers/square/SquareSurface.md) bounds the number of unit-separated sites in a square of side $\ell$ by $2\ell^2/\sqrt3+(1+1/\sqrt3)\ell+O(1)$. The linear coefficient is attained along a sequence. Within a fixed additive constant of this bound the sum of the longest-edge excesses of the interior triangles is bounded, with summable errors in the two types of wall chains.
+
 [Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. The global status of the seven families and finiteness of the populations with jumps remain open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
