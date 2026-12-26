@@ -100,6 +100,16 @@ Order the distinct horizontal levels of a core. Suppose each contact joins sites
 
 [Deletion and rearrangement](papers/square/CrossExchange.md) extend the score exclusion to a neighborhood of selected folded arrays, with a separation window for every large population. [Boundary defects](papers/square/LatticeBoundary.md) must reach the interior even if any number of wall sites can be changed, assuming the core itself is within a perimeter term of triangular density. The [endpoint comparison](papers/square/CrossScore.md) gives a sufficient test for a genuine jump using the geometric median. Whether infinitely many populations have jumps remains open. See [verification](VERIFICATION.md#contacts-that-skip-levels-in-both-directions).
 
+### Central cavities and the geometric median · 中央空洞与几何中位点
+
+For **every sufficiently large** $n$, [a square array of rigid cells](papers/square/CentralRoom.md) gives at least $c\sqrt n$ distinct interior spacings with a rigid core and at least $cn$ independently movable sites. Some holes contain seven locked sites. Others can be left open. Every filling of this skeleton loses at least $c_0n^2$ in score to a strictly more separated configuration. These spacings count losses of feasible components. A jump also requires a score comparison in the other direction.
+
+![Two mobile sites or seven locked sites in the same cavity](docs/central-room.svg)
+
+[A different central deletion](papers/square/HollowCore.md) admits a free site at the geometric median. [Continuing a moving front into a second round](papers/square/TwoWaves.md) excludes the full alternating arrays throughout the angle range, including the central deletions and fillings specified there. [A bound from pair distances](papers/square/DistanceDefect.md) also applies to perturbed skeletons. [The geometry of a central face](papers/square/HoleRigidity.md) gives necessary conditions on a core in an actual optimum near triangular density.
+
+[Removing two or more sites](papers/square/MedianGain.md) gives an endpoint jump test. The proof uses a [sharp local insertion bound from a regular nonagon](papers/square/Nonagon.md). [Counting in rectangles](papers/square/MedianRectangles.md) rules out meeting the original radial threshold by taking the number of deletions to infinity when the two capacities differ by a bounded amount. Infinitely many populations with genuine jumps remain unproved. See [verification](VERIFICATION.md#central-cavities-and-endpoint-tests).
+
 ## Local fourth roots in the unit square · 正方形内的局部四次根
 
 [Chinese research note (PDF)](papers/fourth-root/SquareFourthLean.pdf) · [Lean proofs and certificates](papers/fourth-root/) · [Verification scope](VERIFICATION.md#square-fourth-roots)

@@ -147,6 +147,23 @@ The second evaluates those weights at four finite sizes and adds the forces dire
 
 The [corner deletion](papers/square/CrossDomain.md), [score transfer](papers/square/CrossExchange.md), [boundary strip](papers/square/LatticeBoundary.md) and [geometric median](papers/square/CrossScore.md) arguments are analytic. The new proofs are outside the Lean replay.
 
+## Central cavities and endpoint tests
+
+~~~sh
+python3 -I scripts/check_central_room.py
+python3 -I scripts/check_hollow_core.py
+python3 -I scripts/check_median_gain.py
+python3 -I scripts/check_two_waves.py
+~~~
+
+These checks use the Python standard library. The first checks [the 27-site cell](papers/square/CentralRoom.md) over the rationals with the square root of three adjoined. It verifies the contacts, face partition, equilibrium, side constraints, ranks and spacing margins. Rigidity for arbitrarily many cells uses the proof of gluing in Section 3.
+
+The second verifies [the central deletion](papers/square/HollowCore.md) on 284 sites, checks the signs of the equilibrium weights and enumerates the possible chordless convex faces of the folded array. The third certifies numerical inequalities in [the median test](papers/square/MedianGain.md), [the nonagon estimate](papers/square/Nonagon.md) and [the rectangle integral](papers/square/MedianRectangles.md) using fractions.
+
+The last checks two [continued fronts](papers/square/TwoWaves.md) at finite sizes. It bounds old coordinates over the same quadratic field, tests every new pair with integer arithmetic and encloses the two distance sums after rounding. It also checks a modification that removes the upper right site and four central sites, then places one free site in the central hole.
+
+The asymptotic comparisons, [distance bound](papers/square/DistanceDefect.md) and [central face alternatives](papers/square/HoleRigidity.md) use analytic proofs. These additions are outside the Lean replay.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.
