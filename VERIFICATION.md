@@ -211,6 +211,8 @@ The [full row endpoints](papers/square/RowEndpoints.md) use the matching theorem
 
 Run `python3 -I scripts/check_vacancy_phase.py` for the [one-vacancy spacing bounds](papers/square/VacancyPhase.md). This checks the limiting constants with rational arithmetic, the phase intervals in 20 Pell samples and every phase in the first two samples. The estimates for arbitrary displacements and the limiting argument are analytic. The test makes no score comparison.
 
+Run `python3 -I scripts/check_vacancy_score.py` for [the score comparison with one missing site](papers/square/VacancyScore.md). The code uses exact integer square roots, integer cosine enclosures and rational estimates of the Fourier coefficients. It bounds the drop from the center of the periodic primitive by $0.030$. The passage from the discrete scores to the primitive is analytic. This comparison requires the matching specified in the theorem.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.
