@@ -1,5 +1,5 @@
 import Jammed.LayersMask
-import Jammed.LayersLimit
+import Jammed.LayersPhysical
 import Mathlib.Data.Nat.Log
 
 /-! # Wide density intervals in large dimension -/

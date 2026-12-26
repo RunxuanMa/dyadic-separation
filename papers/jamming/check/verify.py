@@ -1,7 +1,7 @@
 """Exact independent checks for Paper III. Python 3.10+, standard library.
 
-An entry [a,b] represents a+b sqrt(3). Coordinates here are twice the
-manuscript's working coordinates, so squared contact length is 8.
+An entry [a,b] represents a+b sqrt(3). Length units here are 1/sqrt(8)
+times the disk diameter, so squared contact length is 8.
 No file, proof object or numerical solver from the earlier papers is used.
 """
 
@@ -299,17 +299,33 @@ def check_numbers(p):
             a = (2*k) % 7
             b = (k-4*a)//7
             assert 4*a+7*b == k and a >= 0 and b >= 0 and a+b <= h
-    # Integer comparison for the entropy-rate lower bound 1.3519:
-    # 2 P(1/x)^3 > x^39.
-    a,b = 13519,10000
-    assert 2*sum(c*b**j*a**(7-j) for j,c in p.items())**3*b**39 > a**60
-    # The limit exponent from the map upper bound is less than log(20.095).
-    # 264576/100000 rounds sqrt(7) upwards.
-    a,b = 264576,100000
-    assert a*a > 7*b*b
-    u,v = 272*b+112*a,27*b
-    assert 1000*u*u < 20095*v*(u+v)
-    print("Integer allocation samples, entropy and map-base comparisons passed.")
+    # mu is the positive solution of x^39 = 2 Z(1/x)^3.
+    def entropy_test(a,b):
+        return a**60 - 2*sum(c*b**j*a**(7-j) for j,c in p.items())**3*b**39
+
+    assert entropy_test(13519,10000) < 0 < entropy_test(13520,10000)
+    # x^3/(x-1)^2 is strictly increasing on (3,infinity).
+    # Compare 27 x^3/(x-1)^2 exactly with 272+112 sqrt(7).
+    def map_test(a,b):
+        assert a > 3*b > 0
+        scale = (a-b)**2*b
+        t = 27*a**3 - 272*scale
+        assert t > 0
+        return t*t - 7*(112*scale)**2
+
+    assert map_test(1887811086,10**8) < 0 < map_test(1887811087,10**8)
+    # Samples from every residue class in the first six Pell grids.
+    e,d = 0,1
+    for _ in range(6):
+        assert e*e+d*d == 4*e*d+1 and 0 <= e < d
+        for k in range(d*d, d*d+d):
+            width = e*k % d
+            m = (k-e*width)//d
+            assert d*m + e*width == k and m >= 0
+            error = d*(Z(m+2*width)-r*width)-k
+            assert (error == zero or error.pos()) and (Z(1)-error).pos()
+        e,d = d,4*d-e
+    print("Integer allocation and Pell samples, entropy and map-base bounds passed.")
 
 
 def main():

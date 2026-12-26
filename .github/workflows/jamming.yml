@@ -1,0 +1,74 @@
+name: Paper III · fixed-wall jamming
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/jamming/lean/**'
+      - 'papers/jamming/check/**'
+      - '.github/workflows/jamming.yml'
+      - 'lean-toolchain'
+      - 'lakefile.*'
+  pull_request:
+    paths:
+      - 'papers/jamming/lean/**'
+      - 'papers/jamming/check/**'
+      - '.github/workflows/jamming.yml'
+      - 'lean-toolchain'
+      - 'lakefile.*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jamming-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Rebuild, audit and replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: '3'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify the exact finite certificates
+        run: |
+          set -euo pipefail
+          python3 -I -B papers/jamming/check/verify.py
+          python3 -I -B papers/jamming/check/extended.py
+      - name: Install the pinned Linux toolchain
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.24.0'
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 --retry-all-errors -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo 'b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  lean.tar.zst' | sha256sum -c -
+          mkdir lean
+          tar --zstd -xf lean.tar.zst --strip-components=1 -C lean
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Resolve external dependencies and fetch only imported Mathlib modules
+        run: |
+          set -euo pipefail
+          test ! -e .lake
+          test -z "$(find . -name '*.olean' -print -quit)"
+          lean --version
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+          mapfile -t roots < <(awk '$1=="import" && $2~/^Mathlib\./ {print $2}' papers/jamming/lean/Jammed/*.lean | LC_ALL=C sort -u)
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+      - name: Check the full Paper III source tree and replay in the kernel
+        run: |
+          set -euo pipefail
+          lake env python3 -I -B papers/jamming/check/rebuild.py --jobs 2 | tee "$RUNNER_TEMP/jamming.log"
+          grep -E '^(Source modules|Normalized source|Logical constants|Kernel replay passed|Axiom union)' \
+            "$RUNNER_TEMP/jamming.log" >> "$GITHUB_STEP_SUMMARY"

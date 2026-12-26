@@ -4,7 +4,7 @@
 
 In the unit square we call a packing fully jammed if the tuple of **all** its centres is isolated at the given radius. A lower bound on full jamming counts strict local maxima of the clearance function. The upper bound for weak local maximum values allows movable disks. These conventions answer the fixed-container questions raised by [Hinow, §4](https://arxiv.org/pdf/1209.4053#page=7). The walls never deform.
 
-## Verified starting results
+## Verified results
 
 Set $L=\sqrt2(2+\sqrt3)$. The following statements concern physical configurations, including the disk-to-wall margins.
 
@@ -15,18 +15,27 @@ Set $L=\sqrt2(2+\sqrt3)$. The following statements concern physical configuratio
 
 The original 27-site construction and the reduced checkerboard are both covered by [Construction.lean](lean/Jammed/Construction.lean). The latter can leave half the interior tile centres open. The unscaled computations use a squared diameter of eight. [Strict.lean](lean/Jammed/Strict.lean) returns to physical coordinates, proves strict local maximality and supplies a competitor at a strictly larger radius with the same population.
 
+### Further geometric and arithmetic results
+
+* [Population and symmetry](Population.md) gives the allocation formulas, explicit constants and proof interfaces. The fixed-rim classification in [Alphabet](lean/Jammed/Alphabet.lean) starts with arbitrary real coordinates. The exact 174 fillings have population polynomial $Z(z)=1+40z^4+93z^5+38z^6+2z^7$. [AlphabetArray](lean/Jammed/AlphabetArray.lean) realizes all independent choices and proves the coefficient lower bound in the unit square. [Refinement](lean/Jammed/Refinement.lean) separates the two-parameter mesh from the geometric construction. The geometric assumption in its theorem `band` is explicit.
+* [Rigidity and upper bounds](General.md) details the weak-maximum reduction, contact-list comparison and fixed-dimensional encoding.
+* [Staggered arrays](Layers.md) and [independent vacancies](check/Vacancy.md) describe two distinct quantifiers for density intervals in higher dimensions. The first uses a sequence of populations. The second attains limits along all large populations and proves exponential growth of the total number for each fixed $d\ge3$.
+
+The originality and literature audits cover [fixed walls, rigid subpackings and enumeration](refs/Fixed.md) and [periodicity, density and entropy](refs/Periodic.md). They distinguish previous results from adaptations and from the new simultaneous estimates.
+
 ## Reproduction
 
 From a clean checkout at the repository root, use Python 3.10 or later, the pinned Lean 4.24.0 and Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. On first use fetch the external dependencies. No build of either companion paper is required.
 
 ```bash
-python3 -I papers/jamming/check/verify.py
+python3 -I -B papers/jamming/check/verify.py
+python3 -I -B papers/jamming/check/extended.py
 lake update
 lake exe cache get
 lake env python3 -I papers/jamming/check/rebuild.py --jobs 2
 ```
 
-[The exact checker](check/verify.py) reconstructs the geometry in $\mathbb Z[\sqrt3]$ and checks [the stress and motion data](check/cell.json), proximity, port identities, two independent wheel orientations and the local alphabet. The modular rank test gives a lower bound on real rank and the four displayed motions give the matching upper bound. The finite tests complement the arbitrary-size arguments.
+[The exact checker](check/verify.py) reconstructs the geometry in $\mathbb Z[\sqrt3]$ and checks [the stress and motion data](check/cell.json), proximity, port identities, two independent wheel orientations and the local alphabet. The modular rank test gives a lower bound on real rank and the four displayed motions give the matching upper bound. [The second checker](check/extended.py) reconstructs face incidences, positive stress and rank for seven choices of strip widths. The finite tests complement the arbitrary-size arguments.
 
 [The clean builder](check/rebuild.py) topologically sorts every source under [lean/Jammed](lean/Jammed), uses a new temporary directory, rejects proof shortcuts and compiles with warnings as errors. [The replay tool](check/Replay.lean) starts from the external dependencies alone and checks the project against a cumulative kernel environment. The allowed dependency closure is contained in `propext`, `Classical.choice` and `Quot.sound`. The formalization uses the real numbers of Mathlib. No numerical optimization result is assumed.
 
