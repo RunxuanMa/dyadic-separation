@@ -1,0 +1,57 @@
+# Many genuine jumps for one population · 同一点数下的多次真跳跃
+
+Runxuan Ma · Research notes · 研究札记
+
+For the population in the parameter 39 construction of Paper V, the number of genuine right drops is at least a constant times the square root of the population, for all sufficiently large terms of that sequence. The proof uses [a finite extremal inequality](PathBound.md) and [estimates for all competing packings](MovingPeak.md). The integer certificate, its scope, and replay commands are given below. This is a research manuscript. The global argument has not been verified end to end in Lean.
+
+## 结论
+
+沿论文 V 的同一条序列
+$$
+ M+\sqrt3 k=(3+4\sqrt3)(2+\sqrt3)^{2j},\qquad n=(M+1)(k+1)/2,
+$$
+有绝对常数 $c>0$，使得对一切充分大的 $j$，
+$$
+                              J(n)\ge c\sqrt n .
+$$
+因此 $\sup_n J(n)=\infty$。这里每一项都在同一整数点数下计数。尚未由此推出 $J(n)$ 沿全部自然数趋于无穷，或所有充分大的点数都有跳跃。
+
+记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)及[有限网格定位](../square/PeakLocalization.md)，
+$$
+       b-a=\Theta(k^{-7}),\qquad F_n(a)-F_n(a+)=\Theta(k^{-1}).
+$$
+[主证明](MovingPeak.md)在 $(a,b)$ 内取宽度为 $\Theta(k^{-8})$ 的开区间 $I_k$。令 $d(s)=F_n(s)-F_n(s+)$。存在常数 $D_*>0$ 使
+$$
+ \sum_{s\in I_k}d(s)\longrightarrow D_*,
+ \qquad \max_{s\in I_k}d(s)=O(k^{-1}),
+ \qquad \int_{I_k}-F'_n(s)\,ds=O((\log k)/k).
+$$
+这些估计只针对子区间。它们没有把 $b$ 当作预先已知的第二跳点。以下概述如何分别得到总跳幅和最大跳幅的界。
+
+## 论证结构与核验范围
+
+1. [整体匹配](../square/SurfaceMatching.md)、[两峰定理](../square/TwoPeaks.md)、[相位间隔](../square/PeakSeparation.md)、[定位](../square/PeakLocalization.md)及[得分原函数](../square/InfiniteJumps.md)适用于任意全局竞争者。对得分足够高且严格超过 $a$ 的间距，四个质量团离墙有固定物理距离。可以用一对相差 $T$ 的参考编号及其反射来表示，实际质量只要求一阶矩有界。
+2. 在每团内部取正质量累积分布。三个相邻短窗的二次项合并为 $-2A^2 f(u,v)$，其中 $f(u,v)=u^2+v^2-uv-v$。真正起作用的是允许共轭长窗取高值的例外位置。见[四窗不等式](PathBound.md) §§1–5。有限分区覆盖连续的两个相位与两个单调序列，允许退化端点和合并的相邻编号。
+3. [四窗不等式 §§6–7](PathBound.md)给出亏损控制、两种近取等轮廓和两个核函数同时为正的区间。[主证明 §§3–4](MovingPeak.md)先在两个切口接近的区域合并求和，再在固定半径上消去尾质量误差。缺失的墙边起点用 $j=M+dk,\ Tj\equiv j-2M$ 的普通横边控制。保留斜边非负余量进一步消去对数因子。如果仅用到 §4.4，则同一论证已给出 $J(n)\gg k/\log k$。
+4. [主证明 §5](MovingPeak.md)给出实际可行的两格拆分。它逐一检查长短窗切开修正项时的端点。与上界配合后，得分在移动窗口中一致逼近一个离散序列的前缀最大值，误差为 $O(1/k)$。该序列相邻项之差也为 $O(1/k)$。极限是沿无理斜率直线取连续原函数的前缀极值，存在总上升量严格为正的固定区间。
+5. [主证明 §6](MovingPeak.md)另行估计最优值函数的值域长度。在可能的 $O(k)$ 个整数编号上，两种轮廓把可取得分限制在总长度 $O((\log k)/k)$ 的区间并内。这才排除了连续快速下降承担主要损失的可能。利用论文 II 的有限分段和左连续性，值域中遗漏的开区间对应真正向右跳降。
+
+## Reproduction · 复核
+
+From the repository root with Python 3.10 or newer, run
+
+~~~sh
+python3 scripts/peak_paths/check.py
+python3 scripts/peak_paths/audit.py
+python3 scripts/peak_paths/moving.py
+python3 scripts/check_split_peaks.py
+~~~
+
+* [check.py](../../scripts/peak_paths/check.py) verifies [the saved integer weights](../../scripts/peak_paths/paths.json.gz), including the phase subdivision, every branch, the corner checks, and the 48 auxiliary interval tests. It imports [geometry.py](../../scripts/peak_paths/geometry.py) and [anchor.py](../../scripts/peak_paths/anchor.py). The checker uses the standard library. There are 1,890 phase vertices, 9,941 strict leaves, and 60 corner leaves.
+* [audit.py](../../scripts/peak_paths/audit.py) repeats the line intersections and labelled columns by a second implementation at two rational bounds for $z$. Both agree on all 19,601 pooled columns. [moving.py](../../scripts/peak_paths/moving.py) checks the short and long window indices at 28 placements on seven Pell grids, accounting for every constant block. These additional checks test the arithmetic in the proof. The uniform construction in §5 is analytic.
+* [check_split_peaks.py](../../scripts/check_split_peaks.py) is a separate rank check for the longer construction used for the first jump. It is unnecessary for the count in the smaller window.
+* The optional [generator](../../scripts/peak_paths/generate.py) uses SciPy to search for weights. To generate a fresh certificate in a separate directory, copy the Python files there before running it. Its floating point proposals have no role in the acceptance criteria.
+
+作者马润轩提出研究问题和方向。作者使用 OpenAI Codex（GPT-6）探索数学方法、推导证明、编写程序和整理文稿。作者对稿件内容负责。作者声明无相关经济或非经济利益冲突。
+
+Runxuan Ma posed the problem and set the research direction. The author used OpenAI Codex (GPT-6) for mathematical exploration, proof derivation, programming, and drafting. The author is responsible for the manuscript. The author declares no relevant financial or non-financial competing interests.
