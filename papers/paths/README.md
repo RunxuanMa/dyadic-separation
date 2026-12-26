@@ -2,7 +2,7 @@
 
 Runxuan Ma · Research notes · 研究札记
 
-For the population in the parameter 39 construction of Paper V, the number of genuine right drops is at least a constant times the square root of the population, for all sufficiently large terms of that sequence. The proof uses [a finite extremal inequality](PathBound.md) and [estimates for all competing packings](MovingPeak.md). The integer certificate, its scope, and replay commands are given below. This is a research manuscript. The global argument has not been verified end to end in Lean.
+For the population in the parameter 39 construction of Paper V, the number of genuine right drops is at least a constant times the square root of the population, for all sufficiently large terms of that sequence. The proof uses [a finite extremal inequality](PathBound.md) and [estimates for all competing packings](MovingPeak.md). The [full loss decomposition](WholePeak.md) also gives $\Theta(k)$ jumps larger than $100/k$ in a specified interval, and [the low-peak argument](LowPeak.md) proves continuity at the maximum separation of the high class. The integer certificate, its scope, and replay commands are given below. This is a research manuscript. The global argument has not been verified end to end in Lean.
 
 ## 结论
 
@@ -30,7 +30,15 @@ $$
  \qquad \max_{s\in I_k}d(s)=O(k^{-1}),
  \qquad \int_{I_k}-F'_n(s)\,ds=O((\log k)/k).
 $$
-这些估计只针对子区间。它们没有把 $b$ 当作预先已知的第二跳点。以下概述如何分别得到总跳幅和最大跳幅的界。
+[全窗口定理](WholePeak.md)进一步控制 $[a,b]$ 上的所有损失。设 $\Phi$ 为论文 V 的连续得分原函数，$c_*=39\sqrt3/128$，$R(\mu_4)=4.2933967\ldots$ 由低峰类方差极值给出。则
+$$
+\begin{aligned}
+ \sum_{a\le s\le b} d(s)&\to -c_*\min\Phi\,(4K-R(\mu_4))>5.7,\\
+ \max_{a\le s\le b}d(s)&=\Theta(k^{-1}),\qquad
+ \int_a^b -F_n'(s)\,ds=O(k^{-1/3}\log k).
+\end{aligned}
+$$
+取该文第 1 节的移动参数 $h$。在 $.46<h<.48$ 内，仅计跳幅严格大于 $100/k$ 的间距就有 $\Theta(k)$ 个。这些跳幅之和大于 $1/100$。其证明使用两段总长 $2-7z$ 的可选相位区间来限制可取得分的覆盖数。所有更小跳幅的个数尚无同阶上界。
 
 ## 论证结构与核验范围
 
@@ -59,6 +67,7 @@ python3 scripts/check_vacancy_score.py
 * [audit.py](../../scripts/peak_paths/audit.py) repeats the line intersections and labelled columns by a second implementation at two rational bounds for $z$. Both agree on all 19,601 pooled columns. [moving.py](../../scripts/peak_paths/moving.py) checks the short and long window indices at 28 placements on seven Pell grids, accounting for every constant block. These additional checks test the arithmetic in the proof. The uniform construction in §5 is analytic.
 * [check_split_peaks.py](../../scripts/check_split_peaks.py) is a separate rank check for the longer construction used for the first jump. It is unnecessary for the count in the smaller window.
 * [Endpoint](Endpoint.md) uses four additional checks. They treat horizontal starts crossing a wall, reflected groups, three or four successive sites, and the exact corner construction. Its last comparison uses the integer bounds on the score primitive. This endpoint result is independent of the count in the moving window.
+* [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
 * The optional [generator](../../scripts/peak_paths/generate.py) uses SciPy to search for weights. To generate a fresh certificate in a separate directory, copy the Python files there before running it. Its floating point proposals have no role in the acceptance criteria.
 
 作者马润轩提出研究问题和方向。作者使用 OpenAI Codex（GPT-6）探索数学方法、推导证明、编写程序和整理文稿。作者对稿件内容负责。作者声明无相关经济或非经济利益冲突。

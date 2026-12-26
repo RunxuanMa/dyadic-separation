@@ -35,7 +35,7 @@ The linear coefficient is sharp along a sequence. [Boundary estimates](papers/sq
 
 这里的边长按点心所在的正方形计。一次项系数沿一列边长达到最优。上式是统一上界，逐个边长的双侧有界误差渐近式仍需另证。接近上界时，整体匹配将任意可行构型与交错格联系起来。文中区分了充分大成员的结论与尚未确定的有限截点。
 
-## Paper V · What is known about jumps? · 跳跃问题进展
+## Jumps and continuous turns · 跳跃问题进展
 
 Let $J(n)$ count interior spacings with a strict right drop of the optimal value, and $K(n)$ count continuous downward turns, including an infinite negative right derivative.
 
@@ -43,9 +43,16 @@ Let $J(n)$ count interior spacings with a strict right drop of the optimal value
 |:--|:--|
 | Do arbitrarily large populations have a jump? · 是否有无穷多个不同点数发生真跳跃？ | **Yes.** The [parameter-39 sequence](papers/square/InfiniteJumps.md) has $J(n)>0$ for every sufficiently large member. **已证明。** |
 | How many jumps and downward turns occur together? · 两类事件的总数如何增长？ | [Joint lower bound](papers/square/FiniteProof.md) $J(n)+K(n)\ge c n^{1/4}$ for every sufficiently large $n$. **对所有充分大的点数成立。** |
-| Can a single population have arbitrarily many different jump spacings as $n$ varies? · 同一点数下的真跳跃次数能否任意大？ | **Open · 未决。** Whether $\sup_n J(n)=\infty$ remains unknown. The same separate question for $K(n)$ is open. |
+| Can a single population have arbitrarily many different jump spacings as $n$ varies? · 同一点数下的真跳跃次数能否任意大？ | **Yes · 有。** [Moving window](papers/paths/MovingPeak.md) gives $J(n)\ge c\sqrt n$ on the same parameter-39 sequence. |
+| Does $J(n)\to\infty$ through all populations? Is $K(n)$ unbounded? · 是否所有大点数的跳跃次数均趋于无穷？下折点数是否无界？ | Both remain open. 两者仍未解决。 |
 
-A disappearing feasible component causes a jump only if no globally maximizing configuration is accessible from larger spacings. The [rigid-cell construction](papers/square/CentralRoom.md) illustrates why counting jammed arrangements alone cannot settle the last question. Paper V's distribution law weights events by widths of supporting slope intervals.
+[Proof and replay guide · 证明及核验说明](papers/paths/README.md) · [Full loss decomposition · 全窗口损失分解](papers/paths/WholePeak.md)
+
+For $M+\sqrt3 k=(3+4\sqrt3)(2+\sqrt3)^{2j}$ and $n=(M+1)(k+1)/2$, the proof gives $\Theta(k)$ distinct interior jumps larger than $100/k$ in a window of width $\Theta(k^{-8})$ for all sufficiently large $j$. The [high endpoint](papers/paths/Endpoint.md) itself is a [point of continuity](papers/paths/LowPeak.md). These are research proofs with finite certificates. End-to-end Lean verification remains open.
+
+沿同一条 Pell 序列，充分大的每一项都有 $\Theta(k)$ 个跳幅大于 $100/k$ 的跳点集中在宽度为 $\Theta(k^{-8})$ 的区间内。整个高峰窗口内，跳幅之和趋于大于 $5.7$ 的常数，最大跳幅为 $\Theta(k^{-1})$，连续损失趋于零。高峰类最大间距 $b$ 本身是连续点。证明包含有限计算证书，尚未全部形式化。
+
+A disappearing feasible component causes a jump only if no globally maximizing configuration is accessible from larger spacings. The [rigid-cell construction](papers/square/CentralRoom.md) illustrates why counting jammed arrangements alone does not determine the global jump count. Paper V's distribution law weights events by widths of supporting slope intervals.
 
 全局最优值发生真跳跃的充要条件是，在临界间距处，没有任何一个全局最优构型可以由更大间距的构型逼近。论文 III 的卡塞构型数、卡塞半径数和论文 V 的真跳跃次数分别计数不同对象。分布定理按支撑斜率区间的宽度加权。
 
