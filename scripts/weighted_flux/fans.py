@@ -82,6 +82,29 @@ def verify(m, k):
     return count
 
 
+def turns():
+    # In (i, j) coordinates the six steps are in cyclic order. The
+    # physical scaling of each axis is diagonal, so sums are unchanged.
+    steps = [(2, 0), (1, 1), (-1, 1), (-2, 0), (-1, -1), (1, -1)]
+    for a, (x, y) in enumerate(steps):
+        l, r = steps[a-1], steps[(a+1) % 6]
+        assert (l[0]+r[0], l[1]+r[1]) == (x, y)
+        assert x**2+3*y**2 == 4
+        for dx, dy in (l, r):
+            assert abs(x*dy-y*dx) == 2
+            assert y or dy
+            # Offsets across outgoing parallel lines for different cuts.
+            offsets = {t*(x*dy-y*dx) for t in range(1, 100)}
+            assert len(offsets) == 99
+        for parity in (0, 1):
+            for j in range(50):
+                # A diagonal can turn on either prescribed row parity.
+                if y:
+                    allowed = [t for t in range(30, 61)
+                               if (j+t*y) % 2 == parity and (j+t*y) % 1000]
+                    assert len(allowed) >= 14
+
+
 def identities():
     for ux, uy, vx, vy in product(range(-4, 5), repeat=4):
         assert vx*vx == vx*(uy+vx)-ux*vy+(ux*vy-uy*vx)
@@ -98,5 +121,6 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("enable assertions")
     identities()
+    turns()
     for width, rows in [(5042, 5822), (18817, 21728), (35113, 40545)]:
         print("m, k, paths:", width, rows, verify(width, rows))

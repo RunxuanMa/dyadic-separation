@@ -32,6 +32,8 @@ Theorem 1 removes the power of $d$ from the width in the row estimate of OuterRe
 
 No assertion about jumps is made in (3). The result controls all competitors with high score at the right ends. It leaves open how a maximizer could lose score as the spacing increases inside each of these intervals.
 
+The later [turning argument](TurningPaths.md) raises the threshold on $d$ in this row estimate to $m^{1-\epsilon}$ for any fixed $0<\epsilon<1$. It uses the indexing, signed cancellations and determinant calculation below.
+
 ## 1. Lattice labels in the exterior
 
 Work with the generic perturbation, saturation, projection and reflection of [OuterResonance §1](OuterResonance.md) and [LatticePhases §5](LatticePhases.md). Denote the slightly enlarged side by $\ell'$ with $\ell\le\ell'\le\ell+O(m^{-4})$. We use the lower left corner as origin. The two physical periods are $2\ell'$ in the coordinate directions. Centers of the reflected holes, in coordinates divided by $\ell'$, are
