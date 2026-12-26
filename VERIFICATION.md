@@ -205,6 +205,8 @@ The two wall checks cover 10,949 and 526 boxes, the bottom-wall phase check 66,9
 
 For [the square packing bound](papers/square/SquareSurface.md) the same command also checks a second set of coefficients on 36,957 and 686 wall boxes and 47,120 triangle boxes. This second argument uses the two wall estimates and the interior estimate. Only the first set is used for the boundary phase inequality. The spatial interpolation, area estimate and common orientation argument are analytic.
 
+The [matching theorem and packing endpoints](papers/square/SurfaceMatching.md) use both sets through the preceding results. The remaining steps are analytic. The reflection used for matching moves sites within depth $1/4$ and permits short edges. The count estimate for the earlier separation-preserving reflection is not needed.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.

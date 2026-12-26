@@ -128,7 +128,9 @@ The [directed edge inequality](papers/square/WallFlux.md) rules out both remaini
 
 The [square packing estimate](papers/square/SquareSurface.md) bounds the number of unit-separated sites in a square of side $\ell$ by $2\ell^2/\sqrt3+(1+1/\sqrt3)\ell+O(1)$. The linear coefficient is attained along a sequence. Within a fixed additive constant of this bound the sum of the longest-edge excesses of the interior triangles is bounded, with summable errors in the two types of wall chains.
 
-[Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. The global status of the seven families and finiteness of the populations with jumps remain open.
+[Global matching](papers/square/SurfaceMatching.md) uses this estimate without a hypothesis on the reflection shortfall. Within a bounded deficit the side satisfies $2\ell=M+O(1/\ell)=\sqrt3 k+O(1/\ell)$ for integers $M,k$, and the population is at most $\lceil(M+1)(k+1)/2\rceil$. At equality every packing matches the corresponding checkerboard with maximum displacement tending to zero. Consequently **all seven checkerboard families attain the packing endpoint** for every sufficiently large member, uniquely up to symmetry. These spacings are excluded from the interior jump count.
+
+[Verification](VERIFICATION.md#defect-exchanges-and-reflected-counts) covers the finite checks. Finiteness of the populations with jumps remains open.
 
 ## Local fourth roots in the unit square · 正方形内的局部四次根
 
