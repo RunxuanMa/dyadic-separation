@@ -1,0 +1,35 @@
+# The Number and Density Spectrum of Jammed Equal-Disk Packings in a Square
+
+**Runxuan Ma** · Independent paper III · Verification sources
+
+In the unit square we call a packing fully jammed if the tuple of **all** its centres is isolated at the given radius. A lower bound on full jamming counts strict local maxima of the clearance function. The upper bound for weak local maximum values allows movable disks. These conventions answer the fixed-container questions raised by [Hinow, §4](https://arxiv.org/pdf/1209.4053#page=7). The walls never deform.
+
+## Verified starting results
+
+Set $L=\sqrt2(2+\sqrt3)$. The following statements concern physical configurations, including the disk-to-wall margins.
+
+* [Spectrum.lean](lean/Jammed/Spectrum.lean), theorem `Jammed.Plane.band`, gives, for every compact interval of positive length in the **closed** band
+  $[39\pi/(8L^2),30\pi/(4L^2)]$, at least $c\sqrt n$ distinct interior fully jammed radii at **every** sufficiently large $n$. Their fractions lie in the interval and cover it within $C/\sqrt n$. At each radius at least $\exp(cn)$ configurations remain after removal of labels and square symmetries. `all_sizes` includes the two endpoint limits.
+* [Joined.lean](lean/Jammed/Joined.lean), theorem `Jammed.Plane.joined`, extends the closed interval up to $\pi/(2\sqrt3)$ along population subsequences. [Layers.lean](lean/Jammed/Layers.lean) and [LayersLimit.lean](lean/Jammed/LayersLimit.lean) give the corresponding fixed-cube constructions.
+* [GeneralCounting.lean](lean/Jammed/GeneralCounting.lean) bounds the total number of unordered fully jammed packings with at most $n$ balls by $C_d^n$ in every fixed dimension. It also bounds the number of weak local maximum **values**. [GeneralGraph.lean](lean/Jammed/GeneralGraph.lean) develops the geometric restrictions on the contact graph with wall vertices.
+
+The original 27-site construction and the reduced checkerboard are both covered by [Construction.lean](lean/Jammed/Construction.lean). The latter can leave half the interior tile centres open. The unscaled computations use a squared diameter of eight. [Strict.lean](lean/Jammed/Strict.lean) returns to physical coordinates, proves strict local maximality and supplies a competitor at a strictly larger radius with the same population.
+
+## Reproduction
+
+From a clean checkout at the repository root, use Python 3.10 or later, the pinned Lean 4.24.0 and Mathlib revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. On first use fetch the external dependencies. No build of either companion paper is required.
+
+```bash
+python3 -I papers/jamming/check/verify.py
+lake update
+lake exe cache get
+lake env python3 -I papers/jamming/check/rebuild.py --jobs 2
+```
+
+[The exact checker](check/verify.py) reconstructs the geometry in $\mathbb Z[\sqrt3]$ and checks [the stress and motion data](check/cell.json), proximity, port identities, two independent wheel orientations and the local alphabet. The modular rank test gives a lower bound on real rank and the four displayed motions give the matching upper bound. The finite tests complement the arbitrary-size arguments.
+
+[The clean builder](check/rebuild.py) topologically sorts every source under [lean/Jammed](lean/Jammed), uses a new temporary directory, rejects proof shortcuts and compiles with warnings as errors. [The replay tool](check/Replay.lean) starts from the external dependencies alone and checks the project against a cumulative kernel environment. The allowed dependency closure is contained in `propext`, `Classical.choice` and `Quot.sound`. The formalization uses the real numbers of Mathlib. No numerical optimization result is assumed.
+
+The planar map enumeration, the refined exponential base in the planar upper estimate and asymptotic entropy calculations lie outside this core formalization.
+
+The research direction and the four- and seven-site filling prescription were supplied by Runxuan Ma. OpenAI Codex assisted with mathematical development, literature analysis, implementation and verification.
