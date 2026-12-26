@@ -17,7 +17,7 @@ Every high-class maximizer of separation has the four-site chain described in §
 $$
                    F_n(b)\le S(X)+1.4 .                           \tag{2}
 $$
-The right trace question at $b$ then concerns only the low class. The many jumps of MovingPeak lie strictly below $b$ since $\Gamma_*=D_0(2-\sqrt2)^2<D_0/2$. In this note $D_0$ is a number, not a set of cuts.
+The right trace question at $b$ then concerns only the low class. [LowPeak](LowPeak.md) proves $F_n(b)=F_n(b+)$. The many jumps of MovingPeak lie strictly below $b$ since $\Gamma_*=D_0(2-\sqrt2)^2<D_0/2$. In this note $D_0$ is a number, not a set of cuts.
 
 The upper bound uses the fixed-grid concentration theorem of [PeakLocalization](../square/PeakLocalization.md) for **all** strictly improving competitors in the high class. The new finite checks are listed in §6. The construction giving the lower bound does not assert score optimality.
 
