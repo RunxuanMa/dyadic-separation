@@ -1,0 +1,10 @@
+PASS. 10 sites, 13 contacts, 8 wall rows, rank 19, depth 2.
+A two-sided feasible segment excludes local score maximality.
+PASS. 16 points, 23 contacts, 12 walls, positive stress ranks 31 and 25.
+Deletion depth 2. Local unit-square loss coefficient in (1.144172,1.144173).
+Score (82.533150,82.533151), grid (85.675305,85.675306).
+PASS: 19 sites, 30 contacts, 11 walls, stressed ranks 37 and 29.
+PASS: strict local maximum of the distance sum, deletion depth 2.
+PASS: residual stress mass and quadratic form.
+Local loss coefficient in the unit square: 6.848535750175
+PASS: local score < 110, strictly right-feasible competitor score > 115.

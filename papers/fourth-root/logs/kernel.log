@@ -1,0 +1,45 @@
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_10
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_4
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_8
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.splitter
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_2
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_6
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_1
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_3
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_5
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_9
+Qualifying helper _private.Separation.Fourth19Coeff.0.Separation.Fourth19.Row.eval.match_1.eq_7
+Rechecking duplicate theorem PiLp.normedAddCommGroup.congr_simp as FourthVerifiedCopy.1
+Rechecking duplicate theorem PiLp.normedAddCommGroup.congr_simp as FourthVerifiedCopy.2
+Qualifying helper _private.Separation.Fourth16Bridge.0.Separation.Fourth.raw.match_1.eq_1
+Rechecking duplicate theorem Separation.Fourth.offset.eq_1 as FourthVerifiedCopy.3
+Qualifying helper _private.Separation.Fourth16Bridge.0.Separation.Fourth.raw.match_1.splitter
+Qualifying helper _private.Separation.Fourth16Bridge.0.Separation.Fourth.raw.match_1.eq_2
+Rechecking duplicate theorem Separation.Fourth.wallGap.eq_1 as FourthVerifiedCopy.4
+Excluded compiler-generated executable helper: Separation.Deletion.iterate._unsafe_rec
+Rechecking duplicate theorem PiLp.normedAddCommGroup.congr_simp as FourthVerifiedCopy.5
+Rechecking duplicate theorem Separation.Fourth.offset.eq_1 as FourthVerifiedCopy.6
+Rechecking duplicate theorem Separation.Fourth.wallGap.eq_1 as FourthVerifiedCopy.7
+Rechecking duplicate theorem Separation.Fourth.diff.eq_1 as FourthVerifiedCopy.8
+Excluded compiler-generated executable helper: Separation.Fourth.weigh._unsafe_rec
+Qualifying helper _private.Separation.Fourth16Rows.0.Separation.Fourth.raw.match_1.eq_2
+Qualifying helper _private.Separation.Fourth16Rows.0.Separation.Fourth.raw.match_1.splitter
+Qualifying helper _private.Separation.Fourth16Rows.0.Separation.Fourth.raw.match_1.eq_1
+Excluded compiler-generated executable helper: Separation.Fourth.accum._unsafe_rec
+Rechecking duplicate theorem Separation.Fourth.diff.eq_1 as FourthVerifiedCopy.9
+Rechecking duplicate theorem Separation.Geometry.model.eq_1 as FourthVerifiedCopy.10
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_1
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_5
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_2
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_3
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_9
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_7
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_10
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.splitter
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_4
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_8
+Qualifying helper _private.Separation.Fourth19.0.Separation.Fourth19.Row.eval.match_1.eq_6
+Project modules: 87 plus the root module
+Logical constants: 2470 including 1805 theorem declarations
+Kernel replay passed. All logical constants are present in the reconstructed environment.
+Axiom union across all logical declarations: #[propext, Classical.choice, Quot.sound]

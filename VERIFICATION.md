@@ -77,6 +77,19 @@ The [nine-page note](papers/square/SquareJumps-zh.pdf) uses $S$ for the unordere
 
 [JumpTriples.many_breaks_on](Separation/JumpTriples.lean) proves the finite counting step of Theorem 6 given the error, midpoint curvature and interval hypotheses. The continuum argument on pages 5–7, the adjacent-population estimate on page 8, the asymptotic bound on page 9 and the comparison after Theorem 3 are analytic arguments outside the formal proof. The count in Theorem 6 includes continuous downward turns.
 
+## Square fourth roots
+
+The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.
+
+| Scope | Evidence |
+|---|---|
+| Unit-square right limit, global criterion and necessary conditions | [Criterion](papers/fourth-root/Separation/FourthSquare.lean), [rank](papers/fourth-root/Separation/FourthRank.lean), [contact count](papers/fourth-root/Separation/FourthCount.lean) |
+| Local fourth roots, exact coefficients and exclusions | [Local limit theorem](papers/fourth-root/Separation/FourthLocal.lean), [16 sites](papers/fourth-root/Separation/Fourth16Projection.lean), [19 sites](papers/fourth-root/Separation/Fourth19Coeff.lean), [competitors](papers/fourth-root/Separation/FourthExclusion.lean), [10-site flex](papers/fourth-root/Separation/Fourth10Exclusion.lean) |
+| Lean 4.24.0 | 34 extension modules and 53 pinned imports plus the root, [20 selected declarations](papers/fourth-root/logs/allaxioms.log) and [kernel replay of 2,470 logical declarations](papers/fourth-root/logs/kernel.log) |
+| Directions in multiples of 30 degrees | [Python integer checker](papers/fourth-root/certificates/NextAngles.py) and [2,121 cases](papers/fourth-root/logs/next.log) for the indicated stress component above the spacing threshold in the report |
+
+The [report](papers/fourth-root/SquareFourthLean.pdf) gives the geometric reduction for the angle check, the spanning-tree construction and the relocation bound as written arguments. [FourthTree](papers/fourth-root/Separation/FourthTree.lean) verifies the arithmetic implication of the tree estimate. The local examples do not establish a fourth root of the unrestricted global envelope.
+
 ## Paper II
 
 The development has 166 Lean modules under [Separation](Separation), with 298 declarations selected in [Audit.lean](Audit.lean). The [replay log](verification/lean.txt) records the results. Follow the [build instructions](README.md#checking-the-lean-proofs) to reproduce the checks.

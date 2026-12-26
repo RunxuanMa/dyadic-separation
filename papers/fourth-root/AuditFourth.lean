@@ -1,0 +1,21 @@
+import Separation
+#print axioms Separation.Fourth.Unit.right_limit
+#print axioms Separation.Fourth.Unit.criterion
+#print axioms Separation.Fourth.Unit.obstruction
+#print axioms Separation.Fourth.Unit.contacts
+#print axioms Separation.Geometry.Fourth.sharpFourth
+#print axioms Separation.Geometry.Fourth.depth_le_rank
+#print axioms Separation.Geometry.Fourth.winner_count
+#print axioms Separation.Geometry.Fourth.lost_stress
+#print axioms Separation.Fourth.Example10.depth_eq
+#print axioms Separation.Fourth.Example10.not_winner
+#print axioms Separation.Fourth.Example16.exact_local_fourth_root
+#print axioms Separation.Fourth.Example16.coefficient_eq_scale
+#print axioms Separation.Fourth.Example16.coefficient_pos
+#print axioms Separation.Fourth.Example16.cost_projection
+#print axioms Separation.Fourth.Example16.Comparison.not_winner
+#print axioms Separation.Fourth19.jet_minimum
+#print axioms Separation.Fourth19.exact_coefficient
+#print axioms Separation.Fourth19.coefficient_pos
+#print axioms Separation.Fourth19.Comparison.not_winner
+#print axioms Separation.Fourth.Tree.spacing_bound

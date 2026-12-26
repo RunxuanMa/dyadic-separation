@@ -69,6 +69,14 @@ Let $J(n)$ count interior spacings with $F_n(t)>F_n(t+)$ and $K(n)$ count contin
 * **Lean results.** At any jump, $1/100<t\sqrt n\le 2+t$. The loss per unordered pair is at most $24t\le96/\sqrt n$. The [transport proof](Separation/JumpSize.lean) uses a pair of thin strips and a maximum-cardinality packing. For every sufficiently large square grid a strictly feasible competitor gains at least $n^2/(2\cdot10^{11})$ in the unordered sum. [Staggered rows](Separation/JumpLocal.lean) give arbitrarily many distinct internal spacings with disappearing isolated configurations at a single population.
 * **Analytic results.** For every sufficiently large $n$, $J(n)+K(n)\ge c n^{1/4}$ for some absolute $c>0$. The note proves uniform convergence at rate $O(n^{-1/2})$ on compact subintervals of the scaled domain and strong concavity near its dense end. Smooth discrete branches are convex by Paper II. Continuous downward turns count toward this lower bound. Pages 8–9 give an adjacent-population estimate and an asymptotic exclusion interval for actual jumps.
 
+## Local fourth roots in the unit square · 正方形内的局部四次根
+
+[Chinese research note (PDF)](papers/fourth-root/SquareFourthLean.pdf) · [Lean proofs and certificates](papers/fourth-root/) · [Verification scope](VERIFICATION.md#square-fourth-roots)
+
+The maximum over a sufficiently small fixed neighborhood has a fourth-root loss in the ordinary spacing increment $h$. The [sixteen-site example](papers/fourth-root/Separation/Fourth16Jet.lean) at $s=\sqrt{8}/(6+2\sqrt{3})$ has leading coefficient $1.1441725686\ldots$. The [nineteen-site example](papers/fourth-root/Separation/Fourth19Coeff.lean) at $s=2-\sqrt{3}$ has coefficient $6.848535750175\ldots$. Both coefficients are proved exactly in Lean.
+
+**The global existence question remains open.** [Strictly feasible competitors](papers/fourth-root/Separation/FourthExclusion.lean) beat both examples. A global fourth root would require every right-trace maximizer to have at least two independent pair-load vectors and at least $2n+2$ active unordered contacts and wall incidences in total.
+
 ## Dyadic Singularities in Distance Maximization under Separation Constraints
 
 **Paper II · 间距约束下距离最大化问题的二进幂奇异性**
