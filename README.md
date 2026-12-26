@@ -94,6 +94,12 @@ Order the distinct horizontal levels of a core. Suppose each contact joins sites
 
 [Nine further rational packings](papers/square/WaveExamples.md) improve on the corresponding minimum distances in the same table. Each also beats the original checkerboard in both spacing and distance sum. See the [reproduction commands](VERIFICATION.md#vacancies-and-unequal-rows).
 
+### Contacts that skip levels in both directions · 双向跨层接触
+
+[Alternating folds in both directions](papers/square/CrossFold.md) give rigid configurations at interior spacings for $\Theta(\sqrt N)$ distinct populations up to $N$ within the specified family. A positive stress certificate reduces the infinite family to 288 symbolic cases. At each sufficiently large member a moving front has strictly larger separation and score. [Four direct checks](scripts/check_cross_nodes.py) also verify the equilibrium and score comparison at 672, 780, 1672 and 2900 sites. A [corner vacancy](papers/square/CrossDomain.md) gives a second infinite family with room for an extra point. The strict competitor wins for every feasible placement of that point.
+
+[Deletion and rearrangement](papers/square/CrossExchange.md) extend the score exclusion to a neighborhood of selected folded arrays, with a separation window for every large population. [Boundary defects](papers/square/LatticeBoundary.md) must reach the interior even if any number of wall sites can be changed, assuming the core itself is within a perimeter term of triangular density. The [endpoint comparison](papers/square/CrossScore.md) gives a sufficient test for a genuine jump using the geometric median. Whether infinitely many populations have jumps remains open. See [verification](VERIFICATION.md#contacts-that-skip-levels-in-both-directions).
+
 ## Local fourth roots in the unit square · 正方形内的局部四次根
 
 [Chinese research note (PDF)](papers/fourth-root/SquareFourthLean.pdf) · [Lean proofs and certificates](papers/fourth-root/) · [Verification scope](VERIFICATION.md#square-fourth-roots)

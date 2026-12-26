@@ -134,6 +134,19 @@ The [diagonal displacement test](papers/square/DiagonalWave.md) uses integer com
 
 The [nine examples](papers/square/WaveExamples.md) have integer checks of the boundaries, separations and distance-sum improvements. The reference distances are stored decimals from the linked table. The last command writes a common denominator followed by one integer numerator pair per point. Replace 3402 with any population listed in the note.
 
+## Contacts that skip levels in both directions
+
+~~~sh
+python3 -I scripts/check_cross_fold.py
+python3 -I scripts/check_cross_nodes.py
+~~~
+
+Both programs use the Python standard library. The first is the finite part of the proof in [CrossFold](papers/square/CrossFold.md), Section 4. It checks leading signs and degrees for 288 representative coefficients in a Laurent polynomial calculation over the rational numbers with the square root of three adjoined. The argument reducing every sufficiently large case to these checks is analytic.
+
+The second evaluates those weights at four finite sizes and adds the forces directly at each site. It checks both components exactly. It uses the rational moving fronts in [check_front_examples.py](scripts/check_front_examples.py), verifies separation and bounds the distance-sum differences by direct integer square roots over 6,129,772 pairs. The gain lower bounds are 4, 114, 219 and 334.
+
+The [corner deletion](papers/square/CrossDomain.md), [score transfer](papers/square/CrossExchange.md), [boundary strip](papers/square/LatticeBoundary.md) and [geometric median](papers/square/CrossScore.md) arguments are analytic. The new proofs are outside the Lean replay.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.
