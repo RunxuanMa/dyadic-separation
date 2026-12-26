@@ -121,6 +121,19 @@ python3 -I scripts/check_front_examples.py
 
 The [capacity comparison](papers/square/StaticCapacity.md) uses the surface estimates. These new results are outside the Lean replay. No claim of infinitely many true jumps is made.
 
+## Vacancies and unequal rows
+
+~~~sh
+python3 -I scripts/check_diagonal_wave.py
+python3 -I scripts/check_row_population.py
+python3 -I scripts/check_wave_examples.py
+python3 -I scripts/check_wave_examples.py --points 3402 > points3402.txt
+~~~
+
+The [diagonal displacement test](papers/square/DiagonalWave.md) uses integer comparisons in the quadratic field to check 20,088 reduced cases. The finite amplitude tests after eight iterations and the 188 exact rank tests supplement the general proofs. The second script checks the seeds in the [counting theorem](papers/square/RowPopulation.md), a finite sample of populations, and finite endpoint and wall counts for the [front](papers/square/FrontLock.md) and [mixed row](papers/square/MixedRows.md) arguments. The geometry, asymptotic estimates and [vacancy theorem](papers/square/Vacancy.md) are proved analytically. No Lean changes are required to run the scripts.
+
+The [nine examples](papers/square/WaveExamples.md) have integer checks of the boundaries, separations and distance-sum improvements. The reference distances are stored decimals from the linked table. The last command writes a common denominator followed by one integer numerator pair per point. Replace 3402 with any population listed in the note.
+
 ## Square fourth roots
 
 The [fourth-root extension](papers/fourth-root/) has its own Lean root and audit. Its counts are separate from the main Paper II build. Run `bash scripts/fourth.sh` to check the source manifest, pinned inputs and integer certificates. Run `bash scripts/fourth.sh --kernel` for the Lean rebuild and replay as well.

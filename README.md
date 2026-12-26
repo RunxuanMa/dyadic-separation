@@ -86,6 +86,14 @@ For nearly saturated **horizontal full rows** with enlarged side $m+d$ and $0<d<
 
 [Fourteen exact examples](papers/square/FrontExamples.md) give rational point sets with minimum distances above the corresponding entries of the [Packomania square table](https://packomania.com/csq/csq.html) dated 30 November 2026. A separate choice of coordinates at each population improves both spacing and score over the straight array. The [integer checker](scripts/check_front_examples.py) can export either point set.
 
+### Vacancies and unequal rows · 局部缺口与非等长排
+
+For any fixed triangular lattice of spacing $t$, [a rigid core](papers/square/Vacancy.md) has at least $1/(100t)-2$ sites off that lattice. For $t<1/2$ at least one such site lies within $5t/2$ of a wall. [The cyclic moving fronts](papers/square/FrontLock.md) contain no rigid subcore even when they use all the height available.
+
+Order the distinct horizontal levels of a core. Suppose each contact joins sites on one level or on two consecutive levels, possibly after interchanging the axes. The [classification](papers/square/MixedRows.md) allows arbitrary gaps and row lengths and leads to [full rows](papers/square/UnequalRows.md) or a [checkerboard](papers/square/TightRows.md). A [periodic displacement along the diagonals](papers/square/DiagonalWave.md) leaves 34 candidate checkerboard sequences for large populations. The [population bound](papers/square/RowPopulation.md) gives at most one jump with such a witness for each sufficiently large $n$, and $O(\log N)$ in total through $N$. It does not cover cores with contacts skipping levels in both directions. Infinitude remains open.
+
+[Nine further rational packings](papers/square/WaveExamples.md) improve on the corresponding minimum distances in the same table. Each also beats the original checkerboard in both spacing and distance sum. See the [reproduction commands](VERIFICATION.md#vacancies-and-unequal-rows).
+
 ## Local fourth roots in the unit square · 正方形内的局部四次根
 
 [Chinese research note (PDF)](papers/fourth-root/SquareFourthLean.pdf) · [Lean proofs and certificates](papers/fourth-root/) · [Verification scope](VERIFICATION.md#square-fourth-roots)
