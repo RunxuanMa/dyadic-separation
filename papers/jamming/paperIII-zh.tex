@@ -1,0 +1,899 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[no-math]{fontspec}
+\IfFileExists{Serif400.ttf}{
+  \setmainfont{Serif400.ttf}[BoldFont=Serif700.ttf,AutoFakeSlant=0.15]
+  \setsansfont{Sans400.ttf}[BoldFont=Sans700.ttf]
+}{
+  \setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]
+  \setsansfont{Noto Sans CJK SC}
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\linespread{1.12}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\abstractname}{摘要}
+\usepackage{amsmath,amssymb,amsthm,booktabs,titlesec,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\definecolor{pale}{HTML}{DFEFED}
+\definecolor{gold}{HTML}{BF8230}
+\definecolor{slate}{HTML}{607889}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Runxuan Ma},
+  pdftitle={正方形内等圆卡塞堆积的数量与密度谱}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\newcommand{\figtext}[2]{#2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\philo}{\phi_{-}}
+\newcommand{\phihi}{\phi_{+}}
+\newcommand{\hexlim}{\phi_{\rm hex}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\setlabel}[1]{\hbox{\normalfont\ttfamily\small #1}}
+\newcommand{\repo}{\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/jamming}{\nolinkurl{RunxuanMa/dyadic-separation}, \nolinkurl{papers/jamming}}}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\urlstyle{same}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}\bfseries paperIII \enspace / \enspace 中文初稿 \hfill 离散几何}\par
+\vspace{5pt}\hrule\vspace{12pt}
+\noindent{\color{ink}\fontsize{21}{30}\selectfont\bfseries 正方形内等圆卡塞堆积的数量与密度谱\par}
+\medskip
+\noindent{\large Runxuan Ma}\qquad 澳大利亚，悉尼 \quad
+\href{mailto:1817671010@qq.com}{1817671010@qq.com}\par
+
+\begin{abstract}
+在固定的单位正方形中，$n$ 个全等圆盘能在多少个不同半径处完全卡塞？填充率有哪些可能的极限？本文要求整个构型在给定半径下孤立。对每个充分大的 $n$，我们构造出至少线性多个严格低于最优值的半径。每个半径都有指数多个完全卡塞构型，已扣除重标号和正方形对称。在端点为 $0.549793\ldots$ 和 $0.845835\ldots$ 的开区间的任一非退化紧子区间内，所得填充率构成 $O(1/n)$ 网。两个端点均能沿全部充分大的点数取到极限。允许点数子序列时，区间上端延伸至六角堆积密度。构造在含正十二边形的镶嵌中插入整数宽的条带。两组角速度的守恒关系保证任意带宽下的刚性。我们还用有根平面地图估计构型总数，处理允许自由圆时的局部极大值计数，并在任意固定维数的立方体中证明指数计数界和密度区间。
+\end{abstract}
+\noindent\textbf{关键词}\quad 等圆堆积 $\cdot$ 集体卡塞 $\cdot$ 刚性 $\cdot$ 平面地图 $\cdot$ 填充率\par
+\noindent\textbf{数学主题分类（2020）}\quad 52C15, 52C25, 05C30, 05B40\par
+
+\section{引言}\label{sec:intro}
+
+给定单位正方形中的 $n$ 个点，以它们为圆心作等圆。令 $G$ 为开圆盘两两不交且均在正方形内时允许的最大公共半径。经典堆积问题关心 $G$ 的全局最大值。本文研究局部极大点处有多少个不同的函数值，以及每个值对应多少个构型。Hinow 在文献 \cite[第~4 节]{Hinow} 中询问，如何估计形如 $G$ 的下包络的局部极大值个数，以及卡塞堆积的极限填充率集合是否包含非空开区间。
+
+正方形的四壁始终固定。若构型在半径 $r>0$ 的可行集中是孤立点，称其在 $r$ 处\emph{完全卡塞}。判定时计入每一个圆盘，包括可能单独移动的圆盘。这个条件等价于 $G$ 的严格局部极大性。记 $B(n,r)$ 为扣除圆盘的重标号和正方形的八种对称后，此类构型的数目。令 $B(n)=\sum_r B(n,r)$，称满足 $0<r<\max G$ 的半径为\emph{内部半径}。
+
+记
+\[
+ H=2+\sqrt3,\quad L=\sqrt2\,H,\quad
+ \philo=\frac{39\pi}{8L^2},\quad
+ \phihi=\frac{30\pi}{4L^2},\quad
+ \hexlim=\frac{\pi}{2\sqrt3}.
+\]
+三个填充率依次约为 $0.549793$、$0.845836$ 和 $0.906900$。下文非退化区间均指长度为正的区间。
+
+\begin{theorem}[数量、多重性和密度]\label{thm:main}
+设 $I$ 是 $(\philo,\phihi)$ 内的非退化紧区间。存在 $c_I,C_I>0$，使每个充分大的整数 $n$ 都有一个至少含 $c_I n$ 个不同内部半径的有限集 $D_n$，满足
+\begin{equation}\label{eq:display}
+ n\pi r^2\in I,\qquad
+ B(n,r)\ge \exp(c_I n)\quad(r\in D_n),\qquad
+ \sup_{\phi\in I}\min_{r\in D_n}|n\pi r^2-\phi|\le C_I/n .
+\end{equation}
+若放宽为 $I\subseteq[\philo,\phihi]$，上述结论对至少 $c_I\sqrt n$ 个不同半径和误差 $C_I/\sqrt n$ 仍成立，每个半径仍有至少 $\exp(c_I n)$ 个构型。
+\end{theorem}
+
+\begin{theorem}[计数]\label{thm:count}
+对所有充分大的 $n$，构型总数满足
+\begin{equation}\label{eq:count}
+ 1.35199237^n < B(n) = O\bigl(n^{-2}\lambda^n\bigr),
+ \qquad \lambda=18.87811086\ldots .
+\end{equation}
+特别地，$B(n)=\exp(\Theta(n))$。允许非严格局部极大点时，$G$ 的不同正局部极大值个数也满足同一上界。至少有线性多个不同的内部值 $r$，每个均满足 $B(n,r)>1.35199237^n$，并且在同一半径还有带正比例独立可动圆盘的弱局部极大构型。
+\end{theorem}
+
+\begin{theorem}[极限]\label{thm:limits}
+每个 $\phi\in[\philo,\phihi]$ 都可以沿所有充分大的整数 $n$，取完全卡塞堆积使填充率趋于 $\phi$。每个 $\phi\in[\philo,\hexlim]$ 都可以沿某个严格递增的点数序列实现为这种极限。半径均可取为内部半径。
+\end{theorem}
+
+上述固定点数的估计回答了 Hinow 第一个问题中指定容器内等球的情形。本文不讨论一般凸函数的下包络。第二个问题即使要求每个充分大的点数都能选取构型，答案也是肯定的。第~\ref{sec:cube} 节给出任意固定维数下的估计。
+
+\section{相关工作与约定}\label{sec:related}
+
+\subsection{卡塞与局部极大值}
+
+在单位 $d$ 维立方体内，对 $x=(x_1,\ldots,x_n)$ 定义可容半径
+\[
+ G(x)=\min\left(\left\{ \tfrac12\|x_i-x_j\|: i<j\right\}
+        \cup\{x_{ia},1-x_{ia}:1\le i\le n,\ 1\le a\le d\}\right).
+\]
+记 $M(r)=\{x:G(x)\ge r\}$。值为 $r$ 的弱局部极大点组成
+$M(r)\setminus\overline{\bigcup_{s>r}M(s)}$。
+值为 $r$ 的严格局部极大点恰为 $M(r)$ 的孤立点。我们按邻域来理解文献 \cite[引理~1]{Hinow}，因此如上式对更高水平集取并。\footnote{文献 \cite[第~2 节]{Hinow} 中 $C(r)$ 的定义式在闭包下印作交集。若对所有 $s>r$ 取交，结果恒为空集。}
+本文计数 $G$ 在局部极大点处的不同取值。若考察跨过某一水平时连通分支数的净变化，还须计及别处分支可能发生的分裂。
+
+按文献 \cite{TS01,DTSC04,DTSC04LP,TS10} 的分类，本文检验的是固定壁下的集体卡塞，保留所有圆盘参与检验。\emph{局部卡塞}每次只允许一个圆盘运动，Kahle 的稀疏例子 \cite{Kahle12} 采用这一标准。容器可形变意义下的\emph{严格卡塞}还允许体积不增的容器形变，$G$ 的严格局部极大性只涉及固定容器。含有完全卡塞子堆积的构型可能仅部分卡塞，其他圆盘仍可移动。饱和性关心能否再加入一个圆盘。下文许多完全卡塞构型都允许再加圆盘。
+
+无穷小判据和刚性子堆积论证可追溯到 Connelly \cite[定理~5.2、9.1]{Connelly1988}、\cite[第~2 节]{Connelly2008}。Hinow 的主动函数比较 \cite[命题~1]{Hinow} 和文献 \cite[第~3 节]{MaPoly} 的支撑比较可直接导出带标记接触图的唯一性。我们给出短证，特别说明如何将刚性子堆积还原到初始位置。利用文献 \cite{MaNotes} 的平面图编码和多项式方程组上界，已可推出平面的一个指数上界。这里利用三度顶点处的限制得到式 \eqref{eq:count} 的常数。固定轨道数的周期堆积有限性结果见文献 \cite[定理~6.1、6.4]{CSS14}。
+
+\subsection{图案、熵与密度}
+
+文献 \cite{SST03,DTSC04,Donev06} 研究晶格空位计数及加强型 Kagom\'e 排列。Donev、Stillinger 和 Torquato \cite{DST06,DST07} 论证了二元混合物在一段密度范围内的指数多重性。Ashwin 和 Bowles \cite{AB09T,AB09,BA11} 使用拼块与转移矩阵，特别研究了以圆盘直径为单位时宽度有界的通道。其他通道构型见文献 \cite{ZGM20}。受限族的计数和熵的数值估计引出一个在这里同样重要的问题。给出的局部选择能穷尽多大范围的构型？我们仅在单个固定正十二边形内部证明填法清单的完备性，再用它给出无此限制时构型总数的下界。
+
+有两项先例与本文几何尤为接近。Connelly、Shen 和 Smith \cite[第~9.1 节]{CSS14} 利用正十二边形孔、面心给出的应力和角速度传递，证明了环面上对所有有限覆盖成立的集体卡塞。其基本周期含 16 个点，面积为 $11+6\sqrt3$。Klatt 等 \cite[第~V 节及附录 G、I]{KARGT26} 描述了每孔可独立填两个或三个圆盘的周期堆积。因此，按不同点数独立选择填法已有先例。一般周期赋值未必具备正方形边壁要求的反射结构。
+
+本文的起点是文献 \cite{MaNotes} 的 27 点方形单元、每个内部周期贡献 23 点的拼接及七点填法。该札记借助可动点调节点数。我们沿用这一几何，改变必须填满的正十二边形位置，仅用锁定点实现一整段点数。在正方形堆积中插入行已有文献 \cite[第~3 节]{GrahamLubachevsky} 的先例。这里改变条带宽度，使边长具有两个整数参数。对参数一致的刚性论证使得在固定点数下逼近边长成为可能。极限区间的上段采用 Gensane 的 $P_2$ 排列 \cite[第~4 节]{Gensane} 和文献 \cite{MaStagger} 中的固定壁论证。平面子序列极限是该族的推论。
+
+\section{刚性与计数上界}\label{sec:graphs}
+
+\subsection{接触判据}
+
+设球半径为 $r$。每个坐标减去 $r$ 再除以 $2r$，则球心 $p_i$ 在 $[0,W]^d$ 内，间距至少为一，且
+\begin{equation}\label{eq:physical}
+ W=\frac{1}{2r}-1,\qquad r=\frac1{2(W+1)}.
+\end{equation}
+单位立方体是实际容器。以球直径为单位时，球心所在方盒的边长为 $W$。接触表记录距离为一的点对，以及球心与方盒各个有标记的面（简称壁）的关联。称速度 $v$ 可容许，若它在相应接触上满足
+\begin{equation}\label{eq:cone}
+ (p_i-p_j)\cdot(v_i-v_j)\ge0,\qquad
+ v_{ia}\ge0\ \ (p_{ia}=0),\qquad v_{ia}\le0\ \ (p_{ia}=W).
+\end{equation}
+若指定点对的约束均取等号，则称为这些杆的无穷小运动。$W=0$ 时的单球构型具有刚性，下文可单独处理。
+
+\begin{lemma}\label{lem:contact}
+完全卡塞等价于锥 \eqref{eq:cone} 仅含零向量，也等价于从该堆积出发不存在非常值的可行连续路径。若 $p$ 完全卡塞，在边长 $U\ge W$ 的球心方盒中，$q$ 保有 $p$ 的每一项接触，则 $p=q$ 且 $U=W$。
+\end{lemma}
+\begin{proof}
+沿任一可容许速度 $v$ 作短直线运动 $p+tv$，$t\ge0$。各距离平方的二次项非负，非主动不等式由连续性保持，故运动可行。反过来，若有不同于 $p$ 的可行点趋于 $p$，取归一化位移向量的一个极限。将主动约束除以位移范数再取极限，得到满足 \eqref{eq:cone} 的单位向量。连续路径不能离开孤立点。
+
+比较两个构型时，$v=p-q$ 具有所需壁面符号。记 $\Delta p=p_i-p_j$，$\Delta q$ 类似。在共同接触上有
+\[
+ 2\Delta p\cdot(\Delta p-\Delta q)=\|\Delta p-\Delta q\|^2 .
+\]
+于是 $p=q$。球接触图的每一个连通分支都触及所有壁，否则可向未触及的壁稍作平移。利用上壁接触即得 $U=W$。
+\end{proof}
+
+\begin{proposition}[刚性子堆积]\label{prop:weak}
+正半径堆积在该半径处是 $G$ 的弱局部极大点，当且仅当它包含同半径的非空完全卡塞子堆积。特别地，以 $B_d(k)$ 记 $B(k)$ 在 $d$ 维的对应量，则点数为 $n$ 时上述不同取值的个数至多为 $\sum_{k=1}^n B_d(k)$。
+\end{proposition}
+\begin{proof}
+限制到子堆积即得充分性。设 $W>0$ 且弱局部极大。固定 $W$，取小开邻域，使原来所有非主动不等式仍严格成立，并排除更大的实际半径。邻域内的可行构型不可能所有点对间距都严格大于一。否则向方盒中心略作位似收缩，便可在保持这些严格不等式的同时，使实际单位下的全部壁面约束也严格成立。
+
+在该邻域的可行点中取接触点对最少的 $q$。沿 $q$ 的任一可容许速度走一小步，都必须保持其所有点对接触。特别地，每个接触点对两端速度相同，否则二次项严格为正。取所有接触点对的端点。在这些点上的运动可对其余标号补零。若某端点速度 $w\ne0$，在此速度类中取 $q_i\cdot w$ 最大者。仅使该球以速度 $w$ 运动，壁面条件仍成立，且因其所有邻点原属同一速度类，各点对条件也都成立。这与相接两端的速度必须相同矛盾。故这些端点形成完全卡塞子堆积。其全部接触在原构型中均成立，由引理~\ref{lem:contact} 可恢复原位置。若 $W=0$，唯一的球本身即符合要求。
+\end{proof}
+
+\subsection{任意固定维数的指数上界}
+
+\begin{proposition}\label{prop:code}
+固定坐标系，球数为一至 $n$ 的无序完全卡塞堆积总数至多为 $C_d^n$，其中
+$C_d=2^{2d+2(2d+3)^d}$。
+\end{proposition}
+\begin{proof}
+将各球心逐坐标对应到整数向量 $\lfloor(d+1)p_i\rfloor$。格室直径小于一，故这些向量两两不同。接触点对的向量差属于 $E=\{-d-1,\ldots,d+1\}^d$。可在保持所有接触向量差的同时，使占用的向量可由 $E$ 中的步长连通。具体而言，考虑由所有这类步长组成的图，将各分支依次平移，使新分支第一坐标的最小值比已有最大值多一，并使相应的一个极小点与一个极大点在其他坐标上对齐。这一编码操作不拆开任何球接触。
+
+将一个起始向量移至零点。在每个占用的向量处记录接触的壁，再对 $E$ 中每个位移用两位分别记录占用和接触。从零点读起，之后每次读取已发现而未读的向量中字典序最小者。占用位确定此顺序，接触位给出带壁标记的图。若两个堆积给出相同的字，将其边长排序后，由引理~\ref{lem:contact} 知二者相同。因零位移必占用，没有字母全为零。用全零字母补足到长度 $n$ 即得结论。
+\end{proof}
+
+\subsection{带四个壁顶点的平面地图}
+
+在正方形中按循环次序添加四个壁顶点，连接相邻两壁，并将每个圆盘连到它所接触的壁。以 $\Gamma$ 记所得图。设 $n\ge2$。
+
+\begin{lemma}\label{lem:planar}
+完全卡塞堆积的 $\Gamma$ 是三连通简单图，可平面嵌入且外面为壁圈。三度圆盘顶点至多属于一个图论三角形。
+\end{lemma}
+\begin{proof}
+将接触画成直线段。展开距离平方可知，单位线段上参数为 $t$ 的点到第三个圆心的距离平方至少是 $1-t(1-t)\ge 3/4$。它不可能位于无共同端点的另一条接触线段上，否则到后者较近端点的距离至多是 $1/2$。共享端点的接触方向互异。在各边外侧，从相应壁顶点向接触点画扇形连线。四个扇形分别位于互不相交的外侧条带中，壁圈可绕其外部绘制。
+
+若只删除壁，每个圆盘分支都连接所有剩余壁。若至少删除一个圆盘且总共至多删除两个顶点，则剩余壁仍连通。求 $u\in\R^2$ 和 $s\in\R$，使每个被删圆盘满足 $u\cdot p_i=s$，且 $u$ 平行于每个被删壁。齐次方程至多两个，故存在非零解，且 $u\ne0$。若剩余图中某一分支不含壁，必要时同时反号，使该分支在 $u$ 上的最大投影至少为 $s$。达最大值的圆盘可单独以速度 $u$ 运动。与它接触的剩余圆盘都属于该分支，被删圆盘的投影均为 $s$。这与 \eqref{eq:cone} 的判据矛盾。
+
+在一个圆盘处取指向各接触邻点的方向，壁取外单位法向。这些方向须正张成平面，否则圆盘可单独运动。若两个邻点相连，二者均为圆盘时方向夹角为 $60^\circ$，一壁一圆或两壁时为 $90^\circ$。只有三个方向时，三个循环间隙都严格小于 $180^\circ$。若有两对这样的邻接，就有两个间隙各至多 $90^\circ$，矛盾。
+\end{proof}
+
+记 $g_N$ 为 $N$ 个标号顶点上的简单可平面图数。引理~\ref{lem:contact} 表明，给定全部标号的接触图确定堆积。特别地，同一圆心集的不同标号给出不同的图。预先指定四个壁标号，由 Gim\'enez 和 Noy 的枚举定理 \cite[定理~1]{GimenezNoy} 得
+\begin{equation}\label{eq:labelled}
+ B(n)\le \frac{g_{n+4}}{n!}=O(\sqrt n\,\gamma^n),
+ \qquad \gamma=27.22687\ldots .
+\end{equation}
+再按正方形对称取商只会减少计数。
+
+以指定的有向壁边为根，令外面在右侧。这样可由根恢复四壁标记。因此每个轨道选取一张这样的地图便得到单射。以 $M_N$ 记含 $N$ 个顶点的有根三连通平面地图数。我们采用来自文献 \cite{MullinSchellenberg} 枚举的估计 \cite[第~5 节定理~5.1 之后]{PlanarSurvey}
+\begin{equation}\label{eq:maps}
+ M_N=O(N^{-5/2}\tau^N),\qquad
+ \tau=(272+112\sqrt7)/27 .
+\end{equation}
+这一约定下无须再除以阶乘。
+
+\begin{lemma}[面内插点]\label{lem:trees}
+令 $N=n+4$、$s=2N-6$。对每个整数 $j\ge0$，
+\[
+ B(n)\,\frac{s}{3j+s}\binom{3j+s}{j}\le M_{N+j}.
+\]
+\end{lemma}
+\begin{proof}
+在每个长为 $\ell$ 的内面上，从一个指定角开始，选择连续 $\ell-2$ 个边界位置。对每张原地图固定选取规则即可消除歧义。事实上，根有向边和定向固定了循环次序，从而固定连通地图的每条有向边。所有面边界都是简单圈。由欧拉公式和外四边形，所选位置总数为 $s$。
+
+给每个位置配一棵有序三叉树。空树不作操作。非空结点在当前面内加入顶点 $z$，连接以该位置 $b$ 为中心的三个连续顶点 $a,b,c$，切出两个三角形 $abz,bcz$。其余面长度不变，只将 $b$ 替换为 $z$。前两个子树分别用于两个三角形，各有一个位置。第三个子树用于其余面上的原位置。之后继续处理该面后续位置。所有三角形沿用继承的次序。加入具有三个不同邻点的顶点保持简单性和三连通性。
+
+为证单射，反复删除至少属于两个图论三角形的非壁三度顶点。恰好只有没有存留后继邻点的插入顶点符合条件。当前图中若某原顶点为三度，它只能保有原来的三个邻点，这些邻点之间未加新边，由引理~\ref{lem:planar} 排除。归纳可知，每个插入顶点在被删前始终保有三个前驱邻点。若它已无后继邻点，仍属于至少两个三角形。故此过程恰好恢复初始地图。
+
+为读出各树，在恢复的地图上按顺序考察位置，并参看最终嵌入。某位置曾被使用，当且仅当当前面内有一个顶点与指定三点都相邻。此顶点一经插入，便将面分为三个区域，没有一个区域的边界含有指定三点。若曾跳过该位置，在长度至少为四的多边形中，后续位置不会用到相同三点。置换会从该多边形永久移走一个边界顶点，新切出的每个三角形至多包含两个旧顶点。三角形本身只有一个位置。这就唯一确定了首个结点，随后可在三个区域内递归使用同一判据，也能判定第三子树的连续插入何时终止。由此嵌入恢复了全部赋值。
+
+单棵树的生成级数为 $C(z)=1+z C(z)^3$，赋值数为 $[z^j]C(z)^s$。对 $C-1$ 用拉格朗日反演，即得引理所示系数。
+\end{proof}
+
+令 $\rho$ 为 $\rho(1-\rho)^2=1/\tau$ 在 $(0,1/3)$ 内的唯一根，取 $j=\lfloor\rho s/(1-3\rho)\rfloor$。则 $j=\rho(3j+s)+O(1)$。斯特林公式给出
+\[
+ \binom{3j+s}{j}\rho^j(1-\rho)^{2j+s}=\Theta(n^{-1/2}),
+ \qquad \rho^j(1-\rho)^{2j+s}=\tau^{-j}(1-\rho)^s .
+\]
+因 $s/(3j+s)=\Theta(1)$，由引理~\ref{lem:trees} 和式 \eqref{eq:maps} 得定理~\ref{thm:count} 的上界，其中
+$\lambda=\tau(1-\rho)^2=1/\rho$。借助几何衰减，求和至 $k\le n$ 后阶不变，故命题~\ref{prop:weak} 给出弱局部极大值个数的同阶上界。
+
+\section{正十二边形阵列}\label{sec:array}
+
+\subsection{单元及其扩张}
+
+以下构造以圆盘直径为长度单位。置
+\[
+ \sigma=\sqrt3,\quad h=H/2,\quad a=(1+\sigma)/2,\quad R=\sqrt H.
+\]
+边长为一的正十二边形内切半径是 $h$，外接半径是 $R$。初始单元的圆心方盒为 $[0,L]^2$。以盒中心为原点，沿 $30j$ 度各方向，在半径 $R$ 处取十二个顶点。在方盒四边各取距一端 $R$ 和 $L-R$ 的两点。这二十个点组成边框。再取中心，以及与中心相距一、方向为 $45+60j$ 度的六点，也可取这六点的镜像。两种七点配置都称为\emph{轮}，见图~\ref{fig:cell}。
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cell.tex}
+\caption{27 点单元及未扩张阵列的一部分。细方框限定圆心范围。相邻两单元共享两点，四个单元在公共角点拼成一个正十二边形边圈。}
+\label{fig:cell}
+\end{figure}
+
+下面用同一构造描述包括上述单元在内的所有阵列。给定整数 $m\ge1$，取非负整数 $s_0,\ldots,s_{m-1}$，置
+\begin{equation}\label{eq:width}
+ p=\sum_{i=0}^{m-1}s_i,\qquad T=mH+p,\qquad W=\sqrt2\,T.
+\end{equation}
+按 $s_{-i-1}=s_i=s_{i+2m}$ 延拓至 $\Z$。令 $c_0=0$、$c_{i+1}=c_i+H+s_i$，则 $c_{-i}=-c_i$、$c_m=T$、$c_{i+2m}=c_i+2T$。
+使用正交坐标 $u=(x+y)/\sqrt2$、$v=(x-y)/\sqrt2$，以 $(c_i,c_j)$ 为正十二边形中心。这里及下文所说的多边形中心不一定有圆盘。其边圈顶点的偏移量为
+\begin{equation}\label{eq:rim}
+ (\pm h,\pm\tfrac12),\quad(\pm\tfrac12,\pm h),\quad(\pm a,\pm a),
+\end{equation}
+各正负号独立。圆心方盒变成菱形
+\[
+ \calD=\{(u,v):0\le u+v\le2T,\quad 0\le u-v\le2T\}.
+\]
+
+在相邻正十二边形相对的两条竖边之间加入一条由 $s_i$ 个单位正方形组成的带。在横边之间按转置规则处理。在 $(i,j)$ 东北侧的空档中，取矩形
+\[
+ [c_i+a,c_{i+1}-a]\times[c_j+a,c_{j+1}-a]
+\]
+内的方格块，共 $(s_i+1)(s_j+1)$ 个单位正方形。在水平带的上侧，将下列第一行的每个点连接到第二行中最近的两个点，
+\[
+ (c_i+h+k,c_j+\tfrac12)\quad(0\le k\le s_i),\qquad
+ (c_i+a+k,c_j+a)\quad(0\le k\le s_i+1).
+\]
+两行高度差为 $\sigma/2$，水平错开 $1/2$。行内单位线段和新增边组成 $2s_i+1$ 个等边三角形。水平带下侧按反射处理，竖直带两侧按转置处理。若 $s_i=0$，两条相对的边重合，上下各有一个三角形。这些部分镶满平面。事实上，各三角带的两端是相邻正十二边形朝向空档的两条斜边，长边则同方格块和正方形带的边界重合。每个矩形 $[c_i,c_{i+1}]\times[c_j,c_{j+1}]$ 也因此分成一个方格块、四条三角带、四个半带和四个四分之一正十二边形。
+
+\begin{figure}[htbp]
+\centering
+\input{figures/strips.tex}
+\caption{在 $u,v$ 坐标下，方格块的两个边长可独立增加。两轴使用同一带宽序列，保留关于四壁的反射对称。标明的横杆和竖杆对应第~\ref{sec:rigid} 节使用的角速度。}
+\label{fig:strips}
+\end{figure}
+
+\subsection{截取与指定轮}
+
+保留闭菱形内的所有顶点。每条壁交替沿正十二边形的对角线和正方形方格块的对角线通过。在 $u=v$ 上这由两轴间距序列相同得出，再变号并平移 $2T$ 即得其余三壁的结论。特别地，没有边在相对内部被切断。$\calD$ 的四个角都是正十二边形中心，均不放圆盘。
+
+由 $c_i$ 的单调性和反射关系，正十二边形中心严格位于 $\calD$ 内等价于
+$0<i+j<2m$ 且 $0<i-j<2m$。此类中心距各壁至少 $H/\sqrt2>R$。若 $i+j$ 为奇数，则称为\emph{单元中心}，记
+\[
+ b=(i+j-1)/2,\qquad e=(i-j-1)/2,\qquad 0\le b,e<m.
+\]
+共有 $m^2$ 个单元中心。另有 $(m-1)^2$ 个 $i+j$ 为偶数的中心，称为\emph{交点}。所有 $s_i=0$ 时，它们恰为初始单元的 $m$ 行 $m$ 列阵列的各中心和内部格点。由式 \eqref{eq:rim} 及 $R=(1+\sigma)/\sqrt2$，每个单元的边框正是前述二十个点。
+
+指定所有外围单元（$b$ 或 $e$ 为 $0$ 或 $m-1$）放轮。还可指定其他单元放轮，要求在指标方阵中没有两个未指定的单元共边。每个轮可独立选两种方位之一。在 $u,v$ 轴下，十二种可用的单位偏移方向为 $30j$ 度。一种方位取六个偶指标，另一种取六个奇指标。在镶嵌中，一个轮将正十二边形细分为中心周围的六个三角形、沿交替边的六个三角形和其间的六个正方形。边框与指定轮组成\emph{骨架}。其余内部正十二边形均为可选孔。下文采用两种指定方案。
+\begin{itemize}
+\item 原阵列指定全部 $m^2$ 个单元。
+\item 棋盘阵列指定外围及所有 $b+e$ 为奇数的单元。$m\ge2$ 时，留空的单元数为 $Q=\lceil(m-2)^2/2\rceil$。
+\end{itemize}
+记指定单元数为 $F$，可选孔数为 $M=(m-1)^2+m^2-F$。
+
+\begin{figure}[htbp]
+\centering
+\input{figures/checker.tex}
+\caption{同一规模的两种指定方案。实心标记表示指定轮。骨架锁定后，每个空心标记处均可独立选择填法。}
+\label{fig:checker}
+\end{figure}
+
+\subsection{计数与间距}
+
+\begin{lemma}\label{lem:sites}
+边框顶点数为
+\[
+ N_0=16m^2+16mp+2p^2+4m+2p.
+\]
+骨架上任意两点的距离至少为一。在距某可选孔中心至多一处新增圆心，只可能与该孔边圈及同孔的其他新增点发生接触或冲突。
+\end{lemma}
+\begin{proof}
+在实线上置
+\[
+ \begin{aligned}
+ \calA&=\{c_i+a+k:0\le k\le s_i+1\},\\
+ \calP&=\{c_i+h+k:0\le k\le s_i\},\qquad
+ \calS=\{c_i\pm\tfrac12\},
+ \end{aligned}
+\]
+其中 $i,k$ 均为整数。由坐标描述，无限边框恰为
+\begin{equation}\label{eq:products}
+ (\calA\times\calA)\ \cup\ (\calP\times\calS)\ \cup\ (\calS\times\calP).
+\end{equation}
+每个一维点集的最小间距至少为一，关于 $0,T$ 的反射均保持该集，且均不含这两点。考察一个间隔便知，$\calA,\calP$ 之间、$\calA,\calS$ 之间和 $\calP,\calS$ 之间的距离依次为 $1/2,\sigma/2,a$。故式 \eqref{eq:products} 是不交并且间距至少为一。
+
+三个一维点集在 $[0,T]$ 中的点数依次为 $2m+p,m+p,2m$。在正方形 $[0,T]^2$ 中，边框点数为 $(2m+p)^2+4m(m+p)$，其中 $2m+p$ 个在对角线上。因此三角形 $0\le v\le u\le T$ 内点数为这两个数之和的一半。对 $v=0$、$u=T$ 作反射，所得四个三角形覆盖 $\calD$，公共边上无点，于是得到 $N_0$。
+
+从任一 $c_i$ 量起，三集的最近坐标距离依次为 $a,h,1/2$，更大距离分别至少为 $a+1,h+1,H-1/2$。因 $2a^2=h^2+1/4=H$，距正十二边形中心为 $R$ 的边框点恰为边圈顶点，其余边框点距中心严格大于二。不同正十二边形中心相距至少 $H>3$，故各距不同中心至多一的两点相距严格大于一。新增点的壁面条件由 $H/\sqrt2>R$ 保证。沿 $30j$ 度方向的单位环点接触方向为 $30j\pm15$ 度的两个边圈顶点，与其余边圈顶点的距离均大于一，这由旋转后的式 \eqref{eq:rim} 得出。轮的六个环点组成单位正六边形。引理得证。
+\end{proof}
+
+骨架点数为 $S=N_0+7F$。在 $p=0$ 的原阵列中，点数为 $23m^2+4m$，可选孔数为 $(m-1)^2$，由式 \eqref{eq:physical} 得 $r_m=1/[2(mL+1)]$。
+
+\section{任意带宽下的刚性}\label{sec:rigid}
+
+\begin{theorem}\label{thm:steel}
+对每个允许的指定方案、任意轮方位和任意非负整数带宽序列，骨架均完全卡塞。
+\end{theorem}
+
+\begin{proof}
+先将不等式转化为杆约束，再消去杆运动。面应力以及三角形、正方形的传递规则沿用文献 \cite[第~8、9.1 节]{CSS14}。这里需要处理带宽可变、某些带宽为零且许多正十二边形留空的情形。
+
+\smallskip\noindent\textbf{应力与反射。}
+沿四壁反复反射骨架，各指定轮随之反射。所得平面镶嵌以 $(2T,2T)$ 和 $(2T,-2T)$ 为周期。事实上，截取前的边框已有这些反射对称，指定轮均不触壁。每个壁上顶点处被壁截开的关联面是正方形或空正十二边形。
+
+从一个可容许速度场出发。暂将壁上各点的速度投影到切线上。被去掉的分量指向盒内，故各边速率 $(p_i-p_j)\cdot(v_i-v_j)$ 只可能增大。四角无点。将投影后的场按向量反射。接缝处的取值相同，所得周期场在所有镶嵌边上的速率非负。
+
+给每条边赋以两邻面内切半径之和为正权，各内切半径为 $\sigma/6,1/2,h$。在每个顶点，指向邻点的向量加权和为零。事实上，将每个加权向量旋转直角，得到按循环次序排列的两相邻面心之差，求和相消。在一个周期内将平衡式与各点速度作内积并求和，按周期将每条边两端配对。由此非负边速率的正权和为零，故全部为零。特别地，每次投影去掉的法向分量原本就是零，因为每个壁上点至少有一条边严格伸向内部。所以原速度已满足壁面等式。
+
+\smallskip\noindent\textbf{边框角速度。}
+记 $J(u,v)=(-v,u)$。对边向量 $d$，两端速度之差为 $\lambda_d Jd$。角速度 $\lambda_d$ 与边的定向无关。绕三角形求和，得三边角速度相同。绕正方形求和，得对边角速度相同。这两点均由相邻两边线性无关得到。
+
+记 $(i,j)$ 东北侧方格块的水平边和竖直边的角速度分别为 $\alpha_{ij},\beta_{ij}$。其下边界上的各水平边具有同一角速度，因为相邻三角带是由共边三角形串成的链。利用对边等式将这一角速度传遍方格块，竖边同理。带宽为零时一个三角形就够了。以 $\xi_{ij}$ 记正十二边形 $(i,j)$ 最右竖边的角速度，以 $\eta_{ij}$ 记其最上横边的角速度。由对边规则或两边重合，这些角速度经正方形带传到相对的正十二边形。
+
+从相对中心偏移为 $(h,1/2)$ 的点开始，逆时针的十二条边圈角速度为
+\begin{equation}\label{eq:list}
+ \begin{array}{rrrrrr}
+ \alpha_{ij},&\beta_{ij},&\eta_{ij},&
+ \beta_{i-1,j},&\alpha_{i-1,j},&\xi_{i-1,j},\\
+ \alpha_{i-1,j-1},&\beta_{i-1,j-1},&\eta_{i,j-1},&
+ \beta_{i,j-1},&\alpha_{i,j-1},&\xi_{ij}.
+ \end{array}
+\end{equation}
+其中斜边利用相邻三角带传递。令
+$U_{ij}=\alpha_{ij}+\sigma\beta_{ij}$、$V_{ij}=\sigma\alpha_{ij}+\beta_{ij}$。沿边圈将速度差相加再作用 $J^{-1}$，得到 $\lambda_d d$ 之和为零。东北侧的两个边向量为 $(-1/2,\sigma/2),(-\sigma/2,1/2)$，贡献为 $(-U_{ij},V_{ij})/2$。在其余三个象限相应变号，得到两组守恒关系
+\begin{equation}\label{eq:invariants}
+ C_i=\eta_{ij}+\frac{U_{ij}+U_{i-1,j}}{2},
+ \qquad
+ D_j=\xi_{ij}+\frac{V_{ij}+V_{i,j-1}}{2}.
+\end{equation}
+具体地，水平方程使第一式在 $j$ 与 $j-1$ 处的值相同，竖直方程使第二式在 $i$ 与 $i-1$ 处的值相同。两式都不依赖于孔中有轮。
+
+\smallskip\noindent\textbf{经轮传递。}
+在指定轮处，式 \eqref{eq:list} 中的边圈角速度从 $A$ 开始，在 $A,B$ 两数间交替。事实上，中心六个三角形具有同一角速度，经六个正方形传至一种奇偶性的边圈边。相邻的外侧三角形分别接在其间正方形的对边上，使另一种奇偶性的边圈边也有共同角速度。两种轮方位都成立。因此四个相邻方格块共享一对 $(A,B)$，且
+\[
+ C_i=2A+\sigma B,\qquad D_j=\sigma A+2B.
+\]
+
+直线 $i+j=1$ 上每个正十二边形都有轮。满足 $1\le i-j\le 2m-1$ 的一段是指定的外围行，其余由 $i-j=0,2m$ 的反射得到。此线上连续两个轮共享一个方格块，故全线只有一对 $(A_0,B_0)$。此线经过每列和每行，从而所有 $C_i$ 取同一值，所有 $D_j$ 也取同一值。关于 $(A,B)$ 的方程组行列式为 $4-\sigma^2=1$，故反射阵列中所有指定轮对应同一对数。
+
+每个方格块都邻接指定轮。其四个角指标中，指标和为奇数的两个对应相邻单元。折回正方形时，它们或者仍相邻，或者重合于指定的外围。因此二者不可能均未指定。这就证明处处有 $\alpha_{ij}=A_0$ 和 $\beta_{ij}=B_0$。再由式 \eqref{eq:invariants} 得 $\eta_{ij}=A_0$ 和 $\xi_{ij}=B_0$。
+
+\smallskip\noindent\textbf{周期。}
+两类角速度与文献 \cite[第~2 节]{ConnellyDickinson} 中的两个三角子格相关。这里直接消去二者。从一个正十二边形偏移为 $(a,a)$ 的顶点出发，走向 $u$ 正方向邻居的对应点。先沿边走到 $(h,1/2)$，再经正方形带上边界，最后沿下一个正十二边形的上部边圈走。沿此路，角速度为 $A_0$ 的一类边向量之和为 $(s_i+2,0)$，另一类之和为 $(\sigma,0)$。转置得到 $v$ 正方向的一步，两类互换。于是速度增量分别为
+\[
+ (0,(s_i+2)A_0+\sigma B_0),\qquad
+ (-(\sigma A_0+(s_j+2)B_0),0).
+\]
+两个长为 $4T$ 的轴向周期各含 $4m$ 步，插入的总带宽为 $4p$。周期性给出
+\[
+ \begin{pmatrix}2m+p&m\sigma\\m\sigma&2m+p\end{pmatrix}
+ \binom{A_0}{B_0}=0.
+\]
+因 $2>\sigma$，两角速度均为零。由三角形和正方形规则，所有其余边，包括轮内各边，角速度均为零。连通骨架只剩平移，由两个独立壁法向将其消去。
+\end{proof}
+
+\section{独立填孔与指定点数}\label{sec:population}
+
+\subsection{四点与七点}
+
+以某可选孔中心为原点。称方向为 $30j$ 度的单位向量 $t$ 为\emph{环点}。它的两个边圈邻点为 $ht\pm Jt/2$。以 $z_t$ 记它的速度，以 $z_0$ 记放在原点的圆盘的速度。边圈固定时，将两个外部约束求和得
+\[
+ -\sigma\,t\cdot z_t\ge0.
+\]
+利用中心接触得 $t\cdot z_0\le t\cdot z_t\le0$。若所选环点正张成平面，则 $z_0=0$。这时两个外部不等式均取等号，两法向独立，故 $z_t=0$。
+
+这既适用于完整的轮，也适用于中心加其正六边形上交替选取的三个环点。后者的三个方向和为零，且张成平面。因此每个可选孔均可独立加入 $0,4,7$ 个锁定圆盘。运动限制在骨架上仍可容许，故定理~\ref{thm:steel} 先固定骨架。引理~\ref{lem:sites} 保证不同孔互不干扰。
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fillings.tex}
+\caption{调节点数的三种填法。四点填法不需要环点间的接触，三条辐条和各对外部接触已足够。}
+\label{fig:fillings}
+\end{figure}
+
+置 $D=n-S$。若
+\begin{equation}\label{eq:room}
+ 24\le D\le 7M-18,
+\end{equation}
+令 $a_4$ 为 $2D$ 除以 $7$ 的最小非负余数，$a_7=(D-4a_4)/7$。则 $0\le a_4\le6$，$a_7$ 是非负整数，且 $a_4+a_7=(D+3a_4)/7\le M$。选定两组不相交的孔，分别放入相应数量的四点和七点填法。特别地，原阵列在条件 \eqref{eq:room} 下解出了 $4a_4+7a_7=n-23m^2-4m$。
+
+这 $F+a_7$ 个轮各有两种独立选择。所得圆心集唯一记录这些选择，因为它与相应孔中心处闭单位圆盘的交集恰好是该孔填法。由此计数已消去圆盘标号。每个轨道至多有八个成员，故在半径
+\begin{equation}\label{eq:rmp}
+ r_{m,p}=\frac1{2(\sqrt2\,T+1)}\quad\text{处有}\quad
+ B(n,r_{m,p})\ge 2^{F+a_7}/8 .
+\end{equation}
+
+\subsection{覆盖端点的网}
+
+本节以下采用棋盘方案，令
+\[
+ S_0=16m^2+4m+7F,\quad E=16mp+2p^2+2p,\quad S=S_0+E .
+\]
+当 $m\ge2$ 时由 $Q$ 的公式得
+\begin{equation}\label{eq:room2}
+ 2F\ge m^2,\qquad 2S_0\le39m^2+36m,\qquad
+ S_0+7M=30m^2-10m+7 .
+\end{equation}
+故对 $m\ge3$，条件
+\begin{equation}\label{eq:room3}
+ S_0+E+24\le n\le30(m-2)^2
+\end{equation}
+蕴含 \eqref{eq:room} 及 $F\ge n/60$。此外，边指标为 $m-1$ 的未扩张全满阵列已有至少 $30(m-2)^2$ 个点。任取其中 $n$ 点，便在 $r_{m-1,0}>r_{m,p}$ 处得到可行堆积。这样不必估计最优半径即可证明内部性。对 $n\ge360$，式 \eqref{eq:rmp} 给出至少 $\exp(n\log 2/120)$ 个轨道。
+
+记
+\[
+ P=\frac{\pi}{4L^2},\qquad q=\frac1L,\qquad
+ \alpha=2-\sqrt3=H^{-1},\quad
+ t=\frac{m+\alpha p+q}{\sqrt n},\qquad
+ n\pi r_{m,p}^2=\frac{P}{t^2}.
+\]
+对 $I=[A,B]\subseteq[\philo,\phihi]$、$A<B$，置
+$u=\sqrt{P/B}$、$v=\sqrt{P/A}$。则 $30u^2\ge1$、$39v^2\le2$。在 $[u,v]$ 上，$P/t^2$ 的利普希茨常数至多为 $K=2Pv/u^4$。
+
+先取 $p=0$ 和下列区间内的所有整数
+\begin{equation}\label{eq:integer}
+ u\sqrt n+2\le m\le v\sqrt n-(2+q).
+\end{equation}
+对大 $n$ 有 $m\ge3$、$39(m+2)^2\le2n$、$n\le30(m-2)^2$，由此得 \eqref{eq:room3}。若 $(v-u)\sqrt n\ge8+2q$，区间内至少有 $(v-u)\sqrt n/4$ 个整数。它们给出不同半径且 $t$ 属于 $[u,v]$。每个目标 $t_*\in[u,v]$ 与所得某个 $t$ 的距离至多为 $(3+q)/\sqrt n$。事实上，将 $t_*\sqrt n-q$ 投影到区间 \eqref{eq:integer}，再在区间内取整，两步误差分别至多为 $2+q$ 和 $1$。由此得到定理~\ref{thm:main} 的闭区间结论，可取
+\[
+ c_I=\min\{(v-u)/4,(\log 2)/120\},\qquad C_I=K(3+q).
+\]
+取整个密度带便得定理~\ref{thm:limits} 的第一部分，两个端点都能作为极限取得。
+
+\subsection{由两种长度得到线性计数}
+
+现设 $\philo<A<B<\phihi$。令
+\[
+ g=1/\sqrt{30},\qquad
+ \varepsilon=\min\{g,(u-g)/2,(2-39v^2)/72\}>0.
+\]
+若 $0\le p\le\varepsilon\sqrt n$ 且 $u\le t\le v$，则对充分大的 $n$ 一致有
+\[
+ g\sqrt n+2\le m\le v\sqrt n\le\sqrt n,\qquad p\le m.
+\]
+事实上 $m\ge(u-\varepsilon)\sqrt n-q$。又由式 \eqref{eq:room2} 得
+\[
+ 2(S_0+E+24)\le(39v^2+36\varepsilon)n+40\sqrt n+48<2n .
+\]
+这些估计给出 \eqref{eq:room3}，两个不等式的余量都是 $n$ 的量级。可将最初 $m$ 个带宽中的 $p$ 个取为一，其余取零。
+
+\begin{lemma}\label{lem:pell}
+对任意 $X\ge1$，存在整数 $0\le e<D\le X<4D$ 满足
+$e^2+D^2=4eD+1$。对每个整数 $k\ge D^2$，存在整数 $0\le p<D$ 和 $m\ge0$ 使得
+\[
+ k\le D(m+\alpha p)<k+1 .
+\]
+\end{lemma}
+\begin{proof}
+从 $(0,1)$ 开始迭代 $(e,D)\mapsto(D,4D-e)$，在第二分量即将超过 $X$ 前停止。恒等式保持，且每步使 $D$ 乘以 $(3,4]$ 中的数。特别地，
+\[
+ e^2\equiv1\pmod D,\qquad
+ 0<D\alpha-e=\frac1{DH-e}\le\frac1D .
+\]
+取 $p=ek\bmod D$、$m=(k-ep)/D$。它们是满足所需符号的整数，且 $D(m+\alpha p)=k+(D\alpha-e)p$。
+\end{proof}
+
+以 $X=\varepsilon\sqrt n$ 应用引理。取下列区间中的所有整数 $k$
+\[
+ [D(u\sqrt n-q),\,D(v\sqrt n-q)-1].
+\]
+因 $u>\varepsilon$，对充分大的 $n$ 左端点超过 $D^2$。此区间至少含 $(v-u)D\sqrt n/4$ 个整数。引理中的半开区间互不相交，因此所得半径互异。所有代表点都满足 $t\in[u,v]$。该区间中每个目标到某个代表点的距离至多为 $3/(D\sqrt n)$。这是因为在除以 $D\sqrt n$ 之前，修剪上边界、在区间内取整和应用引理各引入至多一个单位的误差。由 $D>\varepsilon\sqrt n/4$ 即得式 \eqref{eq:display}，可取
+\begin{equation}\label{eq:constants}
+ c_I=\min\{(v-u)\varepsilon/16,(\log 2)/120\},\qquad
+ C_I=12K/\varepsilon .
+\end{equation}
+定理~\ref{thm:main} 得证。对于这族双参数边长，在固定正长度区间上的误差阶已最优。事实上，$S\le n$ 蕴含 $m,p=O(\sqrt n)$，因而至多有 $O(n)$ 个可能的填充率。
+
+\subsection{同半径下带可动圆盘的构型}
+
+对密度带内部的情形，刚证明的线性余量结合式 \eqref{eq:room} 之后的公式给出 $a_7=\Omega_I(n)$ 和 $M-a_4-a_7=\Omega_I(n)$。将线性多个已填七点的可选孔分别与空孔配对。把每个所选轮的中心圆盘移到配对空孔的中心。每个移入的圆盘都可以独立地作长度小于 $1/2$ 的任意位移，因为 $R>3/2$，且不同孔心相距至少 $H$。剩余堆积包含完全卡塞骨架。命题~\ref{prop:weak} 说明此时仍在相同半径处弱局部极大。因此定理~\ref{thm:count} 中有限的是弱局部极大\emph{值}的数目，即使一个这样的值也可能有连续多个非等价极大构型。
+
+\section{单孔完整计数与熵下界}\label{sec:entropy}
+
+\subsection{固定边圈下的分类}
+
+现允许在十二个边圈点的凸包内任取圆心。多边形的边不另加约束，只有边圈圆盘固定。
+
+\begin{proposition}\label{prop:alphabet}
+在该孔中，填法相对于边圈完全卡塞，当且仅当固定其余圆盘时任何一个新增圆盘都不能单独运动。区分十二个方向，点数生成多项式为
+\begin{equation}\label{eq:alphabet}
+ Z(z)=1+40z^4+93z^5+38z^6+2z^7 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+设 $x$ 为新增圆心，$b=\|x\|$。最近边圈方向的角差至多 $15^\circ$。因 $R\cos15^\circ=h$，间距条件给出
+\[
+ 1\le b^2+H-Hb,\qquad (b-1)(b-(H-1))\ge0.
+\]
+由 $b\le R<H-1$，得 $b\le1$。等号迫使该方向为环点方向。反之，若有两个边圈接触，最近方向必并列，故 $b=1$ 且此点为环点。
+
+设每个圆盘都不能单独运动。每个非中心点 $x$ 都有边圈接触。否则它可径向向外运动，因为与另一新增点 $y$ 接触时，
+$2x\cdot(x-y)=1+\|x\|^2-\|y\|^2>0$。
+特别地，每个非零极径都在 $[s,1]$ 中，其中 $s=R-1>9/10$。
+
+若中心有圆盘，其余点必为环点。以 $30^\circ$ 为单位，循环间隙由间距条件至少为二，由中心处的正张成条件至多为五。反之，由第~\ref{sec:population} 节知这两个条件充分。若选了 $k$ 个环点，标定第一个环点再依次读出间隙，所得填法数为
+\[
+ \frac{12}{k}[z^{12}](z^2+z^3+z^4+z^5)^k .
+\]
+对 $k=3,4,5,6$，这些数依次是 $40,93,36,2$。
+
+现设中心无圆且填法非空。每个圆盘至少接触另外两个新增圆盘。事实上，若只有一个这样的邻点 $y$，则需要两个边圈接触，从而 $\|x\|=1$。指向边圈的两方向与 $x$ 的夹角为 $\pm30^\circ$。要使三个方向正张成平面，单位向量 $x-y$ 必须严格落在上述两个边圈方向之间。但
+\[
+ x\cdot(x-y)=1-\|y\|^2/2\le1-s^2/2<\sqrt3/2 .
+\]
+若无内部邻点，则接触方向至多两个。
+
+任意两个新增点的较小夹角至少是 $60^\circ$。事实上，在 $60^\circ$ 处两点的距离平方为 $b^2+c^2-bc$，在 $[s,1]^2$ 上关于每个极径都严格递增，最大值一只在 $(1,1)$ 处取得。发生接触时，较小夹角严格小于 $72^\circ$，因为 $2s\sin36^\circ>1$（用 $\sin^236^\circ=(5-\sqrt5)/8$）。所以接触只能跨越单个小于 $72^\circ$ 的相邻间隙。每点至少有两个邻点，迫使每个间隙都如此。于是恰有六点，所有间隙为 $60^\circ$，极径均为一，只剩两种空心六边形。
+
+这两种都完全卡塞。对循环排列的环点 $t_j$ 和速度 $z_j$，将六边形上的六个接触不等式相加，得
+\[
+ 0\le\sum_j(t_j-t_{j+1})\cdot(z_j-z_{j+1})=\sum_j t_j\cdot z_j\le0,
+\]
+其中用到 $t_{j-1}+t_{j+1}=t_j$ 及边圈不等式。于是成对的外部接触固定所有环点。计入空填法即得式 \eqref{eq:alphabet}。
+\end{proof}
+
+\subsection{这个边框能有多稀疏？}
+
+对于未扩张边框，即使允许各孔通过边框相互帮助锁定，首项系数 $39/2$ 在 $0,4,7$ 方案内仍为最优。
+
+\begin{proposition}\label{prop:sparse}
+取 $p=0$ 并保留整个边框。只允许在内部正十二边形中增点，每孔至多七个圆盘。所得完全卡塞堆积必满足
+\[
+ n\ge 16m^2+4m+\frac67(4m^2+1).
+\]
+若填入点数仅允许 $0,4,7$，则因子 $6/7$ 可以换成 $7/8$。
+\end{proposition}
+\begin{proof}
+未填孔边框有 $28m^2$ 个点对接触和 $8m$ 个壁面接触。每个二十点单元有十二条边圈边和另十六条边，边不共享也不穿过接缝。没有遗漏的单位接触。在完整镶嵌中，由引理~\ref{lem:planar} 的线段估计，一个顶点到其关联面内不以该点为端点的边的距离至少为 $\sqrt3/2$。无公共面的两顶点，分别由关联面覆盖的该半径开邻域不交，故相距至少 $\sqrt3$。同一面中仅相邻顶点接触。
+
+设 $f$ 为七点轮数，$E_*$ 为含壁约束在内的主动行总数。一个轮连同边圈有 $19$ 点、$36$ 根杆。除三种刚体运动外，还有第四种杆运动。相对于轮心，取
+$(u,v)\mapsto(\bar v,\bar u)$，横线表示 $\mathbb Q(\sqrt3)$ 中的共轭。对方向为 $0,60,120$ 度的单位边向量 $d$，此映射给出 $Jd$，对 $30,90,150$ 度给出 $-Jd$。故秩至多为 $34$。每个轮提供两个独立的行关系。限制到新增边上仍独立，因为仅边圈各行已线性无关，这由每个顶点处两个方向不平行可知。不同轮的新增边集不交。此外还存在一个在给定壁约束行上非零的关系，否则该行的坐标单位向量属于列空间，就有非零可容许运动。由卡塞知矩阵秩为 $2n$，故 $2n+2f+1\le E_*$。
+
+填入 $s$ 个圆盘且新增 $e$ 个接触，对行数余量的贡献为 $e-2s-2\mathbf1_{s=7}$，总贡献必须至少为 $4m^2+1$。因单盘运动也被禁止，可用命题~\ref{prop:alphabet}。对于中心加 $k$ 个环点，$e=3k+j$，其中 $j$ 是大小为二的间隙数。由间隙和可知，$k=3,4,5,6$ 时 $j$ 的最大值依次为 $1,2,4,6$。空心六边形有 $e=18$。所以一般情形的贡献至多为 $7s/6$，受限情形至多为 $8s/7$。求和即证。
+\end{proof}
+
+\subsection{指定平均点数下的独立选择}
+
+系数方法适用于任何允许独立填孔并可在互不相交区域内恢复选择的刚性阵列。设阵列有 $S$ 个必选点，具有 $W_0$ 种可区分的实现，另有 $M$ 个同类可选孔。填法类型 $j$ 对应点数 $w_j$ 和 $b_j>0$ 种实现。若限制到各区域能恢复这些选择，则点数 $S+k$ 时的点集数为
+\[
+ W_0[z^k]Z(z)^M,\qquad Z(z)=\sum_j b_j z^{w_j}.
+\]
+对阶为 $g$ 的有限群取商，至多损失因子 $g$，即使该族在群作用下不封闭也成立。因此，在正方形内固定带宽时，
+\begin{equation}\label{eq:inventory}
+ B(S+k,r_{m,p})\ge 2^F [z^k]Z(z)^M/8,
+\end{equation}
+其中 $Z$ 由式 \eqref{eq:alphabet} 给出。
+
+\begin{lemma}\label{lem:entropy}
+设互异整数权重的最小值为 $0$，最大值为 $w>0$，最大公约数为一。当 $M\to\infty$、$k/M\to x\in[0,w]$，沿非零系数有
+\[
+ \frac1M\log [z^k]Z(z)^M\ \longrightarrow\
+ h_Z(x)=\inf_{z>0}\big(\log Z(z)-x\log z\big).
+\]
+若 $k/M$ 落在 $(0,w)$ 内的紧子区间中，则相应系数最终全为正。函数 $h_Z$ 在 $[0,w]$ 上连续，在 $(0,w)$ 内实解析且严格凹。
+\end{lemma}
+\begin{proof}
+对任意 $z>0$ 代入正值得到上界。对 $0<y<w$，置 $\pi_j=b_j z^{w_j}/Z(z)$ 并选择 $z$ 使 $\sum w_j\pi_j=y$。均值关于 $\log z$ 的导数为严格正的方差，两端的极限均值为 $0,w$，故此 $z$ 存在且唯一。在此处取得最小值，且
+\[
+ h_Z(y)=-\sum_j\pi_j\log(\pi_j/b_j),\qquad
+ h_Z'(y)=-\log z,\qquad h_Z''(y)=-1/\operatorname{Var}_{\pi}(w_j).
+\]
+这给出内部的正则性。分布在两端分别集中于极端类型，故连续延拓值为其实现数的对数。
+
+取 $y=k/M$ 在内部紧区间中。将 $M\pi_j$ 舍入为总和为 $M$ 的整数，误差有界。权重总和因此产生有界整数误差，用贝祖等式作有界修正，再用零权类型保持总数。由于各比例一致地有正下界，$M$ 足够大时各计数仍非负。计入各 $b_j$ 因子后，由斯特林公式，相应多项式系数项的对数为 $Mh_Z(y)+O(\log M)$。在任一端点，每个可实现的字都有 $M-o(M)$ 个极端权重的字母。改变这些字母的具体实现便得匹配的下界。
+\end{proof}
+
+对未扩张棋盘阵列，令 $k/M\to x\in[0,7]$。则 $n/m^2\to(39+3x)/2$，极限填充率为 $\phi=P(39+3x)/2$。式 \eqref{eq:inventory} 中该构造族按对称取商后，每个圆盘的确切指数增长率为
+\begin{equation}\label{eq:rate}
+ s_{\rm arr}(\phi)=\frac{\log 2+3h_Z(x)}{39+3x}.
+\end{equation}
+对每个内部 $x$，将 $\sqrt{2n/(39+3x)}$ 取整选出 $m$，再取 $k=n-S_0$，便可沿全部大 $n$ 实现。对端点则在式 \eqref{eq:integer} 中取最接近目标的容许整数。两种情形式 \eqref{eq:room3} 最终都成立。此增长率在闭密度带上连续且严格为正。
+
+为求式 \eqref{eq:rate} 的最大值，令 $\mu>1$ 为下式的唯一解
+\[
+ 2Z(1/\mu)^3=\mu^{39}.
+\]
+事实上左端递减，右端从 $1$ 开始递增。在 $h_Z$ 的下确界中取 $z=1/\mu$，得 $s_{\rm arr}\le\log\mu$，当 $x$ 等于该 $z$ 对应的均值时取等号。直接整数比较得 $1.35199237<\mu<1.35199238$。因此
+\[
+ \liminf_{n\to\infty} B(n)^{1/n}\ge\mu .
+\]
+线性多个半径还有一致的估计。对定理~\ref{thm:main} 开密度带情形中的任意紧区间 $I$ 及任意 $c<\min_I s_{\rm arr}$，可使全部选出的半径均满足 $B(n,r)\ge\exp(cn)$，允许网格常数依赖于 $c$。事实上只需缩小式 \eqref{eq:constants} 中的 $\varepsilon$。若任意正取值均不够，则式 \eqref{eq:inventory} 的系数下界存在一列达不到此要求的参数，满足 $n\to\infty$、$p/\sqrt n\to0$，且取子列后有 $n\pi r^2\to\phi\in I$。于是 $m/\sqrt n\to\sqrt{P/\phi}$，$E/n\to0$，且 $(n-S)/M\to(2\phi/P-39)/3\in(0,7)$。由引理~\ref{lem:entropy}，式 \eqref{eq:inventory} 右端取对数再除以 $n$ 后趋于 $s_{\rm arr}(\phi)>c$，矛盾。
+
+在增长率最大处周围取小闭区间，并在 $\log 1.35199237$ 和该区间最小增长率之间取 $c$。带可动圆盘的构造仍适用于同一组选定参数，从而完成定理~\ref{thm:count} 的证明。该计算只针对指定构造族，全体卡塞堆积的熵仍未确定。
+
+\begin{figure}[htbp]
+\centering
+\input{figures/spectrum.tex}
+\caption{左图为已证的极限填充率区间，并列出每内部周期 23 点的原方案供对照。右图为棋盘族式 \eqref{eq:rate} 的每盘指数增长率，曲线右端对应阵列最大点数。}
+\label{fig:spectrum}
+\end{figure}
+
+\section{固定立方体中的等球}\label{sec:cube}
+
+记 $\omega_d$ 为 $\R^d$ 中单位球的体积。先改变网格间距得到沿点数子序列的极限，再改变晶格中的空位数使点数恰好等于指定值。
+
+\subsection{交错分层}
+
+将 $d=t+s$ 根坐标轴分为 $t$ 根水平轴和 $s$ 根竖直轴，其中 $t,s\ge1$。对每根竖直轴 $b$，选取水平轴子集 $E_b$，各子集的大小均为 $w\ge1$，要求这些集合覆盖所有水平轴。记 $b\in S$ 对应的集合的对称差为 $T(S)$。当 $w\ge3$ 时，另要求
+\begin{equation}\label{eq:stagger-cover}
+ w|S|+3|T(S)|\ge4w\qquad(\varnothing\ne S\subseteq\{1,\ldots,s\}).
+\end{equation}
+置 $Q_1=2/\sqrt3$、$Q_2=\sqrt2$，并置 $Q_w=2$（$w\ge3$）。
+
+\begin{proposition}[交错网格]\label{prop:stagger}
+对每个 $1\le q\le Q_w$，存在一列内部半径下的完全卡塞堆积，点数严格递增，填充率趋于 $\omega_d q^s/2^d$。
+\end{proposition}
+
+\begin{proof}
+给定整数 $1\le m<k\le Q_w m$，解方程组
+\[
+ w\delta^2+h^2=1,\qquad m+\delta=kh,\qquad 0<\delta<1/2.
+\]
+函数 $wx^2+((m+x)/k)^2$ 在 $[0,1/2]$ 上从小于一严格增至大于一，右端点的估计由 $(4-w)k^2\le4m^2$ 得到。故解唯一，且 $h>1/2$。对 $I\in\{0,\ldots,m\}^t$、$J\in\{0,\ldots,k\}^s$，在 $[0,m+\delta]^d$ 内取球心
+\[
+ \big((I_a+\delta\varepsilon_a(J))_{a=1}^t,(hJ_b)_{b=1}^s\big),
+ \qquad \varepsilon_a(J)=\Big(\sum_{b:\,a\in E_b}J_b\Big)\bmod 2 .
+\]
+
+同层 $J$ 内点距至少为一。对不同的层，令 $S$ 为层指标奇偶性不同的竖直轴集合。若 $S$ 为空，则至少一个竖直坐标的差的绝对值不小于 $2h$。否则距离平方至少为 $D=|S|h^2+|T(S)|\delta^2$，因为错位状态改变的水平坐标至少相差 $\delta$。若只有一根竖直轴改变奇偶性，则 $D=1$。当 $w\le2$ 时有 $h^2>1/2$，足以处理 $|S|\ge2$ 的情形。当 $w\ge3$ 时，由式 \eqref{eq:stagger-cover} 得
+\[
+ 3D\ge4w\delta^2+|S|(3h^2-w\delta^2)\ge3,
+ \qquad 3h^2-w\delta^2=4h^2-1>0.
+\]
+
+由式 \eqref{eq:cone}，沿每条水平单位接触链，可容许速度的相应分量单调不减。无偏移时链首接触下壁，故此分量处处非负。有偏移时链尾接触上壁，故此分量处处非正。现固定 $I$，令 $J_b$ 增加一，所得一步构成接触。该接触不等式中各水平项均非正，因为位移为 $+\delta$ 时速度分量从非负变为非正，位移为 $-\delta$ 时相反。因此第 $b$ 个竖直速度分量沿链单调不减。链的两端分别接触相对的两壁，迫使此分量处处为零。于是每个水平项都必须单独为零。在 $E_b$ 中的每根轴上，接触两端的速度分量相等，且一端非负、另一端非正，故均为零。每个点在每个竖直方向都至少关联这样一步，由覆盖条件和引理~\ref{lem:contact} 得到刚性。
+
+取 $m\ge64t$ 和 $k=\max\{m+1,\lfloor qm\rfloor-8t\}$。则 $m<k\le Q_wm$ 且 $k=qm+O_d(1)$。点数 $n=(m+1)^t(k+1)^s$ 随 $m$ 严格递增。代入实际半径 $r=1/[2(m+\delta+1)]$，得到 $n\omega_d r^d=\omega_d q^s/2^d+O_d(1/m)$。
+
+减去 $8t$ 保证即使取端点比值，半径仍是内部半径。令 $m'=m-1$、$k'=\lfloor Q_wm'\rfloor$。由 $8/7\le Q_w\le2$ 有 $k'-k\ge\min\{m/7-4,8t-3\}\ge5t$，故
+\[
+ \left(\frac m{m+1}\right)^t(k'+1)
+ \ge\left(1-\frac{t}{m+1}\right)(k'+1)\ge k'+1-2t\ge k+1 .
+\]
+新网格在更小的球心方盒中容纳了 $m^t(k'+1)^s\ge n$ 个点。任选其中 $n$ 个点即可得到更大的实际半径。
+\end{proof}
+
+取一根竖直轴和 $w=t=d-1$，可知每个维数 $d\ge2$ 的极限集合都包含从 $\omega_d/2^d$ 到 $2\omega_d/(\sqrt3\,2^d)$ 的闭区间。平面上，图~\ref{fig:layers} 的排列交换坐标轴后就是 Gensane 的 $P_2(k,2m+1)$ \cite[第~4 节，图~7]{Gensane}。事实上 $k>m$ 且 $2m+1>\sqrt3\,k$。把圆心所在的正方形缩放为单位正方形，此时间距 $D_0=1/(m+\delta)$ 是方程 $(1-mD_0)^2+k^{-2}=D_0^2$ 的较小根，且 $r=D_0/[2(1+D_0)]$。上述固定壁证明在二维即为文献 \cite{MaStagger} 的论证。所得区间 $[\pi/4,\hexlim]$ 与 $[\philo,\phihi]$ 相交，从而完成定理~\ref{thm:limits} 中子序列部分的证明。
+
+\begin{figure}[tb]
+\centering
+\input{figures/layers.tex}
+\caption{平面交错网格。相邻水平链交替接触左右两壁。固定水平指标时，行间的步向量为 $(\pm\delta,h)$。}\label{fig:layers}
+\end{figure}
+
+\subsection{独立删点}
+
+晶格空位已用于卡塞构造 \cite{SST03}。对于有限立方体，Gensane \cite[第~9 页]{Gensane04} 在讨论最优距离猜想时考虑过从 32 点阵列删点。下面的引理给出固定盒内同时删去多个点后仍保持刚性的充分条件。
+
+\begin{lemma}[$D_d$ 中的空位]\label{lem:vacancy}
+给定整数 $d\ge3$、$m\ge1$，置
+\[
+ P_m=\{p\in\{0,\ldots,m\}^d:\textstyle\sum_i p_i\equiv0\pmod2\}.
+\]
+任意删去一组点，要求每个被删点到每个面的距离都至少为二，且任意两个被删点的距离均不为 $\sqrt2$。以剩余点为球心、直径为 $\sqrt2$ 的堆积在球心方盒 $[0,m]^d$ 中完全卡塞。
+\end{lemma}
+
+\begin{proof}
+均匀缩放后可用式 \eqref{eq:cone}。奇偶性排除单位距离，接触向量恰为形如 $\pm e_i\pm e_j$ 的点差，其中 $i\ne j$。先给完整阵列的各接触赋权一。在每个点 $p$，指向邻点的向量 $q-p$ 之和在每个内部坐标上由反射对称性为零，边界坐标上的分量均严格指向内部。因此在接触项 $(p-q)\cdot(v(p)-v(q))$ 之和中，$v(p)$ 的系数可由赋予正权的向内壁约束项抵消。
+
+对每个被删点，将其邻点壳层内各接触的权重增加 $1/[2(d-2)]$。由两个假设，壳层完整保留。平移其中心至原点，由对称性可取邻点 $y=e_1+e_2$。它在壳层内的邻点为 $e_i\pm e_j$，其中 $i=1,2$、$j>2$。这些邻点减去 $y$ 所得向量之和为 $-2(d-2)y$，故增权恰好补回失去的向量 $-y$。即使壳层重叠，各次修正仍可相加。于是剩余接触项与壁约束项的加权和为零。每一项非负，故各项均为零。这一计算对壳层只用到平衡条件。三维的球面壳层本身并不卡塞 \cite[第~2244 页]{CJKT11}。
+
+与壁接触的点在该壁法向上的速度分量均为零。先从原点开始固定最后一根坐标轴上的点。对 $P=ze_d$，设 $2\le z\le m$ 为偶数，且 $P'=(z-2)e_d$ 已固定。令 $Q_i=e_i+(z-1)e_d$，其中 $i=1,2$。这四点均在边界上。由 $Q_i$ 与 $P'$、$P$ 的接触得
+\[
+ v_i(Q_i)+v_d(Q_i)=0,\qquad v_i(Q_i)-v_d(Q_i)=-v_d(P).
+\]
+由接触 $Q_1Q_2$ 及壁约束等式，得 $v_1(Q_1)+v_2(Q_2)=0$。故 $v_d(P)=0$，归纳完成。
+
+若仍有点的速度非零，在这些点中取一点 $p$ 使 $\sum_i(d+1-i)p_i$ 最小。每个保留的邻点 $p-e_i-e_j$ 都已固定，保留邻点 $p-e_i+e_j$ 在 $i<j$ 时也已固定。相应接触分别给出 $v_i(p)+v_j(p)=0$ 和 $v_i(p)-v_j(p)=0$。
+
+若该点在边界上，则邻点均未删除。存在 $i<d$ 使 $p_i>0$。用 $p-e_i\pm e_d$ 固定第 $i,d$ 个分量。若 $p_d$ 在端点处，一个可用的接触配合壁约束即已足够。对其余坐标 $j$，若 $p_j>0$ 则用 $p-e_i-e_j$。剩下的分量由壁约束为零。
+
+若该点在内部，考察各对 $p-e_1\pm e_j$，其中 $j>1$。不同对中的点相邻，故至多有一对受删点影响。至少一对完整保留，给出 $v_1(p)=0$。对各 $j>1$，用 $p-e_1-e_j$ 固定第 $j$ 个分量。若此邻点已被删除，取 $k\ne1,j$。点 $p-e_1-e_k$ 和 $p-e_j-e_k$ 均与被删点相邻，因而保留。它们先固定第 $k$ 个分量，再固定第 $j$ 个分量。两种情形均与 $p$ 的选择矛盾。
+\end{proof}
+
+\subsection{指定点数下的计数}
+
+令 $A_d$ 为长度 $d$、最小汉明距离至少为四的偶重量二元码的最大码字数。删去一位或反向补上一位奇偶校验位，按通常的编码记号即得 $A_d=A_2(d-1,3)$。将前两位同时翻转来给码字配对，可得 $1\le A_d\le2^{d-2}$。记
+\[
+ P=\frac{\omega_d}{(2\sqrt2)^d},\qquad
+ \alpha=2^{d-1},\quad \beta=A_d,\qquad
+ \rho_-=P(\alpha-\beta),\quad \rho_+=P\alpha .
+\]
+
+\begin{theorem}[立方体中的固定点数]\label{thm:cube}
+对每个固定维数 $d\ge3$ 和非退化紧区间 $I\subset(\rho_-,\rho_+)$，存在 $c,C>0$，使每个充分大的 $n$ 都有至少 $c n^{1/d}$ 个不同的内部半径，其填充率属于 $I$ 且构成 $I$ 的 $C n^{-1/d}$ 网。每个半径都有至少 $\exp(cn)$ 个非等价完全卡塞构型。$[\rho_-,\rho_+]$ 的每个点都是沿所有充分大的点数、取内部半径得到的极限。特别地，$B_d(n)=\exp(\Theta_d(n))$。
+\end{theorem}
+
+\begin{proof}
+取 $m=2u+3$。则 $P_m$ 有 $F=\alpha(u+2)^d$ 个点。将 $[2,m-2]^d$ 内的整点分成 $u^d$ 个形如 $2z+\{0,1\}^d$ 的块。每块中被删点对应的二元字均为偶重量，且两两汉明距离至少为四。在每块中取同一个最大码，可得 $J=\beta u^d$ 个可任意删去的点，达到上界。事实上即使跨块，每个接触也恰好改变两个坐标的奇偶性。此类奇偶归约在晶格着色中的应用见文献 \cite[定理~6.1]{DMSV21}。
+
+令 $k=F-n$。若 $0\le k\le J$，任意删去 $k$ 个点，只要都取自上述 $J$ 个可删点，便由引理~\ref{lem:vacancy} 知剩余构型完全卡塞。不同选择给出不同的无序点集。扣除立方体对称后至少剩下
+\[
+ \frac{\binom Jk}{2^d d!}\ge\frac{2^{\min(k,J-k)}}{2^d d!}
+\]
+个等价类。这里可取 $\min(k,J-k)$ 个互不相交的点对，从每对选一点，必要时再取补集。
+
+置 $\sigma=(3+\sqrt2)/2$、$N=n^{1/d}$ 和 $x=(u+\sigma)/N$，则
+\[
+ r_m=\frac{\sqrt2}{2(m+\sqrt2)},\qquad n\omega_d r_m^d=P x^{-d}.
+\]
+设 $[a,b]$ 为 $I$ 在正半轴上的映射 $x\mapsto P x^{-d}$ 下的原像。取遍满足条件 $a\le x\le b$ 的整数 $u$。对充分大的 $n$，这样的整数至少有 $(b-a)N/2$ 个，给出的半径互异。向区间内舍入，任一目标 $x$ 的误差至多为 $1/N$，故可取 $C=dP/a^{d+1}$。
+
+在该区间上一致成立的渐近式为 $F/n=\alpha x^d+O(1/N)$ 和 $J/n=\beta x^d+O(1/N)$。由 $\alpha a^d>1$ 和 $(\alpha-\beta)b^d<1$，$k$ 与 $J-k$ 都超过 $n$ 的某个固定正倍数，从而得到所述多重性。对充分大的 $n$，参数为 $u-1$ 的完整阵列仍有多于 $n$ 个点，且实际半径更大。结合命题~\ref{prop:code} 即得 $B_d(n)$ 的结论。对任一端点，依次选取趋于该端点的内部区间。每次在点数增至新区间所需的阈值时切换，令这些阈值严格递增即可。
+\end{proof}
+
+三维时 $A_3=1$，所得区间为 $[\pi/(4\sqrt2),\pi/(3\sqrt2)]$。附录~\ref{sec:cube-extra} 给出集合 $E_b$ 的更多选法，并将八维时指定点数的区间扩大至 $[7\omega_8/256,\omega_8/16]$。
+
+\section{进一步的问题}\label{sec:open}
+
+定理~\ref{thm:limits} 中的六角堆积端点不能提高。将任一实际正方形堆积按所有整数向量平移。不同副本中的圆心至少有一个坐标相距不小于 $2r$，所得周期堆积的填充率不变。应用 Thue 的平面堆积定理即可（例如见文献 \cite{ChangWang}）。直到该端点的整个区间，能否在不含自由圆的条件下沿\emph{全部}点数实现？在另一端，命题~\ref{prop:sparse} 仅限制了某个特定边框的稀疏化。一般正方形完全卡塞堆积的最小可能极限填充率仍值得研究。
+
+以 $R(n)$ 记不同的内部完全卡塞半径数。我们证明了 $R(n)=\Omega(n)$，上界则为指数级。本文构造中同一边长对应许多不同的几何构型。若能限制一整类图可产生的不同边长数，或许能缩小上下界之间的差距。
+
+最后，$n^{-1}\log B(n)$ 是否收敛？还可考虑依赖密度的版本。只计数填充率与给定 $\phi$ 相差至多 $\varepsilon$ 的构型，取关于 $n$ 的上、下指数增长率，再令 $\varepsilon\downarrow0$。两种增长率是否相同？在哪些区间上连续？式 \eqref{eq:rate} 在一个闭区间上给出了显式连续下界。一般的拼接论证需同时匹配半径和每个公共边界上的力学条件。
+
+\appendix
+\section{计算核验}\label{sec:verification}
+
+正文证明不依赖数值秩估计。仓库 \repo\ 提供精确核验程序和独立的 Lean 形式化。其验证索引列出机器核验各命题的假设和结论。
+
+\subsection{独立有限核验}
+
+单元证书在 $\Z[\sqrt3]$ 中使用直径平方为八的坐标。核验程序用整数对运算，并用符号和绝对值平方判断 $a+b\sqrt3$ 与零的大小。它重建全部接触。空单元和满单元分别有 $28$ 和 $52$ 个接触。程序核验正平衡应力、两种轮方位和加入壁约束前满单元的四维杆运动空间。在模 $13$ 下取 $\sqrt3\mapsto4$ 得秩 $50$，说明实秩至少为 $50$，因为约化后非零的子式在约化前也非零。给出的四个独立运动提供反向不等式。程序还枚举环点集，用整数比较核验 $\mu$ 和 $\lambda$ 的数值界。
+
+另一核验程序用两倍 $u,v$ 坐标从各面生成扩张阵列，此时直径平方为四。它将全部接触和面边相比较，核验壁上及内部平衡，再检验加入壁约束行后的满列秩。七个样例包括零带宽、重复带宽和混合轮方位。这些测试检验有限例子中的实现。任意带宽的证明见定理~\ref{thm:steel}。
+
+\subsection{形式化范围}
+
+固定方盒库证明了接触判据、子堆积判据、带壁标记图的唯一性和依赖维数的指数上界，还证明了引理~\ref{lem:planar} 所用的图几何限制。平面嵌入、地图枚举及插点论证由常规数学证明给出。独立的未扩张构造证明了闭密度带上的平方根级估计，包括对称取商和内部半径的见证。它使用显式局部杆运动和跨接缝传递。形式化还包括固定边圈的分类和系数下界。交错极限与晶格删点论证将单位球体积作为正实参数。
+
+Lean 形式化在新目录中从源码构建，再相对于外部依赖在同一内核环境中累积重放项目声明。公理审计仅允许 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。本初稿的公开核验记录区分了已联合核验的模块和仍在核验的线性网格、熵估计及可动圆盘扩展。外部球堆积定理只在文字证明中引用。
+
+\section{编码与八维立方体}\label{sec:cube-extra}
+
+\subsection{多个方向的交错}
+
+沿用命题~\ref{prop:stagger}。共有 $s$ 根竖直轴，各配一个集合 $E_b$，每个集合含 $w$ 根水平轴，且合起来覆盖全部 $t=d-s$ 根水平轴。当 $w\ge3$ 时，要求 $w|S|+3|T(S)|\ge4w$ 对每个非空 $S$ 成立，其中 $T(S)$ 为所选集合的对称差。取内部半径，沿严格递增的点数序列所得的极限集合包含
+$[\omega_d/2^d,\omega_d Q_w^s/2^d]$。
+
+取 $t=w=2$，每根竖直轴都配同一对水平轴，可得 $Q_w^s=2^{s/2}$。采用任一由互异三元集构成的覆盖，可得 $Q_w^s=2^s$。事实上，一个三元集有三个元素，两个互异三元集的对称差至少有两个元素，三个三元集的对称差有奇数个元素。四个或更多时仅第一项便已足够。取 $t=s=4$，用四个单点集的补集，得到整个区间 $[\omega_8/256,\omega_8/16]$。
+
+\begin{proposition}\label{prop:cube-words}
+当 $d\ge60$ 时，内部半径下的子序列极限集合包含
+\[
+ \left[\frac{\omega_d}{2^d},\,\frac{\omega_d}{(6d)^7}\right].
+\]
+\end{proposition}
+
+\begin{proof}
+取整数 $\ell\ge1$ 和 $6\le s\le6^\ell$。将 $t=18\ell$ 根水平轴分成 $3\ell$ 个块，每块六根。用六个符号组成长度为 $3\ell$ 的字，每个位置选出相应块中的一根轴，于是 $w=3\ell$。选取 $s$ 个字，包含六个常值字，且任意两个不同的字至多有 $2\ell$ 个位置相同。
+
+用 Gilbert 的贪心论证 \cite[定理~1]{Gilbert52} 证明存在性，这里使用六个符号。固定一个字 $x$，记 $a(x,y)$ 为它与 $y$ 的相同位置数。由 $\sum_y 10^{a(x,y)}=15^{3\ell}$，每次选取一个字，因相同位置过多而排除的字至多有
+\[
+ 15^{3\ell}/10^{2\ell}\le36^\ell
+\]
+个，已包括该字自身。选取不足 $6^\ell$ 个字时，排除的字数少于 $6^{3\ell}$，故可从六个常值字出发完成选取。
+
+常值字保证覆盖。任意两个所选集合的对称差至少有 $2\ell$ 个元素。奇数个集合的对称差在每个块中至少包含一根轴。这就验证了只需检查的一、二、三个集合的情形。所得区间上端为 $\omega_d/2^{18\ell}$。
+
+现在置 $\ell=\lceil\log_6 d\rceil$、$s=d-18\ell$，则 $s\le6^\ell$ 且 $s\ge6$。事实上，$18\ell+6\le60$ 对 $\ell\le3$ 成立，而 $18\ell+6\le6^{\ell-1}<d$ 对 $\ell\ge4$ 成立。由 $2^{18}\le6^7$ 和 $6^\ell\le6d$ 即得结论。
+\end{proof}
+
+\subsection{偶重量二元字与第二个陪集}
+
+对第~\ref{sec:cube} 节的偶重量二元码最大码字数 $A_d$，标准奇偶校验和球形堆积论证 \cite{Hamming50} 给出
+\[
+ \frac{2^{d-1}}{2^{\lceil\log_2 d\rceil}}\le A_d\le\frac{2^{d-1}}d .
+\]
+用长度为 $\lceil\log_2d\rceil$ 的互异二元向量标记各坐标。每个偶重量字按其取值为一的各位置的标记之和模二分类。改变两位不可能保持该和，取最大的一类即得下界。对于上界，每个码字有 $d$ 个汉明距离为一的奇重量邻字，不同码字的这些邻字集合互不相交。特别地，$A_8=16$。
+
+记 $P_m=D_8\cap[0,m]^8$，其中 $D_8$ 由坐标和为偶数的整向量组成。我们采用 $E_8$ 的标准双陪集表示 \cite[定理~6.3 的证明]{DMSV21}。下面的引理允许在删去整点的同时任意选取第二个陪集中的可用点。
+
+\begin{lemma}\label{lem:cube-eight}
+给定整数 $m\ge1$，在 $P_m\cap[2,m-2]^8$ 中任意删去一组点，要求其中任意两点的距离不为 $\sqrt2$。再从集合
+\[
+ \left\{z+\tfrac12\mathbf1:z\in P_{m-1}\right\}
+\]
+中任意选取一组点加入，其中 $\mathbf1$ 为全一向量。所得堆积在球心方盒 $[0,m]^8$ 中以直径 $\sqrt2$ 完全卡塞。
+\end{lemma}
+
+\begin{proof}
+同一陪集内由奇偶性保证间距。不同陪集的两点每个坐标至少相差 $1/2$，距离平方因而至少为 $8/4=2$。由引理~\ref{lem:vacancy}，所有保留的整点都已固定。每个加入的球心 $c=z+\tfrac12\mathbf1$ 接触其所在单位立方体中所有保留的坐标和为偶数的顶点，简称偶顶点。
+
+固定互异的轴 $i,j$，取 $x=z$、$y=z+\mathbf1-e_i-e_j$。再选三根互异的轴 $k,l,p$，均在 $\{i,j\}$ 之外。考虑点对
+\[
+ (x,y),\qquad(x+e_k+e_l,y-e_k-e_l),\qquad
+ (x+e_k+e_p,y-e_k-e_p).
+\]
+这些点均为偶顶点。三个首项构成一个接触三角形，三个末项也构成一个接触三角形。每个三角形至多被删去一个顶点，故至少保留一个完整点对。就任一对而言，指向 $c$ 的两个接触向量之和为 $2c-x-y=e_i+e_j$。将保留点对给出的两个不等式相加，得 $v_i(c)+v_j(c)\ge0$。把六个候选顶点关于 $c$ 作中心反射，又得两个三角形。即使删点方式不具备这种对称性，同一论证也给出反向不等式。故对任意两根不同的轴都有 $v_i(c)+v_j(c)=0$，从而 $v(c)=0$。
+\end{proof}
+
+\begin{corollary}\label{cor:cube-eight}
+八维时，$[7\omega_8/256,\omega_8/16]$ 的每个点都是沿所有充分大的点数、取内部半径所得的极限。对开区间内任一非退化紧区间及每个充分大的 $n$，至少有 $c n^{1/8}$ 个不同的内部半径给出该紧区间内的填充率，覆盖误差至多为 $C n^{-1/8}$。每个这样的半径有至少 $\exp(cn)$ 个非等价完全卡塞构型，其中 $c,C>0$ 仅依赖于所取紧区间。
+\end{corollary}
+
+\begin{proof}
+令 $m=2u+3$，只采用满足 $z\in P_{2u+1}$ 的半整点。在允许删点的整数区域的 $u^8$ 个块中均使用同一最优偶重量码。完整点数 $F$ 与可独立删去的点数 $J$ 为
+\[
+ F=128\big((u+2)^8+(u+1)^8\big),\qquad
+ J=16u^8+128(u+1)^8.
+\]
+事实上，由引理~\ref{lem:cube-eight}，每个半整点都可自由取舍。令 $P=\omega_8/4096$，首项系数 $\alpha=256$ 和 $\beta=144$ 给出 $P(\alpha-\beta)=7\omega_8/256$ 和 $P\alpha=\omega_8/16$。
+
+与定理~\ref{thm:cube} 一样，选取所有满足以下条件的整数 $u$。令 $x=(u+(3+\sqrt2)/2)/n^{1/8}$，要求实际填充率 $P x^{-8}$ 落在指定区间内。可用的 $x$ 组成步长为 $n^{-1/8}$ 的网格，所在的固定紧区间上有 $(\alpha-\beta)x^8<1<\alpha x^8$。因而 $F-n$ 和 $J-F+n$ 均一致地大于 $n$ 的某个正倍数。删去 $F-n$ 个可删点，至少得到 $\binom{J}{F-n}/(2^8\,8!)$ 个等价类。参数为 $u-1$ 的完整阵列在此点数下允许更大的半径。向区间内舍入，并对端点依次采用趋于该端点的内部区间，即得所述结论。
+\end{proof}
+
+\subsection{两个删点族的极限范围}
+
+对任意维数 $d\ge3$ 和整数边长 $m\ge1$，记 $P_m=D_d\cap[0,m]^d$，则
+$m^d\le2|P_m|\le(m+2)^d$。奇数边长时可按奇偶性精确计数，偶数边长时与相邻的两个奇数边长比较即可。若按删点引理的假设删去 $K$ 个点，将边长增至奇数 $2u+3$，其中 $u=\max\{0,\lfloor(m-2)/2\rfloor\}$。这保持了到各壁至少二的距离。分块上界给出 $K\le A_du^d\le A_d(m/2)^d$。
+
+令 $P=\omega_d/(2\sqrt2)^d$。只用整点时取 $j=1$，八维中允许使用第二个陪集时取 $j=2$。点数介于 $|P_m|-K$ 与 $j|P_m|$ 之间。于是当 $r_m=\sqrt2/[2(m+\sqrt2)]$ 时有
+\[
+ P(2^{d-1}-A_d)\left(\frac{m}{m+\sqrt2}\right)^d
+ \le n\omega_d r_m^d\le
+ Pj\,2^{d-1}\left(\frac{m+2}{m+\sqrt2}\right)^d.
+\]
+由此可知，$m\to\infty$ 时两个区间分别给出了这两个构造族的精确极限范围。下界用到了对删点的限制。三维上端点 $\pi/(3\sqrt2)$ 与八维双陪集构造的上端点 $\omega_8/16$ 也是普适上界。事实上，将实际单位立方体中的任意堆积按 $\Z^d$ 平移复制，所得周期堆积具有相同填充率，故可用 Hales 的球堆积上界 \cite{Hales05,Hales17} 和 Viazovska 的球堆积上界 \cite{Viazovska17}。
+
+\section*{声明}
+\noindent\textbf{资助。} 本研究未获得公共、商业或非营利部门任何资助机构的专项资助。
+
+\noindent\textbf{利益冲突。} 作者声明没有与本文相关的经济或非经济利益冲突。
+
+\noindent\textbf{作者贡献与人工智能使用说明。}
+Runxuan Ma 确定研究方向，提供起始构造，提出四点与七点填法及目标估计。作者使用 OpenAI Codex（GPT-6）进行文献研究、数学探索和证明推导（包括扩张构造与计数论证）、文稿起草和翻译、几何绘图编程、Lean 形式化和核验。插图是依照所述构造计算得到的矢量图。作者对本文内容负责。
+
+\noindent\textbf{数据与代码。}
+文稿、源码、证书与核验记录见 \repo。
+
+\begingroup
+\small\raggedright
+\XeTeXlinebreaklocale "en"
+\bibliographystyle{abbrvurl}
+\bibliography{refs/fixed,refs/periodic,refs/cubes,refs/project}
+\endgroup
+\end{document}

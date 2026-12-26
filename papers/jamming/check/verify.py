@@ -303,7 +303,7 @@ def check_numbers(p):
     def entropy_test(a,b):
         return a**60 - 2*sum(c*b**j*a**(7-j) for j,c in p.items())**3*b**39
 
-    assert entropy_test(13519,10000) < 0 < entropy_test(13520,10000)
+    assert entropy_test(135199237,10**8) < 0 < entropy_test(135199238,10**8)
     # x^3/(x-1)^2 is strictly increasing on (3,infinity).
     # Compare 27 x^3/(x-1)^2 exactly with 272+112 sqrt(7).
     def map_test(a,b):

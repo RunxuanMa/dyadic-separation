@@ -1,0 +1,890 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,titlesec,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\definecolor{pale}{HTML}{DFEFED}
+\definecolor{gold}{HTML}{BF8230}
+\definecolor{slate}{HTML}{607889}
+\hypersetup{hidelinks,pdfauthor={Runxuan Ma},
+  pdftitle={The Number and Density Spectrum of Jammed Equal-Disk Packings in a Square}}
+\titleformat{\section}{\Large\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.6em}{}
+\newtheoremstyle{geo}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\figtext}[2]{#1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\philo}{\phi_{-}}
+\newcommand{\phihi}{\phi_{+}}
+\newcommand{\hexlim}{\phi_{\rm hex}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\setlabel}[1]{\hbox{\normalfont\ttfamily\small #1}}
+\newcommand{\repo}{\href{https://github.com/RunxuanMa/dyadic-separation/tree/main/papers/jamming}{\nolinkurl{RunxuanMa/dyadic-separation}, \nolinkurl{papers/jamming}}}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{2.2em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\urlstyle{same}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\noindent{\sffamily\small\color{accent}\bfseries paperIII \enspace / \enspace First draft \hfill Discrete geometry}\par
+\vspace{4pt}\hrule\vspace{1pt}
+\begin{center}
+{\LARGE\bfseries The Number and Density Spectrum of\\[3pt]
+Jammed Equal-Disk Packings in a Square\par}
+\medskip
+{\large Runxuan Ma}\\[3pt]
+Sydney, Australia \quad Correspondence to \href{mailto:1817671010@qq.com}{1817671010@qq.com}
+\end{center}
+
+\begin{abstract}
+How many different radii can jam $n$ equal disks in a fixed unit square, and which densities can occur in the limit? We count a packing only if the entire configuration is isolated at its radius. For every sufficiently large $n$ we construct linearly many different radii strictly below the optimum, each with exponentially many such packings up to relabeling and square symmetries. In any compact subinterval of the open band from $0.549793\ldots$ to $0.845835\ldots$ the densities form an $O(1/n)$-net. Both endpoints are limits along all population sizes. Along subsequences the resulting interval extends to the hexagonal density. The construction inserts strips of variable integer width in a tiling with regular dodecagons. Two conserved sums of angular velocities give rigidity for every choice of widths. We also bound the total number of packings by encoding contact graphs as rooted maps, count weak local maximum values in the presence of movable disks, and prove exponential bounds and density intervals for balls in fixed-dimensional cubes.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Equal disks $\cdot$ Collective jamming $\cdot$ Rigidity $\cdot$ Planar maps $\cdot$ Packing density\par
+\noindent\textbf{Mathematics Subject Classification (2020)}\quad 52C15, 52C25, 05C30, 05B40\par
+
+\section{Introduction}\label{sec:intro}
+
+For a configuration of $n$ points in the unit square, let $G$ be the largest common radius of disjoint open disks centred at those points and contained in the square. The global maximum is the subject of the classical packing problem. Here we study the distinct values at local maxima and the number of configurations at each value. Hinow \cite[Section~4]{Hinow} asked for bounds on the number of local maximum values of lower envelopes such as $G$, and whether the limiting fractions of jammed packings contain a nonempty open interval.
+
+Throughout, the square has fixed walls. We call a configuration \emph{fully jammed} at $r>0$ if it is isolated among the feasible configurations at that radius. This tests every disk, including any that might be able to move independently. It is equivalent to strict local maximality of $G$. Write $B(n,r)$ for the number of such configurations modulo permutations of the disks and the eight symmetries of the square. Let $B(n)=\sum_r B(n,r)$, and call $r$ \emph{interior} if $0<r<\max G$.
+
+Put
+\[
+ H=2+\sqrt3,\quad L=\sqrt2\,H,\quad
+ \philo=\frac{39\pi}{8L^2},\quad
+ \phihi=\frac{30\pi}{4L^2},\quad
+ \hexlim=\frac{\pi}{2\sqrt3}.
+\]
+The three fractions are approximately $0.549793$, $0.845836$ and $0.906900$, respectively. A nondegenerate interval below always has positive length.
+
+\begin{theorem}[Number, multiplicity and density]\label{thm:main}
+Let $I$ be a nondegenerate compact interval contained in $(\philo,\phihi)$. There are $c_I,C_I>0$ such that for every sufficiently large integer $n$ there is a finite set $D_n$ of at least $c_I n$ distinct interior radii with
+\begin{equation}\label{eq:display}
+ n\pi r^2\in I,\qquad
+ B(n,r)\ge \exp(c_I n)\quad(r\in D_n),\qquad
+ \sup_{\phi\in I}\min_{r\in D_n}|n\pi r^2-\phi|\le C_I/n .
+\end{equation}
+For $I\subseteq[\philo,\phihi]$ the same assertion holds with $c_I\sqrt n$ radii and error $C_I/\sqrt n$, still with $\exp(c_I n)$ packings per radius.
+\end{theorem}
+
+\begin{theorem}[Counting]\label{thm:count}
+For all sufficiently large $n$ the total number is bounded by
+\begin{equation}\label{eq:count}
+ 1.35199237^n < B(n) = O\bigl(n^{-2}\lambda^n\bigr),
+ \qquad \lambda=18.87811086\ldots .
+\end{equation}
+In particular $B(n)=\exp(\Theta(n))$. The same upper bound holds for the number of distinct positive local maximum values of $G$, allowing non-strict maxima. For at least a linear number of distinct interior values $r$, we have $B(n,r)>1.35199237^n$ and there is also a weak local maximum at $r$ with a positive proportion of independently movable disks.
+\end{theorem}
+
+\begin{theorem}[Limits]\label{thm:limits}
+Every $\phi\in[\philo,\phihi]$ is a limit of fractions of fully jammed packings chosen at every sufficiently large integer $n$. Every $\phi\in[\philo,\hexlim]$ is such a limit along some strictly increasing sequence of populations. All the radii can be chosen interior.
+\end{theorem}
+
+The fixed-population estimates address Hinow's first question for equal balls in the specified container. We make no assertion for arbitrary convex lower envelopes. The second question has an affirmative answer even with a choice at every sufficiently large population. Section~\ref{sec:cube} gives bounds in each fixed dimension.
+
+\section{Related work and conventions}\label{sec:related}
+
+\subsection{Jamming and local maxima}
+
+For $x=(x_1,\ldots,x_n)$ in the unit $d$-cube, the clearance is
+\[
+ G(x)=\min\left(\left\{ \tfrac12\|x_i-x_j\|: i<j\right\}
+        \cup\{x_{ia},1-x_{ia}:1\le i\le n,\ 1\le a\le d\}\right).
+\]
+Write $M(r)=\{x:G(x)\ge r\}$. Weak local maxima at height $r$ form
+$M(r)\setminus\overline{\bigcup_{s>r}M(s)}$.
+Strict local maxima at $r$ are exactly the isolated points of $M(r)$.
+We use the neighbourhood interpretation of \cite[Lemma~1]{Hinow}, with the union over higher levels as above.\footnote{The display for $C(r)$ in \cite[Section~2]{Hinow} has an intersection under the closure. Taken over all $s>r$ that intersection would always be empty.}
+We count values of $G$ at local maxima. A net change in the number of connected components across a level would involve possible splittings elsewhere as well.
+
+In the terminology of \cite{TS01,DTSC04,DTSC04LP,TS10}, our test is collective jamming at fixed walls with no rattlers discarded. \emph{Local} jamming tests a single moving disk at a time. The sparse examples of Kahle \cite{Kahle12} use that test. \emph{Strict} jamming in the deformation sense admits volume-nonincreasing changes of the container. A strict local maximum of $G$ tests only the fixed container. Here a packing with a fully jammed subpacking may be partially jammed, with other disks free to move. Saturation concerns the possibility of inserting another disk. Many fully jammed packings below admit insertions.
+
+The infinitesimal criterion and rigid subpacking argument go back to Connelly \cite[Theorems~5.2 and~9.1]{Connelly1988}, \cite[Section~2]{Connelly2008}. Hinow's active-function comparison \cite[Proposition~1]{Hinow} and the support comparison in \cite[Section~3]{MaPoly} lead directly to uniqueness for a named contact graph. We give the short proofs, including the transfer of a rigid subpacking back to its original positions. An exponential planar upper bound can already be deduced from the plane encoding and polynomial-system bound in \cite{MaNotes}. Here we exploit the restrictions at vertices of degree three to obtain the constant in \eqref{eq:count}. For periodic finiteness results with fixed orbit counts see \cite[Theorems~6.1 and~6.4]{CSS14}.
+
+\subsection{Patterns, entropy and density}
+
+Vacancy counts in lattices, including reinforcement of the Kagom\'e arrangement, were studied in \cite{SST03,DTSC04,Donev06}. Donev, Stillinger and Torquato \cite{DST06,DST07} argued for exponential multiplicity over a density range in binary mixtures. Ashwin and Bowles \cite{AB09T,AB09,BA11} used tiles and transfer matrices, in particular for a channel of bounded width in disk diameters. For additional channel states see \cite{ZGM20}. Counts for constrained families and numerical estimates of entropy motivate a question which is also important here. How much of the configuration space does a proposed list of local choices exhaust? We prove completeness only for fillings inside an individual fixed dodecagon, then use the list for a lower bound on the unrestricted count.
+
+Two precedents concern the geometry especially closely. Connelly, Shen and Smith \cite[Section~9.1]{CSS14} used regular dodecagonal holes, the stress from face centres and angle propagation to prove consistent collective jamming on a torus. Their period has 16 sites and area $11+6\sqrt3$. Klatt et al.\ \cite[Section~V and Appendices G, I]{KARGT26} describe a periodic packing admitting independent two- and three-disk fillings. Thus independent choices at different populations are already present in the literature. Periodic assignments need not have the reflections required for square walls.
+
+Our starting square with 27 sites, its assembly with 23 sites per bulk period and its seven-site filling occur in \cite{MaNotes}, where movable sites help adjust the population. We use the earlier geometry, vary which dodecagons must be filled, and obtain an interval of populations using locked additions alone. Inserting rows into square packings has precedents in \cite[Section~3]{GrahamLubachevsky}. Here variable strip widths yield two integer parameters in the side length. A rigidity argument uniform in these parameters makes it possible to approximate lengths while keeping the population fixed. For the upper part of the limiting interval we use Gensane's $P_2$ arrangement \cite[Section~4]{Gensane}, with a fixed-wall argument as in \cite{MaStagger}. The passage to the planar subsequence limits is a consequence of that family.
+
+\section{Rigidity and counting upper bounds}\label{sec:graphs}
+
+\subsection{The contact test}
+
+For balls of radius $r$, subtract $r$ in each coordinate and divide by $2r$. In these units the centres $p_i$ are in $[0,W]^d$, with separation at least one, and
+\begin{equation}\label{eq:physical}
+ W=\frac{1}{2r}-1,\qquad r=\frac1{2(W+1)}.
+\end{equation}
+The unit cube is the \emph{physical} container. Its centre box in diameter units has width $W$. The contact list records pairs at distance one and incidences with the individually named faces of the centre box, called walls. A velocity $v$ is admissible if
+\begin{equation}\label{eq:cone}
+ (p_i-p_j)\cdot(v_i-v_j)\ge0,\qquad
+ v_{ia}\ge0\ \ (p_{ia}=0),\qquad v_{ia}\le0\ \ (p_{ia}=W)
+\end{equation}
+on the corresponding contacts. A bar motion requires equality in the specified pair constraints. Throughout, the one-ball case at $W=0$ is rigid and can be treated separately.
+
+\begin{lemma}\label{lem:contact}
+Full jamming is equivalent to triviality of the cone \eqref{eq:cone}, and also to the absence of a nonconstant feasible continuous path starting at the packing. Suppose $p$ is fully jammed and every contact of $p$ is a contact of $q$ in a centre box of width $U\ge W$. Then $p=q$ and $U=W$.
+\end{lemma}
+\begin{proof}
+Any admissible $v$ gives a short feasible straight motion $p+tv$, $t\ge0$, by the nonnegative quadratic term in each squared distance. Inactive inequalities persist by continuity. Conversely, from distinct feasible points tending to $p$, take a limit of normalized displacement vectors. Dividing the active constraints by the displacement norm gives \eqref{eq:cone} for this unit vector. An isolated point cannot be left by a continuous path.
+
+For the comparison, $v=p-q$ has the required wall signs. Writing $\Delta p=p_i-p_j$ and similarly for $q$, on a common contact we have
+\[
+ 2\Delta p\cdot(\Delta p-\Delta q)=\|\Delta p-\Delta q\|^2 .
+\]
+Thus $p=q$. Every connected component of the ball contact graph touches every wall, since a component missing a wall could translate slightly towards it. An upper wall contact now gives $U=W$.
+\end{proof}
+
+\begin{proposition}[Rigid subpackings]\label{prop:weak}
+A packing of positive radius is a weak local maximum of $G$ at that radius if and only if it contains a nonempty fully jammed subpacking at the same radius. In particular, writing $B_d(k)$ for the analogue of $B(k)$ in dimension $d$, the number of such values at size $n$ is at most $\sum_{k=1}^n B_d(k)$.
+\end{proposition}
+\begin{proof}
+Restriction to the subpacking proves sufficiency. Assume $W>0$ and weak maximality. Work at fixed $W$ in a small open neighbourhood in which all originally inactive inequalities stay strict and a larger physical radius is excluded. No feasible configuration there can have every pair distance strictly larger than one. Indeed, a slight contraction towards the box centre would preserve these strict inequalities and make all wall clearances strict in physical units.
+
+Among feasible points of this neighbourhood take $q$ with the fewest contacting pairs. A short step along any admissible velocity at $q$ must preserve all its pair contacts. In particular, the velocities at the ends of each such pair agree, since unequal velocities give a strictly positive quadratic term. Take all pair endpoints. A motion on them extends by zero to the other labels. If some endpoint has velocity $w\ne0$, choose one maximizing $q_i\cdot w$ among those with that velocity. Moving just this ball at velocity $w$ satisfies the wall signs and all pair signs, since all its neighbours belonged to the same velocity class. This contradicts agreement on its incident pairs. Thus the endpoints form a fully jammed subpacking. All its contacts held at the original configuration. Lemma~\ref{lem:contact} restores the original positions. If $W=0$, the sole ball itself suffices.
+\end{proof}
+
+\subsection{An exponential bound in any fixed dimension}
+
+\begin{proposition}\label{prop:code}
+The total number of unordered fully jammed packings with one to $n$ balls in fixed coordinates is at most $C_d^n$, where
+$C_d=2^{2d+2(2d+3)^d}$.
+\end{proposition}
+\begin{proof}
+Assign to each centre the integer vector $\lfloor(d+1)p_i\rfloor$ coordinatewise. The vectors are distinct because cells have diameter less than one. Contact offsets belong to $E=\{-d-1,\ldots,d+1\}^d$. We can arrange for the occupied vectors to be connected by steps in $E$ while preserving all contact offsets. Indeed, for the graph of all such steps, translate each successive component of vectors to start just one unit beyond the present maximum in the first coordinate, aligning a minimizing vector with a maximizing one in the other coordinates. No ball contact is separated by this operation on the code.
+
+Translate a first vector to zero. At each occupied vector record the incident walls and, for each offset in $E$, two bits for occupation and contact. Read the record at zero, then repeatedly at the lexicographically first discovered unread vector. The occupation bits recover this order, and the contact bits give the named graph. Any two packings with the same word are identical by Lemma~\ref{lem:contact}, ordering their widths. No letter is all zero, by occupation at offset zero. Padding by zero letters to length $n$ proves the claim.
+\end{proof}
+
+\subsection{Planar maps with four wall vertices}
+
+In the square, adjoin four wall vertices in cyclic order, join consecutive walls, and join each disk to its incident walls. Denote the resulting graph by $\Gamma$. We take $n\ge2$.
+
+\begin{lemma}\label{lem:planar}
+For a fully jammed packing, $\Gamma$ is simple and $3$-connected, with a plane embedding whose outer face is the wall cycle. A degree-three disk vertex lies in at most one graph triangle.
+\end{lemma}
+\begin{proof}
+Draw contacts as straight segments. A point at parameter $t$ on a unit segment is at squared distance at least $1-t(1-t)\ge 3/4$ from a third centre, by expanding the square. It cannot lie on a disjoint contact segment, whose nearer endpoint would be at most $1/2$ away. Contacts sharing an endpoint have distinct directions. Outside each side draw a fan from the corresponding wall vertex to its contacts. The four fans occupy disjoint exterior strips and the wall cycle can run outside them.
+
+If only walls are deleted, every ball component reaches every surviving wall. If at least one disk is deleted, the surviving walls stay connected after at most two deletions. Seek $u\in\R^2$ and $s\in\R$ such that $u\cdot p_i=s$ for every deleted disk and $u$ is parallel to every deleted wall. There are at most two homogeneous equations, so a nonzero solution exists and $u\ne0$. In a surviving component missing the walls, reverse signs if necessary so that the largest projection onto $u$ is at least $s$. A maximizing disk could move alone with velocity $u$. Its contacts with surviving disks are in that component and the deleted disks have projection $s$. This contradicts \eqref{eq:cone}.
+
+At a disk use the directions towards its touching neighbours, taking outward unit normals for walls. They must positively span the plane, or the disk could move alone. Two neighbours joined by an edge give directions at $60^\circ$ for two disks and $90^\circ$ for a wall and a disk or two walls. With three directions, all three circular gaps are strictly below $180^\circ$. Two such adjacencies would give two gaps at most $90^\circ$ each, an impossibility.
+\end{proof}
+
+Let $g_N$ count labelled simple planar graphs on $N$ vertices. A contact graph with all labels fixed determines the packing by Lemma~\ref{lem:contact}. In particular, two distinct labellings of a fixed set of centres give different graphs. With the four wall labels prescribed, the enumeration theorem of Gim\'enez and Noy \cite[Theorem~1]{GimenezNoy} gives
+\begin{equation}\label{eq:labelled}
+ B(n)\le \frac{g_{n+4}}{n!}=O(\sqrt n\,\gamma^n),
+ \qquad \gamma=27.22687\ldots .
+\end{equation}
+The symmetry quotient can only decrease the count.
+
+Root the embedding at a specified directed wall edge with the outer face on the right. This recovers all four wall names from the root. Hence a choice of one such map per orbit is injective. Let $M_N$ count rooted $3$-connected planar maps by number of vertices. We use the estimate of \cite[Section~5, following Theorem~5.1]{PlanarSurvey}, from the enumeration of \cite{MullinSchellenberg},
+\begin{equation}\label{eq:maps}
+ M_N=O(N^{-5/2}\tau^N),\qquad
+ \tau=(272+112\sqrt7)/27 .
+\end{equation}
+There is no factorial divisor in this convention.
+
+\begin{lemma}[Face insertions]\label{lem:trees}
+With $N=n+4$ and $s=2N-6$, for each integer $j\ge0$,
+\[
+ B(n)\,\frac{s}{3j+s}\binom{3j+s}{j}\le M_{N+j}.
+\]
+\end{lemma}
+\begin{proof}
+On each inner face of length $\ell$ select $\ell-2$ successive boundary positions starting at a distinguished corner. This is unambiguous after fixing a rule for each original map. Indeed a root dart and the orientation fix the cyclic orders and then every dart of a connected map. The facial boundaries are simple cycles. The number of selected positions is $s$ by Euler's formula and the outer quadrilateral.
+
+At each position put an ordered ternary tree. An empty tree does nothing. A node adds a vertex $z$ inside the current face, adjoining it to the three consecutive vertices $a,b,c$ about the position $b$. Two triangles $abz,bcz$ are cut off. The remaining face has the original length with $z$ in place of $b$. Use the first two children in the two triangles, each with one position, and the third at the same position on the remaining face. Then continue with subsequent positions on this face. Use the inherited order in all triangles. Adding a vertex with three distinct neighbours preserves simplicity and $3$-connectivity.
+
+To see injectivity, repeatedly delete a nonwall degree-three vertex lying in at least two graph triangles. Exactly the inserted vertices with no surviving later neighbours qualify. An original vertex of degree three in the current graph must have its original three neighbours, and no edges have been added between them. Lemma~\ref{lem:planar} excludes it. An inserted vertex still has its three earlier neighbours until deleted, by induction. If it has no later neighbour it still has at least two triangles. Thus the process recovers exactly the initial map.
+
+To read the trees, inspect the positions in order in the recovered map, using the final embedding. A position was filled precisely if an interior vertex of the current face is adjacent to the specified triple. Once inserted, this vertex splits the face into three regions, none containing the triple on its boundary. If the position was skipped, no later position in a polygon of length at least four uses its triple. A replacement discards a boundary vertex permanently from that polygon, and either new triangular region contains at most two old vertices. A triangle has just one position. These observations recover the first node uniquely, and apply recursively in its three regions, also detecting where a chain of third children ends. The embedding therefore recovers the whole assignment.
+
+If $C(z)=1+z C(z)^3$ is the series for one tree, the number of assignments is $[z^j]C(z)^s$. Lagrange inversion applied to $C-1$ gives the displayed coefficient.
+\end{proof}
+
+Let $\rho$ be the unique root in $(0,1/3)$ of $\rho(1-\rho)^2=1/\tau$ and take $j=\lfloor\rho s/(1-3\rho)\rfloor$. Then $j=\rho(3j+s)+O(1)$. Stirling's formula gives
+\[
+ \binom{3j+s}{j}\rho^j(1-\rho)^{2j+s}=\Theta(n^{-1/2}),
+ \qquad \rho^j(1-\rho)^{2j+s}=\tau^{-j}(1-\rho)^s .
+\]
+As $s/(3j+s)=\Theta(1)$, Lemma~\ref{lem:trees} and \eqref{eq:maps} yield the upper bound in Theorem~\ref{thm:count} with
+$\lambda=\tau(1-\rho)^2=1/\rho$. Summing the bound for $k\le n$ preserves its order by geometric decay, so Proposition~\ref{prop:weak} gives the same estimate for weak maximum values.
+
+\section{The dodecagonal array}\label{sec:array}
+
+\subsection{A cell and its extensions}
+
+All lengths in the construction are in disk diameters. Set
+\[
+ \sigma=\sqrt3,\quad h=H/2,\quad a=(1+\sigma)/2,\quad R=\sqrt H.
+\]
+A regular dodecagon of side one has apothem $h$ and circumradius $R$. The initial cell has centre box $[0,L]^2$. About its centre take the twelve vertices at radius $R$ in the directions $30j$ degrees. On each of the four sides take the points at distances $R$ and $L-R$ from an endpoint. These twenty sites form the frame. Add the centre and the six sites at unit distance from it in directions $45+60j$ degrees, or use the reflected six. We call either seven-site addition a \emph{wheel}. Figure~\ref{fig:cell} shows the result.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cell.tex}
+\caption{The 27-site cell and a patch of the unextended array. The thin square bounds the centres. Adjacent cells share two sites. Four cells complete a dodecagonal rim at their common corner.}
+\label{fig:cell}
+\end{figure}
+
+We describe all arrays, including this one, by a single construction. For an integer $m\ge1$ choose nonnegative integers $s_0,\ldots,s_{m-1}$ and set
+\begin{equation}\label{eq:width}
+ p=\sum_{i=0}^{m-1}s_i,\qquad T=mH+p,\qquad W=\sqrt2\,T.
+\end{equation}
+Extend the sequence to $\Z$ by $s_{-i-1}=s_i=s_{i+2m}$. Define $c_0=0$ and $c_{i+1}=c_i+H+s_i$. Thus $c_{-i}=-c_i$, $c_m=T$ and $c_{i+2m}=c_i+2T$.
+In orthogonal coordinates $u=(x+y)/\sqrt2$, $v=(x-y)/\sqrt2$, take the centres $(c_i,c_j)$ of the dodecagons. Here and below these centres need not be occupied by disks. The rim offsets are
+\begin{equation}\label{eq:rim}
+ (\pm h,\pm\tfrac12),\quad(\pm\tfrac12,\pm h),\quad(\pm a,\pm a)
+\end{equation}
+with independent signs. The centre box becomes the diamond
+\[
+ \calD=\{(u,v):0\le u+v\le2T,\quad 0\le u-v\le2T\}.
+\]
+
+Between facing vertical sides of consecutive dodecagons put a band of $s_i$ unit squares. Use the transposed rule between horizontal sides. In the northeast gap at $(i,j)$ put a rectangular grid of squares, called a patch, in
+\[
+ [c_i+a,c_{i+1}-a]\times[c_j+a,c_{j+1}-a] .
+\]
+It has $(s_i+1)(s_j+1)$ squares. Complete the strip above a horizontal band by joining each point in the first of the following rows to its two nearest points in the second:
+\[
+ (c_i+h+k,c_j+\tfrac12)\quad(0\le k\le s_i),\qquad
+ (c_i+a+k,c_j+a)\quad(0\le k\le s_i+1) .
+\]
+The rows differ in height by $\sigma/2$, with horizontal offset $1/2$. Their unit intervals and the new edges form $2s_i+1$ equilateral triangles. Use the reflected strip below and the transposed strips on vertical bands. At $s_i=0$ the two facing sides coincide, with one triangle on each side. These pieces tile the plane. Indeed the end edges of each strip are the two sloping dodecagon sides adjoining that gap, and the long sides coincide with the patch and band boundaries. This also partitions each rectangle $[c_i,c_{i+1}]\times[c_j,c_{j+1}]$ into the patch, four strips, four half-bands and four quarter dodecagons.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/strips.tex}
+\caption{In the $u,v$ coordinates the side lengths of a patch increase independently. The same sequence of widths on both axes preserves reflection in the four walls. The marked horizontal and vertical bars carry the rates used in Section~\ref{sec:rigid}.}
+\label{fig:strips}
+\end{figure}
+
+\subsection{The cut and the prescribed wheels}
+
+Keep every vertex in the closed diamond. Each wall alternates between diagonals of dodecagons and diagonals of square grid patches. This follows first on $u=v$ from the equal sequences of gaps, then on the other walls by sign changes and translations by $2T$. In particular no edge is cut in its relative interior. The corners of $\calD$ are centres of dodecagons and are unoccupied.
+
+A dodecagon centre lies strictly inside $\calD$ precisely when
+$0<i+j<2m$ and $0<i-j<2m$, by monotonicity and reflection of the $c_i$. Each such centre is at distance at least $H/\sqrt2>R$ from the walls. If $i+j$ is odd we call this a \emph{cell centre} and write
+\[
+ b=(i+j-1)/2,\qquad e=(i-j-1)/2,\qquad 0\le b,e<m.
+\]
+There are $m^2$ cell centres and $(m-1)^2$ further centres with even $i+j$, called \emph{junctions}. When all $s_i=0$ these are precisely the centres and interior grid vertices of an $m$ by $m$ array of the initial cells. The frame in each cell then has the twenty sites specified above, as follows from \eqref{eq:rim} and $R=(1+\sigma)/\sqrt2$.
+
+Prescribe a wheel at every perimeter cell ($b$ or $e$ equal to $0$ or $m-1$) and at any collection of other cells such that no two unprescribed cells share a side in this index square. Each wheel has either of two phases, chosen independently. In the $u,v$ axes the twelve possible unit offsets have angles $30j$ degrees. A phase uses the six even indices or the six odd ones. In the tiling the wheel replaces the dodecagon by six triangles at the centre, six triangles on alternating rim edges and six intervening squares. The \emph{scaffold} consists of the frame and the prescribed wheels. Every remaining interior dodecagon is an optional cavity. We will use two choices:
+\begin{itemize}
+\item In the original array all $m^2$ cells are prescribed.
+\item In the checkerboard prescribe the perimeter and all cells with $b+e$ odd. For $m\ge2$ the number left open among the cells is $Q=\lceil(m-2)^2/2\rceil$.
+\end{itemize}
+Write $F$ for the number of prescribed cells and $M=(m-1)^2+m^2-F$ for the number of optional cavities.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/checker.tex}
+\caption{The two prescriptions at the same size. A filled marker denotes a prescribed wheel. Each hollow marker supports an independent choice after the scaffold is locked.}
+\label{fig:checker}
+\end{figure}
+
+\subsection{Counting and separation}
+
+\begin{lemma}\label{lem:sites}
+The frame has
+\[
+ N_0=16m^2+16mp+2p^2+4m+2p
+\]
+vertices. All scaffold sites are at mutual distance at least one. A disk centre added within unit distance of an optional cavity centre can interact only with its rim and other additions in the same cavity.
+\end{lemma}
+\begin{proof}
+On the real line put
+\[
+ \begin{aligned}
+ \calA&=\{c_i+a+k:0\le k\le s_i+1\},\\
+ \calP&=\{c_i+h+k:0\le k\le s_i\},\qquad
+ \calS=\{c_i\pm\tfrac12\},
+ \end{aligned}
+\]
+where $i,k$ are integers. By the coordinate description the infinite frame is exactly
+\begin{equation}\label{eq:products}
+ (\calA\times\calA)\ \cup\ (\calP\times\calS)\ \cup\ (\calS\times\calP).
+\end{equation}
+Each line set has minimum spacing at least one, is invariant under reflection at $0,T$, and misses those two points. The mutual separations of $\calA,\calP$ and of $\calA,\calS$ and of $\calP,\calS$ are respectively $1/2,\sigma/2,a$, by inspecting a single gap. Thus \eqref{eq:products} is disjoint and has separation at least one.
+
+Inside $[0,T]$ the three line sets have sizes $2m+p,m+p,2m$, respectively. The square $[0,T]^2$ has $(2m+p)^2+4m(m+p)$ frame points, $2m+p$ on the diagonal. The triangle $0\le v\le u\le T$ therefore has half the sum of these two counts. Reflect it in $v=0$ and $u=T$. The resulting four triangles cover $\calD$ with no points on their shared sides, giving $N_0$.
+
+Measured from any $c_i$, the nearest coordinate magnitudes in the three sets are $a,h,1/2$, and all larger magnitudes in the respective sets are at least $a+1,h+1,H-1/2$. Since $2a^2=h^2+1/4=H$, only the rim lies at distance $R$ from a dodecagon centre. All other frame sites are at distance strictly greater than two. Different dodecagon centres are separated by at least $H>3$. Hence sites within distance one of distinct centres are more than one apart. The wall clearance for these additions follows from $H/\sqrt2>R$. Each unit tip in direction $30j$ degrees touches the two rim vertices at angles $30j\pm15$ degrees and is farther than one from every other rim vertex, by \eqref{eq:rim} after rotation. The six tips of a wheel form a regular unit hexagon. This proves all assertions.
+\end{proof}
+
+The prescribed population is $S=N_0+7F$. In the original array at $p=0$ this is $23m^2+4m$, the number of optional cavities is $(m-1)^2$, and \eqref{eq:physical} gives $r_m=1/[2(mL+1)]$.
+
+\section{Rigidity for arbitrary strip widths}\label{sec:rigid}
+
+\begin{theorem}\label{thm:steel}
+For every permitted prescription, every choice of phases and every sequence of nonnegative integer widths, the scaffold is fully jammed.
+\end{theorem}
+
+\begin{proof}
+We separate the passage from inequalities to bars from the elimination of bar motions. The face stress and the triangle and square rules are as in \cite[Sections~8 and~9.1]{CSS14}. The issue here is that the widths may vary, even vanishing at some indices, and many dodecagons may be empty.
+
+\smallskip\noindent\textbf{Stress and reflection.}
+Reflect the scaffold successively in the four walls, reflecting each prescribed wheel with it. This gives a tiling of the plane, periodic under $(2T,2T)$ and $(2T,-2T)$. Indeed the frame has these reflection symmetries before the cut, and no prescribed wheel meets a wall. At every wall vertex the incident faces cut by the wall are squares or empty dodecagons.
+
+Start with an admissible velocity. At wall sites temporarily project it onto the tangent line. This can only increase each edge rate $(p_i-p_j)\cdot(v_i-v_j)$, since the removed velocity points into the box. There are no sites at the corners. Reflect the projected field as vectors. The values agree on the seams, so the resulting periodic field has nonnegative rates on all tiling edges.
+
+Give each side a positive weight equal to the sum of the apothems of its incident faces. These apothems are $\sigma/6,1/2,h$. At each vertex the sum of the weighted vectors to its neighbours vanishes. In fact rotating each such vector by a quarter turn gives the difference of the two face centres in cyclic order, and these differences telescope. Sum the scalar products with the velocities over one period, pairing the two ends of every edge modulo the period. This gives zero for the weighted sum of the nonnegative edge rates. Thus they all vanish. In particular every original projection removed zero normal velocity, since at each wall site at least one edge goes strictly inside. Hence the original velocity already satisfies the wall equalities.
+
+\smallskip\noindent\textbf{Rates on the frame.}
+Write $J(u,v)=(-v,u)$. For an edge vector $d$ the velocity difference is $\lambda_d Jd$. Its angular rate $\lambda_d$ is independent of the choice of direction. Summing around a triangle gives one rate for all three edges. Around a square it equates the rates on opposite sides. These assertions follow from linear independence of any two consecutive sides.
+
+Write $\alpha_{ij},\beta_{ij}$ for the rates of the horizontal and vertical edges, respectively, of the patch northeast of $(i,j)$. All horizontal edges along its lower boundary have the same rate, since the adjacent triangular strip is a chain of edge-sharing triangles. Opposite sides propagate this rate through the patch, and likewise for vertical edges. A single triangle suffices at zero band width. Let $\xi_{ij}$ denote the rate of the right vertical edge of dodecagon $(i,j)$ and $\eta_{ij}$ that of its top horizontal edge. The rates pass across the bands to the facing dodecagons by the opposite-side rule, or by coincidence.
+
+Starting at $(h,1/2)$ relative to the centre and going counterclockwise, the twelve rim rates are
+\begin{equation}\label{eq:list}
+ \begin{array}{rrrrrr}
+ \alpha_{ij},&\beta_{ij},&\eta_{ij},&
+ \beta_{i-1,j},&\alpha_{i-1,j},&\xi_{i-1,j},\\
+ \alpha_{i-1,j-1},&\beta_{i-1,j-1},&\eta_{i,j-1},&
+ \beta_{i,j-1},&\alpha_{i,j-1},&\xi_{ij}.
+ \end{array}
+\end{equation}
+Here the oblique edges use the adjoining triangular strips. Put
+$U_{ij}=\alpha_{ij}+\sigma\beta_{ij}$ and $V_{ij}=\sigma\alpha_{ij}+\beta_{ij}$. The sum of $\lambda_d d$ along a rim is zero by telescoping velocity differences and applying $J^{-1}$. The northeast pair of edges has vectors $(-1/2,\sigma/2),(-\sigma/2,1/2)$ and contributes $(-U_{ij},V_{ij})/2$. Reflecting the signs in the other three quadrants gives the two conservation laws
+\begin{equation}\label{eq:invariants}
+ C_i=\eta_{ij}+\frac{U_{ij}+U_{i-1,j}}{2},
+ \qquad
+ D_j=\xi_{ij}+\frac{V_{ij}+V_{i,j-1}}{2}.
+\end{equation}
+In detail, the horizontal equation equates the first expression at $j$ and $j-1$. The vertical equation equates the second at $i$ and $i-1$. Neither equation requires a wheel.
+
+\smallskip\noindent\textbf{Transmission through wheels.}
+At a prescribed wheel the rim rates alternate between two numbers $A,B$, starting with $A$ in \eqref{eq:list}. Indeed the six central triangles share one rate which passes across the six squares to one rim parity. Successive outer triangles meet opposite sides of the intervening square, giving one rate on the other parity. This holds for either phase. Consequently the four neighbouring patches have the same pair $(A,B)$, and
+\[
+ C_i=2A+\sigma B,\qquad D_j=\sigma A+2B.
+\]
+
+Every dodecagon on $i+j=1$ carries a wheel. The portion with $1\le i-j\le 2m-1$ is a prescribed perimeter row and reflections in $i-j=0,2m$ supply the rest. Successive wheels on this line share a patch, hence have a common pair $(A_0,B_0)$. The line meets every column and every row. Thus all $C_i$ have one value and all $D_j$ have one value. The system for $(A,B)$ has determinant $4-\sigma^2=1$, so every prescribed wheel in the reflected array has the same pair.
+
+Every patch touches a prescribed wheel. Among its four corner indices the two with odd index sum are neighbouring cells. Upon folding back to the square they either remain neighbours or coincide on the prescribed perimeter. They cannot both be unprescribed. This proves $\alpha_{ij}=A_0$ and $\beta_{ij}=B_0$ everywhere. Equation~\eqref{eq:invariants} now gives $\eta_{ij}=A_0$ and $\xi_{ij}=B_0$ as well.
+
+\smallskip\noindent\textbf{Periods.}
+The two angular classes are related to the two triangular sublattices of \cite[Section~2]{ConnellyDickinson}. We eliminate both directly. Follow the vertex with offset $(a,a)$ from one dodecagon to its neighbour in the positive $u$ direction. Use the edge to $(h,1/2)$, the upper side of the band and the upper rim of the next dodecagon. Along this path the vectors with rate $A_0$ sum to $(s_i+2,0)$ and those with rate $B_0$ to $(\sigma,0)$. Transposition gives the step in the positive $v$ direction, interchanging the two classes. The velocity increments are therefore
+\[
+ (0,(s_i+2)A_0+\sigma B_0),\qquad
+ (-(\sigma A_0+(s_j+2)B_0),0).
+\]
+The two axial periods of length $4T$ comprise $4m$ steps each, with total inserted width $4p$. Periodicity yields
+\[
+ \begin{pmatrix}2m+p&m\sigma\\m\sigma&2m+p\end{pmatrix}
+ \binom{A_0}{B_0}=0.
+\]
+Since $2>\sigma$, both rates vanish. The triangle and square rules give zero rates on all remaining edges, including those within each wheel. The connected scaffold has only a translation left, which vanishes by the two independent wall normals.
+\end{proof}
+
+\section{Independent fillings and prescribed populations}\label{sec:population}
+
+\subsection{Four and seven}
+
+Place the origin at an optional cavity centre. A \emph{tip} is a unit vector $t$ at angle $30j$ degrees. Its two rim neighbours are $ht\pm Jt/2$. Write $z_t$ for its velocity and $z_0$ for that of a disk placed at the origin. With the rim fixed, summing the two exterior constraints gives
+\[
+ -\sigma\,t\cdot z_t\ge0.
+\]
+The contact with the centre then gives $t\cdot z_0\le t\cdot z_t\le0$. If the chosen tips positively span the plane, $z_0=0$. Both exterior inequalities now hold with equality and their independent normals give $z_t=0$.
+
+This applies to an entire wheel, and also to the centre with three alternate tips of its hexagon. The latter directions have sum zero and span the plane. Thus each optional cavity independently admits $0,4,7$ additional locked disks. Theorem~\ref{thm:steel} first fixes the scaffold since the restriction of a motion to it remains admissible. Lemma~\ref{lem:sites} ensures that distinct cavities never interfere.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/fillings.tex}
+\caption{Three fillings used to prescribe the population. The four-site filling needs no contacts between tips. Its three spokes together with the exterior pairs suffice.}
+\label{fig:fillings}
+\end{figure}
+
+Set $D=n-S$. If
+\begin{equation}\label{eq:room}
+ 24\le D\le 7M-18,
+\end{equation}
+take $a_4$ to be the least nonnegative residue of $2D$ modulo $7$ and $a_7=(D-4a_4)/7$. Then $0\le a_4\le6$, $a_7$ is a nonnegative integer, and $a_4+a_7=(D+3a_4)/7\le M$. Place these many four- and seven-site fillings in fixed disjoint groups of cavities. In particular the original array solves $4a_4+7a_7=n-23m^2-4m$ under \eqref{eq:room}.
+
+The $F+a_7$ wheels allow independent binary choices. Each resulting set of centres uniquely records these choices, since its intersection with each closed unit disk about the corresponding centre gives just that filling. Thus the count already ignores disk labels. Each orbit has at most eight members, so at the radius
+\begin{equation}\label{eq:rmp}
+ r_{m,p}=\frac1{2(\sqrt2\,T+1)}\quad\text{we have}\quad
+ B(n,r_{m,p})\ge 2^{F+a_7}/8 .
+\end{equation}
+
+\subsection{A mesh up to the endpoints}
+
+For the rest of this section use the checkerboard and define
+\[
+ S_0=16m^2+4m+7F,\quad E=16mp+2p^2+2p,\quad S=S_0+E .
+\]
+For $m\ge2$ the formula for $Q$ gives
+\begin{equation}\label{eq:room2}
+ 2F\ge m^2,\qquad 2S_0\le39m^2+36m,\qquad
+ S_0+7M=30m^2-10m+7 .
+\end{equation}
+Consequently for $m\ge3$ the conditions
+\begin{equation}\label{eq:room3}
+ S_0+E+24\le n\le30(m-2)^2
+\end{equation}
+imply \eqref{eq:room}, and $F\ge n/60$. Moreover the unextended, completely filled array with side index $m-1$ already has at least $30(m-2)^2$ sites. Keeping any $n$ of these gives a feasible packing at $r_{m-1,0}>r_{m,p}$. This certifies interiority without using an estimate of the optimal radius. Formula~\eqref{eq:rmp} gives at least $\exp(n\log 2/120)$ orbits for $n\ge360$.
+
+Write
+\[
+ P=\frac{\pi}{4L^2},\qquad q=\frac1L,\qquad
+ \alpha=2-\sqrt3=H^{-1},\quad
+ t=\frac{m+\alpha p+q}{\sqrt n},\qquad
+ n\pi r_{m,p}^2=\frac{P}{t^2}.
+\]
+For $I=[A,B]\subseteq[\philo,\phihi]$ with $A<B$, put
+$u=\sqrt{P/B}$, $v=\sqrt{P/A}$. Thus $30u^2\ge1$, $39v^2\le2$. The function $P/t^2$ on $[u,v]$ has Lipschitz constant at most $K=2Pv/u^4$.
+
+First take $p=0$ and all integers in
+\begin{equation}\label{eq:integer}
+ u\sqrt n+2\le m\le v\sqrt n-(2+q).
+\end{equation}
+For large $n$ we have $m\ge3$, $39(m+2)^2\le2n$ and $n\le30(m-2)^2$, which give \eqref{eq:room3}. If $(v-u)\sqrt n\ge8+2q$, this interval contains at least $(v-u)\sqrt n/4$ integers. They give distinct radii and $t$ belongs to $[u,v]$. Every target $t_*\in[u,v]$ is within $(3+q)/\sqrt n$ of one of them in the $t$ variable. Indeed project $t_*\sqrt n-q$ onto \eqref{eq:integer} and round to an integer inside. These operations cost at most $2+q$ and $1$ respectively. The closed-band assertion of Theorem~\ref{thm:main} follows with
+\[
+ c_I=\min\{(v-u)/4,(\log 2)/120\},\qquad C_I=K(3+q).
+\]
+Taking the whole band also proves the first assertion of Theorem~\ref{thm:limits}, including both endpoints as limits.
+
+\subsection{Linear counts from two lengths}
+
+Assume now $\philo<A<B<\phihi$. Define
+\[
+ g=1/\sqrt{30},\qquad
+ \varepsilon=\min\{g,(u-g)/2,(2-39v^2)/72\}>0.
+\]
+If $0\le p\le\varepsilon\sqrt n$ and $u\le t\le v$, then, uniformly for large $n$,
+\[
+ g\sqrt n+2\le m\le v\sqrt n\le\sqrt n,\qquad p\le m.
+\]
+Indeed $m\ge(u-\varepsilon)\sqrt n-q$. Also
+\[
+ 2(S_0+E+24)\le(39v^2+36\varepsilon)n+40\sqrt n+48<2n
+\]
+by \eqref{eq:room2}. These estimates give \eqref{eq:room3}, with slack of order $n$ in both inequalities. We may choose $p$ of the first $m$ widths equal to one and the rest zero.
+
+\begin{lemma}\label{lem:pell}
+For any $X\ge1$ there are integers $0\le e<D\le X<4D$ with
+$e^2+D^2=4eD+1$. For each integer $k\ge D^2$ one can find integers $0\le p<D$ and $m\ge0$ with
+\[
+ k\le D(m+\alpha p)<k+1 .
+\]
+\end{lemma}
+\begin{proof}
+Iterate $(e,D)\mapsto(D,4D-e)$ from $(0,1)$, stopping before the second component exceeds $X$. The identity is preserved, and each step multiplies $D$ by a number in $(3,4]$. In particular
+\[
+ e^2\equiv1\pmod D,\qquad
+ 0<D\alpha-e=\frac1{DH-e}\le\frac1D .
+\]
+Take $p=ek\bmod D$, $m=(k-ep)/D$. These are integers with the stated signs, and $D(m+\alpha p)=k+(D\alpha-e)p$.
+\end{proof}
+
+Apply the lemma with $X=\varepsilon\sqrt n$. Use every integer $k$ in
+\[
+ [D(u\sqrt n-q),\,D(v\sqrt n-q)-1].
+\]
+The left endpoint exceeds $D^2$ for all sufficiently large $n$ since $u>\varepsilon$. At least $(v-u)D\sqrt n/4$ integers occur. The half-open intervals of the lemma are disjoint, so the radii are distinct. All representatives have $t\in[u,v]$. Each target in this interval is within $3/(D\sqrt n)$ of a representative, allowing one unit each for trimming the upper boundary, rounding inside the interval and using the lemma, before dividing by $D\sqrt n$. Since $D>\varepsilon\sqrt n/4$, this proves \eqref{eq:display} with
+\begin{equation}\label{eq:constants}
+ c_I=\min\{(v-u)\varepsilon/16,(\log 2)/120\},\qquad
+ C_I=12K/\varepsilon .
+\end{equation}
+This completes Theorem~\ref{thm:main}. The order of the error is optimal among these two-parameter side lengths on a fixed positive-length interval. Indeed $S\le n$ implies $m,p=O(\sqrt n)$, giving only $O(n)$ possible fractions.
+
+\subsection{At the same radius with movable disks}
+
+For the interior band, the linear slack just proved gives $a_7=\Omega_I(n)$ and $M-a_4-a_7=\Omega_I(n)$, by the formulas following \eqref{eq:room}. Pair a linear number of occupied seven-site cavities with empty ones. Move the hub of each chosen wheel to the centre of the paired empty cavity. Each such disk can move independently by any vector of length less than $1/2$. Indeed $R>3/2$ and distinct cavity centres are at least $H$ apart. The remaining packing contains the fully jammed scaffold. Proposition~\ref{prop:weak} proves weak local maximality at exactly the same radius. Thus Theorem~\ref{thm:count} concerns finitely many weak maximum \emph{values}, although even one such value can have continuously many inequivalent maximizers.
+
+\section{A complete cavity count and an entropy bound}\label{sec:entropy}
+
+\subsection{Classification with the rim fixed}
+
+We now allow arbitrary centres inside the convex hull of the twelve rim sites. The polygon sides impose no extra constraints. Only the rim disks are fixed.
+
+\begin{proposition}\label{prop:alphabet}
+In this cavity a filling is fully jammed relative to the rim if and only if no individual added disk can move with the others fixed. The population polynomial, with the twelve directions distinguished, is
+\begin{equation}\label{eq:alphabet}
+ Z(z)=1+40z^4+93z^5+38z^6+2z^7 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $x$ be an added centre, $b=\|x\|$. The nearest angular rim direction differs by at most $15^\circ$. As $R\cos15^\circ=h$, separation implies
+\[
+ 1\le b^2+H-Hb,\qquad (b-1)(b-(H-1))\ge0.
+\]
+Since $b\le R<H-1$, we have $b\le1$. Equality forces the direction to be a tip. Conversely two rim contacts require a tie for the nearest direction, so $b=1$ and the site is a tip.
+
+Suppose no disk can move alone. Each noncentral $x$ has a rim contact. Otherwise moving it radially outwards is admissible, since on a contact with another added centre $y$,
+$2x\cdot(x-y)=1+\|x\|^2-\|y\|^2>0$.
+In particular every nonzero radius belongs to $[s,1]$, $s=R-1>9/10$.
+
+If the centre is occupied, all other sites must be tips. Their successive circular gaps, in units of $30^\circ$, are at least two by separation and at most five by positive spanning at the centre. Conversely these conditions suffice by Section~\ref{sec:population}. For $k$ chosen tips the number is
+\[
+ \frac{12}{k}[z^{12}](z^2+z^3+z^4+z^5)^k ,
+\]
+by marking a first tip and reading the gaps. For $k=3,4,5,6$ these numbers are $40,93,36,2$.
+
+Now suppose the centre is absent and the filling nonempty. Each disk must touch at least two other added disks. Indeed, one such neighbour $y$ would require two rim contacts, hence $\|x\|=1$. The two directions to the rim make angles $\pm30^\circ$ with $x$. For the three directions to positively span the plane, the unit vector $x-y$ would have to lie strictly between those two rim directions. But
+\[
+ x\cdot(x-y)=1-\|y\|^2/2\le1-s^2/2<\sqrt3/2 .
+\]
+With no internal neighbour there are at most two contact directions.
+
+The smaller angle between two added sites is at least $60^\circ$. Indeed at $60^\circ$ their squared distance is $b^2+c^2-bc$, strictly increasing in either radius on $[s,1]^2$, with maximum one only at $(1,1)$. For a contact the smaller angle is strictly below $72^\circ$, since $2s\sin36^\circ>1$ (use $\sin^236^\circ=(5-\sqrt5)/8$). Hence contacts are possible only across single consecutive gaps of size less than $72^\circ$, and the two-neighbour requirement forces every gap to be such a gap. There are exactly six sites, with all gaps $60^\circ$ and radii one. This leaves the two hollow hexagons.
+
+They are fully jammed. For cyclic tips $t_j$ and velocities $z_j$, summation over the six hexagon contacts gives
+\[
+ 0\le\sum_j(t_j-t_{j+1})\cdot(z_j-z_{j+1})=\sum_j t_j\cdot z_j\le0,
+\]
+using $t_{j-1}+t_{j+1}=t_j$ and the rim inequalities. The exterior pairs then pin all tips. Including the empty filling proves \eqref{eq:alphabet}.
+\end{proof}
+
+\subsection{How sparse can this frame be?}
+
+For the unextended frame, even if the cavities are used to lock each other through the frame, the leading coefficient $39/2$ is optimal for the $0,4,7$ prescription.
+
+\begin{proposition}\label{prop:sparse}
+Take $p=0$ and retain the entire frame. Permit additions only inside the interior dodecagons, with up to seven disks in each. A fully jammed packing so obtained has
+\[
+ n\ge 16m^2+4m+\frac67(4m^2+1).
+\]
+With only population sizes $0,4,7$ allowed the factor $6/7$ can be replaced by $7/8$.
+\end{proposition}
+\begin{proof}
+The unfilled frame has $28m^2$ contacts and $8m$ wall incidences. Each twenty-site cell has twelve rim and sixteen further edges, with none shared or crossing the seams. There are no unlisted unit contacts. In the full tiling a vertex is at distance at least $\sqrt3/2$ from every nonincident side of each face containing it, by the segment estimate in Lemma~\ref{lem:planar}. Vertices with no common face thus have separation at least $\sqrt3$ by their disjoint open face neighbourhoods of that radius. In a common face only neighbours touch.
+
+Let $f$ be the number of seven-site wheels and $E_*$ the total number of active rows, including walls. One wheel together with its rim has $19$ sites and $36$ bars. Besides the three rigid motions there is a fourth bar motion. In coordinates relative to the wheel centre take
+$(u,v)\mapsto(\bar v,\bar u)$, where the bar denotes conjugation in $\mathbb Q(\sqrt3)$. On the unit edge directions $0,60,120$ degrees this gives $Jd$ and on the directions $30,90,150$ degrees it gives $-Jd$. Thus the rank is at most $34$. Each wheel supplies two independent row relations. Their restrictions to the added edges remain independent, since the rim cycle alone has independent rows by the nonparallel directions at each vertex. These sets of added edges are disjoint. There is also a relation nonzero at a given wall row, since otherwise its coordinate vector would belong to the column space and give a nonzero admissible motion. The matrix has rank $2n$ by jamming, whence $2n+2f+1\le E_*$.
+
+A filling with $s$ added disks and $e$ added contacts contributes $e-2s-2\mathbf1_{s=7}$ to the surplus, which must total at least $4m^2+1$. Proposition~\ref{prop:alphabet} applies since even a single-disk motion would be forbidden. For the centre and $k$ tips, $e=3k+j$ where $j$ counts gaps of size two. For $k=3,4,5,6$ the maximum $j$ is respectively $1,2,4,6$ by the gap sum. The hollow six has $e=18$. Hence the surplus is at most $7s/6$ in general and at most $8s/7$ in the restricted case. Summation proves the result.
+\end{proof}
+
+\subsection{Independent choices at a prescribed mean}
+
+The coefficient argument applies to any rigid array admitting independent choices of fillings with disjoint regions of recovery. Suppose the array has $S$ compulsory sites with $W_0$ distinguishable realizations, and $M$ equivalent optional cavities. A filling type $j$ has population $w_j$ and $b_j>0$ realizations. If restriction to the regions recovers the choices, the number of point sets at population $S+k$ is
+\[
+ W_0[z^k]Z(z)^M,\qquad Z(z)=\sum_j b_j z^{w_j}.
+\]
+Taking a quotient by a finite group of order $g$ costs at most a factor $g$, even when the family is not closed under the group. Thus at fixed widths in the square,
+\begin{equation}\label{eq:inventory}
+ B(S+k,r_{m,p})\ge 2^F [z^k]Z(z)^M/8
+\end{equation}
+with \eqref{eq:alphabet}.
+
+\begin{lemma}\label{lem:entropy}
+Let the distinct integer weights range from $0$ to $w>0$ and have greatest common divisor one. As $M\to\infty$ and $k/M\to x\in[0,w]$ along nonzero coefficients,
+\[
+ \frac1M\log [z^k]Z(z)^M\ \longrightarrow\
+ h_Z(x)=\inf_{z>0}\big(\log Z(z)-x\log z\big).
+\]
+Every coefficient with $k/M$ in a compact subinterval of $(0,w)$ is eventually positive. The function $h_Z$ is continuous on $[0,w]$, real analytic and strictly concave on $(0,w)$.
+\end{lemma}
+\begin{proof}
+Positive evaluation gives the upper bound for every $z>0$. For $0<y<w$ set $\pi_j=b_j z^{w_j}/Z(z)$ and choose $z$ with $\sum w_j\pi_j=y$. This is possible and unique since the derivative of the mean with respect to $\log z$ is the strictly positive variance and the endpoint means are $0,w$. The minimum is attained there, and
+\[
+ h_Z(y)=-\sum_j\pi_j\log(\pi_j/b_j),\qquad
+ h_Z'(y)=-\log z,\qquad h_Z''(y)=-1/\operatorname{Var}_{\pi}(w_j).
+\]
+This gives the interior regularity and, by concentration on the extreme types, continuous extension to the logarithms of their multiplicities.
+
+Take $y=k/M$ in a compact interior interval. Round the $M\pi_j$ to integers summing to $M$ with bounded errors. The resulting bounded integer error in weight can be corrected with bounded changes by B\'ezout, using the zero-weight type to preserve the sum. All counts remain nonnegative for large $M$ since the proportions are uniformly positive. The multinomial term for these counts, including the factors $b_j$, has logarithm $Mh_Z(y)+O(\log M)$ by Stirling's formula. At either endpoint, every realizing word has $M-o(M)$ letters of the extreme weight. Varying their realizations gives the matching lower bound.
+\end{proof}
+
+For the unextended checkerboard take
+$k/M\to x\in[0,7]$. Then $n/m^2\to(39+3x)/2$ and the limiting fraction is $\phi=P(39+3x)/2$. The exact exponential rate per disk of the family in \eqref{eq:inventory}, modulo symmetries, is
+\begin{equation}\label{eq:rate}
+ s_{\rm arr}(\phi)=\frac{\log 2+3h_Z(x)}{39+3x}.
+\end{equation}
+Every interior $x$ is obtained for all large $n$ by rounding $\sqrt{2n/(39+3x)}$ to choose $m$ and taking $k=n-S_0$. At the endpoints use \eqref{eq:integer} with the closest admissible integer to the target. In either case \eqref{eq:room3} holds eventually. The rate is continuous and strictly positive on the closed band.
+
+To maximize \eqref{eq:rate}, let $\mu>1$ be the unique solution of
+\[
+ 2Z(1/\mu)^3=\mu^{39}.
+\]
+Indeed the left side decreases and the right side increases from $1$. In the infimum for $h_Z$ use $z=1/\mu$. This gives $s_{\rm arr}\le\log\mu$, with equality at the mean for this $z$. Direct integer comparison gives $1.35199237<\mu<1.35199238$. Hence
+\[
+ \liminf_{n\to\infty} B(n)^{1/n}\ge\mu .
+\]
+There is a uniform version for the linear family of radii. For every compact interval $I$ as in the open-band assertion of Theorem~\ref{thm:main} and every $c<\min_I s_{\rm arr}$, one can require $B(n,r)\ge\exp(cn)$ throughout the selected set, allowing the mesh constants to depend on $c$. Indeed one may decrease $\varepsilon$ in \eqref{eq:constants}. If no positive choice sufficed, there would be counterexamples to this coefficient bound in \eqref{eq:inventory} with $n\to\infty$, $p/\sqrt n\to0$ and, after extraction, $n\pi r^2\to\phi\in I$. Then $m/\sqrt n\to\sqrt{P/\phi}$, $E/n\to0$ and $(n-S)/M\to(2\phi/P-39)/3\in(0,7)$. By Lemma~\ref{lem:entropy} the logarithm of the right side of \eqref{eq:inventory} divided by $n$ tends to $s_{\rm arr}(\phi)>c$, a contradiction.
+
+Take a small closed interval around the maximizing fraction and $c>\log 1.35199237$ below the minimum there. The movable-disk construction still applies to these same parameters, completing Theorem~\ref{thm:count}. The calculation concerns a specified family and does not identify the entropy of all jammed packings.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/spectrum.tex}
+\caption{Left, proven intervals of limiting fractions, with the original 23-site bulk prescription shown for comparison. Right, the exponential rate per disk in \eqref{eq:rate} for the checkerboard. The upper endpoint of this curve refers to the largest population per array.}
+\label{fig:spectrum}
+\end{figure}
+
+\section{Balls in fixed cubes}\label{sec:cube}
+
+Let $\omega_d$ be the volume of the unit ball in $\R^d$. We first vary the spacings of a grid to obtain limits along subsequences. We then vary the number of vacancies in a lattice to prescribe the population exactly.
+
+\subsection{Staggered layers}
+
+Split the $d=t+s$ axes into $t$ horizontal and $s$ vertical axes, with $t,s\ge1$. For each vertical axis $b$ choose a set $E_b$ of $w\ge1$ horizontal axes. Assume that the sets cover all horizontal axes. Denote their symmetric difference over $b\in S$ by $T(S)$. If $w\ge3$, impose the condition
+\begin{equation}\label{eq:stagger-cover}
+ w|S|+3|T(S)|\ge4w\qquad(\varnothing\ne S\subseteq\{1,\ldots,s\}).
+\end{equation}
+Set $Q_1=2/\sqrt3$, $Q_2=\sqrt2$ and $Q_w=2$ for $w\ge3$.
+
+\begin{proposition}[Staggered grids]\label{prop:stagger}
+For every $1\le q\le Q_w$ there are fully jammed packings at interior radii with strictly increasing populations and fractions tending to $\omega_d q^s/2^d$.
+\end{proposition}
+
+\begin{proof}
+For integers $1\le m<k\le Q_w m$, solve
+\[
+ w\delta^2+h^2=1,\qquad m+\delta=kh,\qquad 0<\delta<1/2.
+\]
+Indeed $wx^2+((m+x)/k)^2$ increases from below one to above one on $[0,1/2]$, since $(4-w)k^2\le4m^2$. Thus the solution is unique and $h>1/2$. For $I\in\{0,\ldots,m\}^t$, $J\in\{0,\ldots,k\}^s$ take the centres in $[0,m+\delta]^d$ with coordinates
+\[
+ \big((I_a+\delta\varepsilon_a(J))_{a=1}^t,(hJ_b)_{b=1}^s\big),
+ \qquad \varepsilon_a(J)=\Big(\sum_{b:\,a\in E_b}J_b\Big)\bmod 2 .
+\]
+
+Within a layer $J$ the separation is at least one. For different layers let $S$ record the vertical indices of different parity. If $S$ is empty some vertical difference has magnitude at least $2h$. Otherwise the squared distance is at least
+$D=|S|h^2+|T(S)|\delta^2$, since a change of shift costs at least $\delta$ horizontally. For a singleton $D=1$. For $w\le2$ we have $h^2>1/2$, which handles $|S|\ge2$. For $w\ge3$, \eqref{eq:stagger-cover} gives
+\[
+ 3D\ge4w\delta^2+|S|(3h^2-w\delta^2)\ge3,
+ \qquad 3h^2-w\delta^2=4h^2-1>0.
+\]
+
+By \eqref{eq:cone}, along a horizontal unit chain the corresponding component of any admissible velocity is nondecreasing. It is everywhere nonnegative if the shift is zero, by the lower wall, and everywhere nonpositive otherwise, by the upper wall. Now fix $I$ and increase $J_b$ by one. This is a contact. Each horizontal contribution to its rate is nonpositive, since a step of $+\delta$ goes from a nonnegative velocity to a nonpositive one, and conversely for $-\delta$. Thus the vertical component in direction $b$ is nondecreasing along the chain. Both ends touch opposite walls, forcing this component to vanish throughout. Each horizontal contribution must then be zero individually. On every axis in $E_b$ the two endpoint components coincide and have opposite weak signs, so both vanish. Every site is incident to a step in each vertical direction, and coverage proves rigidity by Lemma~\ref{lem:contact}.
+
+Take $m\ge64t$ and $k=\max\{m+1,\lfloor qm\rfloor-8t\}$. Then $m<k\le Q_wm$ and $k=qm+O_d(1)$. The population $n=(m+1)^t(k+1)^s$ increases strictly with $m$. With physical radius $r=1/[2(m+\delta+1)]$ we obtain $n\omega_d r^d=\omega_d q^s/2^d+O_d(1/m)$.
+
+The subtraction of $8t$ ensures interiority even for the endpoint ratios. Use $m'=m-1$, $k'=\lfloor Q_wm'\rfloor$. Since $8/7\le Q_w\le2$, we have $k'-k\ge\min\{m/7-4,8t-3\}\ge5t$. Hence
+\[
+ \left(\frac m{m+1}\right)^t(k'+1)
+ \ge\left(1-\frac{t}{m+1}\right)(k'+1)\ge k'+1-2t\ge k+1 .
+\]
+The new grid contains $m^t(k'+1)^s\ge n$ sites in a smaller centre box. Any $n$ of them admit a larger radius.
+\end{proof}
+
+With a single vertical axis and $w=t=d-1$, the limiting fractions in every dimension $d\ge2$ include the closed interval from $\omega_d/2^d$ to $2\omega_d/(\sqrt3\,2^d)$. In the plane the array in Fig.~\ref{fig:layers} is Gensane's $P_2(k,2m+1)$ after exchanging axes \cite[Section~4, Fig.~7]{Gensane}. Indeed $k>m$ and $2m+1>\sqrt3\,k$. The spacing $D_0=1/(m+\delta)$ in a unit centre square is the smaller root of $(1-mD_0)^2+k^{-2}=D_0^2$, and $r=D_0/[2(1+D_0)]$. The fixed-wall proof above specializes to the argument of \cite{MaStagger}. The interval $[\pi/4,\hexlim]$ overlaps $[\philo,\phihi]$, completing the subsequence assertion of Theorem~\ref{thm:limits}.
+
+\begin{figure}[tb]
+\centering
+\input{figures/layers.tex}
+\caption{The planar staggered grid. Consecutive horizontal chains touch alternate side walls. At a fixed horizontal index, the steps between rows are $(\pm\delta,h)$.}\label{fig:layers}
+\end{figure}
+
+\subsection{Independent vacancies}
+
+Lattice vacancies have been used in jamming constructions \cite{SST03}. For a finite cube Gensane \cite[p.~9]{Gensane04} discussed deletions from a 32-site array in connection with conjectured optimal distances. The next lemma gives a sufficient condition for rigidity under simultaneous deletions in a fixed box.
+
+\begin{lemma}[Vacancies in $D_d$]\label{lem:vacancy}
+For integers $d\ge3$, $m\ge1$, put
+\[
+ P_m=\{p\in\{0,\ldots,m\}^d:\textstyle\sum_i p_i\equiv0\pmod2\}.
+\]
+Delete any set of sites at distance at least two from every face, no two deleted sites being at distance $\sqrt2$. The remaining centres are fully jammed at diameter $\sqrt2$ in the centre box $[0,m]^d$.
+\end{lemma}
+
+\begin{proof}
+We use \eqref{eq:cone} after uniform rescaling. Parity excludes unit distances. Contact vectors are exactly the differences $\pm e_i\pm e_j$ with $i\ne j$. First give every contact in the full array weight one. At each site $p$ the sum of the vectors $q-p$ to its neighbours vanishes in each interior coordinate by reflection. Each boundary component points strictly inward. In the sum of contact rates $(p-q)\cdot(v(p)-v(q))$ we can therefore balance the coefficients of $v(p)$ by adding inward wall rates with positive weights.
+
+For each deleted site increase the weight on every contact within its neighbour shell by $1/[2(d-2)]$. Each shell is intact by the two hypotheses. Translate its centre to zero and take a neighbour $y=e_1+e_2$ by symmetry. Its neighbours in the shell are $e_i\pm e_j$ for $i=1,2$ and $j>2$. The sum of their differences from $y$ is $-2(d-2)y$, so the increase restores the lost vector $-y$. These corrections add even for overlapping shells. The weighted sum of all surviving contact and wall rates is therefore zero. Every rate is nonnegative and hence zero. This calculation uses only equilibrium on the shell. In dimension three the spherical shell itself is unjammed \cite[p.~2244]{CJKT11}.
+
+Every component normal to a contacting wall vanishes. We first fix the last coordinate axis, starting at the origin. For $P=ze_d$ with $2\le z\le m$ even, assume $P'=(z-2)e_d$ fixed. Set $Q_i=e_i+(z-1)e_d$ for $i=1,2$. All four sites are on the boundary. The contacts of $Q_i$ with $P'$ and $P$ give
+\[
+ v_i(Q_i)+v_d(Q_i)=0,\qquad v_i(Q_i)-v_d(Q_i)=-v_d(P).
+\]
+The contact $Q_1Q_2$ gives $v_1(Q_1)+v_2(Q_2)=0$ by the wall equations. Thus $v_d(P)=0$, proving the induction.
+
+If some site moves, choose such a $p$ minimizing $\sum_i(d+1-i)p_i$. Every surviving neighbour $p-e_i-e_j$ is fixed, as is $p-e_i+e_j$ for $i<j$. These contacts give $v_i(p)+v_j(p)=0$ and $v_i(p)-v_j(p)=0$, respectively.
+
+At a boundary site no neighbour is deleted. Some $i<d$ has $p_i>0$. Use $p-e_i\pm e_d$ to fix components $i,d$. If $p_d$ is an endpoint, the available contact and the wall suffice. For any remaining $j$ with $p_j>0$ use $p-e_i-e_j$. The other components vanish at walls.
+
+At an interior site consider the pairs $p-e_1\pm e_j$ for $j>1$. Sites from different pairs are adjacent, so at most one pair loses a site. A complete pair remains and gives $v_1(p)=0$. For each $j>1$ use $p-e_1-e_j$ to fix component $j$. If that neighbour was deleted, take $k\ne1,j$. Both $p-e_1-e_k$ and $p-e_j-e_k$ are adjacent to the deleted site and survive. They fix first component $k$ and then component $j$. Both cases contradict the choice of $p$.
+\end{proof}
+
+\subsection{Counting at prescribed populations}
+
+Let $A_d$ be the largest size of a set of even binary words of length $d$ with minimum Hamming distance at least four. Removing one coordinate, or conversely appending a parity bit, gives $A_d=A_2(d-1,3)$ in the usual coding notation. Pairing words by flipping the first two bits gives $1\le A_d\le2^{d-2}$. Write
+\[
+ P=\frac{\omega_d}{(2\sqrt2)^d},\qquad
+ \alpha=2^{d-1},\quad \beta=A_d,\qquad
+ \rho_-=P(\alpha-\beta),\quad \rho_+=P\alpha .
+\]
+
+\begin{theorem}[Fixed populations in cubes]\label{thm:cube}
+For every fixed $d\ge3$ and nondegenerate compact interval $I\subset(\rho_-,\rho_+)$ there exist $c,C>0$ such that for each sufficiently large $n$ at least $c n^{1/d}$ distinct interior radii give fractions in $I$ that cover $I$ to within $C n^{-1/d}$. Each radius supports at least $\exp(cn)$ inequivalent fully jammed packings. Every point of $[\rho_-,\rho_+]$ is a limit along all sufficiently large populations, with interior radii. In particular $B_d(n)=\exp(\Theta_d(n))$.
+\end{theorem}
+
+\begin{proof}
+Set $m=2u+3$. Then $P_m$ contains $F=\alpha(u+2)^d$ sites. Partition the integer points in $[2,m-2]^d$ into $u^d$ blocks of the form $2z+\{0,1\}^d$. In each block the deleted words are even and have mutual Hamming distance at least four. Using the same largest code in every block gives $J=\beta u^d$ optional sites, attaining the upper bound. Indeed every contact changes exactly two parity bits, even across blocks. For this parity reduction in lattice colouring see \cite[Theorem~6.1]{DMSV21}.
+
+Set $k=F-n$. If $0\le k\le J$, deleting any $k$ of the $J$ optional sites leaves a fully jammed packing by Lemma~\ref{lem:vacancy}. Different choices give different unordered sets. After cube symmetries there remain at least
+\[
+ \frac{\binom Jk}{2^d d!}\ge\frac{2^{\min(k,J-k)}}{2^d d!}
+\]
+classes, by choosing one site from each of $\min(k,J-k)$ disjoint pairs and taking complements if needed.
+
+Put $\sigma=(3+\sqrt2)/2$, $N=n^{1/d}$ and $x=(u+\sigma)/N$. Then
+\[
+ r_m=\frac{\sqrt2}{2(m+\sqrt2)},\qquad n\omega_d r_m^d=P x^{-d}.
+\]
+Let $[a,b]$ be the inverse image of $I$ under $x\mapsto P x^{-d}$ on the positive axis. Require $a\le x\le b$ and use all corresponding integers $u$. For large $n$ there are at least $(b-a)N/2$, giving distinct radii. Rounding inward approximates any target $x$ to within $1/N$, so we may take $C=dP/a^{d+1}$.
+
+Uniformly on this interval $F/n=\alpha x^d+O(1/N)$ and $J/n=\beta x^d+O(1/N)$. Since $\alpha a^d>1$ and $(\alpha-\beta)b^d<1$, both $k$ and $J-k$ exceed a fixed positive multiple of $n$. This gives the asserted multiplicity. For large $n$ the undeleted array at $u-1$ still has more than $n$ sites and gives a larger physical radius. Proposition~\ref{prop:code} now gives the claim for $B_d(n)$. For either limiting endpoint take successive interior intervals tending to it, switching at strictly increasing population thresholds for which the estimates hold.
+\end{proof}
+
+In dimension three $A_3=1$, giving $[\pi/(4\sqrt2),\pi/(3\sqrt2)]$. Appendix~\ref{sec:cube-extra} gives further choices of the sets $E_b$ and extends the interval for prescribed populations in dimension eight to $[7\omega_8/256,\omega_8/16]$.
+
+\section{Further questions}\label{sec:open}
+
+The hexagonal endpoint in Theorem~\ref{thm:limits} cannot be increased. Translate any one physical square packing by all integer vectors. Centres in different copies are separated by at least $2r$ in some coordinate, so the resulting periodic packing has the same fraction. Apply the planar packing theorem of Thue (see, for example, \cite{ChangWang}). Can the entire interval up to this endpoint be attained along \emph{all} populations, with no free disks? At the other end, Proposition~\ref{prop:sparse} only obstructs thinning one particular frame. It would be interesting to bound the least possible limiting fraction for arbitrary fully jammed squares.
+
+Let $R(n)$ count the distinct interior fully jammed radii. We have proved $R(n)=\Omega(n)$ and an exponential upper bound. The construction gives many geometries for one side length. A bound on how many different side lengths can arise from an entire class of graphs could help reduce this gap.
+
+Finally, does $n^{-1}\log B(n)$ converge? A density-dependent version is to count only fractions within $\varepsilon$ of a fixed $\phi$, take the upper and lower exponential rates in $n$, then let $\varepsilon\downarrow0$. Do the two rates agree, and on which intervals are they continuous? Equation~\eqref{eq:rate} gives an explicit continuous lower bound on one closed interval. A general concatenation argument would have to match both the radius and the mechanical conditions on each shared boundary.
+
+\appendix
+\section{Computational verification}\label{sec:verification}
+
+The proofs in the text do not require numerical rank estimates. The repository \repo\ supplies exact checks and a separate Lean development. The verification index there lists the hypotheses and conclusions of the machine-checked statements.
+
+\subsection{Independent finite checks}
+
+The cell certificate uses coordinates in $\Z[\sqrt3]$ with squared diameter eight. Its integer-pair arithmetic compares $a+b\sqrt3$ with zero using signs and squared magnitudes. The checker reconstructs all contacts. The open and full cells have $28$ and $52$ contacts. It checks positive equilibria, two wheel phases and the four-dimensional space of bar motions of the full cell before wall constraints. A rank of $50$ modulo $13$ using $\sqrt3\mapsto4$ certifies real rank at least $50$, since a nonzero minor after reduction was nonzero before reduction. The four independent displayed motions give the opposite inequality. The checker also enumerates tip sets and verifies the numerical bounds on $\mu$ and $\lambda$ by integer comparisons.
+
+A separate checker constructs the expanded arrays from faces using doubled $u,v$ coordinates, now with squared diameter four. It compares all contacts with the edges of those faces, verifies wall and interior equilibrium, and tests full column rank with wall rows. Its seven samples include zero widths, repeated widths and mixed wheel phases. The tests check the implementation on finite examples. The arbitrary-width proof is Theorem~\ref{thm:steel}.
+
+\subsection{Formal scope}
+
+The fixed-box library proves the contact test, the subpacking criterion, named-graph uniqueness and the dimension-dependent exponential bound. It also proves geometric restrictions on the graph used in Lemma~\ref{lem:planar}. The planar embedding and map enumeration, including the insertion argument, remain ordinary mathematical proofs. The separate unextended construction proves the closed-band result with the square-root estimates, including the symmetry quotient and the interior-radius witness. It uses explicit local bar motions and transfer across seams. It also includes the fixed-rim classification and the coefficient bound. The staggered limits and lattice-vacancy arguments use the volume of the unit ball as a positive real parameter.
+
+The Lean development is built from source in a fresh directory. A cumulative kernel replay checks the resulting project declarations against the external dependencies. Its axiom audit allows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. For this first draft the public verification record distinguishes the modules already checked together from work in progress on the linear mesh, the entropy estimates and the movable-disk variant. The external sphere-packing theorems are used only in the text.
+
+\section{Coding and the eight-dimensional cube}\label{sec:cube-extra}
+
+\subsection{Many directions of stagger}
+
+We use Proposition~\ref{prop:stagger}. Recall that $s$ vertical axes carry sets $E_b$ of $w$ horizontal axes each, covering the $t=d-s$ horizontal axes. For $w\ge3$ one needs $w|S|+3|T(S)|\ge4w$ for each nonempty $S$, where $T(S)$ is the symmetric difference of the selected sets. The resulting limit set contains
+$[\omega_d/2^d,\omega_d Q_w^s/2^d]$ along strictly increasing populations, at interior radii.
+
+Taking $t=w=2$ and using the same pair for every vertical axis gives $Q_w^s=2^{s/2}$. Any covering by distinct triples gives $Q_w^s=2^s$. Indeed one triple has size three, two have symmetric difference of size at least two, and three have symmetric difference of odd size. For four or more the first term alone suffices. With $t=s=4$, take the complements of the four singletons. The whole interval $[\omega_8/256,\omega_8/16]$ follows.
+
+\begin{proposition}\label{prop:cube-words}
+For $d\ge60$ the subsequence limits at interior radii include
+\[
+ \left[\frac{\omega_d}{2^d},\,\frac{\omega_d}{(6d)^7}\right].
+\]
+\end{proposition}
+
+\begin{proof}
+Take integers $\ell\ge1$ and $6\le s\le6^\ell$. Use $t=18\ell$ horizontal axes in $3\ell$ blocks of six. A word of length $3\ell$ on six symbols selects one axis per block, so $w=3\ell$. Choose $s$ words including all six constant words, with distinct words agreeing in at most $2\ell$ positions.
+
+For existence use the greedy argument of Gilbert \cite[Theorem~1]{Gilbert52}, here with six symbols. For a fixed word $x$ let $a(x,y)$ count agreements with $y$. We have $\sum_y 10^{a(x,y)}=15^{3\ell}$, so each choice excludes at most
+\[
+ 15^{3\ell}/10^{2\ell}\le36^\ell
+\]
+words with too many agreements, including itself. Fewer than $6^\ell$ choices exclude fewer than $6^{3\ell}$ words. We can therefore start with the six constant words and complete the selection.
+
+These constants ensure coverage. Two selected sets have symmetric difference of size at least $2\ell$. An odd number of sets toggles at least one axis in each block. These estimates verify the condition for one, two and three sets, the only cases requiring a check. We obtain all limits up to $\omega_d/2^{18\ell}$.
+
+Now put $\ell=\lceil\log_6 d\rceil$, $s=d-18\ell$. Then $s\le6^\ell$ and $s\ge6$. Indeed $18\ell+6\le60$ for $\ell\le3$, and $18\ell+6\le6^{\ell-1}<d$ for $\ell\ge4$. Since $2^{18}\le6^7$ and $6^\ell\le6d$, the result follows.
+\end{proof}
+
+\subsection{Even words and a second coset}
+
+For the even binary code size $A_d$ of Section~\ref{sec:cube}, the standard parity-check and sphere-packing arguments \cite{Hamming50} give
+\[
+ \frac{2^{d-1}}{2^{\lceil\log_2 d\rceil}}\le A_d\le\frac{2^{d-1}}d .
+\]
+Label the coordinates by distinct binary vectors of length $\lceil\log_2d\rceil$. Group even words by the sum modulo two of the labels at their ones. A change of two bits cannot preserve that sum, giving the lower bound by the largest class. For the upper bound the $d$ odd neighbours of each codeword at Hamming distance one are disjoint from those of any other codeword. In particular $A_8=16$.
+
+Write $P_m=D_8\cap[0,m]^8$, where $D_8$ consists of the integer vectors of even coordinate sum. We use the standard description of $E_8$ as a union of two cosets \cite[proof of Theorem~6.3]{DMSV21}. The following lemma allows simultaneous deletions of integer sites and arbitrary occupancy of the second coset.
+
+\begin{lemma}\label{lem:cube-eight}
+For any integer $m\ge1$ delete any set of sites in $P_m\cap[2,m-2]^8$ with no two at distance $\sqrt2$. Add any subset of
+\[
+ \left\{z+\tfrac12\mathbf1:z\in P_{m-1}\right\}
+\]
+with $\mathbf1$ the all-ones vector. The resulting packing in the centre box $[0,m]^8$ is fully jammed at diameter $\sqrt2$.
+\end{lemma}
+
+\begin{proof}
+Within each coset parity gives the separation. For mixed pairs every coordinate difference has magnitude at least $1/2$, giving squared distance at least $8/4=2$. By Lemma~\ref{lem:vacancy} every retained integer site is fixed. Each added centre $c=z+\tfrac12\mathbf1$ touches all retained even corners of its unit cube.
+
+Fix distinct axes $i,j$ and take $x=z$, $y=z+\mathbf1-e_i-e_j$. Choose distinct axes $k,l,p$ outside $\{i,j\}$ and consider the pairs
+\[
+ (x,y),\qquad(x+e_k+e_l,y-e_k-e_l),\qquad
+ (x+e_k+e_p,y-e_k-e_p).
+\]
+All entries are even corners. The three first entries form a contact triangle, as do the three second entries. At most one member of each triangle is lost, so a whole pair survives. The sum of the two contact vectors towards $c$ is $2c-x-y=e_i+e_j$ for any of the three pairs. Adding the surviving inequalities gives $v_i(c)+v_j(c)\ge0$. Reflecting the six candidate corners through $c$ gives two more triangles and the opposite inequality, even when the deletions lack this reflection symmetry. Thus $v_i(c)+v_j(c)=0$ for all distinct axes, forcing $v(c)=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:cube-eight}
+In dimension eight every point of $[7\omega_8/256,\omega_8/16]$ is a limit along all sufficiently large populations at interior radii. For each nondegenerate compact interval in the open band and each sufficiently large $n$, at least $c n^{1/8}$ distinct interior radii give fractions in the interval covering it to within $C n^{-1/8}$. Each such radius supports at least $\exp(cn)$ inequivalent fully jammed packings, for some $c,C>0$ depending only on the interval.
+\end{corollary}
+
+\begin{proof}
+Set $m=2u+3$ and allow half-integral sites only for $z\in P_{2u+1}$. Use an optimal even code in each of the $u^8$ blocks of the protected integer region. The full population $F$ and number of independently optional sites $J$ are
+\[
+ F=128\big((u+2)^8+(u+1)^8\big),\qquad
+ J=16u^8+128(u+1)^8.
+\]
+Indeed every half-integral site is optional by Lemma~\ref{lem:cube-eight}. With $P=\omega_8/4096$ the leading coefficients $\alpha=256$ and $\beta=144$ give $P(\alpha-\beta)=7\omega_8/256$ and $P\alpha=\omega_8/16$.
+
+As in Theorem~\ref{thm:cube}, use every integer $u$ for which, on setting $x=(u+(3+\sqrt2)/2)/n^{1/8}$, the actual fraction $P x^{-8}$ lies in the specified interval. The admissible $x$ form a mesh of step $n^{-1/8}$ in a fixed compact interval where $(\alpha-\beta)x^8<1<\alpha x^8$. Thus $F-n$ and $J-F+n$ are uniformly bounded below by positive multiples of $n$. Deleting $F-n$ optional sites gives at least $\binom{J}{F-n}/(2^8\,8!)$ classes. The full array at $u-1$ gives a larger radius at this population. Rounding inward and taking successive interior intervals for the endpoints proves the assertions.
+\end{proof}
+
+\subsection{Extent of the two vacancy families}
+
+For any $d\ge3$ and integer side $m\ge1$ write $P_m=D_d\cap[0,m]^d$. Then
+$m^d\le2|P_m|\le(m+2)^d$ by exact parity counts at odd sides and comparison with adjacent odd sides otherwise. If $K$ sites are deleted under the vacancy hypotheses, enlarge to the odd side $2u+3$ with $u=\max\{0,\lfloor(m-2)/2\rfloor\}$. This preserves the two-unit wall margin. The block bound gives $K\le A_du^d\le A_d(m/2)^d$.
+
+Put $P=\omega_d/(2\sqrt2)^d$ and let $j=1$ for integer sites alone or $j=2$ when the second coset in dimension eight is allowed. The population lies between $|P_m|-K$ and $j|P_m|$. Consequently at $r_m=\sqrt2/[2(m+\sqrt2)]$ we have
+\[
+ P(2^{d-1}-A_d)\left(\frac{m}{m+\sqrt2}\right)^d
+ \le n\omega_d r_m^d\le
+ Pj\,2^{d-1}\left(\frac{m+2}{m+\sqrt2}\right)^d.
+\]
+Thus the two bands are exact for these families as $m\to\infty$. The lower bounds use the restrictions on deletions. The upper endpoints $\pi/(3\sqrt2)$ in dimension three and $\omega_8/16$ in dimension eight with both cosets are also universal upper bounds. Indeed, translating any physical unit-cube packing by $\Z^d$ gives a periodic packing of the same fraction, so the sphere-packing bounds of Hales \cite{Hales05,Hales17} and Viazovska \cite{Viazovska17} apply.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or non-profit sectors.
+
+\noindent\textbf{Competing interests.} The author declares no relevant financial or non-financial interests.
+
+\noindent\textbf{Author contribution and use of artificial intelligence.}
+Runxuan Ma set the research direction, supplied the starting construction and proposed the four- and seven-site fillings and the target estimates. The author used OpenAI Codex (GPT-6) for literature research, mathematical exploration and proof development, including the extensions and counting arguments, drafting and translation, programming the geometric figures, Lean formalization and checking. The figures are vector drawings computed from the stated constructions. The author is responsible for the contents of the article.
+
+\noindent\textbf{Data and code availability.}
+The manuscripts, drawing programs, certificates, formal proofs, verification records and literature audit are available at \repo.
+
+\begingroup
+\small\raggedright
+\bibliographystyle{abbrvurl}
+\bibliography{refs/fixed,refs/periodic,refs/cubes,refs/project}
+\endgroup
+\end{document}

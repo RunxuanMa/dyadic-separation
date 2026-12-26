@@ -1,5 +1,9 @@
 # Verification record
 
+## paperIII · Jammed equal disks
+
+The [English draft](papers/jamming/paperIII.pdf) and [Chinese draft](papers/jamming/paperIII-zh.pdf) study isolation with all disks retained in a fixed square. See the [proof index and reproduction instructions](papers/jamming/README.md), [fixed-wall references](papers/jamming/refs/Fixed.md) and [periodic precedents](papers/jamming/refs/Periodic.md). The [Linux check at 1fc6da5](https://github.com/RunxuanMa/dyadic-separation/actions/runs/51972768884) rebuilt and replayed 134 Lean modules including the closed-band square-root estimate. The linear mesh and quantitative entropy arguments in the first draft go beyond that revision. The map enumeration and the planar growth constant are mathematical arguments outside the kernel check.
+
 ## Paper I
 
 The [square manuscript](papers/square/UnitSquareDistances.pdf) and its [English supplement](papers/square/OnlineResource1.pdf) form one argument. The manuscript gives the optimizing coordinates, their domains and all transitions. The supplement gives the longer comparisons and explains the [finite computations](papers/square/supplement). See the [proof and reference checks](REVIEW.md) for their dependencies.

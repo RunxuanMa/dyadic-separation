@@ -1,6 +1,24 @@
 # The Number and Density Spectrum of Jammed Equal-Disk Packings in a Square
 
-**Runxuan Ma** · Independent paper III · Verification sources
+**Runxuan Ma** · **paperIII** · First draft · 中文初稿
+
+**正方形内等圆卡塞堆积的数量与密度谱**
+
+[English PDF](paperIII.pdf) · [中文 PDF](paperIII-zh.pdf) · [English LaTeX](paperIII.tex) · [中文 LaTeX](paperIII-zh.tex) · [Figures](figures/) · [References](refs/)
+
+The first draft proves a linear lower bound for the number of interior radii at each sufficiently large population and an inverse-linear mesh in compact subintervals of the open density band. Its mathematical arguments extend beyond the [134-module verification run](https://github.com/RunxuanMa/dyadic-separation/actions/runs/51972768884). The scope of the published formal proofs is listed below.
+
+### Building the manuscripts
+
+Run the following from this directory with Python 3.10+ and Tectonic. The Chinese source uses Noto Serif CJK SC and Noto Sans CJK SC. Alternatively put static Noto SC instances of weights 400 and 700 alongside the source as `Serif400.ttf`, `Serif700.ttf`, `Sans400.ttf` and `Sans700.ttf`. The six bilingual TikZ drawings are generated from the construction and shared by both versions.
+
+```sh
+python3 -I -B figures/draw.py --check
+tectonic -X compile --untrusted paperIII.tex
+tectonic -X compile --untrusted paperIII-zh.tex
+```
+
+### Conventions
 
 In the unit square we call a packing fully jammed if the tuple of **all** its centres is isolated at the given radius. A lower bound on full jamming counts strict local maxima of the clearance function. The upper bound for weak local maximum values allows movable disks. These conventions answer the fixed-container questions raised by [Hinow, §4](https://arxiv.org/pdf/1209.4053#page=7). The walls never deform.
 

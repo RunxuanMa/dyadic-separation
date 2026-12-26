@@ -1,5 +1,11 @@
 # Maximum Sum of Pairwise Euclidean Distances in the Unit Square Under a Minimum Separation Constraint
 
+**[paperIII · First draft · 第三篇初稿](papers/jamming/)**
+
+*The Number and Density Spectrum of Jammed Equal-Disk Packings in a Square* · 正方形内等圆卡塞堆积的数量与密度谱
+
+[English PDF](papers/jamming/paperIII.pdf) · [中文 PDF](papers/jamming/paperIII-zh.pdf) · [English LaTeX](papers/jamming/paperIII.tex) · [中文 LaTeX](papers/jamming/paperIII-zh.tex) · [Proofs and checks](papers/jamming/README.md#reproduction)
+
 **Paper I · 最小间距约束下单位正方形内点的最大欧氏距离和**
 
 [Read Paper I (PDF)](papers/square/UnitSquareDistances.pdf) · [LaTeX](papers/square/UnitSquareDistances.tex) · [Online Resource 1 (English proofs)](papers/square/OnlineResource1.pdf) · [Supplement source](papers/square/OnlineResource1.tex) · [Programs and transcripts](papers/square/supplement) · [Integer certificates](papers/square/certificates)
