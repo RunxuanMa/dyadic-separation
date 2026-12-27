@@ -54,6 +54,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Even returns](EvenReturns.md) and [the bound at high score](ThinPressure.md) give a common induced rotation and a path inequality at unbounded even orders. On an infinite family the loss is of order $1/k$ on an interval of width of order $k^{-7}$, for both the closed and the strict comparison at its right endpoint.
 
+[横截力和位移估计](TransverseWork.md)把参数 $2$ 的端点无跳区间扩大到 $[T_n-c n^{-29/20},T_n]$，其中 $c>0$ 为固定常数。任何真正跳跃的容量缺额必须至少为 $c' n^{1/20}$。证明在每条斜线上控制横向接触所做的功，在中央横带只要求两条边界上的单侧竖向位移界。仍需处理距端点更远的间距。
+
+[Transverse work](TransverseWork.md) gives a larger endpoint interval without genuine jumps for the parameter $2$ sequence. Its proof controls the work on contacts crossing each line by the largest projected error along that line.
+
 [增长缺额下的无跳区间](WideExclusion.md)进一步证明，取 $M+\sqrt3 k=(1+\sqrt3)(2+\sqrt3)^j,n=(M+1)(k+1)/2$。对任意固定 $C>0$，每个充分大的数列项都在 $[T_n-Cn^{-37/25},T_n]$ 连续。任何可能的真跳都必须同时满足 $n^{37/25}(T_n-t)\to\infty$ 和 $\sqrt3 nt^2/2>a_*-O(n^{-1/2}\log n)$，后一条来自[边中点定理](../square/MidpointTransition.md)。两者间仍有极限长度为正的 $t\sqrt n$ 范围，尚未取得 $J(n)$ 的统一上界。
 
 [Growing jump-free interval](WideExclusion.md) extends the endpoint exclusion below to every fixed multiple of $n^{-37/25}$. The quantitative proof includes the angle bound for the dividing curve and the contribution of every possible force concentration in the central band.
