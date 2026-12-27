@@ -84,6 +84,12 @@ $$
 * 主线只取第一式可直接用 [FourTransfer 引理 3](proofs/FourTransfer.md)。原点数严格高分者按 FourOrbits §2 已有四个峰，两对互为反射，所有间隔至少 $L$，至少一间隔等于 $L$（取极限）。两个代表距半整数的距离均在 $[L/2,1/2-3L/2]$。不可能同时在 $(.1149,.132)$ 内，那样每个间隔都严格大于 $L$。于是至少一对峰得 $.041c_1$ 的逐峰改进，另一对至少不损失。用原文中位点估计和 $c_1>.54$ 即得第一式。不需重做缺口证明。
 * 少一点时，依次用 [FifteenWindows](proofs/FifteenWindows.md) 的抵消估计、[FourTangent](proofs/FourTangent.md) 的归一化缺口估计及 [FourTransfer](proofs/FourTransfer.md) 的得分比较。删除费用有 $o(1/k)$ 误差，普通逐点估计给出的 $O(1/k)$ 在这里不够。用到的方心权差已收紧到 $.00014<P_*+\Phi_c<.013$。
 
+### 闭侧的精确补全和跳幅
+
+[ExactFour 定理 5 及推论 6](proofs/ExactFour.md) 给出两个有限结论。对每个固定 $\varepsilon>0$，单空位匹配类里所有得分达到 $F^{\rm mat}_{n-1}(t_4+)+\varepsilon/k$ 的闭竞争者都可原地补回 $q_0$，恰有六条新接触。在 $t_4$ 的闭值有 $F^{\rm mat}_{n-1}=D_1$。在原点数上，**每一个全局闭最优者都是墙法向为零的四整峰**。后者无需全平面假设。其关键是使用 FourTangent (8) 的第一项，使误差 $\mathcal D$ 在有限格上恰为零，再用反射成对取整与距离和的凸性。
+
+[ExactFour 定理 1](proofs/ExactFour.md) 用主线 [TwoLimits](https://github.com/RunxuanMa/dyadic-separation/blob/1a5131f/papers/paths/TwoLimits.md) 的第二次诱导及本分支新的一维受限返回检验，得 $k$ 倍跳幅在少一点后的匹配类上也趋于 $23c_1(2-\sqrt3)/16$。推论 2 包括右边的 $k^{-7}$ 初始窗口，命题 4 给出闭值及右迹近优者的全部相位极限。这里没有使用少一点时相邻两峰之间只有有界格步误差的假设。附加全平面单缺口性质后，所有匹配类结论都是全局的。
+
 ## 七、平面单缺口的排除半径
 
 [VacancyAngles 定理 1](proofs/VacancyAngles.md) 允许平方可和的无限尾部。单缺口非平凡重排必有点到最近格点的距离大于 $3/8$。先用 [VacancyRing §3](proofs/VacancyRing.md) 的扇形不等式，把代价压在十八条外射线上。对各顶点的六角和加权，三组平行格线的二阶差分恰好为这些射线补足长边费用。故两条相邻点数的全局归约都可以只考虑满足这些严格必要条件的反例。

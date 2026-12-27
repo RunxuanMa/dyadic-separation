@@ -121,3 +121,14 @@ python3 -B papers/bulk-jumps/certificates/radial_faces.py
 ```
 
 [RadialBudget](../proofs/RadialBudget.md) 的扇形不等式检验了 2132257 对三角形胞元，用带符号 128 位整数处理四次修正项。面不等式程序以角差导数区间选样点，对六种附加项与符号的组合检查 4158 个闭盒。两种遍历均含父盒，最大深度分别为 20 和 36。
+
+### 单峰返回与精确传递
+
+在仓库根目录运行
+
+```bash
+python3 -B papers/bulk-jumps/certificates/one_site.py
+git show 1a5131f:scripts/peak_paths/two_limits.py | python3 -B -
+```
+
+[ExactFour](../proofs/ExactFour.md) 引理 3 的证书在 $\mathbb Q(\sqrt3)$ 上检查两个位置的首次返回（各三段），对受限最小者的 81 个分段作 698 次仿射检验，再验证四个原有区间的加强下界。第二条命令重放主线提交 1a5131f 的第二次诱导、412 和 496 次仿射检验及四个平局的符号判定，需本地已有该提交。定理 5 的补点和推论 6 的取整是解析证明。
