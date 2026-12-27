@@ -73,3 +73,11 @@ python3 papers/bulk-jumps/certificates/ring_sectors.py
 ```
 
 [VacancyRing 引理 2](../proofs/VacancyRing.md) 使用两组坐标验证相邻环点的不等式。两个半径分别为 0.314 和 0.375，后者附有射线边长限制。四组闭盒子二分检查用整数计算，分别检查 131601、158435、555033 和 653933 个盒子，最大深度分别为 43、43、42、42。原点邻域由解析估计解决。
+
+## 角度加权后的排除半径
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 papers/bulk-jumps/certificates/angle_budget.py
+```
+
+[VacancyAngles](../proofs/VacancyAngles.md) 在没有射线长度限制时得到半径 0.375。证书分别检查环边两套坐标、长边旁的三个导数界和两类三角形的角差。全部区间用整数端点及整数平方根，每步保留公共边界。普通面检查了 500307 个盒子，两个可取等端点的小邻域由正文给出解析证明。
