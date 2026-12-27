@@ -147,6 +147,10 @@ $$
 
 For optimal packings at bounded deficit and fixed small hole fraction, [a local replacement](FreeEdge.md) and [stress compactness](BoundaryStress.md) exclude concentration of contact stress on the free boundary. A [sharp bound on the vertical fraction](StressRatio.md) of the limiting stress uses the same rational records as the high-score threshold. It also applies to the regular points carrying rapid continuous loss. The constant checks in [free_edge.py](../../scripts/weighted_flux/free_edge.py) supplement the angular certificate.
 
+[两条格线上的匹配](TwoLines.md)与[边缘形变的一阶矩](EdgeDecay.md)将上述控制推广到 $d\le\ell^{\epsilon_*}$，其中 $\epsilon_*>0$。[刚核中央面](GrowingStress.md)进一步证明，在此范围内，任意刚核的中央面在极限中包含连续空洞沿三条格线方向的外接六边形。面内有正比例的非核点。对每个充分大的点数，可在多项式多个互不相交的间距区间上同时检验真跳和连续高压这两种可能性。
+
+[Pointwise lattice matching](TwoLines.md) and [the edge moment bound](EdgeDecay.md) extend the force test to growing deficits. The [central face theorem](GrowingStress.md) shows that any rigid core leaves a positive fraction of noncore sites inside its central face. The estimates apply in polynomially many intervals for each sufficiently large population.
+
 ## 局部缺陷与全局最优性
 
 [双空位替换](TwoVacancies.md)证明，在受力非零且势有固定余量的内区，若点集以 $m^{-c}$ 精度匹配到允许缺位的三角格，两个空位的距离至少为常数倍的 $\log m$，这里要求周围有文中规定的匹配范围。证明从一对相邻空位出发，逐轮将可严格增距的三角区域边长加倍。若全局最优构型或右迹最优构型在这样的内点附近局部收敛到三角格的有限重排，即使重排含离格点，净缺额也至多为一。
