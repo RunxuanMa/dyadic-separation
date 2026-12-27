@@ -43,7 +43,7 @@ Let $J(n)$ count interior spacings with a strict right drop of the optimal value
 | Question · 问题 | Status · 结论 |
 |:--|:--|
 | Do arbitrarily large populations have a jump? · 是否有无穷多个不同点数发生真跳跃？ | **Yes.** The [parameter-39 sequence](papers/square/InfiniteJumps.md) has $J(n)>0$ for every sufficiently large member. **已证明。** |
-| How many jumps and downward turns occur together? · 两类事件的总数如何增长？ | [Analytic estimate](papers/paths/ResonantTurns.md) $J(n)+K(n)\gg\sqrt n/\log^A n$ for every sufficiently large $n$. The [Lean bound](papers/square/FiniteProof.md) has exponent $1/4$. **对所有充分大的点数成立。** |
+| How many jumps and downward turns occur together? · 两类事件的总数如何增长？ | [Analytic estimate](papers/paths/PhaseRigidity.md) $J(n)+K(n)\gg\sqrt n$ for every sufficiently large $n$. The [Lean bound](papers/square/FiniteProof.md) has exponent $1/4$. **对所有充分大的点数成立。** |
 | Can a single population have arbitrarily many different jump spacings as $n$ varies? · 同一点数下的真跳跃次数能否任意大？ | **Yes · 是。** [Paper VI](papers/paths/paperVI.pdf) gives $J(n)\ge c\sqrt n$ on the same parameter-39 sequence. |
 | Does $J(n)\to\infty$ through all populations? Is $K(n)$ unbounded? · 是否所有大点数的跳跃次数均趋于无穷？下折点数是否无界？ | Both remain open. 两者仍未解决。 |
 

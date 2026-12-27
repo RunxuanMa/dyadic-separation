@@ -1,5 +1,7 @@
 # More downward events and a sharper supporting-slope distribution
 
+**Update.** [PhaseRigidity §8](PhaseRigidity.md) proves the statements here with $A=0$, in particular $J(n)+K(n)\gg\sqrt n$. It gives the modified exterior estimate and explains the lower comparison for $\lfloor c_0\sqrt n\rfloor$ blocks.
+
 Set $s_0=\sqrt3$, $\alpha=s_0/2$, $D=\sqrt n$, $\lambda=\log(2+n)$, and
 $$
  t=x/\sqrt{\alpha n},\quad \ell=1/t,\quad

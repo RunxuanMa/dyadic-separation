@@ -1,5 +1,7 @@
 # Recovering a triangular lattice in the presence of defects
 
+The subsequent [linear rigidity estimate](PhaseRigidity.md) removes the logarithms in Theorems 1–2 and gives $\#\mathcal N(X,H)\asymp \min(X,H^2)$ for $H\ge H_0$. The arguments below include the independent earlier proof used in one of the two derivations of the linear estimate.
+
 We give a quantitative extension of [SurfaceMatching](../square/SurfaceMatching.md). The defect is allowed to grow. The estimate applies, for example, to any deficit of order $O(\ell^{1-\epsilon})$ for fixed $\epsilon>0$.
 
 Set

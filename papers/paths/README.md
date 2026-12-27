@@ -66,17 +66,19 @@ $$
 
 ## 联合计数与支撑斜率
 
-[共振区间上的下折与跳跃](ResonantTurns.md)证明，对每个充分大的整数 $n$，
+[三相位刚性](PhaseRigidity.md)将格点匹配中的 $d\log^A(2+\ell)$ 改进为 $d$，从而使上面的容量窗口计数达到 $\Theta(X^{2\beta})$（$0<\beta<1/2$）。证明利用倒格的三个方向在各个发散频率尺度上共同选取一个频率，再用频率中位数固定参考旋转。
+
+结合[共振区间上的下折与跳跃](ResonantTurns.md)，[三相位刚性第 8 节](PhaseRigidity.md)证明，对每个充分大的整数 $n$，
 $$
-           J(n)+K(n)\gg \sqrt n/\log^A n .
+           J(n)+K(n)\gg \sqrt n .
 $$
-在靠近饱和的固定内带上，支撑斜率总宽度的分布律误差降至 $O(n^{-1/3})$，此幂次不能再提高。最小凹上界的接触点只能落在 $n^{1/3+o(1)}$ 个算术确定的区间里。对任意固定 $0<\epsilon<1$ 和 $1\le r\le c_\epsilon n^{(1-\epsilon)/2}$，还有
+在靠近饱和的固定内带上，支撑斜率总宽度的分布律一致误差为 $\Theta(n^{-1/3})$。最小凹上界的接触点分成 $\Theta(n^{1/3})$ 组，每组直径为 $O(n^{-2/3})$。对任意固定 $0<\epsilon<1$ 和 $1\le r\le c_\epsilon n^{(1-\epsilon)/2}$，还有
 $$
  J(n)+V(n)+\frac{r^2 L(n)}{c'_\epsilon n^{(7-\epsilon)/2}}\ge r .
 $$
 在同一子序列上若真跳跃和竖直下折的合计数有界，有限下折就必须承担至少 $n^{7/2-o(1)}$ 量级的总斜率降幅。当前尚不能排除这一情形。
 
-[Resonant turns](ResonantTurns.md) gives a near-square-root joint count, a sharp power for the supporting-slope law, arithmetic localization of the touching points and stronger local slope budgets for all large populations.
+[Three lattice phases](PhaseRigidity.md) gives a linear rigidity estimate, including values modulo the lattice. With [resonant turns](ResonantTurns.md) it yields $J(n)+K(n)\gg\sqrt n$ for every sufficiently large integer, a uniform distribution error of exact order $n^{-1/3}$ for supporting slopes and $\Theta(n^{1/3})$ arithmetic groups of contacts. These bounds do not yet separate genuine jumps from continuous turns for general populations.
 
 ## 局部缺陷与全局最优性
 
