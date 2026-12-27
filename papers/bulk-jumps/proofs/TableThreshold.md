@@ -2,6 +2,8 @@
 
 这里的临界值控制全局最优值何时离开有界亏损区。它不表示 $F_n$ 在某个有限 $n$ 的跳点。所用几何输入是 [RowClocks 第 2、5 节](../../paths/RowClocks.md) 的表归约与提升，以及 [TurningPaths](../../paths/TurningPaths.md) 对压缩量的上界。基线为 `bbeec0a`。
 
+后续 [TableRecursion](TableRecursion.md) 已将第 2 节的数值范围缩小。第 1、3 节直接适用新界。
+
 ## 1. 宽高比的左右极限
 
 一个 $(w,N)$ 表有 $N$ 排、$w+1$ 列，$w,N$ 为正整数。表元在 $[0,1]$，且

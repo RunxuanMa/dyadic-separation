@@ -6,3 +6,17 @@
 
 
 在仓库根目录运行 `python3 papers/bulk-jumps/certificates/opening.py`，可用精确有理数检查 [UniformOpening (11)](../proofs/UniformOpening.md) 的数值余量。程序对所选链直接保留系数 $1/a$ 配方，使用一套偏保守的 $D$ 和振幅间隔。程序给出的 $\tau$ 与误差上限仅用于检查最终的标量不等式，缺少从 $m$ 到这些条件的有效阈值。另穷举两种奇偶性下的四排小算例共 8192 组，检查绕禁边后截线对向上斜步的单调性。几何紧性、平衡估计和全局构造仍需解析证明。
+
+## 排高表新界
+
+从仓库根目录执行下列命令。
+
+```bash
+python3 papers/bulk-jumps/certificates/recursion.py
+g++ -O2 -std=c++17 -D_GLIBCXX_ASSERTIONS -fsanitize=undefined -fno-sanitize-recover=all papers/bulk-jumps/certificates/clocks.cpp -o /tmp/bulk-clocks
+/tmp/bulk-clocks
+```
+
+第一项以有理数检查 [TableRecursion](../proofs/TableRecursion.md) 下界的递推不等式，并逐元生成两代实例。第二项不调用线性规划器，检查整数价格、滑动最小值、90824 条线段与 18517630 个内部能量截面。该文第 3 节证明为何这组检查足够覆盖任意多实数高度差。C++ 程序使用 GCC 或 Clang 的 128 位整数扩展。
+
+另可运行 `python3 papers/bulk-jumps/certificates/fold.py`。这是递推出现前的一个较小独立见证，宽 168、高 97，最低排能量严格超过 1.28886333878234。它的最后五排在宽 16 的小谷中先做两次高度折叠再插入一个满高峰。

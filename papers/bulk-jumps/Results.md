@@ -32,9 +32,9 @@ $$
 
 令 $E=2(m-1/t)/g^2$。排高表的宽高比容量 $D(r)$ 局部 $1/2$-Hölder 连续，严格或非严格宽高比上界给相同上确界。其临界值 $E_*=D(\sqrt3)$ 满足
 $$
-                    1.2880981976<E_*\le1.298125 .
+                    1.2913021019141568998<E_*\le1.2958203125 .
 $$
-先取 $0<\epsilon<1$ 和 $0<\eta<E_*$，再取一个离一足够近、固定且不含一的面积带。对每个充分大的 Pell 网格，该带内所有整数点数在 $E_* -\eta$ 至 $E_*+\eta$ 的同一个区间，扣掉左端跳幅后的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$。这一区间的 $t$ 长度是 $(\eta/4+o(1))m^{-4}$。证明见 [TableThreshold](proofs/TableThreshold.md)。
+更紧数值界来自 [TableRecursion](proofs/TableRecursion.md)。先取 $0<\epsilon<1$ 和 $0<\eta<E_*$，再取一个离一足够近、固定且不含一的面积带。对每个充分大的 Pell 网格，该带内所有整数点数在 $E_* -\eta$ 至 $E_*+\eta$ 的同一个区间，扣掉左端跳幅后的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$。这一区间的 $t$ 长度是 $(\eta/4+o(1))m^{-4}$。证明见 [TableThreshold](proofs/TableThreshold.md)。
 
 在 [HoleRounds](../paths/HoleRounds.md) 给出的固定幂次带上，$0\le m-1/t\le Dg^2$，$D$ 为足够大的常数，跨点数的总损失为 $\Theta(m^{5-2^{1-j}})$。由 [IntegerPaths 第 2 节](proofs/IntegerPaths.md)，控制平均竖力积分与最短贯穿链积分将足以强迫正密度真跳。这里尚未得到所需的两个上界。
 
@@ -75,3 +75,11 @@ $$
                   =(8v^2/(3A)+o(1))\delta^3 .
    $$
    这里 $v,A>0$ 是边中点超额势的参数和外法向导数，使用质量 $a$ 的未归一化连续最优测度。单次真跳至多为 $O(n^{3/2}\delta^2)$，故若过流承担的比例一致小于一，便有 $\gg\delta\sqrt n$ 个真跳。尚无该比例的严格上界。
+
+## 整网及接近整网的点数
+
+固定 $0<\epsilon<1$，$0<g=m-\alpha k\le m^{-\epsilon}$，$N=\lceil(2m+1)(k+1)/2\rceil$。[VacancyWindow](proofs/VacancyWindow.md) 证明在 $N-m^{1-\epsilon}\le n\le N$ 的整段整数上一致有
+$$
+ T_n=1/m+(E_*+o_\epsilon(1))g^2/(2m^2).
+$$
+当 $n=N$ 且 $mg$ 在正紧区间时，[FullEndpoint](proofs/FullEndpoint.md) 给 $2(m-1/T_N)/g^2\le E_*+O(m^{-1/5})$。在同一条件下，[FullTransfer](proofs/FullTransfer.md) 证明在 $1/m$ 为平方根下折，左邻 $0\le1/t-m\le C_1/m^2$ 无真跳。这些结论不需假设有宏观中央孔。
