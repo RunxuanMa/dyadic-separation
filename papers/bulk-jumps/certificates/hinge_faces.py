@@ -134,7 +134,7 @@ def vals(a, b, c, j, h):
         L1 - la * t,
         L0 - mu * r - k,
         E - mu * r + k,
-        L0 + eta * D - (c - 1) * 149 / 100,
+        L0 + eta * D - (c - 1) * 151 / 100,
     )
 
 
@@ -179,7 +179,7 @@ def grads(a, b, c, j, h):
             L1 - la * (G + db / 2) - dl * t * dc,
             L0 - mu * J - dk * dc,
             E - mu * J + dk * dc,
-            L0 - dc * (149 * one / 100),
+            L0 - dc * (151 * one / 100),
         )
 
     return list(zip(*(dir(i) for i in range(3))))

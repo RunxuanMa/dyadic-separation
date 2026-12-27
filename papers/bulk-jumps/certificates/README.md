@@ -177,3 +177,16 @@ python3 -B papers/bulk-jumps/certificates/full_47.py
 ## 单格平移
 
 运行 `python3 -B papers/bulk-jumps/certificates/unit_shift.py`。对四个小网格逐点比较 [UnitShift](../proofs/UnitShift.md) 的方向差向量多重集和四个角点的主项，验证 [LostLeading](../proofs/LostLeading.md) 的常数余量，并对六个分母独立累加平移费用。任意分母的断点排除用正文的行列式证明。
+
+## 更换空编号和长边
+
+在仓库根目录可依次运行以下程序，均只用 Python 标准库。
+
+```bash
+python3 -B papers/bulk-jumps/certificates/free_ring.py
+python3 -B papers/bulk-jumps/certificates/hinge_faces.py
+python3 -B papers/bulk-jumps/certificates/one_line.py
+python3 -B papers/bulk-jumps/certificates/patches.py
+```
+
+[FreeRing](../proofs/FreeRing.md) 检查两点式的导数和六条端线。[HingePair](../proofs/HingePair.md) 检查四段长面不等式，单面常数已从 $1.49$ 提到 $1.51$。[OneLine](../proofs/OneLine.md) 与 [Patches](../proofs/Patches.md) 用整数对原六边形和展开后的七边形重建剖分、对点和边系数，程序不对实际点位采样。
