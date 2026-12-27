@@ -8,7 +8,7 @@
 
 ## 跨点数传递的缺口
 
-[参数 47 的四峰级](proofs/Full47.md) 已确定原跳幅的系数。少一点的匹配类也有 [ThreeMinima (2)](proofs/ThreeMinima.md) 的精确首项公式。须判断 $\Lambda_k=2W_4-W_0-W_8$ 的极限行为。即使这一量趋于零，仍可能有更小的有限真跳。
+[参数 47 的四峰级](proofs/Full47.md) 已确定原跳幅的系数。少一点的匹配类也有 [ThreeMinima (2)](proofs/ThreeMinima.md) 的精确首项公式。[LostLeading](proofs/LostLeading.md) 已证 $\Lambda_k=2W_4-W_0-W_8=O(\sqrt{\log k/k})$。仍可能有 $O(\sqrt{\log k}/k^{3/2})$ 范围内的真跳。
 
 [跨点数交换](proofs/Marginal.md)在有界亏损时辨认了增量的第一修正。低代价交换允许一次改变许多点，尚不知道能否只增删一个点就有同样的小误差。若跳到右迹后亏损已无界，目前只对截断跳幅证明了同样的双向差值界。
 

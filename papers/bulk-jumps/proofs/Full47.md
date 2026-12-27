@@ -1,5 +1,7 @@
 # 参数 47 的全局四峰跳幅及删一点后的比例上界
 
+[后续的单格证明](LostLeading.md) 已独立得到 (1)，并把 (2) 的比例上界加强为零。
+
 取 [FourOrbits](../../paths/FourOrbits.md) 的第二行
 $$
  s=\sqrt3,\quad M+sk=(-1+4s)(2+s)^l,\quad n=(M+1)(k+1)/2,\quad

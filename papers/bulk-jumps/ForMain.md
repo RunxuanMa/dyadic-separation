@@ -129,3 +129,14 @@ $$
 与 [TwoLimits](https://github.com/RunxuanMa/dyadic-separation/blob/1a5131f/papers/paths/TwoLimits.md) 的 23 相同形式。这里不能直接套用 EvenReturns 的轨道假设。在 $t=c+\tau(R-\xi)$ 处，$c=(5z-1)/4,\tau=12z-7/2$，用 77 或 89 步平移得到相同的 $F$ 和 $\rho$，二次项系数为 $48\tau,(120-r)\tau$，$r=0,4$ 分别给闭值及右迹。先把 $\xi$ 限制到 $R\pm.002$，递推一次后即可使用 TwoLimits 第二个矩形及平局判别。
 
 [SignedSimplex 定理 1](proofs/SignedSimplex.md) 恢复少一点时全部八个正位置，包括与四个负步同相位的情形。[SignedLinks 定理 1](proofs/SignedLinks.md) 对任意小的严格增距仍强迫一条有界的正步连接。[ThreeMinima 定理 1](proofs/ThreeMinima.md) 将匹配类跳幅化为一个一维最小值函数的二阶差。由此少一点后的跳幅除以原跳幅，上极限至多 $2-\sqrt3$。仍需全平面单缺口性质才有对应的全局推论。
+
+## 十、改用一格水平平移
+
+[UnitShift](proofs/UnitShift.md) 在互素异奇偶网格上用 $H=Z/2$，周期 $N/2=Mk$。使 $(i,l)=(m\bmod M,m\bmod k)$，则须对每个位置使用与 $i+l$ 同色的棋盘格作方向平均。这样核的差指标永远是偶类，沿一格的混合差仍消去重叠范围。重算墙切向的四个角项，在 $p_m=(P_m-\min P)/c_1=O(1)$ 处得
+$$
+     p_{m+H}-p_m=f((2m+1)/N)+f((2m+1)/N+z)+O(\sqrt{\log k/k}),
+                   \qquad f(y)=\{y\}-1/2 .
+$$
+两步即回到 EvenReturns 的三项组合。另在 PhaseCodes (7)–(8) 中，把试探步数改为 $2z$ 的连分数分母，取与 $\sqrt{k/\log k}$ 同阶的正负两步，分母块的和为 $O(1)$，可把线性项上界改成 $O(\sqrt{\log k/k})$。
+
+[LostLeading 定理 1](proofs/LostLeading.md) 由此独立复核第九节的原点数跳幅，余项 $O(\sqrt{\log k}/k^{3/2})$，并证明匹配类删一点后整个跳幅只有这一余项的上界。故第九节的比例上界可换成零。对无条件全局 $F_{n-1}$ 还需排除非匹配竞争者。

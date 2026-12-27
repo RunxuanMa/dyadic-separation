@@ -173,3 +173,7 @@ python3 -B papers/bulk-jumps/certificates/full_47.py
 ```
 
 第一项核对 [SignedSimplex](../proofs/SignedSimplex.md) 的仿射顺序和三种面，并在第 3 至 9 个实际有限格上复核 $T,Z$ 窗端点和空位两侧横步，有限例子只检查记号及取值。第二项验证 [ThreeMinima](../proofs/ThreeMinima.md) 的平移代价与常数。第三项验证 [Full47](../proofs/Full47.md) 的两轮仿射检验、77 与 89 步的返回公式和递推后参数范围。后续递推用主线 [two_limits.py](https://github.com/RunxuanMa/dyadic-separation/blob/1a5131f/scripts/peak_paths/two_limits.py) 的第二个矩形和四个平局检验。全部程序仅用 Python 标准库。
+
+## 单格平移
+
+运行 `python3 -B papers/bulk-jumps/certificates/unit_shift.py`。对四个小网格逐点比较 [UnitShift](../proofs/UnitShift.md) 的方向差向量多重集和四个角点的主项，验证 [LostLeading](../proofs/LostLeading.md) 的常数余量，并对六个分母独立累加平移费用。任意分母的断点排除用正文的行列式证明。
