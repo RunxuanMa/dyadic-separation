@@ -4,6 +4,8 @@ This note treats arbitrary **fixed** primitive Pell parameters. We obtain a clas
 
 The case of parameter 39 illustrates why this result is consistent with [many genuine jumps at a single population](WholePeak.md). One jump of the limiting problem resolves into many different jumps on a finer grid. This note alone does not count jumps at a finite population.
 
+**Update.** [AllLevels](AllLevels.md) extends the classification to negative parameters and counts the orbits with limiting drops. [TwoAtoms](TwoAtoms.md) and [FourOrbits](FourOrbits.md) prove genuine finite-population jumps for every two- and four-atom case.
+
 ## 1. The phase problem
 
 Write $s=\sqrt3$. Start from relatively prime integers $x,y$ with $y>0$ and $D=3y^2-x^2>0$. Take $l y+v x=1$ and $a=xl+3yv$. Put

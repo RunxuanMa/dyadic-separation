@@ -26,6 +26,15 @@ $$
 
 [Two-atom jumps](TwoAtoms.md) gives two more families of populations, with individual jumps tending to positive constants. Together the three orbits give at least $3\log X/\log(7+4\sqrt3)-O(1)$ populations with a jump up to $X$ and at least one in each sufficiently large $(X,5X)$. They reach exactly $85/128$ of all residue classes modulo $2^d$ for $d\ge7$.
 
+[四条有跳数列](FourOrbits.md)再加入参数 47，并在参数 23 的同一个点数下给出第二处显式真跳跃。记 $A_r(X)$ 为不超过 $X$ 且 $J(n)\ge r$ 的点数个数。得到
+$$
+ A_1(X)\ge\frac{4\log X}{\log(7+4\sqrt3)}-O(1),\qquad
+ A_2(X)\ge\frac{2\log X}{\log(7+4\sqrt3)}-O(1).
+$$
+每个充分大的 $(X,3X)$ 内至少有一个点数发生真跳跃，每个充分大的 $(X,10X)$ 内至少有一个点数发生两次真跳跃。四列合计恰好到达 $117/128$ 的模 $2^d$ 剩余类（$d\ge7$）。[所有极限层级](AllLevels.md)按参数界统计互素初值，证明有极限下降的轨道占比趋于 $\log 2/\log(2+\sqrt3)$。极限下降与有限网格的真跳跃须分开论证。
+
+[Four orbits](FourOrbits.md) adds parameter 47 and a second explicit jump at the same populations for parameter 23. This puts an integer with $J(n)\ge1$ in every sufficiently large $(X,3X)$ and one with $J(n)\ge2$ in every sufficiently large $(X,10X)$. The four orbits reach exactly $117/128$ of all classes modulo $2^d$ for $d\ge7$. [All signed levels](AllLevels.md) classifies the limit problem and counts its drops by seed norm. This count concerns primitive orbits, with no natural density conclusion for populations with jumps.
+
 记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
 $K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$
@@ -213,6 +222,8 @@ python3 scripts/peak_paths/corner_windows.py
 python3 scripts/peak_paths/frontier.py
 python3 scripts/peak_paths/populations.py
 python3 scripts/peak_paths/two_atoms.py
+python3 scripts/peak_paths/levels.py
+python3 scripts/peak_paths/four_orbits.py
 python3 scripts/check_vacancy_score.py
 ~~~
 
@@ -222,6 +233,8 @@ python3 scripts/check_vacancy_score.py
 * [check_split_peaks.py](../../scripts/check_split_peaks.py) is a separate rank check for the longer construction used for the first jump. It is unnecessary for the count in the smaller window.
 * [Endpoint](Endpoint.md) uses four additional checks. They treat horizontal starts crossing a wall, reflected groups, three or four successive sites, and the exact corner construction. Its last comparison uses the integer bounds on the score primitive. This endpoint result is independent of the count in the moving window.
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
+* [levels.py](../../scripts/peak_paths/levels.py) enumerates the signed phase exceptions and checks the arithmetic classification against [PhaseFrontier](PhaseFrontier.md).
+* [four_orbits.py](../../scripts/peak_paths/four_orbits.py) checks the six affine cells and progression formulas of [FourOrbits](FourOrbits.md).
 * [two_atoms.py](../../scripts/peak_paths/two_atoms.py) verifies the jump and population ratio bounds, the initial table and the sparse window checks of [TwoAtoms](TwoAtoms.md).
 * [populations.py](../../scripts/peak_paths/populations.py) checks 42 placements on seven odd-$k$ grids and the sample progression counts of [Populations](Populations.md).
 * [frontier.py](../../scripts/peak_paths/frontier.py) enumerates the three arithmetic exceptions in [PhaseFrontier §4](PhaseFrontier.md) and checks sample recurrences and population residues using only integer arithmetic.
