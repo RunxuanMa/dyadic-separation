@@ -25,6 +25,8 @@
 
 [逐点交换](proofs/ShrinkingExchange.md)对有较多缺位的趋零孔给出另一种方法。[跳幅传递](proofs/ShrinkingTransfer.md)说明在有界亏损和足够大的起始跳幅下，可同一间距跨点数传递。两种错配符号皆可用。[人口二次项](proofs/VacancyProfile.md)计算正错配下跨越体容量的得分修正。
 
+[平面单缺口](proofs/VacancyRing.md) 证明平方可和重排的非平凡反例必须有一点离最近格点超过 $.314$ 个格距。若最近距离均不超过 $3/8$，则十八条外射线上必有原单位边被拉长到 $1.45$ 以上。全平面问题仍未完全解决。
+
 ## 整段缺位点数的可行端点
 
 [表的自嵌递推和定价](proofs/TableRecursion.md)给出上面的新常数。[VacancyWindow](proofs/VacancyWindow.md) 把同一 $E_*$ 用在真正的可行端点。对任意固定 $0<\epsilon<1$，$0<g=m-\alpha k\le m^{-\epsilon}$，$N=\lceil(2m+1)(k+1)/2\rceil$，有
