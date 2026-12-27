@@ -2,7 +2,7 @@
 
 Runxuan Ma · Research notes · 研究札记
 
-For the population in the parameter 39 construction of Paper V, the number of genuine right drops is at least a constant times the square root of the population, for all sufficiently large terms of that sequence. The proof uses [a finite extremal inequality](PathBound.md) and [estimates for all competing packings](MovingPeak.md). The [full loss decomposition](WholePeak.md) also gives $\Theta(k)$ jumps larger than $100/k$ in a specified interval, and [the low-peak argument](LowPeak.md) proves continuity at the maximum separation of the high class. The integer certificate, its scope, and replay commands are given below. This is a research manuscript. The global argument has not been verified end to end in Lean.
+For the population in the parameter 39 construction of Paper V, the number of genuine right drops is at least a constant times the square root of the population, for all sufficiently large terms of that sequence. The proof uses [a finite extremal inequality](PathBound.md) and [estimates for all competing packings](MovingPeak.md). The [full loss decomposition](WholePeak.md) also gives $\Theta(k)$ jumps larger than $100/k$ in a specified interval, and [the low-peak argument](LowPeak.md) proves continuity at the maximum separation of the high class. The [jump sizes](ScoreSteps.md) have an additional restriction from an induced rotation. In a second, overlapping interval there are $\Theta(k)$ jumps larger than $300/k$ with total size greater than $.29$. The integer certificate, its scope, and replay commands are given below. This is a research manuscript. The global argument has not been verified end to end in Lean.
 
 ## 结论
 
@@ -39,6 +39,8 @@ $$
 \end{aligned}
 $$
 取该文第 1 节的移动参数 $h$。在 $.46<h<.48$ 内，仅计跳幅严格大于 $100/k$ 的间距就有 $\Theta(k)$ 个。这些跳幅之和大于 $1/100$。其证明使用两段总长 $2-7z$ 的可选相位区间来限制可取得分的覆盖数。所有更小跳幅的个数尚无同阶上界。
+
+[跳幅的离散取值](ScoreSteps.md)进一步处理 $.445<h<.48$。跳幅大于 $300/k$ 的真跳跃有 $\Theta(k)$ 个，合计超过 $.29$。跳幅不超过 $200/k$ 的全部跳跃与连续变化合计仅为 $O((\log k)/k)$。两段允许相位上的首次返回诱导旋转 $\sqrt3-1$，给出三种相邻候选得分差。单个跳跃可以跨过多级，文中对这些连续级差的和也给出总误差估计。
 
 [一般相位问题的分类](PhaseFrontier.md)适用于任意固定互素初值。对每个初值，极限最优质量在正参数内部至多有一个不连续点。一个整数递推给出它是否出现及其所在位置。在另一族显式初值上，相应的等权原子数趋于无穷。这里的极限是先固定初值，再令 Pell 序号趋于无穷。极限的不连续点数量没有给出有限点数下真跳跃次数的上界。
 
@@ -108,6 +110,7 @@ From the repository root with Python 3.10 or newer, run
 python3 scripts/peak_paths/check.py
 python3 scripts/peak_paths/audit.py
 python3 scripts/peak_paths/moving.py
+python3 scripts/peak_paths/returns.py
 python3 scripts/check_split_peaks.py
 python3 scripts/peak_paths/wall.py
 python3 scripts/peak_paths/chain.py
@@ -118,6 +121,7 @@ python3 scripts/check_vacancy_score.py
 
 * [check.py](../../scripts/peak_paths/check.py) verifies [the saved integer weights](../../scripts/peak_paths/paths.json.gz), including the phase subdivision, every branch, the corner checks, and the 48 auxiliary interval tests. It imports [geometry.py](../../scripts/peak_paths/geometry.py) and [anchor.py](../../scripts/peak_paths/anchor.py). The checker uses the standard library. There are 1,890 phase vertices, 9,941 strict leaves, and 60 corner leaves.
 * [audit.py](../../scripts/peak_paths/audit.py) repeats the line intersections and labelled columns by a second implementation at two rational bounds for $z$. Both agree on all 19,601 pooled columns. [moving.py](../../scripts/peak_paths/moving.py) checks the short and long window indices at 28 placements on seven Pell grids, accounting for every constant block. These additional checks test the arithmetic in the proof. The uniform construction in §5 is analytic.
+* [returns.py](../../scripts/peak_paths/returns.py) checks the four return intervals and the monotone quadratures of [ScoreSteps](ScoreSteps.md).
 * [check_split_peaks.py](../../scripts/check_split_peaks.py) is a separate rank check for the longer construction used for the first jump. It is unnecessary for the count in the smaller window.
 * [Endpoint](Endpoint.md) uses four additional checks. They treat horizontal starts crossing a wall, reflected groups, three or four successive sites, and the exact corner construction. Its last comparison uses the integer bounds on the score primitive. This endpoint result is independent of the count in the moving window.
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
