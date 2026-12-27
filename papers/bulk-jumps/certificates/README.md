@@ -46,3 +46,12 @@ python3 papers/bulk-jumps/certificates/eleven.py
 [center.py](center.py) 核验[方心权差](../proofs/CenterWeight.md)的下界 0.00014，保留区间的两指标上限为 120 和 16000，分别计算近区积分、长条误差及全尾界。[eleven.py](eleven.py) 使用 [signed.py](signed.py) 的二次域运算核验[单缺口比较](../proofs/Eleven.md)的十原子位置与右开方向，穷举 38 个有序带符号偏移，核对远处标号的费用余量。两个程序都未对全平面单缺口作枚举或验证。
 
 [signed_grid.py](signed_grid.py) 也用整坐标验证了参数 11 的一组有理扰动。在第 4 项的 54466 个点上检查了 162460 个局部点对，得到缩放间距参数严格大于 $-3.42$。该样本只核验分离度。
+
+## 参数 11 的右开线段
+
+```bash
+python3 papers/bulk-jumps/certificates/opening_ball.py
+python3 papers/bulk-jumps/certificates/opening_segment.py
+```
+
+前者精确核对 [OpeningBall](../proofs/OpeningBall.md) 的参数窗口和严格余量。后者生成两套候选坐标，取整后用整数检验所有潜在取等边在整个线性插值过程中的距离下界。线段上的参数下界为 $-3.42+.17u$，这组点未作得分最优化。
