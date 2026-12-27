@@ -101,6 +101,10 @@ $$
 
 [Exact population bound](FullCount.md) and [the displacement estimate](ThinLifts.md) give complete triangular labels for every packing at the full integer population, uniformly up to any fixed power deficit $d\le L^{1-\epsilon}$. The maximum error is $O_\epsilon(d/L)$ at unit separation.
 
+[完整网格的最优位移](SquareLift.md)和[中央横带的功](CentralWork.md)把无跳区间向外扩展。令 $m=M/2,h_*=\sqrt3 k/2,L=1/t,n=\lceil(M+1)(k+1)/2\rceil$。任取常数 $0<c<C$，当 $c\le k(L-m)\le C,0\le k(L-h_*)\le C$ 时，所有充分大的网格上，每个全局最优构型都能一阶严格增距。得分的一阶极值将横带内的水平误差控制到常数排的量级，竖向力路径比较再排除反复弯折承担全部功的可能。
+
+[The optimal displacement](SquareLift.md) and [work across the center line](CentralWork.md) exclude jumps for full arrays that fit with horizontal room between $c/k$ and $C/k$ and vertical room between zero and $C/k$, for any fixed $0<c<C$.
+
 [增长缺额下的匹配与计数](LatticePhases.md)把论文 IV 的格点周期限制推广到随边长增长的缺额。对任意固定 $0<\beta<1/2$，在 $X<n\le 2X$ 中，能在某个可行间距 $s$ 满足 $P(1/s)-n\le n^\beta$ 的点数仅有 $X^{2\beta+o(1)}$ 个。这是可行性限制，全体点数的跳跃问题需要研究更大的缺额。
 
 [缺陷圆盘和装箱临界边长](DefectCircles.md)进一步给出首项精确的[整数点数分布律](CapacityLaw.md)。记 $d_n=\mathcal P(1/T_n)-n$。对 $H\to\infty$、$H=o(\sqrt X)$，
