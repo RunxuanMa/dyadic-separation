@@ -35,6 +35,12 @@ $$
 
 [Four orbits](FourOrbits.md) adds parameter 47 and a second explicit jump at the same populations for parameter 23. This puts an integer with $J(n)\ge1$ in every sufficiently large $(X,3X)$ and one with $J(n)\ge2$ in every sufficiently large $(X,10X)$. The four orbits reach exactly $117/128$ of all classes modulo $2^d$ for $d\ge7$. [All signed levels](AllLevels.md) classifies the limit problem and counts its drops by seed norm. This count concerns primitive orbits, with no natural density conclusion for populations with jumps.
 
+[滑动窗的精确分布](WindowOrder.md)给出所有无理窗长、固定总质量下最集中的窗函数。它由两个嵌套区间决定，从而能求出完整的极限最优值曲线。在有极限下降的互素轨道中，按参数上限统计，下降量占峰顶增益的比例的中位数趋于 $0.54373$。这里的增益相对参考格计算。
+
+[格子附近的增距运动](GridMotion.md)证明每条固定互素轨道上，放大间距 $1-\varepsilon$ 满足 $C/N^2\le\varepsilon\le c/N$ 时，所有可行构型都能作严格增距运动。[正常层级](RegularLevels.md)将其与滑动窗等号情形合并，排除有限方形中一整段间距的真跳跃。按参数界统计，约 $47.37\%$ 的互素轨道由此保证从 $(1-c/N)/\ell$ 到 $1/\ell$ 的内部间距均无跳。这里 $N=2Mk$，$c>0$ 可依赖轨道。尚未排除该点数在更小间距处发生跳跃。
+
+[Window order](WindowOrder.md) gives a sharp concentration theorem at arbitrary irrational window lengths, and the full signed limiting profile. [Grid motion](GridMotion.md) and [regular levels](RegularLevels.md) exclude actual jumps throughout $(0,T_n)\cap[(1-c/N)/\ell,1/\ell]$ for a class of primitive orbits of limiting proportion $1-\log 2/\log(2+\sqrt3)$ by norm. These exclusions are restricted to spacings close to the grid.
+
 记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
 $K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$
@@ -224,6 +230,8 @@ python3 scripts/peak_paths/populations.py
 python3 scripts/peak_paths/two_atoms.py
 python3 scripts/peak_paths/levels.py
 python3 scripts/peak_paths/four_orbits.py
+python3 scripts/peak_paths/window_order.py
+python3 scripts/peak_paths/regular_levels.py
 python3 scripts/check_vacancy_score.py
 ~~~
 
@@ -234,6 +242,7 @@ python3 scripts/check_vacancy_score.py
 * [Endpoint](Endpoint.md) uses four additional checks. They treat horizontal starts crossing a wall, reflected groups, three or four successive sites, and the exact corner construction. Its last comparison uses the integer bounds on the score primitive. This endpoint result is independent of the count in the moving window.
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
 * [levels.py](../../scripts/peak_paths/levels.py) enumerates the signed phase exceptions and checks the arithmetic classification against [PhaseFrontier](PhaseFrontier.md).
+* [window_order.py](../../scripts/peak_paths/window_order.py) checks the concentration formula on finite supports and certifies the table of seven right limits. [regular_levels.py](../../scripts/peak_paths/regular_levels.py) verifies the arithmetic exception test and checks the velocity correction identities.
 * [four_orbits.py](../../scripts/peak_paths/four_orbits.py) checks the six affine cells and progression formulas of [FourOrbits](FourOrbits.md).
 * [two_atoms.py](../../scripts/peak_paths/two_atoms.py) verifies the jump and population ratio bounds, the initial table and the sparse window checks of [TwoAtoms](TwoAtoms.md).
 * [populations.py](../../scripts/peak_paths/populations.py) checks 42 placements on seven odd-$k$ grids and the sample progression counts of [Populations](Populations.md).
