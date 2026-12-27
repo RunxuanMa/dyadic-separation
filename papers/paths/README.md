@@ -56,9 +56,11 @@ $$
 
 [转向路径](TurningPaths.md)将缺陷上限提高到任意次线性幂。对任意固定 $0<\epsilon<1$ 及 $1\le r\le c_\epsilon n^{(1-\epsilon)/2}$，可取 $r$ 个互不相交的区间，宽度仍为 $O_\epsilon(r^2/n^2)$，各段至少下降 $c'_\epsilon n^{(3-\epsilon)/2}$。证明使用三角格上两条转向路径的方向和等于原方向这一恒等式，按例外圆盘的半径之和控制路径的受阻程度。结论对每个充分大的整数点数成立。
 
+[整排弯曲的带权变差估计](RowBending.md)进一步定位了这些区间的两端。令 $g=m-\sqrt3 k/2>0$，$\ell$ 为最小点距归一到 1 的边长。每段下降都可以限制在 $.6158\le(m-\ell)/g^2\le.69$ 内。下端用两阶段格点变形实现，上端对所有高分竞争者使用相邻两排的投影比较和带权变差估计。连续变化仍包含在下降量中。
+
 [斜向路径与中央空洞](DiagonalChannels.md)处理另一侧的近共振。若 $M=2m$ 和 $k$ 均为偶数，$0<g=\sqrt3 k/2-m=O(1/m)$，空洞半径取在文中的指定区间，则得分距带权上界为 $O(n)$ 时所需的最小边长，其首项修正为 $\sqrt3 qg/(p+\sqrt3 q)$，其中 $3p^2-q^2=2$。显式构造与全局竞争者的路径下界相差 $O(m^{-2})$。对应的间距区间宽 $O(m^{-4})$。这里的边长以最小点距为一来度量，得分按单位正方形计算。
 
-[Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage. [Reflected paths](ReflectedFans.md) strengthens the loss per interval to $\gg n^{5/4}/\log^B n$ and permits $r\le c n^{1/4}/\log^B n$ at widths $O(r^2 n^{-2})$. [Turning paths](TurningPaths.md) further raises the guaranteed loss to $\gg_\epsilon n^{(3-\epsilon)/2}$ for $r\le c_\epsilon n^{(1-\epsilon)/2}$ at the same width scale, for any fixed $0<\epsilon<1$. The path and determinant tests are in [fans.py](../../scripts/weighted_flux/fans.py). [Diagonal channels](DiagonalChannels.md) gives an explicit construction and a matching first order bound on the other side of the near coincidence. The integer tests of the steps and the reflected paths are in [channels.py](../../scripts/weighted_flux/channels.py).
+[Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage. [Reflected paths](ReflectedFans.md) strengthens the loss per interval to $\gg n^{5/4}/\log^B n$ and permits $r\le c n^{1/4}/\log^B n$ at widths $O(r^2 n^{-2})$. [Turning paths](TurningPaths.md) further raises the guaranteed loss to $\gg_\epsilon n^{(3-\epsilon)/2}$ for $r\le c_\epsilon n^{(1-\epsilon)/2}$ at the same width scale, for any fixed $0<\epsilon<1$. The path and determinant tests are in [fans.py](../../scripts/weighted_flux/fans.py). [Bending of complete rows](RowBending.md) locates these losses within $.6158\le(m-\ell)/g^2\le.69$ for the positive mismatch $g=m-\sqrt3 k/2$. The two-stage deformation and the weighted variation bound are checked in [bending.py](../../scripts/weighted_flux/bending.py). [Diagonal channels](DiagonalChannels.md) gives an explicit construction and a matching first order bound on the other side of the near coincidence. The integer tests of the steps and the reflected paths are in [channels.py](../../scripts/weighted_flux/channels.py).
 
 ## 联合计数与支撑斜率
 
@@ -138,6 +140,7 @@ g++ -std=c++17 -O3 check.cpp -o /tmp/weighted-check
 /tmp/weighted-check wall.txt diag.txt mixed.txt
 python3 channels.py
 python3 fans.py
+python3 bending.py
 python3 vacancies.py
 ~~~
 
