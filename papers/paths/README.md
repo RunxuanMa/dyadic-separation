@@ -82,6 +82,10 @@ $$
 
 [Alternating cuts](AlternatingCuts.md) doubles the quadratic gain at the even upper records and proves the sharp coefficient as the projected width tends to the record from above. The converse applies to all competitors in a growing deficit range. [The checks](../../scripts/weighted_flux/alternating.py) include the step counts over the double period.
 
+[阈值处的最优得分](CutScore.md)在上述极限并且 $mg\to\infty$ 时给出闭约束与严格右迹的共同首项。两类最优构型在空洞外都有相同的极限位移，允许正方形对称。证明对空洞投影带内只剩一侧可比较的位移使用了力的方向和横排不等式。在显式交替构造的间距处，单次跳幅为 $o(nmg)$。这一上界没有覆盖再增距后的急降区间。
+
+[The score at the threshold](CutScore.md) gives the common leading term for the optimal value and its strict right trace at the alternating construction. It determines the limiting displacement of both kinds of optimizers in the entire exterior up to symmetry, including the portions shadowed by the hole.
+
 ## 整排弯曲与最优得分
 
 取 $g=m-\sqrt3 k/2>0$，设 $mg\to\infty$、$g\le m^{-\epsilon}$，面积参数 $\sqrt3 n/(2\ell^2)$ 从下方趋于 1。记 $E=2(m-\ell)/g^2$。对 $0\le E\le1$，[单前沿的得分定理](BendingScore.md)给出

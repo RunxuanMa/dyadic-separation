@@ -4,6 +4,8 @@ At one family of transitions in [HoleWidth](HoleWidth.md), **alternating** the s
 
 The argument has three parts. Pair the two traces at small opposite offsets from a mirror. The two resulting monotone comparisons determine the displacements on intervals between successive cuts up to an alternating constant. Use a horizontal step before entering the shadow of a hole to extend the comparison. Finally a determinant identity bounds the angular gain even on sets where the directions have no uniform pointwise limit.
 
+[The score comparison](CutScore.md) treats both the maximum and its strict right trace at the explicit spacing, in the regime $mg\to\infty$.
+
 ## 1. The threshold
 
 Write $s=\sqrt3,\ \alpha=s/2,\ z=1/s$. Use the centered continuous hole, its projected width $W(b)$ in the coordinate $x-zy$ and the deficit $d$ of [HoleWidth §§1–2](HoleWidth.md). Take a sufficiently large **fixed** index $l$ and put
