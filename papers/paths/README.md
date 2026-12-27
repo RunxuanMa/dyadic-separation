@@ -56,6 +56,20 @@ $$
 
 [Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage. [Reflected paths](ReflectedFans.md) strengthens the loss per interval to $\gg n^{5/4}/\log^B n$ and permits $r\le c n^{1/4}/\log^B n$ at widths $O(r^2 n^{-2})$. [Turning paths](TurningPaths.md) further raises the guaranteed loss to $\gg_\epsilon n^{(3-\epsilon)/2}$ for $r\le c_\epsilon n^{(1-\epsilon)/2}$ at the same width scale, for any fixed $0<\epsilon<1$. The path and determinant tests are in [fans.py](../../scripts/weighted_flux/fans.py). [Diagonal channels](DiagonalChannels.md) gives an explicit construction and a matching first order bound on the other side of the near coincidence. The integer tests of the steps and the reflected paths are in [channels.py](../../scripts/weighted_flux/channels.py).
 
+## 联合计数与支撑斜率
+
+[共振区间上的下折与跳跃](ResonantTurns.md)证明，对每个充分大的整数 $n$，
+$$
+           J(n)+K(n)\gg \sqrt n/\log^A n .
+$$
+在靠近饱和的固定内带上，支撑斜率总宽度的分布律误差降至 $O(n^{-1/3})$，此幂次不能再提高。最小凹上界的接触点只能落在 $n^{1/3+o(1)}$ 个算术确定的区间里。对任意固定 $0<\epsilon<1$ 和 $1\le r\le c_\epsilon n^{(1-\epsilon)/2}$，还有
+$$
+ J(n)+V(n)+\frac{r^2 L(n)}{c'_\epsilon n^{(7-\epsilon)/2}}\ge r .
+$$
+在同一子序列上若真跳跃和竖直下折的合计数有界，有限下折就必须承担至少 $n^{7/2-o(1)}$ 量级的总斜率降幅。当前尚不能排除这一情形。
+
+[Resonant turns](ResonantTurns.md) gives a near-square-root joint count, a sharp power for the supporting-slope law, arithmetic localization of the touching points and stronger local slope budgets for all large populations.
+
 ## 局部缺陷与全局最优性
 
 [双空位替换](TwoVacancies.md)证明，在受力非零且势有固定余量的内区，若点集以 $m^{-c}$ 精度匹配到允许缺位的三角格，两个空位的距离至少为常数倍的 $\log m$，这里要求周围有文中规定的匹配范围。证明从一对相邻空位出发，逐轮将可严格增距的三角区域边长加倍。若全局最优构型或右迹最优构型在这样的内点附近局部收敛到三角格的有限重排，即使重排含离格点，净缺额也至多为一。
