@@ -217,3 +217,7 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 ### 外部位移估计的有限核对
 
 执行 `python3 papers/bulk-jumps/certificates/exterior.py`。对 [ExteriorMax](../proofs/ExteriorMax.md) §4 稀墙两种排及六种分数行位移，检查 9 种半径的 22,760,928 个位置，其中 2,315,980 个位置用短排补估。另在 5 组参数、5 种公因数、两种奇偶类共 396,896 个反射网格标号上直接核对相位双射与三种步，检查三个偶偶格的双重交错和恒等式。所有比较使用整数。此为有限核对，解析证明给出任意半径及一般参数的结论。
+
+### 三角形拼接的格坐标核对
+
+执行 `python3 papers/bulk-jumps/certificates/tiles.py`。[TileStrip](../proofs/TileStrip.md) 的构造使用八种颜色。程序对边长 $1,2,4,\ldots,128$ 的一个完整颜色周期逐条检查原单位边，涵盖两侧同时作用和一侧固定，共 283,364 项距离比较。所有比较按三角格基的整数二次型及公共分母进行，核验的是最小的递推裕量，强于正文取整后的 $2^{-53L}$。
