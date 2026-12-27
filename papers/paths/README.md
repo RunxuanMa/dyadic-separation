@@ -18,6 +18,10 @@ $$
 $$
 因此 $\sup_n J(n)=\infty$。这里每一项都在同一整数点数下计数。尚未由此推出 $J(n)$ 沿全部自然数趋于无穷，或所有充分大的点数都有跳跃。
 
+[有真跳的点数分布](Populations.md)把平方根下界推广到上式的指数取遍所有非负整数，补入 $k$ 为奇数的情形。因此每个充分大的 $(X,(7+4\sqrt3)X)$ 都含有一个点数，其跳幅大于 $270/\sqrt n$ 的跳点至少有 $c\sqrt n$ 个。到 $X$ 为止已保证的这种点数至少有 $(\log X)/\log(7+4\sqrt3)-O(1)$ 个。模 $2^d$，这条数列所到达的剩余类占比趋于 $25/96$。剩余类的占比不等于有跳点数的自然密度，后者仍未知。
+
+[Population counts](Populations.md) extends the square-root lower bound to both parities of the Pell exponent. Every sufficiently large $(X,(7+4\sqrt3)X)$ contains such a population. The note gives the exact count of residue classes hit modulo powers of two, with a limiting proportion of $25/96$. This does not determine the density of populations with jumps.
+
 记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
 $K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$
@@ -203,6 +207,7 @@ python3 scripts/peak_paths/wall.py
 python3 scripts/peak_paths/chain.py
 python3 scripts/peak_paths/corner_windows.py
 python3 scripts/peak_paths/frontier.py
+python3 scripts/peak_paths/populations.py
 python3 scripts/check_vacancy_score.py
 ~~~
 
@@ -212,6 +217,7 @@ python3 scripts/check_vacancy_score.py
 * [check_split_peaks.py](../../scripts/check_split_peaks.py) is a separate rank check for the longer construction used for the first jump. It is unnecessary for the count in the smaller window.
 * [Endpoint](Endpoint.md) uses four additional checks. They treat horizontal starts crossing a wall, reflected groups, three or four successive sites, and the exact corner construction. Its last comparison uses the integer bounds on the score primitive. This endpoint result is independent of the count in the moving window.
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
+* [populations.py](../../scripts/peak_paths/populations.py) checks 42 placements on seven odd-$k$ grids and the sample progression counts of [Populations](Populations.md).
 * [frontier.py](../../scripts/peak_paths/frontier.py) enumerates the three arithmetic exceptions in [PhaseFrontier §4](PhaseFrontier.md) and checks sample recurrences and population residues using only integer arithmetic.
 * The optional [generator](../../scripts/peak_paths/generate.py) uses SciPy to search for weights. To generate a fresh certificate in a separate directory, copy the Python files there before running it. Its floating point proposals have no role in the acceptance criteria.
 
