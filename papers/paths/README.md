@@ -58,6 +58,8 @@ $$
 
 [整排弯曲的带权变差估计](RowBending.md)进一步定位了这些区间的两端。令 $g=m-\sqrt3 k/2>0$，$\ell$ 为最小点距归一到 1 的边长。每段下降都可以限制在 $.6158\le(m-\ell)/g^2\le.69$ 内。下端用两阶段格点变形实现，上端对所有高分竞争者使用相邻两排的投影比较和带权变差估计。连续变化仍包含在下降量中。
 
+[各高度的到达时刻](RowClocks.md)把极限压缩问题化成相邻三列高度单调的有限表。固定一个高度区间，一排既有台阶跨完整个区间，又有其他边在区间内发生变化，这样的排至多有 $m/2$ 排。结合[整数证书](../../scripts/weighted_flux/row_clocks.py)，高分竞争者必须满足 $2(m-\ell)/g^2<2077/1600=1.298125$。七排十二步的表则达到 $1+((6-\sqrt{11})/5)^2=1.2880201\ldots$ 的极限压缩量。因此上一段的急降范围可缩小到 $.64401\le(m-\ell)/g^2\le.6490625$。此处仍未排除连续下降。
+
 [斜向路径与中央空洞](DiagonalChannels.md)处理另一侧的近共振。若 $M=2m$ 和 $k$ 均为偶数，$0<g=\sqrt3 k/2-m=O(1/m)$，空洞半径取在文中的指定区间，则得分距带权上界为 $O(n)$ 时所需的最小边长，其首项修正为 $\sqrt3 qg/(p+\sqrt3 q)$，其中 $3p^2-q^2=2$。显式构造与全局竞争者的路径下界相差 $O(m^{-2})$。对应的间距区间宽 $O(m^{-4})$。这里的边长以最小点距为一来度量，得分按单位正方形计算。
 
 [避开空洞的长通道](ClearChannels.md)允许得分缺额增长。取 $g=\sqrt3 k/2-m>0$，在指定的空洞半径下，对任意 $0<\theta<\epsilon<1$，若 $g\le m^{-\epsilon},\,d\le m^{1-\epsilon},\,m\le\ell\le m+g$，则 $\ell\ge L_0-C(g+m^\theta(d/m)^2)^2$。在这一侧，对每个充分大的 $n$，可取 $r\le n^{(1-\epsilon)/2}$ 段互不相交的区间，宽度 $O(r^2/n^2)$，每段下降 $\gg n^{5/4-\eta/2}\sqrt r$，其中 $0<\eta<\epsilon/2$。这同样包括连续下降。
@@ -70,6 +72,8 @@ $$
                       \qquad g=\sqrt3 k/2-m>0 .
 $$
 这里 $k$ 为偶数，高分指 $d\le C(1+mg)$，$C$ 充分大。构造把两条割线分别倾斜到空洞内。全局上界使用[外圈晶格坐标](ExteriorCoordinates.md)在避开例外圆盘的路径上控制角度和边长误差。极限系数有两族算术台阶，它们随面积比例而变。尚不能从这些台阶直接计数同一个 $n$ 下的真跳跃。
+
+[Arrival times](RowClocks.md) reduces row compression to finite tables satisfying a three-column monotonicity rule. A parity count and an [integer certificate](../../scripts/weighted_flux/row_clocks.py) narrow the interval above to $.64401\le(m-\ell)/g^2\le.6490625$. A seven-row table gives the lower construction. The count also gives a shorter proof of the fourth-root loss beyond the first front.
 
 [The width of the hole](HoleWidth.md) determines the entire sequence of first-order coefficients near saturation on the tall-grid side. The two arithmetic families satisfy $3p^2-q^2=2,3$. [Exterior coordinates](ExteriorCoordinates.md) give real lattice labels outside small disks and bound the sum of squared changes there by $O(d^2/m)$. The tilted cuts and the upper records are tested in [hole_width.py](../../scripts/weighted_flux/hole_width.py).
 
@@ -220,6 +224,7 @@ python3 hole_rounds.py
 python3 clear_channels.py
 python3 fans.py
 python3 bending.py
+python3 row_clocks.py
 python3 second_bend.py
 python3 front_depth.py
 python3 vacancies.py
