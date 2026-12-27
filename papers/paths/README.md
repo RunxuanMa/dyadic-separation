@@ -14,6 +14,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Two countable rotation orbits](PhaseCodes.md) restrict all competitors within an arbitrary fixed multiple of $1/k$ of the reference optimum on every primitive even ordinary orbit. The proof combines an [exact affine test](../../scripts/peak_paths/phase_codes.py) with a quantitative estimate on finite grids.
 
+[近墙接触链的长度上界](WallChains.md)允许近墙点离墙。在深度刚超过 $\sqrt3$ 的严格转弯长链和墙之间，最近墙一排的连续接触长度有绝对上界。结合下一条可知，任何这样的长刚核都必须反复断开近墙接触，并在不同的接触分量中反复离墙。
+
+[Breaking the wall row](WallChains.md) bounds every chain of contacts along the near-wall row even when some of those sites are strictly off the wall. This forces many separate components along a putative long passage.
+
 [第三排的离墙条件](WallPins.md)处理深度刚超过 $\sqrt3\,t$ 的情况。存在绝对常数 $L_0,\epsilon_0>0$。若在宽度 $L_0t$ 的竖条中，点到上下墙的较短距离都不超过 $(\sqrt3+\epsilon)t$，其中 $0<\epsilon\le\epsilon_0$，则真跳处的每个全局最优构型、每个刚核都必须在条内有点离最近水平墙的距离属于 $(0,10\epsilon t]$。即使允许沿墙留任意空隙也成立。
 
 [The third row](WallPins.md) forces points strictly off the wall at depth $O(\epsilon)$ in every sufficiently long substrip of a rigid passage of depth at most $\sqrt3+\epsilon$ in units of the separation. This applies to arbitrary packings and allows unequal gaps in the wall row.
