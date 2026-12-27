@@ -49,6 +49,10 @@ $$
 
 [The corner scale](CornerScale.md) determines the optimum on the $k^{-6}$ spacing scale around every limiting drop. The number of forced corner sites has limiting probabilities $1/4,1/2,1/4$ for zero, one and two. [Corner exclusions](CornerExclusions.md) classifies the cases where the lower-mass competitor wins at the explicit reference and proves an actual interval of continuity there. The integer replays are [corner_constant.py](../../scripts/peak_paths/corner_constant.py) and [corner_test.py](../../scripts/peak_paths/corner_test.py).
 
+[单角点定理](OneCorner.md)用一个二次方程确定了四条数列上充分大项的精确最大间距 $T_n$，包括参数 39 的全部充分大项。最密构型除一个可在角落小范围活动的点外全部确定。距离和在其中仅由该点也位于角点的构型达到最大，相差正方形对称和重编号的视作相同。紧靠 $T_n$ 的左侧有宽度 $c k^{-7}$ 的无跳区间。程序的有限例子只验证可行性，充分大的具体起点未知。
+
+[One corner](OneCorner.md) gives the exact square packing radius by a quadratic equation on four infinite sequences, all sufficiently large terms. Up to symmetry the only freedom at maximum separation is a single site near a corner. It also excludes jumps in an interval of length $c k^{-7}$ just below the maximum. The [sample checks](../../scripts/peak_paths/one_corner.py) certify feasibility on the finite examples, without an effective cutoff for optimality.
+
 记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
 $K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$
