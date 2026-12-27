@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[一个格距的损失规律](OneStep.md)在 $d=\sqrt3nt^2/2-a_*\to0^+$，$t\log n=o(d^2)$ 时，确定了每个长度为 $t$ 的对数间距区间内，扣掉角点缩放后剩余得分损失的首项。以此首项为单位，所有局部极限 $B$ 满足 $B(x+1)=B(x)+1$。长度 $0<u\le1$ 的增量介于 $1-p(1-u)$ 和 $p(u)$ 之间，$p(u)=2\sqrt{u-u^2/4}/\sqrt3$。下界至少为 $u/3$。这里合计了真跳与连续损失。
+
+[One lattice step](OneStep.md) gives the limiting excess loss on every full step near the transition and two-sided bounds on every fractional step. The comparisons are by moving triangular patches in one direction and inserting staggered columns in the other.
+
 [两处楔形切口](WedgeOpening.md)给出边中点刚接通时的单跳上界。记 $a=\sqrt3nt^2/2$，$r=(a-a_*)_++t\log n$。在 $a\le a_*+c$ 上，任一真跳的跳幅至多为 $C n^2(t^2 r+t r^{5/2})$。在 $|a-a_*|=O(t\log n)$ 内，这给出 $O(\sqrt n\log n)$。证明使用[局部势带的三角形与墙边估计](MidpointStrip.md)，保留全部点并切断两处通道，最后对构型整体严格增距。尚不能排除更小的跳跃。
 
 [Opening the passages](WedgeOpening.md) reduces the upper bound on each jump where the four corner regions first meet. The proof includes a fixed-population replacement in a [strip along one wall](MidpointStrip.md) and uses no global alignment assumption.
