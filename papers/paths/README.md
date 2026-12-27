@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[两处楔形切口](WedgeOpening.md)给出边中点刚接通时的单跳上界。记 $a=\sqrt3nt^2/2$，$r=(a-a_*)_++t\log n$。在 $a\le a_*+c$ 上，任一真跳的跳幅至多为 $C n^2(t^2 r+t r^{5/2})$。在 $|a-a_*|=O(t\log n)$ 内，这给出 $O(\sqrt n\log n)$。证明使用[局部势带的三角形与墙边估计](MidpointStrip.md)，保留全部点并切断两处通道，最后对构型整体严格增距。尚不能排除更小的跳跃。
+
+[Opening the passages](WedgeOpening.md) reduces the upper bound on each jump where the four corner regions first meet. The proof includes a fixed-population replacement in a [strip along one wall](MidpointStrip.md) and uses no global alignment assumption.
+
 [单缺口的径向权重](RadialVacancy.md)给出平移编号的强固性判据。只要有一个无重号、无平局的内部平移相位，使相邻标号间距全不超过 $\sqrt3$，就能排除非平凡的平方可和单缺口重排。这个结论与平行分支的 [MoveHole](https://github.com/RunxuanMa/dyadic-separation/blob/9c330cc/papers/bulk-jumps/proofs/MoveHole.md) 独立得到。尚未排除每个可用相位都有长边的情况。
 
 [Radial weights for one vacancy](RadialVacancy.md) gives a direct proof for all translated injective labels under the bond bound. The proof uses [a face inequality](../../scripts/peak_paths/radial_areas.py) and [a two-point estimate on the ring](../../scripts/peak_paths/radial_sectors.cpp).
