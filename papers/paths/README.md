@@ -64,6 +64,17 @@ $$
 
 [Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage. [Reflected paths](ReflectedFans.md) strengthens the loss per interval to $\gg n^{5/4}/\log^B n$ and permits $r\le c n^{1/4}/\log^B n$ at widths $O(r^2 n^{-2})$. [Turning paths](TurningPaths.md) further raises the guaranteed loss to $\gg_\epsilon n^{(3-\epsilon)/2}$ for $r\le c_\epsilon n^{(1-\epsilon)/2}$ at the same width scale, for any fixed $0<\epsilon<1$. The path and determinant tests are in [fans.py](../../scripts/weighted_flux/fans.py). [Bending of complete rows](RowBending.md) locates these losses within $.6158\le(m-\ell)/g^2\le.69$ for the positive mismatch $g=m-\sqrt3 k/2$. The two-stage deformation and the weighted variation bound are checked in [bending.py](../../scripts/weighted_flux/bending.py). [Diagonal channels](DiagonalChannels.md) gives an explicit construction and a matching first order bound on the other side of the near coincidence. The integer tests of the steps and the reflected paths are in [channels.py](../../scripts/weighted_flux/channels.py). [Clear channels](ClearChannels.md) extends the second order error bound to growing deficits. For fixed $r$ the resulting $r$ losses, including continuous variation, are each at least $n^{5/4-o(1)}$ in intervals of width $O_r(n^{-2})$ below the corresponding $1/m$.
 
+## 整排弯曲与最优得分
+
+取 $g=m-\sqrt3 k/2>0$，设 $mg\to\infty$、$g\le m^{-\epsilon}$，面积参数 $\sqrt3 n/(2\ell^2)$ 从下方趋于 1。记 $E=2(m-\ell)/g^2$。对 $0\le E\le1$，[单前沿的得分定理](BendingScore.md)给出
+$$
+       \frac{\sqrt3}{2nmg}\big(F_n(1/m)-F_n(1/\ell)\big)
+                           = C_1\sqrt E + o(1).
+$$
+[第二次弯曲](SecondBend.md)证明，对固定的充分小 $\delta>0$，从 $E=1$ 到 $E=1+\delta$ 的归一化损失在取上下极限后同为 $\delta^{1/4}$ 阶。单前沿构造本身还可以保持全部点标签连续增距。这一有限构型事实与全局最优值的极限估计分别证明。每个充分大的 $n$ 都有多段这样的区间。两项结果均未确定这些区间内的真跳跃次数。
+
+[The cost of bending](BendingScore.md) identifies the optimal score and limiting front for $0\le E\le1$. [The second bend](SecondBend.md) gives the fourth-root order of the additional loss just past this profile, and an exact continuation of the grid at full height. The limit is taken first in the population and then in the excess over $E=1$.
+
 ## 联合计数与支撑斜率
 
 **Planar lattice rigidity · 平面晶格刚性**　[English PDF](phase-rigidity.pdf) · [中文 PDF](phase-rigidity-zh.pdf) · [Shared source · 共用源码](phase-rigidity-body.tex)
@@ -148,6 +159,7 @@ python3 channels.py
 python3 clear_channels.py
 python3 fans.py
 python3 bending.py
+python3 second_bend.py
 python3 vacancies.py
 ~~~
 
