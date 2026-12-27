@@ -96,6 +96,14 @@ $$
 
 [Dyadic powers of the global loss](HoleRounds.md) proves a two-sided estimate on the decrease of the actual optimum for every sufficiently small exponent of the form $2^{-j}$. Any fixed finite list of these powers occurs at every sufficiently large population in different intervals. The powers describe changing scales as the population grows, with the same order for the strict trace. They allow jumps as well as continuous variation.
 
+## 同一整数对内的多次急降
+
+[同一次近共振中的多重尺度](OneResonance.md)将空洞传播与斜向通道合并。给定任意正整数 $L$，对每个充分大的 $n$，可在**同一组** $m,k$，$g=\sqrt3 k/2-m\asymp n^{-1/2}$ 下取出 $L$ 段互不相交的间距区间。每段宽 $\asymp n^{-2}$，相邻段相距 $\asymp n^{-3/2}$，每段内必有真跳跃或连续下折。还可以使每段中全局最优得分相对带权上界的前后缺额之比趋于无穷。证明分别处理连续两轮选中同一有理斜率的情形和斜率改变的情形。
+
+另有同一批点的连续增距构造，得分递减，分段严格凸，并在所有首项门槛处发生右导数为负无穷的连续下折。它给出的得分缺额在指定的二阶区间外与全局结果同阶，某些二阶区间内则有得分显著更高的交替割线构型。这些局部比较还未确定真跳跃的个数。整数检验见 [one_resonance.cpp](../../scripts/weighted_flux/one_resonance.cpp)。
+
+[Many losses at a single near coincidence](OneResonance.md) gives any fixed number of distinct rapid decreases in one group, for every sufficiently large population. Each contains a jump or a downward turn. The deficit is determined up to constant factors except in specific second-order intervals where two successive rounds select the same rational slope. One continuous path of packings realizes all the uncorrected scales. At repeated slopes a different construction improves its deficit by a factor tending to infinity.
+
 ## 整排弯曲与最优得分
 
 取 $g=m-\sqrt3 k/2>0$，设 $mg\to\infty$、$g\le m^{-\epsilon}$，面积参数 $\sqrt3 n/(2\ell^2)$ 从下方趋于 1。记 $E=2(m-\ell)/g^2$。对 $0\le E\le1$，[单前沿的得分定理](BendingScore.md)给出
