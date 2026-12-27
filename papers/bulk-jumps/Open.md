@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[FrontStress](proofs/FrontStress.md) 已将固定正孔第一段 $0\le E\le1$ 的累计跳幅压到 $o(n)$。是否存在趋近 $1/4$ 或 $1$ 的真跳仍未解决。[ChainBlocks](proofs/ChainBlocks.md) 给出含竖力的横压上界。[夹层传力草案](drafts/ChainTransport.md) 的加强目标未证。
+
 在整带固定正孔、远离最密端点的点数上，尚不知道 [TableThreshold](proofs/TableThreshold.md) 的急降窗口或 [HoleRounds](../paths/HoleRounds.md) 的更大窗口中能否保证一次有限点数真跳。没有从本分支推出 $A(X)/\log X$ 无界、幂次下界、正下密度、最终处处真跳或 $J(n)\to\infty$，也没有找到无穷无跳数列。
 
 [IntegerPaths (5)–(6)](proofs/IntegerPaths.md) 把一个充分条件写成竖力及最短贯穿链荷载的积分。已证的单链界仍允许足够大的压力以承担全部损失。等高力偶论证只在精确直排上使用，在弯排上会产生额外竖向功。

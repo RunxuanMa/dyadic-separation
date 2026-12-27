@@ -1,8 +1,22 @@
 # 副分支暂停交接
 
-2026-12-27 UTC，按要求暂停。研究分支为 `research/bulk-jumps`，暂停前最后的研究提交为 `491da5a`。本页只整理进度，末节的草案不计入成果。恢复需等用户明确指示。Lean 验证仍按要求后置。
+2026-12-27 UTC，按用户要求立即暂停。分支为 `research/bulk-jumps`。最后一个完整研究提交为 `e524664`。等待用户明确要求后再恢复。当前方向为固定正中央孔下的全局真跳和连续损失，暂缓相邻点数删点传递及 Lean 验证。
 
-## 已存档的结果
+## 本轮已存档的解析证明稿
+
+设 $\alpha=\sqrt3/2$，$g=m-\alpha k>0$，$mg$ 有固定正上下界，$a_m=\alpha n/m^2$ 在充分接近一且严格低于一的固定紧区间，$t_m(E)=1/(m-Eg^2/2)$。
+
+* `f37b3d7` 的 [FrontCost](proofs/FrontCost.md) 给出 $0\le E\le1$ 上的全局损失 $nmg\,C(a_m)\sqrt E+o(n)$，含右迹，并确定两半前沿。$C$ 在该文第 1 节定义。
+* `e524664` 的 [FrontStress](proofs/FrontStress.md) 给出这整段的累计真跳幅为 $o(n)$，累计连续损失为 $nmg\,C(a_m)+o(n)$。若有真跳，其参数只能趋近 $1/4$ 或 $1$。这没有排除较小跳幅，也没有证明这两个极限确有真跳。
+* `1348b28` 的 [ChainBlocks](proofs/ChainBlocks.md) 估计含中央孔的贯穿链总横力，仍含竖力因子。正文以此版为准。
+
+## 未完成的工作
+
+[UniformWindows](proofs/UniformWindows.md)、[IntegerPaths](proofs/IntegerPaths.md) 与 [TableThreshold](proofs/TableThreshold.md) 的深窗 $E\approx1.29$ 仍缺连续损失上界。尚未据此提高 $A(X)$ 下界，也未排除这段急降可以全部连续承担。
+
+[ChainTransport 暂存稿](drafts/ChainTransport.md) 记录停笔位置，目标估计未证。恢复时先核对其第 2、3 节，再看末节列出的夹层传力与缺陷费用。当前记录不将此草案列为成果。本轮未做 Lean 验证，未改主分支。上次暂停的交接版本为 `34d62c0`。
+
+## 上次暂停的历史记录
 
 完整入口见[目录](README.md)、[量词](Results.md)、[给主线的说明](ForMain.md)、[未决问题](Open.md)和[计算证书](certificates/README.md)。各篇独立定义符号，尤其要留意 $N$ 有时是循环长度，有时是网格点数。
 
@@ -11,9 +25,9 @@
 * **正错配。** [VacancyWindow](proofs/VacancyWindow.md) 与 [StripCapacity](proofs/StripCapacity.md) 夹住改变可行端点首项所需的缺位规模。$m$ 为整数、$g=m-\alpha k\asymp 1/m$、目标压缩为固定 $E>E_*$ 的 $Eg^2/2$ 时，最小缺位数对每个固定 $\epsilon>0$ 最终超过 $k^{1-\epsilon}$，且至多 $C_E k/\log k$。这里比较的是最大可行间距。尚未找到独立的正错配全局真跳起点。
 * **普通整数与中央空洞。** [RootTurns](proofs/RootTurns.md) 给出沿全体整数 $K(n)\to\infty$ 的证明稿。[较深急降区](proofs/UniformWindows.md) 尚未排除全由连续下降承担。本分支没有据此增加 $A(X)$ 下界。
 
-## 相邻点数的恢复入口
+## 历史记录中的相邻点数路线，继续暂缓
 
-用户最近的优先顺序是跳跃传递、主线负错配、正错配起例。参数 23 的目标是直接给严格右迹上界，闭侧已有可行见证。可先看 [ExactFour](proofs/ExactFour.md)、[LocalLoad](proofs/LocalLoad.md)、[TwoLines](proofs/TwoLines.md)。任何非平凡单缺口反例都须在每个无平局无重号相位有至少三条原单位边变长至严格超过 $\sqrt3$。全局最优者还有局部载荷约束。[SlowTail](proofs/SlowTail.md) 和 [Outgoing](proofs/Outgoing.md) 对大收益情形有额外要求。尚未把这些条件合成排除定理。
+上次暂停前的优先顺序是跳跃传递、主线负错配、正错配起例。参数 23 的目标是直接给严格右迹上界，闭侧已有可行见证。可先看 [ExactFour](proofs/ExactFour.md)、[LocalLoad](proofs/LocalLoad.md)、[TwoLines](proofs/TwoLines.md)。任何非平凡单缺口反例都须在每个无平局无重号相位有至少三条原单位边变长至严格超过 $\sqrt3$。全局最优者还有局部载荷约束。[SlowTail](proofs/SlowTail.md) 和 [Outgoing](proofs/Outgoing.md) 对大收益情形有额外要求。尚未把这些条件合成排除定理。
 
 ## 暂存的未核草案，不能引用为结论
 

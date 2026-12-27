@@ -4,12 +4,15 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
+[暂停交接与恢复位置](Pause.md) 区分了完整证明稿和未完成草案。
+
 ## 最主要的结果
 
 记 $F_n(t)$ 是单位正方形中最小间距至少为 $t$ 的 $n$ 点最大无序欧氏距离和。$J(n)$ 数内部真跳，$K(n)$ 数连续向下折点，$V(n)$ 只数其中右导数为 $-\infty$ 的点。详见[结果与量词](Results.md)。
 
 * [平方根折点](proofs/RootTurns.md)给出 $V(n)\to\infty$，故 $K(n)\to\infty$，沿全部整数成立。每个给定的固定正整数 $r$ 和每个充分大的 $n$，都可在指定的接近饱和但有固定正孔的密度带内找到 $r$ 个不同的 $t=1/m$。各点的平方根损失系数为 $\Theta_r(n^2)$。
 * [连续损失](proofs/ContinuousTurns.md)给出这些点各自都有宽度 $\asymp_r n^{-2}$ 的无跳窗口，窗口中的实际下降为 $\asymp_r n$。[逐点压力下界](proofs/ForcedStrip.md)与[统一开启](proofs/UniformOpening.md)还给出右侧每个子尺度上的双边估计 $F_n(1/m)-F_n(1/m+h)\asymp n^2\sqrt h$。若先固定 $m^2-3q^2=1$ 的网格，窗口可同时覆盖整带 $\Theta(m^2)$ 个点数，累计纯连续损失 $\asymp m^4$。
+* [第一段精确得分](proofs/FrontCost.md)与[两翼传力](proofs/FrontStress.md)在固定正孔、$mg\asymp1$ 的正错配上分离了 $0\le E\le1$ 的损失。累计连续损失为 $nmg\,C(\alpha n/m^2)+o(n)$，累计跳幅为 $o(n)$。更深处的[贯穿链组估计](proofs/ChainBlocks.md)仍依赖竖力。
 * [统一急降](proofs/UniformWindows.md)与[排高表临界值](proofs/TableThreshold.md)研究更深的另一个窗口。在适当的固定带上，单个点数的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$，覆盖整带整数。这里 $1.2913021019141568998<E_*\le1.2958203125$。尚未分离该窗口的连续份额。当前没有由本目录证明的 $A(X)$ 新下界。
 * [一阶经验测度](proofs/BoundaryDerivative.md)与[跨点数交换](proofs/Marginal.md)证明，在同一固定正孔带、有界亏损的条件下，点数改变量 $u$ 趋于无穷且 $|u|=O(\sqrt n)$ 时，扣除体项和表面项的增量是 $o(\sqrt n |u|)$。可将单次足够大的真跳传给同一间距附近一整段整数。该推论需要一个起始真跳。
 
