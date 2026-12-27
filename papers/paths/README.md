@@ -54,6 +54,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Even returns](EvenReturns.md) and [the bound at high score](ThinPressure.md) give a common induced rotation and a path inequality at unbounded even orders. On an infinite family the loss is of order $1/k$ on an interval of width of order $k^{-7}$, for both the closed and the strict comparison at its right endpoint.
 
+[方心受力](CentralRays.md)给出了参数 $2$ 数列在更宽范围内可能出现真跳的必要条件。若 $T_n-t=o(n^{-17/12})$ 处发生真跳，则任一最优构型的每个非负平衡应力至少有四分之一的归一化接触功集中到方心。方心的极限受力只沿六条射线传递，穿过方心的竖向力还会提高这个比例的下界。尚未排除这种受力。
+
+[Central forces](CentralRays.md) proves concentration of at least a quarter of the contact work and a six-ray restriction on the stress at the center for a possible jump at distance $o(n^{-17/12})$ below the endpoint on the parameter $2$ sequence.
+
 [横截力和位移估计](TransverseWork.md)把参数 $2$ 的端点无跳区间扩大到 $[T_n-c n^{-29/20},T_n]$，其中 $c>0$ 为固定常数。任何真正跳跃的容量缺额必须至少为 $c' n^{1/20}$。证明在每条斜线上控制横向接触所做的功，在中央横带只要求两条边界上的单侧竖向位移界。仍需处理距端点更远的间距。
 
 [Transverse work](TransverseWork.md) gives a larger endpoint interval without genuine jumps for the parameter $2$ sequence. Its proof controls the work on contacts crossing each line by the largest projected error along that line.
