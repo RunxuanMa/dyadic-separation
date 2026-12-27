@@ -93,3 +93,11 @@ $$
 ## 负错配下的直接删除
 
 [SignedVacancy](proofs/SignedVacancy.md) 证明参数 23 的双原子真跳与 26、44 的近端点真跳处，$1\le p\le ck$ 时 $n-p$ 点严格右迹超过原点数全部闭可行者直接删除 $p$ 点后的最高分，差分别大于 $.54,1.18,.18$。后两项原点数上界引用主线提交 a098b0e。尚不知道 $n-p$ 点自身的跳幅。见[有限核验](certificates/README.md)。
+
+在参数 11 的双原子一级，直接删除的相应差大于 $.00037$。[OpeningBall](proofs/OpeningBall.md) 在 $|\mu-\mu_2|\le1/2$ 排除全部单空位匹配类的跳点。在参数 23 的四原子一级，[FourTransfer](proofs/FourTransfer.md) 在相同的有限间距 $t_4$ 得到
+$$
+     F^{\rm mat}_{n-1}(t_4)\ge D_1(t_4)>F^{\rm mat}_{n-1}(t_4+)+.18/k,
+ \qquad
+      \liminf k\big(F_n(t_4)-F_n(t_4+)\big)>.189 .
+$$
+两条单空位结果若分别换成全局无跳和全局跳幅 $>.18/k$，目前都以全平面单缺口性质为充分条件。关于原点数 $n$ 的改进不需要该性质。

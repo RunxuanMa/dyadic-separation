@@ -55,3 +55,13 @@ python3 papers/bulk-jumps/certificates/opening_segment.py
 ```
 
 前者精确核对 [OpeningBall](../proofs/OpeningBall.md) 的参数窗口和严格余量。后者生成两套候选坐标，取整后用整数检验所有潜在取等边在整个线性插值过程中的距离下界。线段上的参数下界为 $-3.42+.17u$，这组点未作得分最优化。
+
+## 参数 23 的四峰传递
+
+```bash
+python3 papers/bulk-jumps/certificates/center_ceiling.py
+python3 papers/bulk-jumps/certificates/fifteen.py
+python3 papers/bulk-jumps/certificates/copied_phase.py
+```
+
+第一项用整数求积、尾界和插值误差给出方心权差上界 0.013。第二项验证十五个窗的四种平移反射互不重叠，并核对严格者下界所需的扰动导数大于 0.016。第三项以二次域运算把四段连续相位分成 77 段，验证每段上两个可用横移的加权改进都大于 0.0417，同时核对 [FourTransfer](../proofs/FourTransfer.md) 的常数。证明中对所有严格者的分析及全平面归约独立于这三项有限核验。
