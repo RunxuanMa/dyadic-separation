@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[单缺口的径向权重](RadialVacancy.md)给出平移编号的强固性判据。只要有一个无重号、无平局的内部平移相位，使相邻标号间距全不超过 $\sqrt3$，就能排除非平凡的平方可和单缺口重排。这个结论与平行分支的 [MoveHole](https://github.com/RunxuanMa/dyadic-separation/blob/9c330cc/papers/bulk-jumps/proofs/MoveHole.md) 独立得到。尚未排除每个可用相位都有长边的情况。
+
+[Radial weights for one vacancy](RadialVacancy.md) gives a direct proof for all translated injective labels under the bond bound. The proof uses [a face inequality](../../scripts/peak_paths/radial_areas.py) and [a two-point estimate on the ring](../../scripts/peak_paths/radial_sectors.cpp).
+
 [两个极限相位](TwoLimits.md)求得参数 23 的四原子跳幅极限 $k\Delta F_n\to 23 c_1(2-\sqrt3)/16=.21091503\ldots$。此跳占去其后宽度 $\asymp k^{-7}$ 的初始窗口内全部首阶损失。对同一普通参数带中其余偶数阶，该初始窗口的总损失为 $o(1/k)$，包括起点可能有的跳幅。证明用到[长接触链判据](ContactStrings.md)、[二次域证书](../../scripts/peak_paths/two_limits.py)和[双点构造核验](../../scripts/peak_paths/two_site.py)。
 
 [Two limiting return coordinates](TwoLimits.md) gives the exact leading jump size for the four-site spacing at parameter 23. It also shows that all higher even orders in the ordinary strip lose only $o(1/k)$ on an initial interval of comparable width. [Contact strings](ContactStrings.md) gives a necessary condition on any rigid core and a test for membership in the right trace.
