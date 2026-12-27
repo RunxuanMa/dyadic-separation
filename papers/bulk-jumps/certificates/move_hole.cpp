@@ -1,9 +1,9 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
-#include <utility>
 #include <cstdio>
 #include <unordered_map>
+#include <utility>
 // The two ring checks in MoveHole.md. S scales coordinates. A sector
 // score is in units of 1/(1000*S^2). A single vertex fee uses 1/(1000*S).
 #ifdef NDEBUG
@@ -89,8 +89,10 @@ I rt(I x) {
   I lo = 0, hi = 10 * S + 1;
   while (hi - lo > 1) {
     I m = (lo + hi) / 2;
-    if (sq(m) > x) hi = m;
-    else lo = m;
+    if (sq(m) > x)
+      hi = m;
+    else
+      lo = m;
   }
   return lo;
 }
@@ -154,20 +156,22 @@ I qmin(const Cell& y, int budget, bool big) {
 }
 // Lower bound for the sum of the two sectors along one arm.
 // A bound from an unfinished parent can already prune a child.
-I one(const Cell& x, const Cell& y, int budget, bool big, I best, int mx) {
+I one(const Cell& x, const Cell& y, int budget, bool big, I best, int mx,
+      bool first) {
+  if (first && y.zmax * 1000 < BIG) return best;
   if (y.bmax * 1000 < -BORD || y.gmin > 25LL * budget * S) return best;
   I est = edge(x, y, false);
   if (est >= best) return best;
   if (y.level >= 2) est += qmin(y, budget, big);
   if (est >= best) return best;
   if (y.level >= mx) return est;
-  for (auto& u : split(y)) best = one(x, u, budget, big, best, mx);
+  for (auto& u : split(y)) best = one(x, u, budget, big, best, mx, first);
   return best;
 }
-I one(const Cell& x, int budget, bool big) {
+I one(const Cell& x, int budget, bool big, bool first = false) {
   I best = INF;
   for (int i = 0; i < 6; i++)
-    best = one(x, init(i), budget, big, best, x.level);
+    best = one(x, init(i), budget, big, best, x.level, first);
   return best;
 }
 I minz[16];
@@ -195,9 +199,17 @@ bool check(const Cell& x) {
     // the exceptional site is sufficiently close to the vacant site.
     if (!b) {
       I fb = one(x, budget, true), rb = one(flip(x), budget, true);
-      if (fb + r > 0 && rb + f > 0 && f + r + 2 * minz[budget] > 0) return true;
+      if (one(x, budget, false, true) + r > 0 &&
+          one(flip(x), budget, false, true) + f > 0 && fb + r > 0 &&
+          rb + f > 0 && f + r + 2 * minz[budget] > 0)
+        return true;
     }
-    if (x.level >= MAXL) return false;
+    if (x.level >= MAXL) {
+      printf("FAIL X %lld %lld  budget %d\n", x.p[0].first, x.p[0].second,
+             budget);
+      fflush(stdout);
+      return false;
+    }
   }
   for (auto& u : split(x))
     if (!check(u)) return false;
