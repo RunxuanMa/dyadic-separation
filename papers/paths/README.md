@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[有限网格上的修正](FiniteRecovery.md)将实际中位标号的得分误差压到 $O(k^{-3/2})$。若 ExtraRows 的窗口无真跳，最优者必须使用至少 $c\sqrt k$ 组不同的中位标号。证明利用[成对横边的有限步修正](PairedCorrection.md)，附[整数检查](../../scripts/peak_paths/paired_correction.py)。
+
+[Finite recovery](FiniteRecovery.md) bounds the score error by $O(k^{-3/2})$ in the original distance sum, using [bounded propagation of paired corrections](PairedCorrection.md). This counts how many different placements would be needed for a continuous decline.
+
 [从远离峰心的质量收回间距](PressureRecovery.md)证明所有有界损失的全局最优者及逼近严格右迹者，其归一化得分损失都等于实际中位标号的价格之和加 $o(1)$。如果弥散质量会造成首阶损失，就能在严格更大的间距上恢复这部分得分。还须控制最优中位标号的移动和同分换支。
 
 [Pressure recovery](PressureRecovery.md) gives a two-sided score identity at the actual median indices by constructing a strictly better competitor whenever a positive part of the normalized loss would come from distant mass.
