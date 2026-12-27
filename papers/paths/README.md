@@ -97,6 +97,10 @@ $$
 
 [一般相位问题的分类](PhaseFrontier.md)适用于任意固定互素初值。对每个初值，极限最优质量在正参数内部至多有一个不连续点。一个整数递推给出它是否出现及其所在位置。在另一族显式初值上，相应的等权原子数趋于无穷。这里的极限是先固定初值，再令 Pell 序号趋于无穷。极限的不连续点数量没有给出有限点数下真跳跃次数的上界。
 
+[增长缺额下的精确点数](FullCount.md)使用[反射格上的转向估计](ThinLifts.md)。设单位分离的方形边长为 $L$，$d=1+(P(L)-n)_+\le L^{1-\epsilon}$，$M,k$ 是 $2L,2L/\sqrt3$ 的最近整数。充分大时有 $n\le n_0=\lceil(M+1)(k+1)/2\rceil$。取等则所有点都与同一奇偶类三角格逐点配对，最大物理误差为 $O_\epsilon(d/L)$。此结论覆盖所有可行构型。证明迭代地把已匹配的外围替换为理想格，最后在局部极限中消去剩下的缺陷。它给出研究端点附近全部竞争构型的标签，仍需另证接触网络可以增距或给出最优值比较。
+
+[Exact population bound](FullCount.md) and [the displacement estimate](ThinLifts.md) give complete triangular labels for every packing at the full integer population, uniformly up to any fixed power deficit $d\le L^{1-\epsilon}$. The maximum error is $O_\epsilon(d/L)$ at unit separation.
+
 [增长缺额下的匹配与计数](LatticePhases.md)把论文 IV 的格点周期限制推广到随边长增长的缺额。对任意固定 $0<\beta<1/2$，在 $X<n\le 2X$ 中，能在某个可行间距 $s$ 满足 $P(1/s)-n\le n^\beta$ 的点数仅有 $X^{2\beta+o(1)}$ 个。这是可行性限制，全体点数的跳跃问题需要研究更大的缺额。
 
 [缺陷圆盘和装箱临界边长](DefectCircles.md)进一步给出首项精确的[整数点数分布律](CapacityLaw.md)。记 $d_n=\mathcal P(1/T_n)-n$。对 $H\to\infty$、$H=o(\sqrt X)$，
