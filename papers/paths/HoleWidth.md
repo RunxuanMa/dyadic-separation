@@ -2,6 +2,8 @@
 
 In the negative mismatch case of [DiagonalChannels](DiagonalChannels.md), the leading coefficient of the critical side is selected by the **projected width** of the hole. We give its entire sequence of steps near saturation. The arithmetic includes both families of upper records of the rotation by $1/\sqrt3$. The comparison uses the original distance sum and tests all competitors. A discontinuity in the coefficient as a function of the limiting **area fraction** is distinct from a right drop of $F_n$ at fixed $n$.
 
+[Alternating cuts](AlternatingCuts.md) improves the construction at the even records and proves a sharp second order estimate as the projected width approaches the lower endpoint of a step.
+
 ## 1. The coefficient and the score comparison
 
 Put $s=\sqrt3,\ \alpha=s/2,\ z_0=1/s$. In the centered unit square use the unique continuous optimal density of [WeightedSurface §1](WeightedSurface.md) with cap $1/A$. Uniqueness also follows by averaging two optimizers, since their average must saturate the cap on a set and vanish elsewhere. Write $K_A$ for its closed convex central hole. With $b=1-A$ let

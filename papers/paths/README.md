@@ -73,6 +73,15 @@ $$
 
 [The width of the hole](HoleWidth.md) determines the entire sequence of first-order coefficients near saturation on the tall-grid side. The two arithmetic families satisfy $3p^2-q^2=2,3$. [Exterior coordinates](ExteriorCoordinates.md) give real lattice labels outside small disks and bound the sum of squared changes there by $O(d^2/m)$. The tilted cuts and the upper records are tested in [hole_width.py](../../scripts/weighted_flux/hole_width.py).
 
+[交替割线](AlternatingCuts.md)求出其中一族门槛的精确二阶项。固定充分大的 $q+\sqrt3 p=(1+\sqrt3)(2+\sqrt3)^l$，在 $W(b)$ 从上方趋于 $p-q/\sqrt3$ 时，高分构型的最小边长为
+$$
+ m+\frac{\sqrt3 q}{p+\sqrt3 q}g
+          -\frac{4pq}{(p+\sqrt3 q)^3}g^2+o(g^2).
+$$
+交替使用全步和零步使二阶缩短量加倍。上界先用镜面两边的平均确定极限位移，再用行列式控制斜带上的平方增量。对每个大点数，这一侧的多段下降可以进一步限制在宽度 $o(g^2/n)$ 内，见该文第 8 节的参数范围。这里的下降仍含连续损失。
+
+[Alternating cuts](AlternatingCuts.md) doubles the quadratic gain at the even upper records and proves the sharp coefficient as the projected width tends to the record from above. The converse applies to all competitors in a growing deficit range. [The checks](../../scripts/weighted_flux/alternating.py) include the step counts over the double period.
+
 ## 整排弯曲与最优得分
 
 取 $g=m-\sqrt3 k/2>0$，设 $mg\to\infty$、$g\le m^{-\epsilon}$，面积参数 $\sqrt3 n/(2\ell^2)$ 从下方趋于 1。记 $E=2(m-\ell)/g^2$。对 $0\le E\le1$，[单前沿的得分定理](BendingScore.md)给出
@@ -170,6 +179,7 @@ g++ -std=c++17 -O3 check.cpp -o /tmp/weighted-check
 /tmp/weighted-check wall.txt diag.txt mixed.txt
 python3 channels.py
 python3 hole_width.py
+python3 alternating.py
 python3 clear_channels.py
 python3 fans.py
 python3 bending.py
