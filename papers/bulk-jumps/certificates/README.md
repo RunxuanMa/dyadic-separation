@@ -33,3 +33,16 @@ python3 papers/bulk-jumps/certificates/signed_grid.py
 第一项用有理数对表示 $\mathbb Q(\sqrt3)$，核对 [SignedVacancy](../proofs/SignedVacancy.md) 三个相位见证的水平余量、方差、分离参数及得分比较最后的常数。单层还用区间交长度复算方差，两层分别检查两种顺序。$\Phi$ 的界来自正文引用的既有证明。
 
 第二项独立生成三张实际网，各删一个点。取指数 $j=4$，对 $D=23,26,44$ 分别留下 27989、104747、217183 点。坐标取有理数，边长改为 $Mk$，用整数逐条检查 83294、312941、649677 对短边及所有点的墙约束、位移界，再用位移界处理非近邻。得到实际归一参数分别大于 $.50,1,7.40$。本项取最接近目标相位的正权格步，未优化正原子的物理位置，验证的是实际可行性。没有在这三个样本网格上声称最优性或得分下界。
+
+## 参数 11 和方心得分权
+
+在仓库根目录运行下列两个标准库程序。
+
+```bash
+python3 papers/bulk-jumps/certificates/center.py
+python3 papers/bulk-jumps/certificates/eleven.py
+```
+
+[center.py](center.py) 核验[方心权差](../proofs/CenterWeight.md)的下界 0.00014，保留区间的两指标上限为 120 和 16000，分别计算近区积分、长条误差及全尾界。[eleven.py](eleven.py) 使用 [signed.py](signed.py) 的二次域运算核验[单缺口比较](../proofs/Eleven.md)的十原子位置与右开方向，穷举 38 个有序带符号偏移，核对远处标号的费用余量。两个程序都未对全平面单缺口作枚举或验证。
+
+[signed_grid.py](signed_grid.py) 也用整坐标验证了参数 11 的一组有理扰动。在第 4 项的 54466 个点上检查了 162460 个局部点对，得到缩放间距参数严格大于 $-3.42$。该样本只核验分离度。

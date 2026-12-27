@@ -48,7 +48,14 @@ def build(x, y, j, level100):
         # center in thousandths, rounded to the closest edge midpoint
         pair(a, (center*N)//1000, amount)
 
-    if D == 23:
+    if D == 11:
+        # A rational perturbation in the direction of Eleven (4).
+        for a, b in holes:
+            if 2*b < N:
+                pair(a, b, -877)
+        for center in [145, 250, 355]:
+            place(0, center, 873)
+    elif D == 23:
         a, b = min(holes, key=lambda ab: ab[1])
         assert 50*N < 1000*b < 60*N
         pair(a, b, -620)
@@ -77,7 +84,7 @@ def build(x, y, j, level100):
     # Each reflected
     # pair uses its total mass in hundredths.
     r200 = sum(weights[0])
-    assert r200 == {23: 1860, 26: 2800, 44: -600}[D]
+    assert r200 == {11: 1730, 23: 1860, 26: 2800, 44: -600}[D]
     assert all(sum(w) == r200 for w in weights)
     H0 = 200*N
     q = []
@@ -141,7 +148,7 @@ def build(x, y, j, level100):
     assert count == ((M+1)*(k+1)+1)//2-1
     # Non-neighbors have original distance at least 1.4 sqrt(d).
     assert min(2*M, 3*k)*5 > 7*(isqrt(d)+1)
-    num = 100*d*N*scale + level100*(W+k)
+    num = 100*d*N*scale + level100*(W+k if level100 >= 0 else W)
     mul = 100*d*N*scale
     assert 100*num < 102*mul
     assert minimum*mul**2 > d*den0**2*num**2
@@ -150,6 +157,7 @@ def build(x, y, j, level100):
 
 
 if __name__ == "__main__":
+    build(1, 2, 4, -342)
     build(-2, 3, 4, 50)
     build(1, 3, 4, 100)
     build(2, 4, 4, 740)
