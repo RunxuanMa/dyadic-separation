@@ -9,12 +9,15 @@
 * [平方根折点](proofs/RootTurns.md)给出 $V(n)\to\infty$，故 $K(n)\to\infty$，沿全部整数成立。每个给定的固定正整数 $r$ 和每个充分大的 $n$，都可在指定的接近饱和但有固定正孔的密度带内找到 $r$ 个不同的 $t=1/m$。各点的平方根损失系数为 $\Theta_r(n^2)$。
 * [连续损失](proofs/ContinuousTurns.md)给出这些点各自都有宽度 $\asymp_r n^{-2}$ 的无跳窗口，窗口中的实际下降为 $\asymp_r n$。若先固定 $m^2-3q^2=1$ 的网格，窗口可同时覆盖整带 $\Theta(m^2)$ 个点数，累计纯连续损失 $\asymp m^4$。
 * [统一急降](proofs/UniformWindows.md)与[排高表临界值](proofs/TableThreshold.md)研究更深的另一个窗口。在适当的固定带上，单个点数的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$，覆盖整带整数。这里 $1.2880981976<E_*\le1.298125$。尚未分离该窗口的连续份额。当前没有由本目录证明的 $A(X)$ 新下界。
+* [一阶经验测度](proofs/BoundaryDerivative.md)与[跨点数交换](proofs/Marginal.md)证明，在同一固定正孔带、有界亏损的条件下，点数改变量 $u$ 趋于无穷且 $|u|=O(\sqrt n)$ 时，扣除体项和表面项的增量是 $o(\sqrt n |u|)$。可将单次足够大的真跳传给同一间距附近一整段整数。该推论需要一个起始真跳。
 
 ## 证明顺序
 
 1. [自由边指定相位的拼接](proofs/RegisteredEdge.md)、[外部逐点位移界](proofs/NoBubbles.md)和[固定空洞带比较](proofs/BulkComparison.md)给出整数压缩开始时、所有实际全局最优者的外部位移极限。分组缺数论证见[有界错配时的得分第 4 节](proofs/BoundedScore.md)。
 2. [穿过孔的截段功估计](proofs/SlitWork.md)排除带竖向反力的自应力。[连续下折](proofs/ContinuousTurns.md)将平均下降与无跳结论相连。
 3. [精确贴墙带](proofs/PinnedStrip.md)将底、顶附近的小位移压为严格零。[平方根折点](proofs/RootTurns.md)辨认所有强制接触，定位下折并给出系数双边界。
+
+跨点数的另一条证明从[自由边平均点数修正](proofs/FreeMass.md)开始。将格相位同时带入自由边的局部极限，沿任意格向量平移内层后再接合，可确定改点数的极限代价及经验势的一阶项。这条论证不需要先证明折点。
 
 ## 其他研究路线可复用的部分
 

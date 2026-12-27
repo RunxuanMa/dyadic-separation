@@ -33,3 +33,21 @@ $$
 先取 $0<\epsilon<1$ 和 $0<\eta<E_*$，再取一个离一足够近、固定且不含一的面积带。对每个充分大的 Pell 网格，该带内所有整数点数在 $E_* -\eta$ 至 $E_*+\eta$ 的同一个区间，扣掉左端跳幅后的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$。这一区间的 $t$ 长度是 $(\eta/4+o(1))m^{-4}$。证明见 [TableThreshold](proofs/TableThreshold.md)。
 
 在 [HoleRounds](../paths/HoleRounds.md) 给出的固定幂次带上，$0\le m-1/t\le Dg^2$，$D$ 为足够大的常数，跨点数的总损失为 $\Theta(m^{5-2^{1-j}})$。由 [IntegerPaths 第 2 节](proofs/IntegerPaths.md)，控制平均竖力积分与最短贯穿链积分将足以强迫正密度真跳。这里尚未得到所需的两个上界。
+
+## 同一间距的点数增量
+
+只要求 $|m-\ell|+|\alpha k-\ell|=O(1/\ell)$，$t=1/\ell$，$a=\alpha n/\ell^2$ 在固定且充分接近一、不含一的内闭区间。取闭约束或严格右迹 $\diamond$，写 $D_n^\diamond=\mathcal B_n(\ell)-F_n^\diamond(t)$。若 $D_n^\diamond=O(n)$，有
+
+$$
+ D_{n+u}^\diamond-D_n^\diamond=o(\ell |u|)
+           \qquad (|u|\to\infty,\ |u|=O(\ell)).
+$$
+
+有界整数 $u$ 的误差仅证为 $O(\ell |u|)$。对 $|u|\to\infty$ 且 $|u|=o(\ell)$，实际得分增量为
+$$
+ u\left(n\tau_a+\frac{n}{\ell}\frac{\alpha}{a}
+                        (1+1/\sqrt3)(B_a+a B'_a)\right)+o(\ell |u|).
+$$
+其依据是[自由边平均点数修正为零](proofs/FreeMass.md)和[实变量表面项导数的辨认](proofs/BoundaryDerivative.md)。这些公式包含改变点数后的最优化。
+
+若右迹亏损 $D_n^+=O(n)$，且 $h_n=F_n(t)-F_n(t+)$ 满足 $h_n/\ell\to\infty$，则同一 $t$ 上有一整段以 $n$ 为中心的连续整数，均有至少 $h_n/2$ 的真跳。该段半宽与 $h_n/\ell$ 之比还能趋于无穷。若每个充分大的 Pell 网格有一个 $h_n\ge cn$ 的这种起始点，将推出 $A(X)/\sqrt X\to\infty$。当前这只是[跨点数推论](proofs/Marginal.md)中的条件结论。
