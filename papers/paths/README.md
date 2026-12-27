@@ -14,6 +14,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Two countable rotation orbits](PhaseCodes.md) restrict all competitors within an arbitrary fixed multiple of $1/k$ of the reference optimum on every primitive even ordinary orbit. The proof combines an [exact affine test](../../scripts/peak_paths/phase_codes.py) with a quantitative estimate on finite grids.
 
+[三排支撑的排除](ThreeRows.md)给出了新的无跳判据。存在绝对常数 $L_*,\epsilon_*>0$，若某个全局最优构型在宽度 $L_*t$ 的竖条中全部落在距上下墙之一至多 $(\sqrt3+\epsilon_*)t$ 的范围内，则该间距没有真跳。允许最近墙一排任意离墙与断开。证明对每个断口比较缺少的刚性约束和新增的支撑，再用严格转角排除取等的局部图形。尚未从点数和间距单独推出所需的深度界。
+
+[Three rows](ThreeRows.md) rules out rigid crossings of long passages up to some absolute depth strictly greater than $\sqrt3$ in separation units. It covers short, disconnected chains of sites near the wall and arbitrary gaps between them.
+
 [近墙接触链的长度上界](WallChains.md)允许近墙点离墙。在深度刚超过 $\sqrt3$ 的严格转弯长链和墙之间，最近墙一排的连续接触长度有绝对上界。结合下一条可知，任何这样的长刚核都必须反复断开近墙接触，并在不同的接触分量中反复离墙。
 
 [Breaking the wall row](WallChains.md) bounds every chain of contacts along the near-wall row even when some of those sites are strictly off the wall. This forces many separate components along a putative long passage.
