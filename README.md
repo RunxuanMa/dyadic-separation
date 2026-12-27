@@ -2,9 +2,9 @@
 
 Runxuan Ma · Research manuscripts · 研究稿
 
-The starting problem is to maximize the sum of pairwise Euclidean distances in a square as the required minimum separation increases. Papers I and II give exact examples and a general theory. Papers III and IV study the geometry of the feasible packings. Paper V returns to the global maximum at large populations.
+The starting problem is to maximize the sum of pairwise Euclidean distances in a square as the required minimum separation increases. Papers I and II give exact examples and a general theory. Papers III and IV study the geometry of the feasible packings. Paper V returns to the global maximum at large populations. Paper VI proves a square-root lower bound on the number of genuine jumps along an explicit sequence.
 
-本系列从正方形内的距离和最大化出发。论文 I 与 II 给出精确分类和一般理论。论文 III 研究固定容器内完全卡塞的构型数量与密度，论文 IV 研究近最密堆积。论文 V 利用这些几何问题中发展出的工具，研究大点数下全局最优值的跳跃和连续下折。
+本系列从正方形内的距离和最大化出发。论文 I 与 II 给出精确分类和一般理论。论文 III 研究固定容器内完全卡塞的构型数量与密度，论文 IV 研究近最密堆积。论文 V 利用这些几何问题中发展出的工具，研究大点数下全局最优值的跳跃和连续下折。论文 VI 沿显式点数序列证明真跳跃次数的平方根下界。
 
 | Paper · 论文 | English | 中文 |
 |:--|:--|:--|
@@ -13,10 +13,11 @@ The starting problem is to maximize the sum of pairwise Euclidean distances in a
 | III | [The Number and Density Spectrum of Jammed Equal-Disk Packings in a Square](papers/jamming/paperIII.pdf) · [TeX](papers/jamming/paperIII.tex) | [正方形内等圆卡塞堆积的数量与密度谱](papers/jamming/paperIII-zh.pdf) · [TeX](papers/jamming/paperIII-zh.tex) |
 | IV | [A sharp boundary term and stability for point packings in a square](papers/surface/paperIV.pdf) · [TeX](papers/surface/paperIV.tex) | [正方形内点堆积的尖锐边界项与稳定性](papers/surface/paperIV-zh.pdf) · [TeX](papers/surface/paperIV-zh.tex) |
 | V | [Jumps and Downward Turns in the Maximum Distance Sum in a Square](papers/jumps/paperV.pdf) · [TeX](papers/jumps/paperV.tex) | [正方形内最大距离和的跳跃与向下折点](papers/jumps/paperV-zh.pdf) · [TeX](papers/jumps/paperV-zh.tex) |
+| VI | [Many Jumps of the Maximum Distance Sum in a Square](papers/paths/paperVI.pdf) · [TeX](papers/paths/paperVI.tex) | [正方形内最大距离和的多次跳跃](papers/paths/paperVI-zh.pdf) · [TeX](papers/paths/paperVI-zh.tex) |
 
-Both editions of Paper V use the [shared manuscript source](papers/jumps/paperV-body.tex). The [build instructions](#building-the-manuscripts) cover the five papers, two supplements and two research notes. In both languages the author declares no relevant financial or non-financial competing interests. Manuscripts and supplements distinguish written proofs from computational checks and Lean results. See the [verification record](VERIFICATION.md).
+Each pair of editions shares the formulas in [Paper V's source](papers/jumps/paperV-body.tex) or [Paper VI's source](papers/paths/paperVI-body.tex). The [build instructions](#building-the-manuscripts) cover the six papers, two supplements and two research notes. In both languages the author declares no relevant financial or non-financial competing interests. Manuscripts and supplements distinguish written proofs from computational checks and Lean results. See the [verification record](VERIFICATION.md).
 
-论文 V 的两种语言共用同一份正文和公式。五篇论文、两份补充材料和两份研究札记均提供中英文 PDF 与源码。作者声明无与论文相关的经济或非经济利益冲突。解析论证、有限计算和 Lean 证明的范围见[核验记录](VERIFICATION.md)。
+论文 V 和 VI 各自的两个版本均共用正文源码。六篇论文、两份补充材料和两份研究札记均提供中英文 PDF 与源码。作者声明无与论文相关的经济或非经济利益冲突。解析论证、有限计算和 Lean 证明的范围见[核验记录](VERIFICATION.md)。
 
 | Supplements and notes · 补充材料与札记 | English | 中文 |
 |:--|:--|:--|
@@ -42,15 +43,15 @@ Let $J(n)$ count interior spacings with a strict right drop of the optimal value
 | Question · 问题 | Status · 结论 |
 |:--|:--|
 | Do arbitrarily large populations have a jump? · 是否有无穷多个不同点数发生真跳跃？ | **Yes.** The [parameter-39 sequence](papers/square/InfiniteJumps.md) has $J(n)>0$ for every sufficiently large member. **已证明。** |
-| How many jumps and downward turns occur together? · 两类事件的总数如何增长？ | [Joint lower bound](papers/square/FiniteProof.md) $J(n)+K(n)\ge c n^{1/4}$ for every sufficiently large $n$. **对所有充分大的点数成立。** |
-| Can a single population have arbitrarily many different jump spacings as $n$ varies? · 同一点数下的真跳跃次数能否任意大？ | **Yes · 有。** [Moving window](papers/paths/MovingPeak.md) gives $J(n)\ge c\sqrt n$ on the same parameter-39 sequence. |
+| How many jumps and downward turns occur together? · 两类事件的总数如何增长？ | [Analytic estimate](papers/paths/ResonantTurns.md) $J(n)+K(n)\gg\sqrt n/\log^A n$ for every sufficiently large $n$. The [Lean bound](papers/square/FiniteProof.md) has exponent $1/4$. **对所有充分大的点数成立。** |
+| Can a single population have arbitrarily many different jump spacings as $n$ varies? · 同一点数下的真跳跃次数能否任意大？ | **Yes · 是。** [Paper VI](papers/paths/paperVI.pdf) gives $J(n)\ge c\sqrt n$ on the same parameter-39 sequence. |
 | Does $J(n)\to\infty$ through all populations? Is $K(n)$ unbounded? · 是否所有大点数的跳跃次数均趋于无穷？下折点数是否无界？ | Both remain open. 两者仍未解决。 |
 
 [Proof and replay guide · 证明及核验说明](papers/paths/README.md) · [Full loss decomposition · 全窗口损失分解](papers/paths/WholePeak.md)
 
-For $M+\sqrt3 k=(3+4\sqrt3)(2+\sqrt3)^{2j}$ and $n=(M+1)(k+1)/2$, the proof gives $\Theta(k)$ distinct interior jumps larger than $100/k$ in a window of width $\Theta(k^{-8})$ for all sufficiently large $j$. The [high endpoint](papers/paths/Endpoint.md) itself is a [point of continuity](papers/paths/LowPeak.md). These are research proofs with finite certificates. End-to-end Lean verification remains open.
+For $M+\sqrt3 k=(3+4\sqrt3)(2+\sqrt3)^{2j}$ and $n=(M+1)(k+1)/2$, the proof gives $\Theta(k)$ distinct interior jumps larger than $300/k$ in a window of width $\Theta(k^{-8})$ for all sufficiently large $j$. The [high endpoint](papers/paths/Endpoint.md) itself is a [point of continuity](papers/paths/LowPeak.md). These are research proofs with finite certificates. End-to-end Lean verification remains open.
 
-沿同一条 Pell 序列，充分大的每一项都有 $\Theta(k)$ 个跳幅大于 $100/k$ 的跳点集中在宽度为 $\Theta(k^{-8})$ 的区间内。整个高峰窗口内，跳幅之和趋于大于 $5.7$ 的常数，最大跳幅为 $\Theta(k^{-1})$，连续损失趋于零。高峰类最大间距 $b$ 本身是连续点。证明包含有限计算证书，尚未全部形式化。
+沿同一条 Pell 序列，充分大的每一项都有 $\Theta(k)$ 个跳幅大于 $300/k$ 的跳点集中在宽度为 $\Theta(k^{-8})$ 的区间内。整个高峰窗口内，跳幅之和趋于大于 $5.7$ 的常数，最大跳幅为 $\Theta(k^{-1})$，连续损失趋于零。高峰类最大间距 $b$ 本身是连续点。证明包含有限计算证书，尚未全部形式化。
 
 A disappearing feasible component causes a jump only if no globally maximizing configuration is accessible from larger spacings. The [rigid-cell construction](papers/square/CentralRoom.md) illustrates why counting jammed arrangements alone does not determine the global jump count. Paper V's distribution law weights events by widths of supporting slope intervals.
 
@@ -130,7 +131,7 @@ Let $J(n)$ count interior spacings with $F_n(t)>F_n(t+)$ and $K(n)$ count contin
 $$
   M+k\sqrt3=(3+4\sqrt3)(2+\sqrt3)^{2j},\qquad n=(M+1)(k+1)/2 .
 $$
-For every sufficiently large $j$, an explicit interior spacing $t_j<T_n$ satisfies $F_n(t_j)-F_n(t_j+)\ge1/(100k)$. The argument compares an attainable score with every strictly more separated packing. See the [proof dependencies and finite checks](VERIFICATION.md#infinitely-many-populations-with-jumps). This is an analytic proof with integer interval checks. The full result has no Lean replay here. Whether $J(n)$ is unbounded remains open.
+For every sufficiently large $j$, an explicit interior spacing $t_j<T_n$ satisfies $F_n(t_j)-F_n(t_j+)\ge1/(100k)$. The argument compares an attainable score with every strictly more separated packing. See the [proof dependencies and finite checks](VERIFICATION.md#infinitely-many-populations-with-jumps). This is an analytic proof with integer interval checks. The full result has no Lean replay here. The subsequent [Paper VI](papers/paths/paperVI.pdf) proves $J(n_j)\gg\sqrt{n_j}$ using the [score intervals and induced rotation](papers/paths/ScoreSteps.md). Divergence over all integers remains open.
 
 * **Lean results.** At any jump, $1/100<t\sqrt n\le 2+t$. The loss per unordered pair is at most $24t\le96/\sqrt n$. The [transport proof](Separation/JumpSize.lean) uses a pair of thin strips and a maximum-cardinality packing. For every sufficiently large square grid a strictly feasible competitor gains at least $n^2/(2\cdot10^{11})$ in the unordered sum. [Staggered rows](Separation/JumpLocal.lean) give arbitrarily many distinct internal spacings with disappearing isolated configurations at a single population.
 * **Global count in Lean.** For every sufficiently large $n$, $J(n)+K(n)\ge c n^{1/4}$ for some absolute $c>0$. The [unconditional theorem](Separation/JumpGrowth.lean) uses finite grids to prove the approximation and curvature estimates. Consequently $\max(J(n),K(n))\to\infty$.
@@ -294,7 +295,7 @@ The [proof index](papers/polytopes/AUDIT.md#numbered-results-in-sections-15) cov
 
 Run the following commands from the repository root using TeX Live with pdfLaTeX, XeLaTeX, Latin Modern, Noto Serif CJK SC, Noto Sans CJK SC, DejaVu Sans Mono, TikZ and the standard LaTeX packages. The [Paper III instructions](papers/jamming/README.md) also cover its BibTeX files and figure sources.
 
-在仓库根目录运行下列命令。论文 IV 的两版各自含图。论文 V 的两个入口必须与 `paperV-body.tex` 保存在同一目录。两份四次根札记共用图形源码，保留原中文 PDF 名称。编译文稿不会运行证明程序。
+在仓库根目录运行下列命令。论文 IV 的两版各自含图。论文 V 和 VI 的两个入口各与相应的正文源码放在同一目录。两份四次根札记共用图形源码，保留原中文 PDF 名称。编译文稿不会运行证明程序。
 
 ```bash
 bash scripts/papers.sh
@@ -312,7 +313,8 @@ bash scripts/papers.sh
   build_tex pdflatex papers/square/TwelveSites.tex
   for src in papers/square/{UnitSquareDistances-zh,OnlineResource1-zh,TwelveSites-zh,SquareJumps,SquareJumps-zh}.tex \
              papers/polytopes/SeparationPolytopes-zh.tex \
-             papers/surface/paperIV{,-zh}.tex papers/jumps/paperV{,-zh}.tex; do
+             papers/surface/paperIV{,-zh}.tex papers/jumps/paperV{,-zh}.tex \
+             papers/paths/paperVI{,-zh}.tex; do
     build_tex xelatex "$src"
   done
   for stem in SquareFourthLean SquareFourthLean-en; do

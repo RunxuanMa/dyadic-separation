@@ -1,6 +1,6 @@
 # Verification record
 
-## Papers IV and V proof dependencies
+## Papers IV, V and VI proof dependencies
 
 The [bilingual index](README.md) links both editions of each paper. The references below identify the underlying arguments and the scope of existing checks. Typesetting either edition runs no mathematical verification.
 
@@ -8,12 +8,15 @@ The [bilingual index](README.md) links both editions of each paper. The referenc
 |:--|:--|
 | IV · [English](papers/surface/paperIV.pdf) · [中文](papers/surface/paperIV-zh.pdf) | The [boundary estimate](papers/square/SquareSurface.md), [orientation and replacement inequalities](papers/square/WallFlux.md), and [global matching](papers/square/SurfaceMatching.md) are written arguments with the finite inequalities documented [below](#defect-exchanges-and-reflected-counts). The [seven staggered families](papers/square/ResidualRows.md) and [four full-row families](papers/square/RowEndpoints.md) concern sufficiently large members. The bound is one-sided. |
 | V · [English](papers/jumps/paperV.pdf) · [中文](papers/jumps/paperV-zh.pdf) | The [joint count](#square-jumps) and weighted distribution have finite-grid proofs in Lean. Section 3 presents an analytic treatment of the distribution. Sections 5–7 use Paper IV, [two peaks](papers/square/TwoPeaks.md), [phase separation](papers/square/PeakSeparation.md), [localization](papers/square/PeakLocalization.md) and [the final comparison](papers/square/InfiniteJumps.md). The [infinite sequence](#infinitely-many-populations-with-jumps) has a written proof with finite checks and a partial Lean development. |
+| VI · [English](papers/paths/paperVI.pdf) · [中文](papers/paths/paperVI-zh.pdf) | The [global competition estimates](papers/paths/MovingPeak.md), [integer certificate](papers/paths/PathBound.md) and [induced rotation](papers/paths/ScoreSteps.md) yield the square-root jump lower bound on a subsequence. The [Lean supplement](papers/paths/lean/README.md) covers the score-cover lemma and implications of the analytic window input. |
 
-论文 IV 的尖锐一次项针对统一上界，端点唯一性结论针对指定族中充分大的成员。论文 V 的分布定理统计支撑斜率的宽度。参数 39 的一列点数给出无穷多个不同的 $n$ 满足 $J(n)>0$。后续[移动窗口证明](papers/paths/MovingPeak.md)对同一序列给出 $J(n)\gg\sqrt n$。$K(n)$ 是否无界仍未解决。两篇均未声称全文已由 Lean 验证。
+论文 IV 的尖锐一次项针对统一上界，端点唯一性结论针对指定族中充分大的成员。论文 V 的分布定理统计支撑斜率的宽度。参数 39 的一列点数给出无穷多个不同的 $n$ 满足 $J(n)>0$。后续[移动窗口证明](papers/paths/MovingPeak.md)对同一序列给出 $J(n)\gg\sqrt n$。$K(n)$ 是否无界仍未解决。论文 IV 至 VI 均未声称全文已由 Lean 验证。
 
 ## Many genuine jumps on one grid
 
 See the [bilingual replay guide](papers/paths/README.md) for all commands. The [weighted path estimate](papers/paths/PathBound.md) uses integer tests at 1,890 phase vertices. It feeds into [the moving comparison](papers/paths/MovingPeak.md), which gives a square-root lower bound on the parameter 39 sequence. The estimates for arbitrary competing packings, interpolation on phase cells and passage to the limit are written proofs. The finite certificate has 9,941 strict leaves and 60 leaves using an analytic inequality. A second arithmetic implementation checks 19,601 pooled return columns.
+
+The [score steps](papers/paths/ScoreSteps.md) use [returns.py](scripts/peak_paths/returns.py) for the return map and one-dimensional quadratures. On $.445<h<.48$ the jumps larger than $300/k$ have total size above $.29$, and continuous decrease together with jumps at most $200/k$ costs $O((\log k)/k)$. The grouping of several skipped levels into one jump uses the analytic range argument in Paper VI §6.
 
 The [endpoint calculation](papers/paths/Endpoint.md) adds 342 crossing vertices, 16 single reflected pairs and one double pair, ten strict tests on chains, a unique four-row extremum and a sweep of the corner construction. [The low score and velocity proof](papers/paths/LowPeak.md) and the [full loss decomposition](papers/paths/WholePeak.md) distinguish score continuity at the maximum separation of the high class from the many jumps strictly below it. Section 7 of the latter uses additional integer comparisons in [the score check](scripts/check_vacancy_score.py). These arguments have no end-to-end Lean claim.
 

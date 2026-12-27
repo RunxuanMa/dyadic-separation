@@ -1,6 +1,8 @@
 # Many genuine jumps for one population · 同一点数下的多次真跳跃
 
-Runxuan Ma · Research notes · 研究札记
+Runxuan Ma · Paper VI and research notes · 论文 VI 及研究札记
+
+[English PDF](paperVI.pdf) · [中文 PDF](paperVI-zh.pdf) · [Shared source · 共用源码](paperVI-body.tex) · [Build from the repository root · 编译说明](../../README.md#building-the-manuscripts)
 
 For the population in the parameter 39 construction of Paper V, the number of genuine right drops is at least a constant times the square root of the population, for all sufficiently large terms of that sequence. The proof uses [a finite extremal inequality](PathBound.md) and [estimates for all competing packings](MovingPeak.md). The [full loss decomposition](WholePeak.md) also gives $\Theta(k)$ jumps larger than $100/k$ in a specified interval, and [the low-peak argument](LowPeak.md) proves continuity at the maximum separation of the high class. The [jump sizes](ScoreSteps.md) have an additional restriction from an induced rotation. In a second, overlapping interval there are $\Theta(k)$ jumps larger than $300/k$ with total size greater than $.29$. The integer certificate, its scope, and replay commands are given below. This is a research manuscript. The global argument has not been verified end to end in Lean.
 

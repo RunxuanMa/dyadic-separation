@@ -1,0 +1,885 @@
+% Source for both editions. Compile paperVI.tex or paperVI-zh.tex with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[no-math]{fontspec}
+\ifzh
+  \long\def\bi#1#2{#2}
+  \setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]
+  \setsansfont{Noto Sans CJK SC}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus 1pt
+  \linespread{1.11}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\figurename}{图}
+\else
+  \long\def\bi#1#2{#1}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \linespread{1.04}
+\fi
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,booktabs,titlesec,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{muted}{HTML}{526A7B}
+\def\papertitle{\bi{Many Jumps of the Maximum Distance Sum in a Square}{正方形内最大距离和的多次跳跃}}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Runxuan Ma},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}\bi{Many jumps of the maximum distance sum}{正方形内最大距离和的多次跳跃}}
+\fancyhead[R]{\sffamily\small\color{muted}Runxuan Ma}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\newtheoremstyle{geo}{8pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{\bi{Theorem}{定理}}[section]
+\newtheorem{lemma}[theorem]{\bi{Lemma}{引理}}
+\newtheorem{prop}[theorem]{\bi{Proposition}{命题}}
+\newtheorem{corollary}[theorem]{\bi{Corollary}{推论}}
+\newtheorem{inputlemma}[theorem]{\bi{Supplementary lemma}{补充引理}}
+\renewcommand{\proofname}{\bi{Proof}{证明}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\repo}{https://github.com/RunxuanMa/dyadic-separation}
+\newcommand{\sq}[1]{\href{\repo/blob/main/papers/square/#1.md}{\texttt{#1}}}
+\newcommand{\leanmod}[1]{\href{\repo/blob/main/Separation/#1.lean}{\texttt{#1}}}
+\newcommand{\codefile}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1}\quad}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\urlstyle{same}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\note}[1]{\href{\repo/blob/main/papers/paths/#1.md}{\texttt{#1}}}
+\newcommand{\script}[1]{\href{\repo/blob/main/scripts/peak_paths/#1.py}{\texttt{#1.py}}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Ea}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}\bfseries Paper VI \enspace / \enspace \bi{Research manuscript}{中文稿} \hfill \bi{Discrete geometry}{离散几何}}\par
+\vspace{5pt}\hrule\vspace{12pt}
+\noindent{\raggedright\color{ink}\fontsize{21}{27}\selectfont\bfseries
+\bi{Many Jumps of the Maximum\\Distance Sum in a Square}{正方形内最大距离和的多次跳跃}\par}
+\medskip
+\noindent{\large Runxuan Ma}\qquad\bi{Independent researcher, Sydney, Australia}{独立研究者，澳大利亚悉尼}\par
+\smallskip
+\topic{\bi{Abstract.}{摘要}}
+\bi{How many times can the maximum sum of pairwise distances of $n$ points in a square drop discontinuously as the required minimum separation increases? We prove that this number is unbounded. For every sufficiently large term of an explicit Pell sequence, a single open interval of width $\Theta(n^{-4})$ contains $\Theta(\sqrt n)$ distinct jumps larger than $270/\sqrt n$. Their total size exceeds $.29$. The proof controls two quantities separately. A moving family of feasible packings bounds the size of each jump. A restriction on the scores of all optimizers bounds the total continuous decrease, even through changes of optimizer. Two possible distributions of mass on adjacent lattice sites lead to a first return map with rotation number $\sqrt3-1$. It restricts the jump sizes even when some of the allowed scores never occur. A finite inequality for the two distributions is verified with integer arithmetic.}
+{正方形内 $n$ 个点的最小间距要求提高时，最大距离和能发生多少次不连续下降？本文证明这一次数无界。沿一条显式 Pell 序列，每个充分大的点数都有一个宽度为 $\Theta(n^{-4})$ 的开区间，其中跳幅大于 $270/\sqrt n$ 的不同跳点有 $\Theta(\sqrt n)$ 个，这些跳幅之和超过 $.29$。证明分别控制两个量。随间距移动的可行构造给出单次跳幅上界。对全体最优构型的得分限制给出连续下降总量的上界，允许最优构型发生切换。相邻格点上有两种可能的质量分布，相应的首次返回映射具有旋转数 $\sqrt3-1$。即使部分候选得分从未出现，这个映射仍能限制跳幅。关于两种分布的有限不等式用整数运算核验。}
+\par\medskip
+\noindent\textbf{\bi{Keywords}{关键词}}\quad\bi{distance energy, hard disks, irrational rotations, optimal values}{距离能量，硬圆盘，无理旋转，最优值}\par
+\noindent\textbf{MSC 2020}\quad 52C15, 52C35, 90C26
+\section{\bi{Counting distinct gaps in the optimal score}{按最优得分的缺口计数}}\label{sec:first}
+\bi{For $X=(x_1,\ldots,x_n)$ in the unit square put}
+{对单位正方形内的 $X=(x_1,\ldots,x_n)$，记}
+\[
+ \delta(X)=\min_{i<j}\|x_i-x_j\|,\quad S(X)=\sum_{i<j}\|x_i-x_j\|,
+ \quad T_n=\max_X\delta(X),\quad F_n(s)=\max_{\delta(X)\ge s}S(X).
+\]
+\bi{At $0<s<T_n$ write $d_n(s)=F_n(s)-F_n(s+)$, where the right limit is the supremum over \emph{all} configurations with $\delta(X)>s$. Let $J(n)$ count the distinct $s$ with $d_n(s)>0$. Paper V \cite{V} gives one jump for each sufficiently large term of the following sequence.}
+{在 $0<s<T_n$ 处记 $d_n(s)=F_n(s)-F_n(s+)$。这里右极限是满足 $\delta(X)>s$ 的\emph{全部}构型的得分上确界。记 $J(n)$ 为满足 $d_n(s)>0$ 的不同间距数。论文 V \cite{V} 在下列序列的每个充分大项上给出了一个跳点。}
+\begin{equation}\label{eq:pell}
+ M+\sqrt3\, k=(3+4\sqrt3)(2+\sqrt3)^{2j},\qquad
+ n=n_j=(M+1)(k+1)/2,\qquad j\ge0 .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+\bi{For all sufficiently large $j$ there is an open interval $I_k\subset(0,T_n)$ of length $\Theta(k^{-8})$ such that}
+{对所有充分大的 $j$，存在长度为 $\Theta(k^{-8})$ 的开区间 $I_k\subset(0,T_n)$，使得}
+\begin{align}
+ \max_{s\in I_k}d_n(s)&=O(k^{-1}),&
+ \sum_{\substack{s\in I_k\\d_n(s)>300/k}}d_n(s)&>.29,\label{eq:mass}\\
+ \int_{I_k}-F_n'(s)\,ds+
+  \sum_{\substack{s\in I_k\\0<d_n(s)\le200/k}} d_n(s)
+    &=O((\log k)/k),&
+ \sum_{\substack{s\in I_k\\ d_n(s)>200/k}}d_n(s)&>.64.\label{eq:small}
+\end{align}
+\bi{In particular $J(n_j)\ge c\sqrt{n_j}$ for some absolute $c>0$.}
+{特别地，存在绝对常数 $c>0$ 使 $J(n_j)\ge c\sqrt{n_j}$。}
+\end{theorem}
+
+\bi{Indeed $n/k^2\to\sqrt3/2$ and $300/k>270/\sqrt n$ eventually. The variation in $I_k$ is bounded, so either of these two larger thresholds selects $\Theta(\sqrt n)$ jumps. The recurrence $(M,k)\mapsto(7M+12k,4M+7k)$ gives $n_j\equiv2,3\pmod4$ alternately, by reduction modulo eight. Thus neither parity has bounded jump counts. This leaves open whether $J(n)\to\infty$ through all integers.}
+{事实上 $n/k^2\to\sqrt3/2$ 且最终 $300/k>270/\sqrt n$。区间 $I_k$ 上的总变差有界，所以超过这两个阈值之一的跳点数均为 $\Theta(\sqrt n)$。对递推 $(M,k)\mapsto(7M+12k,4M+7k)$ 取模八可知 $n_j$ 模四交替为 $2,3$。因此奇数项和偶数项的跳跃次数都无界。沿全部整数是否有 $J(n)\to\infty$ 仍然开放。}
+
+\subsection{\bi{A range estimate}{值域估计}}
+\bi{Compactness gives left continuity and monotonicity gives right limits. The graph of $F_n$ is semialgebraic, so it has finitely many analytic pieces \cite{II}. On any open interval $(a,b)\subset(0,T_n)$ the disjoint open gaps $(F_n(s+),F_n(s))$, $a<s<b$, account for all the missing scores between $F_n(b)$ and $F_n(a+)$ up to endpoints. The measure of the remaining range equals the integral of $-F_n'$ by change of variables on each piece.}
+{紧性给出左连续性，单调性给出右极限。$F_n$ 的图像是半代数集，故只有有限个解析分段 \cite{II}。在任一开区间 $(a,b)\subset(0,T_n)$ 上，互不相交的开缺口 $(F_n(s+),F_n(s))$，$a<s<b$，除端点外恰好覆盖 $F_n(b)$ 与 $F_n(a+)$ 之间无法取得的全部得分。对各段换元可知，其余值域的测度等于 $-F_n'$ 的积分。}
+
+\begin{lemma}\label{lem:cover}
+\bi{Suppose $N_0$ closed intervals of total length $L_0$ cover all the scores $F_n(s)$ for $a<s<b$. For every $\eta\ge0$,}
+{设 $N_0$ 个闭区间覆盖 $a<s<b$ 时的全部得分 $F_n(s)$，长度之和为 $L_0$。对任意 $\eta\ge0$ 有}
+\[
+ F_n(a+)-F_n(b)\le L_0+N_0\eta+
+               \sum_{\substack{a<s<b\\d_n(s)>\eta}}d_n(s).
+\]
+\end{lemma}
+\begin{proof}
+\bi{Take any strictly intermediate score and the last separation at which the optimum reaches or exceeds it. This separation is internal by the endpoint limits. The optimum there is at least the prescribed score and its right trace is at most that score. Extending each covering interval downwards by $\eta$ therefore covers all intermediate scores except possibly those in gaps longer than $\eta$.}
+{对任一严格介于两者之间的得分，取最优值能达到或超过它的最后一个间距。由端点极限，这个间距在区间内部。该处最优值不低于指定得分，右迹不高于指定得分。因此将每个覆盖区间向下延长 $\eta$，即可覆盖长度大于 $\eta$ 的缺口之外的全部中间得分。}
+\end{proof}
+
+\bi{A short interval of separations alone gives no such control. Our first step is to index all high-scoring competitors by an integer $q$ and bound the maximum separation attainable at that index. A construction matches this estimate up to a bounded error in $q$. We then show that for most $q$ the possible scores lie in intervals much shorter than $1/k$. The spacing between these intervals gives the stronger thresholds in Theorem~\ref{thm:main}. Neither a continuous turn nor a switch of optimizers at equal scores removes an open interval of scores.}
+{间距区间很短并不能控制这个值域。第一步是给所有高分竞争者赋予整数编号 $q$，估计该编号能达到的最大间距。再给出可行构造，使其与上界的差换算到编号时有界。随后证明，对大多数 $q$，可能得分落在长度远小于 $1/k$ 的区间中。区间间隔给出了定理~\ref{thm:main} 中更大的跳幅阈值。连续下折与同分换支都不会在值域中删去一段开区间。}
+
+\section{\bi{The packing and its two phase coordinates}{堆积与两个相位坐标}}\label{sec:grid}
+\subsection{\bi{Units and exact equations}{尺度与精确方程}}
+\bi{We recall the reduction of Paper V, with its supplements \cite{IV,V,loc,prim}. Scores always refer to the unit square. For edge lengths dilate to side $\ell$ and take the reference packing $X$ given by}
+{先回顾论文 V 及其附录的归约 \cite{IV,V,loc,prim}。得分一律按单位正方形计算。计算边长时放大到边长 $\ell$，取参考堆积 $X$ 如下，}
+\begin{gather*}
+ v=\frac{k}{\sqrt{M^2+k^2}},\quad h_0=\frac{M}{\sqrt{M^2+k^2}},\quad
+ \ell=Mv=kh_0,\quad B=v(2v-1)\sim \frac{39}{16k^2},\quad N=2Mk,\\
+ X_{id}=(iv,dh_0),\qquad 0\le i\le M,\quad 0\le d\le k,\quad i+d\equiv0\pmod2 .
+\end{gather*}
+\bi{There are $n$ points. Reflect the array across its walls, with periods $2M,2k$. The diagonal step $(1,1)$ numbers the entire parity class by $m\bmod N$ since $M$ is odd, $k$ is even and they are relatively prime. The physical position is $p(m)=(m/M,m/k)\bmod2$. Write}
+{共有 $n$ 个点。沿墙面反射，两个周期为 $2M,2k$。因 $M$ 奇、$k$ 偶且二者互素，沿斜步 $(1,1)$ 的编号 $m\bmod N$ 遍历整个偶类。物理位置为 $p(m)=(m/M,m/k)\bmod2$。记}
+\[
+ Z=2k(3k+9M)/39,\qquad T=Z-1,\qquad z=(9+\sqrt3)/39 .
+\]
+\bi{The Pell identity and the recurrence give $Z\equiv2\bmod 2M$, $Z\equiv0\bmod 2k$. Thus a horizontal step adds $Z$, the other diagonal adds $T$, and reflection of the second coordinate sends $m$ to $Tm$. In particular $T^2\equiv1$ and $TZ\equiv Z\bmod N$. Expanding $3k^2-M^2=39$ gives $T/N=z+O(N^{-2})$. The two phases are $m/N,Tm/N\bmod1$.}
+{由 Pell 恒等式及递推有 $Z\equiv2\bmod 2M$，$Z\equiv0\bmod 2k$。因此横步加 $Z$，另一斜步加 $T$，第二坐标反射将 $m$ 变为 $Tm$。特别地 $T^2\equiv1$ 且 $TZ\equiv Z\bmod N$。由 $3k^2-M^2=39$ 展开得 $T/N=z+O(N^{-2})$。两个相位为 $m/N,Tm/N\bmod1$。}
+
+\bi{Use the constants}
+{定义常数}
+\begin{equation}\label{eq:constants}
+\begin{gathered}
+ e=4z-1,\quad L=1-3z,\quad K=1/e=3+4\sqrt3,\quad
+ \theta=\frac{39}{4\sqrt3},\quad c_*=\frac{39\sqrt3}{128},\\
+ g=2\theta K,\quad Q=2\theta K^2,\quad r=\sqrt2-1,\quad p=1-r,\quad p^2=2r^2,\\
+ t_0=L/2,\qquad t_1=t_0+10^{-4},\qquad t_2=1/4-z/2,\\
+ D(t)=K-g\left(L-e+2\min(t-t_0,10^{-4})\right),\qquad
+ \Gamma_*=D(t_0)p^2 .
+\end{gathered}
+\end{equation}
+\bi{The letter $t$ here denotes a phase. To specify the initial spacing $a$, take the solution $A\to K$, $b_0\to1/\sqrt3$ of the following two scalar equations from \sq{TwoPeaks} §5.}
+{此处 $t$ 表示相位。为指定起始间距 $a$，取 \sq{TwoPeaks} 第 5 节中下列两个标量方程满足 $A\to K$、$b_0\to1/\sqrt3$ 的解。}
+\begin{gather*}
+ J_+=(1/(2v),b_0),\quad J_-=(1/(2v),-b_0),\qquad
+ u=2v-(4BA/v)(Z/N-1/4),\\
+ E_0=(v,h_0)-4BA\big[J_+/N+(T/N-1/4)J_-\big],\\
+ E_0\cdot J_-+(BA/2)|J_-|^2=0,\qquad |E_0|^2=u^2 .
+\end{gather*}
+\bi{The limiting Jacobian after dividing the second equation by $2B$ is nonsingular. In particular $A=K+O(1/N)$, $b_0=1/\sqrt3+O(1/N)$. Put}
+{第二式除以 $2B$ 后的极限 Jacobi 矩阵可逆。特别地 $A=K+O(1/N)$，$b_0=1/\sqrt3+O(1/N)$。令}
+\begin{equation}\label{eq:gamma}
+  a=u/\ell,\qquad
+  \Gamma(s)=\frac{N^2}{2BQ}\big((\ell s)^2-u^2\big),\qquad
+  \Gamma(s_k(h))=\Gamma_*-2gp^2 hk/N .
+\end{equation}
+\bi{We take $I_k=(s_k(.48),s_k(.445))$. This interval is above $a$ and below $T_n$ for large $k$ since $T_n-a\asymp k^{-5}$ by Paper V. Its width is $\Theta(k^{-8})$, as $\Gamma'(s)\asymp k^7$ there.}
+{取 $I_k=(s_k(.48),s_k(.445))$。由论文 V，$T_n-a\asymp k^{-5}$，故 $k$ 充分大时该区间位于 $a$ 之上、$T_n$ 之下。这里 $\Gamma'(s)\asymp k^7$，故区间宽度为 $\Theta(k^{-8})$。}
+
+\subsection{\bi{The localization input}{定位所用的已有结果}}
+\bi{The following input applies to arbitrary sequences of competitors. All references to their spacing in the estimates below mean their \emph{actual} spacing $s$. Write $W_i^l(x)=\sum_{j=0}^{l-1}x_{i+j}$ on the cyclic grid and $x_i^-=\max(0,-x_i)$.}
+{下列结果适用于任意竞争构型序列。对竞争者使用的间距 $s$ 一律是其\emph{实际}间距。在循环网格上记 $W_i^l(x)=\sum_{j=0}^{l-1}x_{i+j}$，$x_i^-=\max(0,-x_i)$。}
+\begin{inputlemma}\label{lem:input}
+\bi{Suppose $s>a$ and $S-S(X)\ge1.4$. After a symmetry and subsequence extraction, match to $X$ with all displacements $O(B)$ and total inward normal displacement at wall sites $O(B)$. Restore these normals to zero and reflect. The resulting displacement is}
+{设 $s>a$ 且 $S-S(X)\ge1.4$。经方形对称及抽取子列，可与 $X$ 逐点匹配，使所有位移为 $O(B)$，墙点法向内退总量为 $O(B)$。将这些法向位移恢复为零并反射，所得位移为}
+\[
+ B(J_+ f_m+J_- f_{Tm}),\qquad f_{-m}=-f_m,\qquad
+                 x_m=f_{m+1}-f_m+4A/N .
+\]
+\bi{One has $\Gamma(s)=O(1)$, $\sum x_i=4A$, $x_{-1-i}=x_i$ and four cyclic centers $c_j$ with distinct limiting phases. On their nearest-center arcs $B_j$,}
+{有 $\Gamma(s)=O(1)$，$\sum x_i=4A$，$x_{-1-i}=x_i$。存在四个循环排列且极限相位互异的中心 $c_j$，对相应的最近中心弧段 $B_j$ 有}
+\begin{equation}\label{eq:input}
+ \sum_i x_i^-=O(1/N),\qquad \sum_{i\in B_j}x_i=A+O(1/N),\qquad
+ \sum_j\sum_{i\in B_j}|i-c_j|_N\,|x_i|=O(1).
+\end{equation}
+\bi{Each center gap is at most $T+O(1)$ and one is $T+O(1)$. Put $H_i=W_i^T(x)-A$ and $Y_i=W_i^Z(x)-A$. Then $\sum|G(H_i)|=O(1)$ for $G(w)=w(A-w)$. For a fixed $J_0$ one has}
+{各中心间隔至多为 $T+O(1)$，至少一个等于 $T+O(1)$。令 $H_i=W_i^T(x)-A$、$Y_i=W_i^Z(x)-A$、$G(w)=w(A-w)$，则 $\sum|G(H_i)|=O(1)$。存在固定的 $J_0$ 使}
+\begin{equation}\label{eq:wrong}
+ H_i^-\le C/N+C\sum_{j=0}^{J_0}(|x_{i+j}|+|x_{i+T+j}|).
+\end{equation}
+\end{inputlemma}
+\bi{For the proof see \sq{SurfaceMatching}, \sq{ResidualModes} §§3--5 and \sq{TwoPeaks} §§2--3, 6 for the matching, displacement bounds and exclusion of the low class. The latter has limiting gain at most $.4 c_*\,6.5<1.4$. Equations (1), (5), (6), (8) and §§3--4 of \sq{PeakLocalization}, using \sq{PeakSeparation}, give the rest. Changing centers by bounded steps preserves \eqref{eq:input}, since the limiting gaps are positive. Throughout the argument uniform estimates follow by starting with any sequence violating them and taking the indicated further subsequences.}
+{匹配、位移界与低峰类的排除见 \sq{SurfaceMatching}、\sq{ResidualModes} 第 3--5 节及 \sq{TwoPeaks} 第 2--3、6 节。低峰类的得分增量上极限至多为 $.4 c_*\,6.5<1.4$。其余结论见 \sq{PeakLocalization} 的式 (1)、(5)、(6)、(8) 及第 3--4 节，那里使用了 \sq{PeakSeparation}。因极限间隔均为正，中心改动有界步数仍保持 \eqref{eq:input}。下文的一致估计均可从任一违反估计的序列出发，再提取上述子列来证明。}
+
+\bi{The restored positive diagonal has vector $E_0+B(J_+x_i+J_-H_{Ti})$. Restoration increases its length weakly since both absolute components of a reference diagonal are bounded below. Squaring gives}
+{恢复后的正斜边向量为 $E_0+B(J_+x_i+J_-H_{Ti})$。参考斜边的两个分量的绝对值均有正下界，故恢复法向位移使边长不减。平方得到}
+\begin{equation}\label{eq:diag}
+\begin{aligned}
+ Nd'_i x_i&= Q\Gamma(s)/N+\theta'_k G(H_{Ti})+\Lambda_i,\qquad
+                \Lambda_i\ge0,\\
+ d'_i&=(E_0+BJ_-H_{Ti})\cdot J_++B|J_+|^2x_i/2=1+O(1/N),\\
+ \theta'_k&=NB|J_-|^2/2=\theta+O(1/N).
+\end{aligned}
+\end{equation}
+\bi{On an ordinary horizontal start, with both endpoints in the same open square or reflected copy, the edge has components $u+B(Y_i+Y_{Ti})/(2v)$ and $B b_0(Y_i-Y_{Ti})$. Thus}
+{在普通水平起点上，即两个端点位于同一开正方形或同一反射副本内部时，边的两个分量为 $u+B(Y_i+Y_{Ti})/(2v)$ 和 $B b_0(Y_i-Y_{Ti})$。因此}
+\begin{equation}\label{eq:horiz}
+ Y_i+Y_{Ti}\ge -C(Y_i^2+Y_{Ti}^2)/N .
+\end{equation}
+\bi{Even on horizontal walls one has $Y_i+Y_{Ti}\ge-C/N$ provided the step does not cross a vertical wall. Its original vertical component is $O(B)$ and restoring the horizontal component only increases its absolute value.}
+{即使起点在水平墙上，只要该步未跨过竖墙，仍有 $Y_i+Y_{Ti}\ge-C/N$。原来的纵分量为 $O(B)$，恢复横分量只会使其绝对值增加。}
+
+\subsection{\bi{The score and the choice of centers}{得分与中心的选取}}
+\bi{Use the mean-zero primitive $P_i$ of \sq{InfiniteJumps} §2. Its increment $\Psi_i=P_i-P_{i-1}$ is $w(W_1/v+2b_0 W_2)$, where $W$ is the sum of unit directions from the other reference sites to this one, divided by $n$. At a wall delete the normal component, extend by reflection, and take $w=1,2,4$ in the interior, on a wall, at a corner, respectively. We use}
+{取 \sq{InfiniteJumps} 第 2 节的零均值原函数 $P_i$。其增量 $\Psi_i=P_i-P_{i-1}$ 为 $w(W_1/v+2b_0 W_2)$，其中 $W$ 是从其他参考点指向该点的单位方向之和除以 $n$。在墙上删去法向分量，按向量反射延拓。权重 $w$ 在内部、单墙和角点依次为 $1,2,4$。下文用到}
+\begin{gather}
+ |\Psi_i|\le C,\quad P_i=P_{-1-i}=P_{i+N/2},\quad
+ P_i/\ell=\Phi(p(i))+o(1)\quad\bi{\text{uniformly}}{\text{一致成立}},\label{eq:prim}\\
+ S-S(X)=-\frac{nB}{4\ell}\sum_i P_i x_i+O(1/k).\label{eq:gain}
+\end{gather}
+\bi{The continuous function $\Phi$ is one-periodic in each coordinate and has mean zero. For the evenly reflected potential $\cU(x)=\int_{[0,1]^2}|x-y|\,dy$ one has}
+{连续函数 $\Phi$ 对两坐标均以一为周期，均值为零。对偶反射延拓的势 $\cU(x)=\int_{[0,1]^2}|x-y|\,dy$ 有}
+\begin{equation}\label{eq:flow}
+ (\tfrac12\partial_1+\tfrac{\sqrt3}2\partial_2)\Phi
+      =2\partial_1\cU+(2/\sqrt3)\partial_2\cU .
+\end{equation}
+\bi{The identity holds by integration along line segments, including at crossings. The uniform convergence and \eqref{eq:flow} are from \cite{prim}. For \eqref{eq:gain}, Taylor expansion costs $O(n^2 B^2/\ell^2)=O(k^{-2})$ as the sum of inverse distances from any one point in the unit square is $O(n)$. Counting each site four times by reflection and summing by parts gives the displayed linear term. Restoring wall normals costs an additional $O(nB/\ell)=O(1/k)$ by Lemma~\ref{lem:input}.}
+{该恒等式可沿直线段积分，允许跨墙。一致收敛及 \eqref{eq:flow} 见 \cite{prim}。在 \eqref{eq:gain} 中，因缩回单位正方形后从任一点出发的倒距离和为 $O(n)$，Taylor 展开的误差为 $O(n^2 B^2/\ell^2)=O(k^{-2})$。借助反射将每个点计四次，分部求和得到所列一次项。由引理~\ref{lem:input}，恢复墙面法向位移额外花费 $O(nB/\ell)=O(1/k)$。}
+
+\bi{The integer bounds of \sq{VacancyScore} §5 give $\Phi(0,0)>.60$, $\Phi(0,y)>.34$ and $\min\Phi>-.40$. By \eqref{eq:input}--\eqref{eq:gain} the gain is $-Kc_*\sum_{j=1}^4\Phi(p(c_j))+o(1)$. Two centers tending to corners are therefore impossible. The mass reflection $i\mapsto-1-i$ permutes the centers up to bounded steps by \eqref{eq:input}. Fixed centers would occur in pairs and tend to corners. If reflection exchanges both ends of a gap $T+O(1)$ then $2c_j+Z=O(1)\bmod N$, again giving two corners. Hence such a gap and its reflection are disjoint. If one center approaches a vertical wall they all do by the residues of $T$, also impossible.}
+{由 \sq{VacancyScore} 第 5 节的整数界有 $\Phi(0,0)>.60$、$\Phi(0,y)>.34$、$\min\Phi>-.40$。由 \eqref{eq:input} 至 \eqref{eq:gain}，得分增量为 $-Kc_*\sum_{j=1}^4\Phi(p(c_j))+o(1)$。因此不可能有两个中心趋向角点。由 \eqref{eq:input}，质量反射 $i\mapsto-1-i$ 在有界步数误差内置换这些中心。固定中心必成对出现且趋向角点。若反射交换某一 $T+O(1)$ 间隔的两端，则 $2c_j+Z=O(1)\bmod N$，也产生两个角点。因此该间隔及其反射互不相交。若有一个中心接近竖墙，由 $T$ 的剩余类知四个中心都接近竖墙，同样不可能。}
+
+\bi{We can now use the exact reference sites}
+{于是可取精确的参考位置}
+\begin{equation}\label{eq:sites}
+ \cA=\{c,c+T,-1-c-T,-1-c\},\quad
+ c=c_0+q,\quad c_0=(N-3Z)/2,\quad t=c/N\in[t_0,t_2].
+\end{equation}
+\bi{Indeed the gaps in this order are $T,N-1-2c-2T,T,2c+1$. Translate all sites by $N/2$ if needed, which reflects about the horizontal midline. The bounds on the other two gaps place $t$ in $[t_0,z/2]$ up to $O(1/N)$. Interchanging the two pairs sends $t$ to $1/2-z-t+O(1/N)$ modulo a half turn, giving \eqref{eq:sites}. All breakpoints of the form $a'/4+b'Z/(2N)$ with fixed integers $a',b'$, multiplied by $N$, are $b'\bmod M$ since $k$ is even. The distance from the vertical walls therefore gives $q\gg k$ and both nondesignated gaps are smaller than $T$ by $\gg k$. Any bounded adjustment is harmless. Choose $c$ one step past a median of the first cluster's positive masses. One may first use the original arcs, then cut near their midpoints with reflection symmetry and take the median on these fixed arcs. All choices differ by bounded steps by \eqref{eq:input}.}
+{按此顺序各间隔为 $T,N-1-2c-2T,T,2c+1$。必要时将全部位置平移 $N/2$，对应关于水平中线的反射。另两个间隔的上界使 $t$ 在 $O(1/N)$ 误差内属于 $[t_0,z/2]$。两对互换将 $t$ 变为 $1/2-z-t+O(1/N)$ 模半周，得到 \eqref{eq:sites}。因 $k$ 偶，固定整数 $a',b'$ 给出的断点 $a'/4+b'Z/(2N)$ 乘 $N$ 后模 $M$ 等于 $b'$。由远离竖墙可知 $q\gg k$，另两个间隔均比 $T$ 小至少常数倍的 $k$。有界调整无影响。取 $c$ 为第一团正质量的一个中位指标再加一。可先用原弧段，再在相邻中心之间的中点附近按反射对称切割，在固定弧段上取中位数。由 \eqref{eq:input}，这些选择只相差有界步数。}
+
+\bi{Put $y_q=Tc/N\bmod1$. Define the reference gain}
+{令 $y_q=Tc/N\bmod1$，定义参考得分增量}
+\begin{equation}\label{eq:ref}
+ G_k(q)=-\frac{nB}{4\ell}\,2A(P_c+P_{c+T}),\qquad
+ f_*(x)=-4Kc_*\Phi(x/\sqrt3,x).
+\end{equation}
+\bi{Equations \eqref{eq:input} and \eqref{eq:gain} give $S-S(X)=G_k(q)+O(1/k)$. Consecutive differences of $G_k$ are $O(1/k)$ and $G_k(q)=f_*(q/k)+o(1)$ uniformly for bounded $q/k$, since $c_0\equiv-3\bmod M$ and $c_0\equiv0\bmod k$.}
+{由 \eqref{eq:input} 和 \eqref{eq:gain} 有 $S-S(X)=G_k(q)+O(1/k)$。$G_k$ 相邻差为 $O(1/k)$。因 $c_0\equiv-3\bmod M$ 且 $c_0\equiv0\bmod k$，在 $q/k$ 有界时一致有 $G_k(q)=f_*(q/k)+o(1)$。}
+
+\section{\bi{A finite inequality for two cumulative distributions}{两个累积分布的有限不等式}}\label{sec:path}
+
+\bi{Why are there only two possible leading profiles? The answer involves four consecutive windows on a circle. We state the quantitative inequality, explain its reduction and give the verification procedure. The full subdivision and integer error estimates are in the proof supplement \note{PathBound} \cite{path}.}
+{为什么首阶轮廓只有两种可能？其原因涉及圆周上的四个连续窗口。下面给出定量不等式、归约和核验方法，完整分区及整数误差估计见证明附录 \note{PathBound} \cite{path}。}
+
+\bi{On $\T=\R/\Z$ place four sites at $t,t+z,1-t-z,1-t$, where $t_0\le t\le t_2$. A window $[x,x+z]$ contains one or two sites apart from endpoints. Its high set, including the indicated endpoints, is}
+{在 $\T=\R/\Z$ 上取四个位置 $t,t+z,1-t-z,1-t$，其中 $t_0\le t\le t_2$。除端点外，窗口 $[x,x+z]$ 含一个或两个位置。含两个位置的高值区连同所列端点为}
+\[
+ \cH=[t-z,-t]\cup[1-t-2z,t+z]\pmod1 .
+\]
+\bi{The second interval can be a singleton. A test is a nonnegative step function $a_0$ of integral $K$ with a bounded number of pieces, subject to}
+{第二段可退化为单点。测试函数为积分等于 $K$、分段数有界的非负阶梯函数 $a_0$，满足}
+\begin{equation}\label{eq:test}
+ w(x)=\sum_{j=0}^3 a_0(x-jz)\le g,\quad
+ w=0\ \bi{\text{a.e. on }}{\text{几乎处处于 }} \cH,\qquad
+ C(x)=\int_{x-e}^x a_0(u)\,du .
+\end{equation}
+\bi{The kernel $C$ is Lipschitz with mean $Ke=1$. Four consecutive low windows cover the circle once with an extra arc of length $e$ free of sites. Hence $C$ vanishes at the four sites. Write}
+{核 $C$ 是 Lipschitz 函数，均值 $Ke=1$。四个连续低值窗覆盖圆周一遍后多出一段长 $e$ 且不含上述位置的弧，故 $C$ 在四个位置为零。记}
+\[
+ y_j=y+jz,\qquad c_j=C(y_j)+C(-y_j),\qquad
+             F(u,v)=u^2+v^2-uv-v .
+\]
+\begin{lemma}[\bi{Four-window inequality}{四窗不等式}]\label{lem:path}
+\bi{Let $u_j,v_j$ be nondecreasing in $[0,1]$, zero to the left of $[-R,R]$ and one to its right, $R\ge20$. Suppose}
+{设 $u_j,v_j$ 在 $[0,1]$ 内单调不减，在 $[-R,R]$ 左侧恒为零、右侧恒为一，$R\ge20$。假设}
+\[
+ u_{-1}\le\tfrac12\le u_0,\qquad
+        v_{j+1}\ge u_j-\eta \quad(y_j\notin\cH),\qquad \eta\ge0 .
+\]
+\bi{Some test in \eqref{eq:test} satisfies, for an absolute $\kappa>0$,}
+{存在满足 \eqref{eq:test} 的测试函数及绝对常数 $\kappa>0$，使}
+\begin{equation}\label{eq:bound}
+ \sum_j c_j F(u_j,v_j)\le D(t)p^2-\kappa
+ (u_{-6}+1-u_6+v_{-6}+1-v_6)+O(\eta+R\eta^2).
+\end{equation}
+\bi{There is a finite set $\cY\subset\T$ with the following property. Put $\Delta_y=\dist(y,\cY)$. If every test in the construction gives a sum at least $D(t)p^2-\epsilon$, $\Delta_y>C_1(t-t_0)$ and $\xi=(\epsilon+\eta+R\eta^2)/\Delta_y$ is small enough, then $y$ belongs to one of}
+{存在有限集 $\cY\subset\T$ 具有下述性质。记 $\Delta_y=\dist(y,\cY)$。若构造中每个测试函数给出的和均至少为 $D(t)p^2-\epsilon$，$\Delta_y>C_1(t-t_0)$ 且 $\xi=(\epsilon+\eta+R\eta^2)/\Delta_y$ 充分小，则 $y$ 属于下列区间之一，}
+\[
+              I_+=[z-t_0,1/2-z],\qquad I_-=-I_+\pmod1 .
+\]
+\bi{The sequences are within $O(\xi)$ in supremum norm of the corresponding profile in the table, with $v_j=u_{j-1}$ in both profiles.}
+{依照下表选取对应轮廓，两序列与之相差的上确界范数均为 $O(\xi)$。两种轮廓均取 $v_j=u_{j-1}$。}
+\[
+ \begin{array}{c|cccc}
+  & j<-1& j=-1& j=0& j\ge1\\\hline
+ I_+&0&0&p&1\\
+ I_-&0&r&1&1
+ \end{array}
+\]
+\bi{Finally, if $t\to t_0$, $\epsilon+\eta+R\eta^2\to0$ and all tests give the stated lower bound, the test in \eqref{eq:bound} can be chosen with $g-w(x),C(x),C(x+z)$ uniformly positive on an interval of length bounded below in $|x-.55|<.003$. This last assertion requires no restriction on $\Delta_y$.}
+{最后，若 $t\to t_0$、$\epsilon+\eta+R\eta^2\to0$ 且所有测试满足上述下界，则可选取 \eqref{eq:bound} 中的测试函数，使 $g-w(x),C(x),C(x+z)$ 在 $|x-.55|<.003$ 内同一个长度有正下界的区间上一致为正。最后这条无需限制 $\Delta_y$。}
+\end{lemma}
+
+\begin{proof}
+\topic{\bi{Reduction to bounded lists.}{归约到有界长度的表。}}
+\bi{Group $j,j+1$ whenever $y_j\in\cH$. Since $\cH$ and $\cH+z$ are disjoint, a block has at most two indices. Its coefficient, the sum of its $c_j$, is at most $2K$ by disjointness of consecutive length-$e$ arcs on each side. Any 11 consecutive indices have total coefficient at least $2K$, since the gaps of $0,z,\ldots,10z$ are $e,L-e$ and $0<L-e<e$.}
+{当 $y_j\in\cH$ 时将 $j,j+1$ 编入同一块。因 $\cH$ 与 $\cH+z$ 不交，每块至多两个指标。块系数是块内的 $c_j$ 之和，每一侧相邻的长 $e$ 的弧不交，故系数至多为 $2K$。任意连续 11 个指标的系数和至少为 $2K$，因为 $0,z,\ldots,10z$ 的间隙为 $e,L-e$，且 $0<L-e<e$。}
+
+\bi{First take $\eta=0$. If $a$ is the last $u$ of the current block and $b$ that of its predecessor, each term on the block has}
+{先取 $\eta=0$。若 $a,b$ 依次为本块、前块最后一个 $u$ 的值，则本块的每一项均有}
+\[
+       F(u_j,v_j)\le F(a,b)=(a-b)^2-b(1-a).
+\]
+\bi{Indeed $b\le u_j,v_j$, and convexity in $v$ reduces to $b,1$, with $F(u,1)=F(u,u)\le F(u,b)$. Now increase $u$ to $a$. With error $\eta$ use $(b-\eta)_+$ instead.}
+{事实上 $b\le u_j,v_j$。对 $v$ 的凸性把问题归结到 $b,1$，且 $F(u,1)=F(u,u)\le F(u,b)$。再把 $u$ 增到 $a$ 即可。有误差 $\eta$ 时用 $(b-\eta)_+$ 代替 $b$。}
+
+\bi{Use the block of zero as pivot. Let $l,h\le1/2$ be total increases on its two sides. The pivot factor is $(1-l-h)^2-lh$. Going outwards on either side, a decrease of remaining mass from $s$ to $d$ gives the factor $(s-d)^2-d(1-s)$. Keep $-19,\ldots,19$. After at most two initial blocks on each side, bound the rest, starting with remaining mass $s$, by}
+{以包含零的块为中心块。设两侧的总增量为 $l,h\le1/2$。中心块因子为 $(1-l-h)^2-lh$。从中心向任一侧外行，剩余质量从 $s$ 降到 $d$ 的因子为 $(s-d)^2-d(1-s)$。保留 $-19,\ldots,19$。每侧单独处理至多两个初始块后，从剩余质量 $s$ 开始，其余部分的上界为}
+\begin{equation}\label{eq:tail}
+ \max\{0,\ \max_i [B_i s^2-(B_1+\cdots+B_{i-1})s(1-s)]\},
+\end{equation}
+\bi{where the $B_i$ are the remaining listed block coefficients before the last block. Indeed the last block and beyond cost at most $2K$ times the square of the mass reaching them. The previous list still contains at least 11 indices, as checked at the vertices below. The sum is convex in the ordered remaining masses. Its maximum is at a vertex which spends the entire mass at one step. Putting it beyond the list yields at most $2Ks^2-2Ks(1-s)\le0$. This proves \eqref{eq:tail}. The finite terms cost $O(\eta)$ in errors. In the omitted tail, replacing each increment $d'$ by $d'+\eta$ in its square costs $O(\eta+R\eta^2)$ in total.}
+{其中 $B_i$ 为列表中尚未处理且位于末块之前的各块系数。末块及更远部分至多贡献到达该处的质量平方乘 $2K$。前面的表仍含至少 11 个指标，这一点在下述各顶点核验。总和对有序剩余质量是凸的，故在某一顶点达到最大，即把质量全用在一步上。若全部放在列表之后，上界为 $2Ks^2-2Ks(1-s)\le0$。这就证明了 \eqref{eq:tail}。有限各项误差为 $O(\eta)$。在删去的尾部，每个增量 $d'$ 在平方前换为 $d'+\eta$，总误差为 $O(\eta+R\eta^2)$。}
+
+\topic{\bi{The two phases.}{两个相位。}}
+\bi{Use first return to $\cH$ under addition of $z$. The return times off endpoints are $7,9,11$. For time $d$, the available starts above a base point $x$ are $x+iz$ for $1\le i\le d-4$. Split the base at all translates of the high endpoints through $0,-z,\ldots,-11z$ and at $\pm y_j-iz$ for $|j|\le19$, $1\le i\le11$. Over each base piece of length $b$ use integrated weights $a_i\ge0$. The sum of any four consecutive weights is at most $gb$, allowing shorter end segments. This is precisely the coverage condition in \eqref{eq:test}, since consecutive return columns are separated by a high start. A unit weight at a start $s$ contributes to $c_j$ the number of $\pm y_j$ in $[s,s+e]$, constant throughout each piece.}
+{考虑加 $z$ 后到 $\cH$ 的首次返回。除端点外，返回时间为 $7,9,11$。若返回时间为 $d$，在基点 $x$ 上方可选的起点为 $x+iz$，$1\le i\le d-4$。以高值区端点平移 $0,-z,\ldots,-11z$ 所得各点及 $\pm y_j-iz$，$|j|\le19$，$1\le i\le11$，分割基底。对每个长度为 $b$ 的基段，采用积分权重 $a_i\ge0$。任意四个连续权重之和至多为 $gb$，两端允许较短的片段。因相邻的返回列之间有高值起点隔开，这恰是 \eqref{eq:test} 中的覆盖限制。起点 $s$ 上的单位权重对 $c_j$ 的贡献为落在 $[s,s+e]$ 内的 $\pm y_j$ 的个数，在每段内为常数。}
+
+\bi{The order of cuts and block links is fixed in cells bounded by $t=t_0,t_1,t_2$, $y=0,1$ and the lines below, where $a,b$ are integers.}
+{各切点次序及块内连接在下列直线与 $t=t_0,t_1,t_2$、$y=0,1$ 所围的分区内部固定，其中 $a,b$ 为整数。}
+\[
+ 2t=a+bz\ (|b|\le14),\quad 2y=a+bz\ (|b|\le64),\quad
+ y\pm t=a+bz\ (|b|\le34).
+\]
+\bi{Indeed the cut types are $\pm t+bz$, $-13\le b\le1$, and $\pm y+bz$, $-30\le b\le18$. At a vertex use the closed grouping there, which may add links and hence relax constraints. The checker verifies the return times and the total area of the columns. A different return type on a positive-length piece in a cell would persist at some vertex since its length is affine.}
+{这是因为切点形如 $\pm t+bz$，$-13\le b\le1$，或 $\pm y+bz$，$-30\le b\le18$。顶点上按闭集分块，可能增加连接，因而放宽约束。程序核验返回时间及各列的总面积。由于段长是仿射函数，若分区内部有正长度的段具有其他返回类型，它在某个顶点仍有正长度。}
+
+\bi{Triangulate without new vertices and interpolate the integrated weights, holding the original sequences fixed. Split identical columns proportionally to length. Zero-length pieces carry zero weight. Capacities and all retained coefficients interpolate, as does $D(t)$. To use the same tail at all three vertices omit indices beyond $19$ in absolute value, also omitting the last index if linked outwards in the cell. The common omitted part is bounded by $2K$ times the square of its remaining mass on each side. In a vertex calculation any additional part of the last block is included in this estimate by adding squares of increments and discarding negative terms. An outward link at the last index precludes an inward link there even at a vertex. This proves the interpolation assertion including the tails.}
+{不加顶点作三角剖分，固定原序列并插值积分权重。同型列按长度比例分配，零长度段权重为零。容量、全部保留的系数与 $D(t)$ 均可作仿射插值。为使三个顶点采用同一尾部，删去绝对值大于 $19$ 的指标，若末指标在分区内向外连接也删去它。每侧公共尾部用 $2K$ 乘进入尾部的质量平方控制。在某个顶点的计算中，若末块还有额外部分，则把各增量平方相加并舍去负项，即可将其并入该估计。末指标若向外连接，即使在顶点也不能同时向内连接。这证明了包括尾部在内的插值结论。}
+
+\topic{\bi{Strict leaves and the two profiles.}{严格叶和两个轮廓。}}
+\bi{The verifier \script{check} reconstructs 1,890 vertices. At 9,941 leaves of the mass subdivision it verifies nonnegative weights of sum at least $K$ at resolution $10^{-10}$, checks their capacities, and proves a strict bound below $D(t)p^2$. It checks \eqref{eq:tail} at the two endpoints of each last mass interval, and the other quadratic terms at all vertices of the box intersected with each order constraint. A free group of equal coordinates could move, so each coordinate at such a vertex is an interval endpoint on its side. Rescaling down to total $K$ preserves the strict bound. The finite margins absorb the bounded deficit in \eqref{eq:bound} for sufficiently small $\kappa$.}
+{核验程序 \script{check} 重建 1,890 个顶点。在质量分区的 9,941 个叶节点，它核实精度为 $10^{-10}$ 的非负权重总和至少为 $K$，检查容量，并证明严格小于 $D(t)p^2$ 的上界。式 \eqref{eq:tail} 在最后一个质量区间的两端核验，其余二次项在长方体与各有序约束交集的全部顶点核验。若一组相等坐标都不受端点约束，就可以一起移动，故顶点处每个坐标都是该侧某个区间的端点。等比例缩到总量 $K$ 后仍保持严格上界。有限个正余量在 $\kappa$ 充分小时可吸收 \eqref{eq:bound} 中有界的亏损项。}
+
+\bi{At the 60 remaining leaves write $h$ for the larger side mass, $l$ for the smaller, $d$ for the remainder after the first block on the larger side. Here $l,d\le.01$, $.40\le h\le.43$. Two tests separately charge the pivot and this first neighbor, with respective coefficient caps $D(t),2D(t)$ and zero on the other block. To obtain them forbid starts charging the other block and require individual costs at most one and two respectively. In each column select levels separated by at least four, maximizing the number of free levels first and then the number selected. The checked free length is at least $L-e+2(t-t_0)$, and the total at least $.09>K/g$ with $t\le t_1$. Fill free levels first at density up to $g$, then paid levels to reach $K$. These choices give the claimed caps.}
+{其余 60 个叶节点中，记较大侧质量为 $h$，较小侧为 $l$，较大侧首块之后的余量为 $d$。此时 $l,d\le.01$、$.40\le h\le.43$。两项测试分别计入中心块和较大侧首块，系数上限各为 $D(t),2D(t)$，另一块系数为零。为此排除对另一块有贡献的起点，并分别要求单起点代价至多为一和二。每列选取相隔至少四层的层组，先使零代价层数最多，再使入选总数最多。经核验零代价总长度至少为 $L-e+2(t-t_0)$，入选总长度至少为 $.09>K/g$，且 $t\le t_1$。以至多 $g$ 的密度先填零代价层，再填其余入选层到总量 $K$，即得所述上限。}
+
+\bi{The two bounds apart from $2K(l^2+d^2)$ and the allowed error are $D(t)$ times}
+{除 $2K(l^2+d^2)$ 与容许误差外，两上界分别为 $D(t)$ 乘以下两式，}
+\[
+ (1-l-h)^2-lh\le(1-h)^2-1.5l,\qquad
+ 2[(h-d)^2-d(1-h)]\le2h^2-2.7d .
+\]
+\bi{Take proportions $(2/3,1/3)$ when $h\ge r$ and equal proportions otherwise. The increase of the larger of $(1-h)^2,2h^2$ from $p^2$ is dominated by the weighted decrease of the other. Explicitly for $h\ge r$ the two changes are at most $-1.1(h-r),1.72(h-r)$ and for $h\le r$ at most $1.2(r-h),-1.6(r-h)$. As $2K<20$ and $D(t)>1.6$, the loss is at least a fixed positive multiple of $\sigma=l+d+|h-r|$.}
+{当 $h\ge r$ 时取比例 $(2/3,1/3)$，否则等比例。$(1-h)^2,2h^2$ 中较大者相对 $p^2$ 的增长被另一项的加权减少量控制。具体地，当 $h\ge r$ 时变化量分别至多为 $-1.1(h-r),1.72(h-r)$，当 $h\le r$ 时至多为 $1.2(r-h),-1.6(r-h)$。因 $2K<20$、$D(t)>1.6$，损失至少为 $\sigma=l+d+|h-r|$ 的某个正常数倍。}
+
+\bi{The two blocks carry all but $l+d$ of the increase of $u$ between indices $-3,3$, which also bounds $1-v_6$ by $l+d+\eta$ using a break at $4$ or $5$. For $v_{-6}$ use the test charging only the earlier of these two blocks. Its last level $a$ lies in $[.4,.6]$, and $F(u,v)\le a^2-.15v$ for $0\le u\le a$ by checking the endpoints in $u$. This gives a loss $\gg v_{-6}$ up to $O(\sigma+\eta+R\eta^2)$. Mix a small fixed proportion of this test into the preceding one to get \eqref{eq:bound}. The deficit is independent of grouping and hence interpolates.}
+{两个块在指标 $-3,3$ 之间承担了除 $l+d$ 外的全部 $u$ 增量。利用 $4,5$ 至少一个位置断开，还可得 $1-v_6\le l+d+\eta$。为控制 $v_{-6}$，使用只对这两块中较早一块计费的测试。其最后水平 $a$ 属于 $[.4,.6]$，对 $0\le u\le a$ 检查 $u$ 的端点可得 $F(u,v)\le a^2-.15v$。这给出至少常数倍 $v_{-6}$ 的损失，允许 $O(\sigma+\eta+R\eta^2)$ 的误差。将该测试按固定小比例混入前一测试得到 \eqref{eq:bound}。亏损项与分块无关，故可以插值。}
+
+\topic{\bi{Stability and simultaneous positivity.}{稳定性与同时为正。}}
+\bi{Let $\cY$ be the ordinates of vertices on $t=t_0$. For $t-t_0$ small, the total barycentric weight off this edge is $O(t-t_0)$. If $\Delta_y>C_1(t-t_0)$ for a sufficiently large fixed $C_1$, there are two edge vertices with weights $\gg\Delta_y$. Thus at each of them an improvement greater than a sufficiently large multiple of $\xi$ is impossible. The edge test in \script{check} ensures that consecutive vertices allowing the exceptional leaves belong to the same $I_\pm$, have the prescribed orientation and have both active blocks isolated at one vertex. This also rules out an edge using a single exceptional point $y=\pm t_0$.}
+{取 $\cY$ 为 $t=t_0$ 上各顶点的纵坐标。当 $t-t_0$ 很小时，该边以外的重心权重之和为 $O(t-t_0)$。若 $\Delta_y>C_1(t-t_0)$ 且固定的 $C_1$ 充分大，则该边上有两个顶点的权重均至少为常数倍的 $\Delta_y$。因此在任一这样的顶点都不可能改进超过充分大常数倍的 $\xi$。\script{check} 的边检验保证，允许例外叶的相邻顶点属于同一 $I_\pm$，具有相应朝向，且在其中一个顶点上两个关键块均为孤立指标。这也排除了由单独例外点 $y=\pm t_0$ 构成的边。}
+
+\bi{At the isolated vertex $\sigma=O(\xi)$, giving the asserted $u$. Let the two successive levels be $a+O(\xi),1+O(\xi)$, $a=p$ or $r$. Testing the two blocks separately forces their factors to be at least $a^2-O(\xi)$ and $(1-a)^2-O(\xi)$ respectively, since all other blocks contribute at most $2K(l^2+d^2)+O(\eta+R\eta^2)$. The first $v$ is $O(\xi)$ by the preceding bound and the second is $a+O(\xi)$ by the break constraint and $F(1,v)=(1-v)^2$. The next break and monotonicity give the whole $v$ profile.}
+{在两块孤立的顶点处 $\sigma=O(\xi)$，给出所述 $u$。设两个相继水平为 $a+O(\xi),1+O(\xi)$，其中 $a=p$ 或 $r$。分别测试这两块，可知其因子分别至少为 $a^2-O(\xi)$ 和 $(1-a)^2-O(\xi)$，因为其余各块合计至多为 $2K(l^2+d^2)+O(\eta+R\eta^2)$。由前述上界，第一个 $v$ 为 $O(\xi)$。由断开处的约束及 $F(1,v)=(1-v)^2$，第二个为 $a+O(\xi)$。利用下一处断开及单调性，得到全部 $v$ 轮廓。}
+
+\bi{For the last assertion take a convergent subsequence in one triangle. Every vertex of positive limiting weight uses a corner mixture, since a fixed strict margin would persist. Break ties by the lexicographically last tuple of selected levels. The 48 checks in \script{anchor} give paid densities between $g/20$ and $3g/4$. No free start contributes to $w$ within $.012$ of $.55$. For $x=.55$ one test has selected length at least $.001$ inside $[x-e+.012,x-.012]$ and the other has as much in its translate by $z$. Both tests have proportions bounded below. Consecutive ordinates on the edge differ by less than $.007$. Transporting each piece at fixed relative coordinate moves its points by at most this amount since the endpoints have slopes at most one on the edge. Integrated weights and integrated deficits $g-w$ interpolate on each level. Thus both kernels are positive and $g-w\ge g/4$ almost everywhere in the limiting $.003$ neighborhood. Bounded densities and finitely many pieces give $L^1$ convergence, uniform kernel convergence, and the asserted common subinterval. Details on rounding, ties and collapsing pieces are in \note{PathBound} §§3--7.}
+{为证最后一项，在同一三角形上取收敛子列。每个极限权重为正的顶点都采用角部叶的混合测试，否则固定的严格余量会保留。并列时选用字典序最后的入选层组。\script{anchor} 的 48 项检查给出正代价层密度在 $g/20$ 与 $3g/4$ 之间。在 $.55$ 的 $.012$ 邻域内，零代价起点对 $w$ 没有贡献。取 $x=.55$，一个测试在 $[x-e+.012,x-.012]$ 内入选长度至少为 $.001$，另一个在其平移 $z$ 后的区间内也有此下界。两种测试的混合比例均有正下界。边上相邻纵坐标之差小于 $.007$。在各段上保持相对位置移动时，因端点沿边的斜率绝对值至多为一，各点移动至多这么远。各层的积分权重和积分亏量 $g-w$ 均可插值。因此极限中两个核在 $.003$ 邻域内均为正，且 $g-w\ge g/4$ 几乎处处成立。密度有界且分段数有界，故有 $L^1$ 收敛、核的一致收敛以及所需的公共子区间。取整、并列及退化段的细节见 \note{PathBound} 第 3--7 节。}
+\end{proof}
+
+\section{\bi{A separation bound for every competitor}{对任意竞争者的间距上界}}\label{sec:upper}
+\begin{prop}\label{prop:upper}
+\bi{In the setting of Lemma~\ref{lem:input}, if $\Gamma(s)\ge\Gamma_*-C_0/k$ with fixed $C_0$, then $q=O(k)$ and}
+{在引理~\ref{lem:input} 的条件下，若固定 $C_0$ 且 $\Gamma(s)\ge\Gamma_*-C_0/k$，则 $q=O(k)$，且}
+\begin{equation}\label{eq:upper}
+                 \Gamma(s)\le \Gamma_*-2gp^2 q/N+O(1/N).
+\end{equation}
+\bi{If all physical centers stay away from the horizontal walls as well and $\dist(y_q,\cY)>C_2/k$ for sufficiently large $C_2$, then $y_q\in I_\pm$. The score gain differs by $O(1/(k^2\dist(y_q,\cY)))$ from the linear term of \eqref{eq:gain} evaluated on the corresponding profile of Lemma~\ref{lem:path}. Put masses $A(u_{j+1}-u_j)$ at $c+j$ and $A(v_{j+1}-v_j)$ at $c+T+j$, and copy them by reflection.}
+{若各物理中心还远离水平墙，且 $\dist(y_q,\cY)>C_2/k$，其中 $C_2$ 充分大，则 $y_q\in I_\pm$。得分增量与在引理~\ref{lem:path} 中相应轮廓上计算的 \eqref{eq:gain} 一次项之差为 $O(1/(k^2\dist(y_q,\cY)))$。轮廓的质量在 $c+j$ 处取 $A(u_{j+1}-u_j)$，在 $c+T+j$ 处取 $A(v_{j+1}-v_j)$，再按反射复制。}
+\end{prop}
+\bi{We give the proof in several steps. The detailed estimates with the original cutoffs appear in \note{MovingPeak} §§2--4. We use the two separate lists of intervals in \note{WholePeak} §3, which avoid a loss when two cuts approach the same phase.}
+{下面分步证明。原来选取截断位置的详细估计见 \note{MovingPeak} 第 2--4 节。这里采用 \note{WholePeak} 第 3 节中两列独立的区间，以免在两个切口趋向同一相位时损失精度。}
+
+\subsection{\bi{Sampling the test}{测试函数的采样}}
+\bi{Let $x^*$ have mass $A$ at each site of $\cA$ and zero elsewhere. Write $d(i)$ for cyclic distance to $\cA$. Use a primitive $b_{i+1}-b_i=x_i-x_i^*$, $b_{-i}=-b_i$. Put}
+{令 $x^*$ 在 $\cA$ 的每个位置取质量 $A$，其余为零。记 $d(i)$ 为到 $\cA$ 的循环距离。取原函数 $b_{i+1}-b_i=x_i-x_i^*$，$b_{-i}=-b_i$。记}
+\begin{gather*}
+ h_i=W_i^T(x^*)-A\in\{0,A\},\quad E_i=H_i-h_i=b_{i+T}-b_i,\quad
+ \chi_i=\one_{\{h_i=0\}},\quad\cD=\cA\cup(\cA-T),\\
+       \rho(R)=1/N+\sum_{d(i)\ge R}|x_i|,\qquad \rho_0=\rho(8) .
+\end{gather*}
+\bi{By \eqref{eq:input}, $\rho(R)\ll1/R$ for $1\le R\le N$, $\sum(|b_i|+|E_i|)\ll1$. On $d(i)\ge R+2$ the supremum and variation of $b$ are $O(\rho(R))$. Indeed the values at the intervening midpoints are $O(1/N)$ by the mass bounds and oddness, and one sums tails on each side of a site. Variation throughout includes cuts to zero when restricting to a bounded number of intervals.}
+{由 \eqref{eq:input}，当 $1\le R\le N$ 时 $\rho(R)\ll1/R$，且 $\sum(|b_i|+|E_i|)\ll1$。在 $d(i)\ge R+2$ 上，$b$ 的上确界范数和变差均为 $O(\rho(R))$。事实上由质量界和奇性，各间隔中点处的值为 $O(1/N)$，再向每个位置的两侧累加尾量即可。下文将函数限制到有界个区间时，变差包括边界处截断到零的代价。}
+
+\bi{For a periodic function $U$ of bounded variation on a segment of at most $N$ successive samples we use}
+{对有界变差周期函数 $U$ 和至多 $N$ 个连续样本组成的指标段 $I$，使用}
+\begin{equation}\label{eq:discrep}
+ \left|\sum_{j\in I}\left(U(Tj/N)-\int_\T U\right)\right|
+ \le
+ \begin{cases}
+ C\Var(U)\log(2N),\\
+ C(\Var(U')+\|U'\|_\infty) &\bi{\text{for continuous piecewise linear }U}{\text{当 }U\text{ 连续分段线性}} .
+ \end{cases}
+\end{equation}
+\bi{The quadratic irrational $z$ has bounded partial quotients. A denominator block of length $d\le N$ differs from a translated equal grid by $O(1/d)$ pointwise, including the change of step $O(N^{-2})$. Its interval discrepancy in counts is bounded. Greedy subtraction takes $O(\log N)$ blocks and gives the first estimate. For the second, first use the step $z$. Fourier coefficients of nonzero order $m$ are $O(\Var(U')/m^2)$. The sum of $1/(m^2\|mz\|_{\T})$ over $m>0$ converges by separation on dyadic blocks. Replacing the step now costs $O(\|U'\|_\infty)$ using a common starting phase. An extra weight costs its supremum plus its variation by summation by parts.}
+{二次无理数 $z$ 的部分商有界。在长度为收敛分母 $d\le N$ 的一段内，各点与平移等距网格逐点相差 $O(1/d)$，已包括步长 $O(N^{-2})$ 的改动。因此任一区间的计数误差有界。贪心减去各段只需 $O(\log N)$ 次，给出第一条估计。第二条先取步长 $z$。非零阶 $m$ 的 Fourier 系数为 $O(\Var(U')/m^2)$。按二进分段使用分离性可知 $1/(m^2\|mz\|_{\T})$ 在 $m>0$ 上的和收敛。保持共同起点，换回步长的代价为 $O(\|U'\|_\infty)$。分部求和表明，另加权重只需乘以其上确界范数与变差之和。}
+
+\bi{Take $\Omega$ a union of boundedly many intervals of $o(N)$ indices containing neighborhoods of the cuts $\cD$. Sample $a_0$ on the grid, deleting starts at or within a fixed number of indices of its cuts and those making any of the four translates land in $\Omega$ or within a fixed margin of a label boundary. This removes $O(|\Omega|+1)$ starts. With the resulting $a_i$ put}
+{取 $\Omega$ 为有界个区间的并，共 $o(N)$ 个指标，并包含切口 $\cD$ 的邻域。在网格上采样 $a_0$，删去距离分段端点有界步数的起点，并删去四个平移中至少一个落入 $\Omega$ 或接近标签边界的起点。共删去 $O(|\Omega|+1)$ 个起点。用得到的 $a_i$ 定义}
+\[
+ w_i=\sum_{j=0}^3 a_{i-jT},\qquad
+ C_i=N^{-1}\sum_{d=0}^{4T-N-1}a_{i-d}.
+\]
+\bi{Then $0\le w_i\le g\chi_i$, $w_i=0$ on $\Omega$ and $C_i=C(i/N)+O((|\Omega|+1)/N)$, by $T/N=z+O(N^{-2})$ and the bounded number of pieces. The four consecutive windows have excess sum $W_i^{4T-N}(x)$, so $\sum w_i E_i=N\sum C_i x_i$. Use \eqref{eq:diag}, $T^2\equiv1$, $\sum|G(H_i)|=O(1)$ and $\int C=1$ to obtain}
+{由 $T/N=z+O(N^{-2})$ 及分段数有界，$0\le w_i\le g\chi_i$，$\Omega$ 上 $w_i=0$，且 $C_i=C(i/N)+O((|\Omega|+1)/N)$。四个连续窗口的超额之和为 $W_i^{4T-N}(x)$，故 $\sum w_i E_i=N\sum C_i x_i$。由 \eqref{eq:diag}、$T^2\equiv1$、$\sum|G(H_i)|=O(1)$ 和 $\int C=1$ 得}
+\begin{equation}\label{eq:testgrid}
+ Q\Gamma(s)+\theta\sum_i C(Ti/N)G(H_i)+
+       \sum_i C_i\Lambda_i/d'_i
+   \le \sum_i w_i E_i+O((|\Omega|+1)/N).
+\end{equation}
+
+\subsection{\bi{The exterior and missing wall starts}{外部估计与缺失的墙边起点}}
+\bi{Suppose $\Omega$ contains the $(R+5)$-neighborhood of every cut. For $R\ge10$ we claim}
+{设 $\Omega$ 包含各切口的 $R+5$ 邻域。对 $R\ge10$，我们证明}
+\begin{equation}\label{eq:ext}
+ \theta\sum_{i\notin\Omega} C(Ti/N)G(H_i)-\sum_i w_i E_i
+ \ge\theta K\sum_{i\in\Omega}E_i-O(\rho(R)+(\log N)/N).
+\end{equation}
+\bi{On the exterior, $\|E\|_\infty+\Var(E)=O(\rho(R))$. Write $G(h_i+E_i)=A(2\chi_i-1)E_i-E_i^2$ and replace $C(Ti/N)$ by one in the linear term, at cost $O(\rho(R))$ by the second estimate of \eqref{eq:discrep}. The squares cost as much by $\sum|E_i|=O(1)$. As $\sum E_i=0$, it remains to prove}
+{外部有 $\|E\|_\infty+\Var(E)=O(\rho(R))$。将 $G(h_i+E_i)$ 写为 $A(2\chi_i-1)E_i-E_i^2$，在一次项中把 $C(Ti/N)$ 换成一，由 \eqref{eq:discrep} 第二条，代价为 $O(\rho(R))$。由 $\sum|E_i|=O(1)$，平方项代价同阶。因 $\sum E_i=0$，只需证明}
+\begin{equation}\label{eq:mix}
+ \sum_i a'_i E_i\ge-O(\rho(R)+(\log N)/N),\qquad
+               a'_i=(g\chi_i-w_i)\one_{\{i\notin\Omega\}}\ge0 .
+\end{equation}
+\bi{For bounded nonnegative weights $\alpha,\beta$ supported on $\{a'>0\}$ one has}
+{对支撑在 $\{a'>0\}$ 上的有界非负权重 $\alpha,\beta$ 有}
+\begin{equation}\label{eq:paired}
+       \sum_i\alpha_i\beta_{Ti}(E_i+E_{Ti})\ge-O(\rho(R)).
+\end{equation}
+\bi{At ordinary starts use \eqref{eq:horiz}, replacing $Y_i=b_{i+Z}-b_i$ by $E_i$ and similarly at $Ti$. The total cost is $O(\rho(R))$ by exterior variation, since $Z=T+1$. For the other starts and their $T$-images one needs only boundedly many physical rows and columns. Each has cyclic spacing at least $\min(k,M)$. For such an index $i$ in the support choose $j=M+dk$ with $j,Tj$ within $Ck$ steps of $i$ and $j$ ordinary. Indeed $Tj=j-2M\bmod N$. The vertical residue $M\bmod k$ stays away from walls and two successive $d$ cannot both place the horizontal residue close to a wall.}
+{普通起点处使用 \eqref{eq:horiz}，将 $Y_i=b_{i+Z}-b_i$ 换为 $E_i$，对 $Ti$ 同样处理。因 $Z=T+1$，由外部变差可知总代价为 $O(\rho(R))$。其余起点及其 $T$ 像仅涉及有界条物理行列，每条的循环间隔至少为 $\min(k,M)$。对支撑内的这类指标 $i$，取 $j=M+dk$ 使 $j,Tj$ 到 $i$ 皆在 $Ck$ 步之内且 $j$ 为普通起点。事实上 $Tj=j-2M\bmod N$，纵向剩余类 $M\bmod k$ 远离墙，相继两个 $d$ 不能同时让横向剩余类靠近墙。}
+
+\bi{Only $O(1)$ such $i$ lie within $Ck+3$ of a support boundary. Charge their negative parts directly to the supremum bound. For all others the new starts stay in the same low exterior interval. Use \eqref{eq:horiz} there and bound their differences from $E_i$ by the variation of $E$ and of the shifted $b$ in that neighborhood. The neighborhoods have bounded overlap. The quadratic error is $O(k\rho(R)^2/N)$. This proves \eqref{eq:paired} including the missing starts.}
+{只有 $O(1)$ 个这样的 $i$ 到支撑边界不超过 $Ck+3$ 步，其负部直接用上确界控制。对其余指标，新起点仍在同一外部低值区间。在那里用 \eqref{eq:horiz}，再用邻域内 $E$ 和移位后的 $b$ 的变差控制与 $E_i$ 的差。各邻域的重叠次数有界，二次误差为 $O(k\rho(R)^2/N)$。这证明了包含缺失起点的 \eqref{eq:paired}。}
+
+\bi{The mean of $a'$ tends to $g(1-e)-4K>0$ and its number of pieces is bounded. Choose a continuous piecewise linear tent $P_0$ of integral one, with uniformly bounded slopes, supported a fixed distance from the cuts where $a'$ has a positive lower bound. Restrict $a'$ to a small fixed neighborhood of the cuts, calling this part $\alpha$ with grid mean $m_0$. Take the neighborhood so small that $\beta=a'-\alpha-m_0P_0$ is nonnegative with mean bounded below. Apply \eqref{eq:paired} first to $\alpha,P_0$. In the first sum average $P_0$ with the second bound of \eqref{eq:discrep}. In the second sum change index by $T$ and average $\alpha$ with the first bound against $P_0 E$ of variation $O(1/N)$, extending grid weights by steps. Thus}
+{权重 $a'$ 的均值趋于 $g(1-e)-4K>0$ 且分段数有界。在离切口固定距离、$a'$ 有正下界的区间内取积分为一、斜率一致有界的连续分段线性帐篷函数 $P_0$。将 $a'$ 限制在各切口的固定小邻域，记该部分为 $\alpha$，网格均值为 $m_0$。取邻域充分小，使 $\beta=a'-\alpha-m_0P_0$ 非负且均值有正下界。先对 $\alpha,P_0$ 应用 \eqref{eq:paired}。第一项由 \eqref{eq:discrep} 第二条对 $P_0$ 平均。第二项用 $T$ 换元后，以变差为 $O(1/N)$ 的 $P_0 E$ 为权，由第一条对 $\alpha$ 平均，将网格权重作阶梯延拓。于是}
+\[
+       \sum_i(\alpha_i+m_0P_0(i/N))E_i\ge -O(\rho(R)+(\log N)/N).
+\]
+\bi{Apply \eqref{eq:paired} to $\beta,\beta$. The two sums coincide by $T^2\equiv1$ and the same averaging now costs $O((\log N)/N)$ as $\beta$ vanishes near the cuts. Dividing by twice the mean and adding gives \eqref{eq:mix}.}
+{再对 $\beta,\beta$ 应用 \eqref{eq:paired}。因 $T^2\equiv1$，两项相等。因 $\beta$ 在切口附近为零，平均代价为 $O((\log N)/N)$。除以均值的两倍并相加得到 \eqref{eq:mix}。}
+
+\bi{On any union $I$ of boundedly many intervals at least $R+J_0+5$ indices from the cuts we also have}
+{对离各切口至少 $R+J_0+5$ 步的有界个区间的并 $I$，还有}
+\begin{equation}\label{eq:abs}
+ \theta\sum_{i\in I} C(Ti/N)G(H_i)
+         \ge \theta K\sum_{i\in I}|E_i|-O(\rho(R)+|I|/N).
+\end{equation}
+\bi{Use the same linearization. High windows have $E_i\le C/N$, since they meet at most two small fixed phase neighborhoods of the clusters, and the mass outside them is $O(1/N)$. On low windows sum \eqref{eq:wrong}. These bounds account for all terms of the wrong sign.}
+{作相同的线性化。高值窗至多遇到两个固定小相位邻域，邻域外质量为 $O(1/N)$，故 $E_i\le C/N$。对低值窗累加 \eqref{eq:wrong}。这样就控制了所有符号相反的项。}
+
+\subsection{\bi{Three windows at each cut}{各切口处的三个窗口}}
+\bi{Take a small fixed $\alpha>0$ such that the distances to the vertical walls in lattice units, the two margins of the shorter gaps below $T$, and $q$ all exceed $100\alpha k$. The six cuts are then separated by at least $50\alpha k$. Put $\rho_*=\rho(\alpha k)$. At $m=c+j$, $|j|\le R\le\alpha k$, take the starts $m-T,m,m+T$ and their reflections $i\mapsto-i-T$. Call their union over these $j$ the set $\cC_R$. Let $u_j,v_j$ be the fractions of positive mass strictly before $c+j,c+T+j$ in their respective clusters. Extend by zero and one outside this range. The median convention of \eqref{eq:sites} gives the required median condition.}
+{取固定小量 $\alpha>0$，使按格距计算的竖墙距离、两个较短间隔与 $T$ 之差以及 $q$ 均大于 $100\alpha k$。六个切口的间隔于是至少为 $50\alpha k$。令 $\rho_*=\rho(\alpha k)$。在 $m=c+j$，$|j|\le R\le\alpha k$ 处，取起点 $m-T,m,m+T$ 及其反射 $i\mapsto-i-T$，对这些 $j$ 的并记为 $\cC_R$。取 $u_j,v_j$ 为相应质量团内严格位于 $c+j,c+T+j$ 之前的正质量比例，在范围外分别以零和一延拓。\eqref{eq:sites} 的中位数约定给出所需中位条件。}
+\begin{equation}\label{eq:three}
+ (H_{m-T},H_m,H_{m+T})=A(u_j,v_j-u_j,1-v_j)+O(\rho_*),
+ \qquad Y_m=A(v_{j+1}-u_j)+O(\rho_*).
+\end{equation}
+\bi{In the last identity use the true prefix at the upper cutoff before extending. The first short window contains the previous cluster and a prefix of the first. The second contains its suffix and a prefix of the second cluster. The third contains the remaining suffix and the next cluster. All extra errors are tails beyond $\alpha k$ and mass errors from \eqref{eq:input}.}
+{末式在上截断位置先用未延拓的真实前缀。第一个短窗包含前一团及第一团的前缀。第二个包含第一团的后缀及第二团的前缀。第三个包含剩余后缀和下一团。其余误差来自 $\alpha k$ 以外的尾质量及 \eqref{eq:input} 中的质量误差。}
+
+\bi{We must justify $v_{j+1}\ge u_j-O(\rho_*)$ when the conjugate window is low, even near a horizontal wall. The horizontal residues keep $Tm$ away from the three reflected cuts. If $Tm$ is within $10\alpha k$ of a direct cut $c+dT$, $d=-1,0,1$, then $(T-1)(m-d)$ is within $12\alpha k+2$ of zero modulo $N$ and divisible by $2M$. Thus $T(m-d)=m-d\bmod N$. The fixed indices are multiples of $k$. At most one $j_0\in[-R-1,R+1]$ satisfies $T(c+j_0)=c+j_0$. If it exists replace $y_q$ by $y'=t-j_0z$, a change of $O(R/N)$, and otherwise use $y'=y_q$.}
+{在共轭窗为低值时必须证明 $v_{j+1}\ge u_j-O(\rho_*)$，还要允许接近水平墙的情形。由横向剩余类，$Tm$ 远离三个反射切口。若 $Tm$ 到某个直接切口 $c+dT$ 的距离不超过 $10\alpha k$，$d=-1,0,1$，则 $(T-1)(m-d)$ 在模 $N$ 下到零的距离不超过 $12\alpha k+2$，且为 $2M$ 的倍数。因此 $T(m-d)=m-d\bmod N$。不动指标为 $k$ 的倍数。在 $[-R-1,R+1]$ 内至多有一个 $j_0$ 满足 $T(c+j_0)=c+j_0$。若有，则以 $y'=t-j_0z$ 代替 $y_q$，改变量为 $O(R/N)$，否则取 $y'=y_q$。}
+
+\bi{Far from the cuts this change preserves the labels since its size is at most $(R+1)/N+O(R/N^2)$ and the reference cuts differ from their limiting formulas with phase $t$ by $O(1/N)$. At a close cut $j=j_0+d$. For $d=\pm1$ the phase $t\pm z$ belongs to the closed high set. For $d=0$ we have $Tm=m$ and the wall version of \eqref{eq:horiz} applies to $2Y_m$. At each remaining required index $Y_{Tm}=O(\rho_*)$, so the horizontal test proves the inequality. Extending the prefixes at the cutoff only relaxes this condition.}
+{远离切口时改动保持标签，因为改变量至多为 $(R+1)/N+O(R/N^2)$，且参考切口与采用相位 $t$ 的极限公式只差 $O(1/N)$。靠近切口时 $j=j_0+d$。对 $d=\pm1$，相位 $t\pm z$ 属于闭高值集。对 $d=0$，有 $Tm=m$，可将 \eqref{eq:horiz} 的墙面版本用于 $2Y_m$。其余需要检验的指标上 $Y_{Tm}=O(\rho_*)$，由水平边检验即得所需不等式。截断位置的前缀延拓只会放宽条件。}
+
+\bi{The three conjugate indices are $Tm-1,Tm,Tm+1$. Reflection gives their negatives minus one. The identity}
+{三个共轭指标为 $Tm-1,Tm,Tm+1$，反射后变为它们的负数再减一。由恒等式}
+\[
+ G(Au)+G(A(v-u))+G(A(1-v))=-2A^2 F(u,v)
+\]
+\bi{and $\sum|G(H_i)|=O(1)$ yield, for any test at $t,y'$,}
+{及 $\sum|G(H_i)|=O(1)$，对 $t,y'$ 的任一测试有}
+\begin{equation}\label{eq:triple}
+ \theta\sum_{i\in\cC_R}C(Ti/N)G(H_i)
+       =-Q\sum_j c_j F(u_j,v_j)+O(R\rho_*).
+\end{equation}
+\bi{The phase replacement costs $O(R/N)$ by the Lipschitz bound. In \eqref{eq:bound} the four tails control $\rho_0$ up to a constant and $O(1/N)$ by reflection.}
+{由 Lipschitz 界，相位替换的代价为 $O(R/N)$。由反射，\eqref{eq:bound} 中四个尾量可控制 $\rho_0$，允许常数因子及 $O(1/N)$ 误差。}
+
+\subsection{\bi{Absorbing the tails}{吸收尾部误差}}
+\bi{Put $\gamma=\Gamma(s)-D(t)p^2$. Fix $R_0\ge40+2J_0$. Combine \eqref{eq:testgrid}, \eqref{eq:ext}, \eqref{eq:abs}, \eqref{eq:triple} and Lemma~\ref{lem:path} for its selected test, taking $R/2$ in the exterior estimates. For $R_0\le R\le\alpha k$, $\Omega\supset\cC_R$, a fixed $\kappa>0$ and a uniform $C$ we obtain}
+{置 $\gamma=\Gamma(s)-D(t)p^2$，固定 $R_0\ge40+2J_0$。对引理~\ref{lem:path} 选出的测试函数，合并 \eqref{eq:testgrid}、\eqref{eq:ext}、\eqref{eq:abs}、\eqref{eq:triple}，外部估计中取 $R/2$。对 $R_0\le R\le\alpha k$、$\Omega\supset\cC_R$，存在固定 $\kappa>0$ 和一致常数 $C$ 使}
+\begin{equation}\label{eq:absorb}
+\begin{split}
+ \gamma+\kappa\left(\rho_0+\sum_{\Omega\setminus\cC_R}|E_i|
+            +\sum_i C_i\Lambda_i\right)
+ \le C\left(\rho(R/2)+R\rho_*+
+     \frac{|\Omega|+\log N}N+\left|\sum_{\Omega}E_i\right|\right).
+\end{split}
+\end{equation}
+\bi{When $\Omega=\cC_U$ with $R\le U\le\alpha k$, the last absolute value is $O(U\rho_*)$, by telescoping each triple to $b_{m+2T}-b_{m-T}$. Both outer indices are at least $\alpha k+2$ steps from the sites. First take $R=U=\lfloor\sqrt k\rfloor$. Then $\gamma\le O(k^{-1/2})$ and the assumed lower bound on $\Gamma$ forces $t\to t_0$, $q=o(N)$.}
+{若 $\Omega=\cC_U$，$R\le U\le\alpha k$，最后的绝对值为 $O(U\rho_*)$，因为每组三项相消后只剩 $b_{m+2T}-b_{m-T}$。两个外侧指标离各位置均至少 $\alpha k+2$ 步。先取 $R=U=\lfloor\sqrt k\rfloor$，则 $\gamma\le O(k^{-1/2})$，由 $\Gamma$ 的下界可知 $t\to t_0$、$q=o(N)$。}
+
+\bi{The four sites equal $c_0+jT$ for $j=0,1,2,3$ plus offsets $q,q,2-q,2-q$. Take $R=R_0$ and the union $\Omega$ of the ten intervals}
+{四个位置等于 $c_0+jT$，$j=0,1,2,3$，依次加上偏移 $q,q,2-q,2-q$。取 $R=R_0$，$\Omega$ 为下列十个区间的并，}
+\[
+ c_0+jT+u+[-3\alpha k,3\alpha k],
+          \quad -1\le j\le3,\qquad u\in\{q,2-q\}.
+\]
+\bi{These are disjoint since $q\ge100\alpha k$, $q=o(N)$ and $z$ is irrational. Telescope separately for each $u$. The end intervals of $b$, at $j=-1,4$, are a fixed phase distance from the sites, giving $|\sum_\Omega E_i|=O(k/N)$. Write $D_b=\sum_{\Omega\setminus\cC_{R_0}}|E_i|$. Then}
+{因 $q\ge100\alpha k$、$q=o(N)$ 且 $z$ 无理，各区间不交。分别对每个 $u$ 作相消求和。$j=-1,4$ 处的 $b$ 的端区间离四个位置有固定的相位距离，故 $|\sum_\Omega E_i|=O(k/N)$。写 $D_b=\sum_{\Omega\setminus\cC_{R_0}}|E_i|$，则}
+\begin{equation}\label{eq:large}
+ \gamma+\kappa D_b\le C(\rho_0+k/N),\qquad
+ k\rho_*+\sum_{R_0+3\le d(i)\le 2\alpha k}|b_i|\le C(D_b+k/N).
+\end{equation}
+\bi{For the second inequality add $T$ from each index in this sum until the end interval $j=4$. Each of at most four starts stays outside $\cC_{R_0}$, and each $E_i$ is used a bounded number of times. To control $k\rho_*$ sum $|b_i|$ on each side of every site at offsets between $\alpha k/2$ and $3\alpha k/4$. Up to $O(1/N)$ each value dominates the positive mass farther out than $\alpha k$ on that side, by the midpoint and negative mass bounds.}
+{为证第二式，从和式内每个指标开始加 $T$，直至到达 $j=4$ 的端区间。至多四个起点均在 $\cC_{R_0}$ 之外，每个 $E_i$ 至多使用有界次。为控制 $k\rho_*$，在每个位置的两侧分别取偏移在 $\alpha k/2$ 与 $3\alpha k/4$ 间的 $|b_i|$ 求和。由中点和负质量估计，每一项都不小于该侧偏移大于 $\alpha k$ 的正质量减去 $O(1/N)$。}
+
+\bi{Next fix $P$ sufficiently large compared to $R_0$. In \eqref{eq:absorb} take $\Omega=\cC_P$ and use $R=P,R_0$ in turn. With constants independent of $P$ this gives}
+{再取相对 $R_0$ 充分大的固定整数 $P$。在 \eqref{eq:absorb} 中取 $\Omega=\cC_P$，依次取 $R=P,R_0$，得到以下常数与 $P$ 无关的界，}
+\begin{equation}\label{eq:two}
+ \begin{aligned}
+ \gamma+\kappa\rho_0&\le C(\rho(P/2)+P\rho_*+(\log N)/N),\\
+ \gamma+\kappa' P\rho(P/2)&\le C(\rho_0+P\rho_*+(\log N)/N).
+ \end{aligned}
+\end{equation}
+\bi{For the second bound use offsets between $P/4$ and $P/3$ on each side. One or two translates by $T$ leave the pair of sites and end at $|b_i|\ll\rho_*$. The preceding starts are in $\cC_P\setminus\cC_{R_0}$. The same tail comparison bounds $P\rho(P/2)$ by a constant times the sum of $|E_i|$ there plus $O(P\rho_*)$. Add the second inequality with multiplier $C'/P$ to the first, choosing $C'$ first to absorb $\rho(P/2)$ and $P$ next to absorb the resulting $\rho_0$ term. Add \eqref{eq:large} with a fixed large numerator over $k$ to absorb $\rho_*$. This proves}
+{对第二式，在每侧取偏移介于 $P/4$ 与 $P/3$ 之间的指标。平移一到两次 $T$ 后离开该对位置，终点处 $|b_i|\ll\rho_*$。此前的起点均在 $\cC_P\setminus\cC_{R_0}$ 中。作相同的尾量比较，可用此处 $|E_i|$ 之和的常数倍再加 $O(P\rho_*)$ 控制 $P\rho(P/2)$。将第二式乘 $C'/P$ 加到第一式，先选 $C'$ 吸收 $\rho(P/2)$，再选 $P$ 吸收新增的 $\rho_0$ 项。再将 \eqref{eq:large} 乘充分大的固定分子除以 $k$ 后加入，吸收 $\rho_*$。这就证明了}
+\begin{equation}\label{eq:log}
+ \gamma+c_1\rho_0\le C(\log N)/N,\quad
+ q=O(k),\quad \rho_0+D_b=O(1/k),\quad \rho_*=O(1/N).
+\end{equation}
+\bi{Here $q=O(k)$ uses $D(t)=D(t_0)-2g(t-t_0)$ and $\Gamma(s)\ge\Gamma_*-C_0/k$. The last two bounds follow from $\gamma\ge-C_0/k$ and \eqref{eq:large}.}
+{其中 $q=O(k)$ 用到了 $D(t)=D(t_0)-2g(t-t_0)$ 和 $\Gamma(s)\ge\Gamma_*-C_0/k$。末两式由 $\gamma\ge-C_0/k$ 和 \eqref{eq:large} 得到。}
+
+\subsection{\bi{Removing the logarithm}{消去对数因子}}
+\bi{Already \eqref{eq:log} suffices for a lower bound of order $k/\log k$ by the range argument below. To prove \eqref{eq:upper} we need $\gamma\le O(1/N)$. Suppose $\gamma\ge0$, so $\rho_0=O((\log N)/N)$. In both fixed-radius applications of \eqref{eq:absorb} retain the term $\sum C_i\Lambda_i$, which is $O_P((\log N)/N)$. Even before selecting the test, \eqref{eq:testgrid}, \eqref{eq:ext} and \eqref{eq:triple} imply that every test attains the lower bound of Lemma~\ref{lem:path} up to $o(1)$. Use its last assertion.}
+{仅用 \eqref{eq:log} 及下文值域论证已能给出 $k/\log k$ 阶下界。为证 \eqref{eq:upper} 还需 $\gamma\le O(1/N)$。设 $\gamma\ge0$，则 $\rho_0=O((\log N)/N)$。在两次固定半径应用 \eqref{eq:absorb} 时均保留 $\sum C_i\Lambda_i$，该项为 $O_P((\log N)/N)$。即使还未选定测试，\eqref{eq:testgrid}、\eqref{eq:ext} 及 \eqref{eq:triple} 就表明每个测试离引理~\ref{lem:path} 的极值至多 $o(1)$。用该引理最后一项。}
+
+\bi{On a subinterval of uniformly positive length near $.55$, $a'_i,C_i,C_{i+T}$ are bounded below. This is a low interval away from the limiting cuts. Restrict to one constant piece and avoid $Ti$ within 12 steps of any cut, excluding only boundedly many additional points. There $\sum(\Lambda_i+\Lambda_{i+T})=O_P((\log N)/N)$. Subtract \eqref{eq:diag} at $i,i+T$. The two arguments of $G$ are $H_{Ti},H_{Ti+1}$, whose absolute differences sum to $O(\rho_0)$ by the exclusions and permutation. Replacing $d'_i,d'_{i+T}$ by one costs $O(1/N)$ in the summed equations since the interval and its translate stay away from the sites. As $E_{i+1}-E_i=x_{i+T}-x_i$, division by $N$ gives}
+{在 $.55$ 附近有长度一致有正下界的子区间使 $a'_i,C_i,C_{i+T}$ 均有正下界。该区间为低值区间，远离极限切口。取其中一个常值段，并避开 $Ti$ 距某个切口不超过 12 步的指标，只需额外剔除有界个点。此时 $\sum(\Lambda_i+\Lambda_{i+T})=O_P((\log N)/N)$。将 \eqref{eq:diag} 在 $i,i+T$ 的式子相减。两次 $G$ 的自变量为 $H_{Ti},H_{Ti+1}$，由所作剔除及置换性，两者之差绝对值的和为 $O(\rho_0)$。因该区间及其平移远离四个位置，求和后将 $d'_i,d'_{i+T}$ 换成一只花费 $O(1/N)$。由 $E_{i+1}-E_i=x_{i+T}-x_i$，除以 $N$ 得}
+\begin{equation}\label{eq:flat}
+             \Var_{\bi{\text{interval}}{\text{区间}}}(E)
+                         =O_P((\log N)/N^2).
+\end{equation}
+
+\bi{Now choose the tent $P_0$ of \eqref{eq:mix} inside this interval. Take a continuous piecewise linear minorant $P_1$ of $a'$ by tapering at the ends of each constant piece. Leave a plateau on the tent support. With sufficiently small fixed taper widths the remainder $\alpha=a'-P_1$ has grid mean $m_0$ so small that $P_1-m_0P_0$ is nonnegative with mean bounded below. In \eqref{eq:paired} for $\alpha,P_0$ the first sum has error $O(\rho(R))$ as before. On the tent support split $E$ into a constant $O(1/N)$ and a remainder bounded in supremum and variation by \eqref{eq:flat}. For the constant part interchange by $T$ and average the smooth tent, with error $O(1/N)$. For the remainder the error is $O_P((\log N)^2/N^2)$. Finally apply \eqref{eq:paired} with the same weight $P_1-m_0P_0$ in both slots, using the second line of \eqref{eq:discrep}.}
+{现在在该区间内选取 \eqref{eq:mix} 所用的帐篷函数 $P_0$。在 $a'$ 每个常值段两端线性降至零，得到连续分段线性下界 $P_1$，在帐篷支撑处保留平台。取固定的充分小过渡宽度，余项 $\alpha=a'-P_1$ 的网格均值 $m_0$ 就足够小，使 $P_1-m_0P_0$ 非负且均值有正下界。在对 $\alpha,P_0$ 使用 \eqref{eq:paired} 时，第一项误差仍为 $O(\rho(R))$。在帐篷支撑上将 $E$ 分解为一个 $O(1/N)$ 的常数及上确界与变差都受 \eqref{eq:flat} 控制的余项。常数部分用 $T$ 交换指标后对连续帐篷函数平均，误差为 $O(1/N)$。余项误差为 $O_P((\log N)^2/N^2)$。最后对 \eqref{eq:paired} 的两个位置都取相同权重 $P_1-m_0P_0$，使用 \eqref{eq:discrep} 第二条。}
+
+\bi{This replaces the logarithmic error in \eqref{eq:two} by $O_P(1/N)$. The coefficients of the $\rho$ terms remain uniform in $P$ since the common interval length, piece count and slope bounds are independent of that fixed radius. Absorb again with $P$ sufficiently large, now using $\rho_*=O(1/N)$. This proves \eqref{eq:upper} since $t-t_0=q/N+O(1/N)$.}
+{这将 \eqref{eq:two} 中带对数的误差换成 $O_P(1/N)$。因公共区间长度下界、分段数及斜率界与这一固定半径无关，各 $\rho$ 项的系数仍对 $P$ 一致。再取 $P$ 充分大作吸收，此时利用 $\rho_*=O(1/N)$。由 $t-t_0=q/N+O(1/N)$ 得到 \eqref{eq:upper}。}
+
+\subsection{\bi{Score precision}{得分精度}}
+\bi{When the physical centers are away from all walls, take $R=R_0$, $\Omega=\cC_{R_0}$ in \eqref{eq:testgrid}--\eqref{eq:triple}. Before selecting a test, \eqref{eq:log} gives $\sum c_j F(u_j,v_j)\ge D(t)p^2-O(1/k)$ for every one. Lemma~\ref{lem:path} gives profile error $O(1/(k\dist(y_q,\cY)))$ at the specified indices. In the primitive sum subtract the value at each reference site from the weights on its arc. Total mass errors and tails beyond $\alpha k$ cost $O(k/N)$. The first absolute moment at distances from $2R_0+10$ to $\alpha k$ is $O(1/k)$ by \eqref{eq:large}, summing each positive tail from $R_0+3$ and charging negative mass by \eqref{eq:input}. The remaining bounded offsets outside the truncated profiles cost $O(\rho_0)$. Inside them use bounded primitive increments and the profile error.}
+{当物理中心远离所有墙面时，在 \eqref{eq:testgrid} 至 \eqref{eq:triple} 中取 $R=R_0$、$\Omega=\cC_{R_0}$。还未选取测试，\eqref{eq:log} 即给出每个测试都满足 $\sum c_j F(u_j,v_j)\ge D(t)p^2-O(1/k)$。由引理~\ref{lem:path}，在指定指标上轮廓误差为 $O(1/(k\dist(y_q,\cY)))$。在原函数和中，每个弧段的权重先减去该段参考位置的值。总质量误差和 $\alpha k$ 以外尾部的代价为 $O(k/N)$。由 \eqref{eq:large}，从 $R_0+3$ 起累加各正尾量，并由 \eqref{eq:input} 控制负质量，可知距离介于 $2R_0+10$ 与 $\alpha k$ 间的一阶绝对矩为 $O(1/k)$。截断轮廓之外的其余有界偏移花费 $O(\rho_0)$。轮廓内使用原函数增量有界和轮廓误差。}
+
+\bi{In \eqref{eq:gain} restoration now costs only $O(k^{-2})$. The inward retreats on a diagonal meeting a wall are bounded by a constant times the squared length excess of that restored diagonal over $(\ell s)^2$, since both absolute components are bounded below. Such starts are $\gg k$ steps from every site, so $\sum |x_i|=O(1/k)$ over them. Equation \eqref{eq:diag} and $\sum|G(H_i)|=O(1)$ give total restored excess $O(B/k)$, accounting also for reflections. Multiply by $O(n/\ell)$ in the score. Finally $nB/(4\ell)=O(1/k)$ multiplies the primitive errors above, proving the second assertion of Proposition~\ref{prop:upper}.\hfill$\square$}
+{在 \eqref{eq:gain} 中，恢复的得分代价现在只有 $O(k^{-2})$。因斜边两个分量的绝对值均有正下界，每条接墙斜边上的内退量都受恢复后边长平方超出 $(\ell s)^2$ 的部分的常数倍控制。这些起点距各参考位置至少常数倍的 $k$ 步，故其上 $\sum |x_i|=O(1/k)$。由 \eqref{eq:diag} 及 $\sum|G(H_i)|=O(1)$，计入反射后恢复的总超额为 $O(B/k)$。得分中再乘 $O(n/\ell)$ 即可。最后，上面的原函数误差还要乘 $nB/(4\ell)=O(1/k)$，这就证明了命题~\ref{prop:upper} 的第二项。\hfill$\square$}
+
+\section{\bi{A construction at a prescribed index}{给定编号的可行构造}}\label{sec:lower}
+\begin{prop}\label{prop:lower}
+\bi{Fix $0<b_1<b_2$. For $b_1k\le q\le b_2k$, $y_q\in[.199,.201]$, there is a packing with}
+{固定 $0<b_1<b_2$。当 $b_1k\le q\le b_2k$ 且 $y_q\in[.199,.201]$ 时，存在堆积满足}
+\[
+  \Gamma(s)\ge\Gamma_*-2gp^2 q/N-O(1/N),\qquad
+               S-S(X)=G_k(q)+O(1/k).
+\]
+\end{prop}
+\begin{proof}
+\bi{Set $\epsilon=C_6/N$ for a sufficiently large fixed $C_6$. Place masses $Ap,A(1-p)$ at $c-1,c$, and $A(p+\epsilon),A(1-p-\epsilon)$ at $c+T,c+T+1$. Copy by $i\mapsto-1-i$ to get $x^0$. The short excess $H^0$ is binary except at \eqref{eq:three} and the reflected triples with}
+{取 $\epsilon=C_6/N$，其中 $C_6$ 是充分大的固定常数。在 $c-1,c$ 置质量 $Ap,A(1-p)$，在 $c+T,c+T+1$ 置 $A(p+\epsilon),A(1-p-\epsilon)$。按 $i\mapsto-1-i$ 复制，得到 $x^0$。短窗超额 $H^0$ 只取零或 $A$，例外是 \eqref{eq:three} 中对应下列两项的三元组及其反射，}
+\[
+                  (u_0,v_0)=(p,0),\qquad (u_1,v_1)=(1,p+\epsilon).
+\]
+\bi{All long windows have mass at least $A$, using $v_1-u_0=\epsilon$ at the middle cut. The two other gaps are below $T$ by $\gg k$.}
+{中间切口处有 $v_1-u_0=\epsilon$，故所有长窗的质量至少为 $A$。另两个间隔均比 $T$ 小至少常数倍的 $k$。}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex, font=\small]
+ \foreach \xx/\lab/\col/\top in {1/{c-1}/accent/{p},2.45/{c}/accent/{1-p},
+  7/{c+T}/rust/{p+\epsilon},8.8/{c+T+1}/rust/{1-p-\epsilon}} {
+  \draw[muted!55] (\xx-.66,0)--(\xx+.66,0);
+  \node[below] at (\xx,-.02) {$\lab$};
+  \fill[\col] (\xx,0) circle[radius=2pt];
+ }
+ \foreach \xx/\y/\col/\top in {1/1.1/accent/{p},2.45/.78/accent/{1-p},
+  7/1.15/rust/{p+\epsilon},8.8/.73/rust/{1-p-\epsilon}}{
+  \draw[\col,line width=4pt] (\xx,0)--(\xx,\y);
+  \node[above,text=\col] at (\xx,\y+.02) {$\top$};
+ }
+ \draw[ink,thick,|-|] (2.45,-.85)--(7,-.85) node[midway,fill=white] {$T$};
+ \draw[accent,thick,|-|] (2.45,-1.45)--(8.8,-1.45) node[midway,fill=white] {$Z=T+1$};
+ \draw[densely dotted,muted] (3.11,0)--(6.34,0);
+ \node[above,text=muted] at (4.72,0) {$\cdots$};
+\end{tikzpicture}
+\caption{\bi{Two clusters before correction, in units of $A$. Starting at $c$, the short window stops before $c+T$. The long window includes this extra mass and its excess is $A\epsilon$. The reflected clusters are omitted.}{以 $A$ 为单位的两团初始质量。从 $c$ 开始，短窗止于 $c+T$ 之前，长窗多含该处的质量，超额为 $A\epsilon$。图中省略反射的两团。}}\label{fig:split}
+\end{figure}
+
+\bi{Write $q_j=T(c+j)\bmod N$ and $W=Qp^2(1-100\epsilon)$. On $q_j-1,q_j,q_j+1$ use a correction $s_i'$ with sum $-W$ for $j=0$ and $-W/2$ for $j=1$. Take the two outer entries to be $\theta'_k G(H^0_{Ti})+\epsilon$ when the penalty is positive, zero otherwise, and determine the middle entry by the sum. Reflect by $i\mapsto-1-i$ and set all other entries to zero. The limiting centers $y_q,y_q+z,-y_q,-y_q-z$ stay mutually separated and away from the original four sites. Each nonzero correction exceeds its required penalty by at least $\epsilon$ for large $k$, since the triple sum of the penalties is $-2\theta'_k A^2 F(u_j,v_j)$, with factors $p^2$ and $(r-\epsilon)^2$. Here $p^2=2r^2$ and $C_6$ absorbs the $O(1/N)$ coefficient errors.}
+{记 $q_j=T(c+j)\bmod N$，$W=Qp^2(1-100\epsilon)$。在 $q_j-1,q_j,q_j+1$ 上用修正 $s_i'$，对 $j=0,1$ 总和分别取 $-W,-W/2$。两侧项在罚项为正时取 $\theta'_k G(H^0_{Ti})+\epsilon$，否则取零，再按总和确定中项。按 $i\mapsto-1-i$ 反射，其余取零。极限中心 $y_q,y_q+z,-y_q,-y_q-z$ 彼此分离，且远离原四个位置。每个非零修正最终均比所需罚项大至少 $\epsilon$，因为三项罚项之和为 $-2\theta'_k A^2 F(u_j,v_j)$，其中两个因子分别为 $p^2$ 和 $(r-\epsilon)^2$。这里 $p^2=2r^2$，并用 $C_6$ 吸收 $O(1/N)$ 的系数误差。}
+
+\bi{Collapse each triple to its center to get $s^0$. Define}
+{将每个三元组并到中心得 $s^0$。定义}
+\begin{align*}
+ \beta&=KW+\epsilon,\qquad d=(3W-\beta)/4,\\
+ R_m&=\beta T/N+(d/A)W_m^T(x^0)+W_m^T(s^0),\\
+ L_m&=\theta'_k(A-2H^0_m)R_m,\qquad \bar L=N^{-1}\sum_m L_m .
+\end{align*}
+\bi{Use the exact array}
+{取精确数列}
+\begin{equation}\label{eq:construct}
+ x_i=(1+d/(AN))x_i^0+s_i'/N+(\beta+L_{Ti}-\bar L)/N^2 .
+\end{equation}
+\bi{The total is $4A$ because $4d-3W+\beta=0$. Reflection holds by $T^2\equiv1$ and the reflection of short starts $m\mapsto-m-T$. Integrating $x_i-4A/N$ gives an odd potential as in Lemma~\ref{lem:input}. Its displacements vanish in the normal directions on the walls and are $O(B)$, so all points stay in the square. The array $L$ has bounded variation and supremum. Since $(T^2-1)/N$ is an integer coprime to $T$, the step $T/N$ differs from a reduced fraction of denominator $T$ by $1/(NT)$. Any $T$ consecutive samples form a translated equal grid to within $1/N$. Thus the centered $L$ term contributes $O(1/N^2)$ to any short or long window, adding only one sample for a long window.}
+{因 $4d-3W+\beta=0$，总量为 $4A$。由 $T^2\equiv1$ 和短窗起点的反射 $m\mapsto-m-T$，可得所需反射性。对 $x_i-4A/N$ 累加，得到引理~\ref{lem:input} 中的奇势函数。相应位移在墙上法向为零，且为 $O(B)$，故全部点仍在正方形内。数列 $L$ 的变差和上确界均有界。因 $(T^2-1)/N$ 是与 $T$ 互素的整数，步长 $T/N$ 与一个分母为 $T$ 的既约分数相差 $1/(NT)$。任意 $T$ 个连续样本在 $1/N$ 误差内构成一个平移等距网格。因此中心化的 $L$ 项对每个短窗或长窗仅贡献 $O(1/N^2)$，长窗只多取一个样本。}
+
+\topic{\bi{The window endpoints.}{窗口端点。}}
+\bi{In the first triple its plus entry vanishes, in the second its minus entry vanishes. A short window can therefore separate a nonzero outer entry from its center only at the cuts $q_0,q_1+1$ and their reflected cuts. The conjugates of the corresponding short starts are $c,c-1$ and $c+T+1,c+T$ or reflections, all in the positive support of $x^0$. Consequently away from that support, with $m=Ti$,}
+{第一组三元组的右项为零，第二组的左项为零。因此短窗只有在切口 $q_0,q_1+1$ 及其反射处，才会把非零外项与中心分开。相应短窗起点的共轭为 $c,c-1$ 和 $c+T+1,c+T$ 或其反射，均在 $x^0$ 的正支撑上。因此在该支撑之外，对 $m=Ti$ 有}
+\[
+                H_m=H_m^0+R_m/N+O(N^{-2}).
+\]
+\bi{In \eqref{eq:diag} the positive support gives a diverging left side. Nonzero $s_i'$ have the stated margins. At every other index the original penalty is zero and $L_{Ti}$ cancels the linear correction to it. All diagonals thus attain at least the level}
+{在 \eqref{eq:diag} 中，正支撑上左端趋于无穷，非零 $s_i'$ 处有上述余量。其余指标上原罚项为零，$L_{Ti}$ 抵消了罚项的一次修正。因此所有斜边至少达到下列水平，}
+\begin{equation}\label{eq:level}
+                      Q\Gamma=\beta-\bar L-C_7\epsilon
+\end{equation}
+\bi{for a sufficiently large fixed $C_7$. In these computations the errors in the expansions, for $0<\epsilon\le.001$, are bounded independently of $C_6$.}
+{这里 $C_7$ 为充分大的固定常数。当 $0<\epsilon\le.001$ 时，上述展开误差的界与 $C_6$ 无关。}
+
+\bi{For long windows the cut at $q_0$ occurs at starts $q_0,q_0-Z$, the cut at $q_1+1$ at starts $q_1+1,q_0$. The four conjugate starts and their uncorrected excesses are}
+{对长窗而言，切口 $q_0$ 对应起点 $q_0,q_0-Z$，切口 $q_1+1$ 对应起点 $q_1+1,q_0$。四个共轭起点及其未经修正的超额为}
+\[
+\begin{array}{c|cccc}
+ & c& c-1-T& c+1+T& c\\\hline
+ Y^0 & A\epsilon & Ap & A(1-p-\epsilon)& A\epsilon
+\end{array}
+\]
+\bi{Hence the paired excesses remain positive by $\gg\epsilon$ for large $C_6$, including a double cut or its reflection. Otherwise use collapsed sums. A window containing both $q_0,q_1$ must start at $q_0$, already treated. Apart from this case and its reflection, only the two half-weight centers can occur together, since $1-y_q-z-y_q>z$ and $2y_q>z$. Thus the total negative correction before division by $N$ is at most $W$. A positive original excess is $\gg\epsilon$. At zero excess the new excess is at least}
+{故 $C_6$ 充分大时，成对超额仍至少为常数倍的 $\epsilon$，同时切开两组及其反射的情形也已包括。其余情形可用合并的质量。若同时含 $q_0,q_1$，则起点必为已经处理的 $q_0$。除此情形和它的反射外，因 $1-y_q-z-y_q>z$ 和 $2y_q>z$，只有两个半权中心可同时出现。因此除以 $N$ 之前的负修正总量至多为 $W$。原超额若为正，则至少为常数倍的 $\epsilon$。原超额为零时，新超额至少为}
+\[
+       (\beta Z/N+d-W)/N-O(N^{-2})
+                     =(z-1/4)\epsilon/N+O(N^{-2}).
+\]
+\bi{As $z>1/4$, choosing $C_6$ large suffices for the required increase $O(B/N^2)$ in squared length. The horizontal formula applies also at walls here since all normals vanish. Other pairs have a fixed margin.}
+{因 $z>1/4$，取 $C_6$ 充分大即可实现所需的 $O(B/N^2)$ 的边长平方增量。这里墙点法向位移均为零，故水平边公式在墙上也适用。其余点对有固定余量。}
+
+\topic{\bi{The mean correction.}{修正的均值。}}
+\bi{Replace the grid by the circle, at cost $O(1/N)$ in the mean since there are boundedly many pieces. Let $\nu$ have weights $W,W/2$ at $y_q,y_q+z$ and also at their negatives. Write $n(x)$ for the number of the four original sites in a length-$z$ window. Then}
+{分段数有界，故把网格换成圆周在均值上只花费 $O(1/N)$。令 $\nu$ 在 $y_q,y_q+z$ 及其负点分别取权重 $W,W/2$。记 $n(x)$ 为长 $z$ 的窗口内原四个位置的个数，则}
+\[
+       R(x)=\beta z+d\,n(x)-\nu([x,x+z]),\qquad \int_\T R=0 .
+\]
+\bi{For high starts in $[t-z,-t]$ the window sees none of $\nu$. For high starts in $[1-t-2z,t+z]$ it sees exactly the two half weights by $.199\le y_q\le.201$ and $t\to t_0$. The second interval has length $2(t-t_0)$. Thus}
+{高值起点在 $[t-z,-t]$ 内时，窗口不含 $\nu$ 的质量。在 $[1-t-2z,t+z]$ 内时，因 $.199\le y_q\le.201$ 且 $t\to t_0$，窗口恰含两个半权。第二个区间长为 $2(t-t_0)$。故}
+\[
+ \int_{\T\setminus\cH} R
+   =(1-e-3z+2(t-t_0))W+O(\epsilon),\qquad
+ \bar L=g\int_{\T\setminus\cH}R+O(1/N).
+\]
+\bi{Since $1-e-3z=L-e$, \eqref{eq:level} gives $Q\Gamma=QD(t)p^2+O(1/N)$. In the score formula \eqref{eq:gain}, the total mass correction of size $O(1/N)$ costs $O(1/N)$, and shifting by bounded offsets costs $O(1/k)$. This proves the proposition.}
+{由 $1-e-3z=L-e$，式 \eqref{eq:level} 给出 $Q\Gamma=QD(t)p^2+O(1/N)$。在得分公式 \eqref{eq:gain} 中，总量为 $O(1/N)$ 的质量修正只花费 $O(1/N)$，有界步数偏移花费 $O(1/k)$，命题得证。}
+\end{proof}
+
+\section{\bi{From candidate scores to true jumps}{从候选得分到真跳跃}}\label{sec:returns}
+\subsection{\bi{A fixed interval with increasing gain}{得分增量严格上升的固定区间}}
+\bi{Put $a_1=.445,a_2=.48$ and write $s_0=\sqrt3$ in this section. We claim}
+{取 $a_1=.445,a_2=.48$。本节用 $s_0=\sqrt3$。我们证明}
+\begin{equation}\label{eq:deriv}
+      f_*(a_1)>1.45,\qquad \min_{[a_1,a_2]}f_*'>18.5 .
+\end{equation}
+\bi{By \eqref{eq:flow}, $f_*$ is strictly increasing on $[0,1/2]$, since}
+{由 \eqref{eq:flow}，$f_*$ 在 $[0,1/2]$ 上严格递增，因为}
+\[
+        f_*'(x)=\frac{16 K c_*}{s_0}
+             (-\cU_1-\cU_2/s_0)(x/s_0,x)
+\]
+\bi{and both partial derivatives of the square potential are negative below the corresponding midlines. Indeed}
+{且正方形势的两个偏导数在相应中线以下均为负。事实上}
+\[
+ \cU_{11}(w,y)=\int_{-y}^{1-y}
+  \left(\frac{w}{\sqrt{w^2+v^2}}+
+        \frac{1-w}{\sqrt{(1-w)^2+v^2}}\right)\,dv .
+\]
+\bi{It increases in each argument up to $1/2$, by concavity of $u/\sqrt{u^2+v^2}$ in $u\ge0$ and decrease of the integrand with $|v|$. Also $\cU_{22}(w,y)=\cU_{11}(y,w)$. The bounds $\cU_{11}(.25,.44),\cU_{11}(.44,.25)>1.64$ thus apply along the respective segments to the midlines. Integrating gives}
+{该式在两个自变量增至 $1/2$ 前均递增，因为 $u/\sqrt{u^2+v^2}$ 在 $u\ge0$ 上为凹函数，且被积函数随 $|v|$ 递减。又 $\cU_{22}(w,y)=\cU_{11}(y,w)$。因此 $\cU_{11}(.25,.44),\cU_{11}(.44,.25)>1.64$ 的界可分别用于通往中线的两段。积分得到}
+\[
+ f_*'(x)\ge\frac{16 K c_*}{s_0}\,1.64
+       \left(\tfrac12-.48/s_0+(.5-.48)/s_0\right)>18.5 .
+\]
+\bi{For $\mathcal A_0(w)=\int_0^1\cU(w,y)\,dy$ one has $\mathcal A_0''(w)\le\mathcal A_0''(1/2)<1.66$. These three numerical inequalities are verified by \script{returns} using 2,048 subintervals per half integral, with the farther endpoint for lower sums, the nearer for upper sums, and the exact weight integral for $1-|v|$. Integer square roots bound the ratios to within $10^{-12}$. The pure coordinate part of $\Phi$ is $4\mathcal A_0(w)+4\mathcal A_0(y)/3$ less its mean. At the center it is below $-.336$ and the mixed part everywhere has modulus below $.067$ \cite{prim}. Hence}
+{令 $\mathcal A_0(w)=\int_0^1\cU(w,y)\,dy$，则 $\mathcal A_0''(w)\le\mathcal A_0''(1/2)<1.66$。程序 \script{returns} 对由零分开的每半段积分各取 2,048 个子区间，下界取较远端点，上界取较近端点，权重 $1-|v|$ 精确积分，核验了这三个数值不等式。整数平方根使比值的误差不超过 $10^{-12}$。$\Phi$ 的纯坐标项为 $4\mathcal A_0(w)+4\mathcal A_0(y)/3$ 减去其均值，中心处小于 $-.336$，混合项的绝对值处处小于 $.067$ \cite{prim}。因此}
+\[
+ f_*(a_1)>4Kc_*\big[.336-.067-3.32((.5-a_1/s_0)^2+(.5-a_1)^2/3)\big]>1.45.
+\]
+
+\bi{Write $D_k(h)=F_n(s_k(h))-S(X)$. For each $a_1\le h\le a_2$, take $q\le hk-C$ within bounded distance of $hk$ with $y_q\in[.199,.201]$. Such a $q$ exists since some finite segment of the irrational rotation is dense to any prescribed fixed accuracy, uniformly under translations, and $T/N\to z$. By Proposition~\ref{prop:lower}, choosing $C$ large gives}
+{记 $D_k(h)=F_n(s_k(h))-S(X)$。对每个 $a_1\le h\le a_2$，取 $q\le hk-C$，与 $hk$ 相距有界，且 $y_q\in[.199,.201]$。这样的 $q$ 存在，因为无理旋转的某个有限初段可按任意固定精度稠密，在平移下一致，且 $T/N\to z$。由命题~\ref{prop:lower}，取 $C$ 充分大即得}
+\[
+           D_k(h)\ge G_k(\lfloor hk\rfloor)-O(1/k)=f_*(h)+o(1).
+\]
+\bi{Every global optimizer therefore meets the score hypothesis of Lemma~\ref{lem:input}. Its actual separation is at least $s_k(h)$. Proposition~\ref{prop:upper} implies $q\le hk+O(1)$. By strict increase on $[0,1/2]$ and \eqref{eq:ref}, $q/k=h+o(1)$ uniformly for all such optimizers. The centers are thus also away from the horizontal walls.}
+{故每个全局最优构型都满足引理~\ref{lem:input} 的得分条件。其实际间距至少为 $s_k(h)$。命题~\ref{prop:upper} 给出 $q\le hk+O(1)$。由 $[0,1/2]$ 上的严格递增性及 \eqref{eq:ref}，对全部这样的最优者一致有 $q/k=h+o(1)$。至此也已排除水平墙。}
+
+\bi{For $q/k$ near this interval one has}
+{当 $q/k$ 接近该区间时有}
+\begin{equation}\label{eq:increment}
+             G_k(q+1)-G_k(q)=f_*'(q/k)/k+O(k^{-2}).
+\end{equation}
+\bi{Indeed the two physical points in the primitive increments are $(q/M,q/k)+O(1/k)$ modulo unit periods. The discrete average directions differ from the gradient of the potential by $O(1/k)$. Tile by equal-area lattice cells of diameter $O(1/k)$. The boundary strip costs $O(1/k)$, the cells near the target cost $O(k^{-2})$, and elsewhere the gradient bound for the direction kernel is $C/|x-y|$, integrable uniformly. This also gives Lipschitz continuity of the potential gradient. Use \eqref{eq:prim} and $knB/(4\ell)=39/64+O(1/k)$. Together with \eqref{eq:deriv} and the lower comparison this gives}
+{事实上，原函数增量中的两个物理位置在模一周期下为 $(q/M,q/k)+O(1/k)$。离散平均方向与势梯度相差 $O(1/k)$。用直径为 $O(1/k)$ 的等面积格胞铺砌，边界带的代价为 $O(1/k)$，目标点附近格胞的代价为 $O(k^{-2})$。其余处方向核的梯度上界为一致可积的 $C/|x-y|$。这也给出势梯度的 Lipschitz 连续性。再用 \eqref{eq:prim} 及 $knB/(4\ell)=39/64+O(1/k)$ 即得。结合 \eqref{eq:deriv} 与下界比较，有}
+\begin{equation}\label{eq:track}
+          q=hk+O(1),\qquad D_k(h)=G_k(\lfloor hk\rfloor)+O(1/k).
+\end{equation}
+\bi{In particular each jump has size $O(1/k)$. All estimates hold on a slightly enlarged interval, by the strict inequalities of \eqref{eq:deriv}.}
+{特别地，每次跳幅均为 $O(1/k)$。由 \eqref{eq:deriv} 中的不等式严格成立，这些估计也适用于略为扩大的区间。}
+
+\subsection{\bi{The first return and the score intervals}{首次返回与得分区间}}
+\bi{For each $q$ with $y_q\in I_\pm$ define}
+{对每个 $y_q\in I_\pm$ 的 $q$ 定义}
+\begin{equation}\label{eq:model}
+ B_q=G_k(q)+\frac{f_*'(q/k)}{k}\xi_\pm,\qquad
+        \xi_+=\tfrac12-p,\quad \xi_-=-\tfrac12-r .
+\end{equation}
+\bi{The offsets are the averages of $-p,1-p$ for the first profile and of $-1-r,-r$ for the second. Reflected weights coincide. Apply \eqref{eq:increment} separately to each bounded offset, accounting for its share of the total mass. By Proposition~\ref{prop:upper}, for $\Delta_q=\dist(y_q,\cY)>C_2/k$ every optimal gain assigned to $q$ lies in a closed interval of radius $O(1/(k^2\Delta_q))$ about $B_q$, and only $y_q\in I_+\cup I_-$ are possible. Otherwise use an interval of radius $O(1/k)$ about $G_k(q)$ without any sign restriction.}
+{偏移量是第一轮廓的 $-p,1-p$ 或第二轮廓的 $-1-r,-r$ 的平均值。反射位置的权重相同。对每个有界偏移分别使用 \eqref{eq:increment}，乘其质量占比。由命题~\ref{prop:upper}，若 $\Delta_q=\dist(y_q,\cY)>C_2/k$，则归于该 $q$ 的任何最优增量均在以 $B_q$ 为中心、半径 $O(1/(k^2\Delta_q))$ 的闭区间内，且只可能有 $y_q\in I_+\cup I_-$。否则使用以 $G_k(q)$ 为中心、半径 $O(1/k)$ 的区间，不限制相位所属分支。}
+
+\bi{The $O(k)$ possible indices have second phases separated by $\gg1/k$, by bad approximability of $z$ and $T/N=z+O(N^{-2})$. Thus each band $j/k\le\Delta_q<(j+1)/k$ has bounded occupancy. The total covering length is $O((\log k)/k)$. This proves the bound for the continuous part. Already \eqref{eq:track} and the positive limiting loss prove $J(n_j)\gg k$. We now identify the possible differences between consecutive model levels.}
+{由 $z$ 的有界部分商和 $T/N=z+O(N^{-2})$，这 $O(k)$ 个可能编号的第二相位彼此分离至少常数倍的 $1/k$。因此每个带 $j/k\le\Delta_q<(j+1)/k$ 内只有有界个编号。覆盖区间的总长度为 $O((\log k)/k)$，给出连续部分的上界。由此结合 \eqref{eq:track} 及正的极限损失已证 $J(n_j)\gg k$。下面求相邻候选得分之差的可能值。}
+
+\bi{Both allowed phase intervals have length $\lambda=1-7z/2$. Put $\omega=11z-3=(\sqrt3-1)\lambda$. Under addition of $z$ the first return to their union, in distance $x$ from the left endpoint of either interval, is as in Figure~\ref{fig:return}. To check, translate each of the four open subintervals by $jz$ and test disjointness from both intervals until the displayed return. The script \script{returns} performs these comparisons in $(\Z+\sqrt3\Z)/78$ by squaring. Thus $x/\lambda$ undergoes rotation by $\sqrt3-1$, and the sign changes exactly when the coordinate wraps.}
+{两个允许相位区间的长度均为 $\lambda=1-7z/2$。记 $\omega=11z-3=(\sqrt3-1)\lambda$。用 $x$ 表示到所在区间左端点的距离，加 $z$ 后到两个区间之并的首次返回如图~\ref{fig:return}。只需将四个开子段分别平移 $jz$，在图示返回之前检验其与两个区间均不相交。程序 \script{returns} 在 $(\Z+\sqrt3\Z)/78$ 中用平方作比较。于是 $x/\lambda$ 按 $\sqrt3-1$ 旋转，恰在绕过单位端点时改变符号。}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+  \foreach \offset/\lab/\delay/\other in {0/{I_+}/13/{I_-},7.1/{I_-}/16/{I_+}} {
+   \begin{scope}[xshift=\offset cm]
+    \node[ink,anchor=east] at (-.12,1.55) {$\lab$};
+    \fill[accent] (0,1.22) rectangle (1.42,1.88);
+    \fill[rust] (1.42,1.22) rectangle (5.3,1.88);
+    \node[white] at (.71,1.55) {$11$};
+    \node[white] at (3.36,1.55) {$\delay$};
+    \node[muted] at (0,2.14) {$0$};
+    \node[muted] at (1.42,2.14) {$\lambda-\omega$};
+    \node[muted] at (5.3,2.14) {$\lambda$};
+    \draw[accent,->,thick] (.71,1.17)--(.71,.55);
+    \draw[rust,->,thick] (3.36,1.17)--(3.36,.55);
+    \node[accent] at (.71,.27) {$\lab$};
+    \node[rust] at (3.36,.27) {$\other$};
+    \node[ink] at (.71,-.26) {$x+\omega$};
+    \node[ink] at (3.36,-.26) {$x+\omega-\lambda$};
+   \end{scope}
+  }
+\end{tikzpicture}
+\caption{\bi{First return times, destination intervals and new local coordinates. The cut divides each interval in the proportions $2-\sqrt3$ and $\sqrt3-1$. Endpoints are treated separately.}{首次返回步数、目标区间与新的局部坐标。切口把每段分成比例为 $2-\sqrt3$ 与 $\sqrt3-1$ 的两部分。端点另行处理。}}\label{fig:return}
+\end{figure}
+
+\bi{The actual step differs by $O(N^{-2})$. For any bounded number of returns omit the indices within a sufficiently large fixed multiple of $1/k$ of the finitely many cut preimages. Only $O(1)$ indices are omitted. For the rest the consecutive differences of model gains are $f_*'(q/k)/k$ times one of}
+{实际步长只差 $O(N^{-2})$。对任意固定次数的返回，删去距有限个切口原像不超过充分大固定常数倍 $1/k$ 的指标。只需删去 $O(1)$ 个指标。其余相邻候选得分差等于 $f_*'(q/k)/k$ 乘下列三数之一，}
+\begin{equation}\label{eq:threevalues}
+                  11,\qquad 13-2r,\qquad 16+2r
+\end{equation}
+\bi{up to $O(k^{-2})$, by \eqref{eq:increment}--\eqref{eq:model}. Even at the exceptional indices model levels in increasing order of $q$ have gaps $\gg1/k$ since $|\xi_+-\xi_-|=2r<1$. All gaps are $O(1/k)$ by bounded return times.}
+{误差为 $O(k^{-2})$，见 \eqref{eq:increment} 至 \eqref{eq:model}。即使是例外指标，按 $q$ 递增的候选得分间隔仍有常数倍 $1/k$ 的下界，因为 $|\xi_+-\xi_-|=2r<1$。由返回时间有界，所有这些间隔均为 $O(1/k)$。}
+
+\subsection{\bi{A jump may cross several levels}{单次跳跃可跨越多级}}
+\bi{Let $\mathcal S$ contain zero and, for integers $m\ge1$ and $b$ equal to the floor or ceiling of $m(\sqrt3-1)$, the numbers}
+{令 $\mathcal S$ 包含零，并对整数 $m\ge1$、$b$ 取 $m(\sqrt3-1)$ 的下取整或上取整，纳入下列数，}
+\[
+  11m+\tfrac72 b+\epsilon(\tfrac32+2r),\qquad
+  \begin{cases}
+    \epsilon=0 & (2\mid b),\\
+    \epsilon=\pm1 &(2\nmid b).
+  \end{cases}
+\]
+\bi{These are the sums of the allowed steps, since $b$ counts the wraps in $m$ returns and the two kinds of switch alternate. Let $h_s$ be the inverse of $s_k(h)$.}
+{这些数来自允许步长之和，因为 $b$ 计数 $m$ 次返回中的绕回次数，且两种换向交替出现。用 $h_s$ 表示 $s_k(h)$ 的反函数。}
+\begin{theorem}\label{thm:sizes}
+\bi{The jump sizes obey}
+{跳幅满足}
+\begin{equation}\label{eq:distance}
+         \sum_{s\in I_k}\dist\left(d_n(s),\frac{f_*'(h_s)}k\,\mathcal S\right)
+                          = O((\log k)/k).
+\end{equation}
+\bi{Only a bounded initial segment of $\mathcal S$ is needed. This does not require realization of every allowed size.}
+{只需 $\mathcal S$ 的一个有界初段。这里没有要求每个允许的大小都实际出现。}
+\end{theorem}
+
+\begin{proof}
+\bi{Consider the scores strictly between the traces taken from inside $I_k$, subtracting $S(X)$. Their span tends to $f_*(a_2)-f_*(a_1)$. Use all model levels in $a_1 k-C'\le q\le a_2 k+C'$ for a large fixed $C'$ bracketing this span by \eqref{eq:track} and bounded returns. Increase $C_2$ so that the regular covering radii are smaller than a tenth of the minimum model spacing. Mark the exceptional covering intervals and return sites and the two end scores. Enlarge the marks by a sufficiently large constant times $1/k$. There are $O(1)$ marks. All jump gaps meeting them together have length $O(1/k)$ by disjointness and the jump cap. The number of model gaps met by a jump is uniformly bounded, so a fixed number of return tests suffices.}
+{在从 $I_k$ 内部取得的两端极限之间考察得分，并减去 $S(X)$。这一段的长度趋于 $f_*(a_2)-f_*(a_1)$。由 \eqref{eq:track} 及返回时间有界，取充分大的固定 $C'$，使 $a_1 k-C'\le q\le a_2 k+C'$ 的全部候选得分能夹住此段。增大 $C_2$，使常规覆盖半径小于最小候选间隔的十分之一。标记例外覆盖区间、例外返回位置及两端得分，并各向外加宽充分大常数倍的 $1/k$。标记只有 $O(1)$ 个。由缺口不交及跳幅上界，所有碰到标记的跳跃缺口总长为 $O(1/k)$。一个跳跃能跨越的候选间隔数一致有界，故只需检验固定次数的返回。}
+
+\bi{The other open jump gaps have endpoints in the closed cover by taking limits of attainable scores. Those with both endpoints in one interval have total size at most the covering length. For these and the marked gaps use zero in $\mathcal S$. Among the remaining gaps a covering interval can serve at most once at each end, by disjointness. Replace the endpoints by their model levels at total cost $O((\log k)/k)$. To apply \eqref{eq:track} to a limiting score use an index occurring along an approaching subsequence. Thus each of the $O(k)$ remaining jumps is a sum of boundedly many steps \eqref{eq:threevalues} times $f_*'(h_s)/k$ up to the replacement error and $O(k^{-2})$. This proves \eqref{eq:distance}.}
+{其余跳跃开缺口的端点都是可取得分的极限，故属于闭覆盖。两端在同一覆盖区间的缺口总长至多为覆盖总长度。对这些缺口和已标记缺口，在 $\mathcal S$ 中取零。余下缺口中，由不交性，每个覆盖区间作为下端或上端各至多使用一次。用其候选得分替换各端点，总代价为 $O((\log k)/k)$。对极限得分应用 \eqref{eq:track} 时，取某一逼近子列实际使用的编号。故余下 $O(k)$ 次跳跃各自等于有界个 \eqref{eq:threevalues} 中的步长之和乘 $f_*'(h_s)/k$，误差包括上述替换代价和 $O(k^{-2})$。这证明了 \eqref{eq:distance}。}
+\end{proof}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{thm:main}}{定理~\ref{thm:main} 的证明}]
+\bi{Every positive element of $\mathcal S$ is at least $11$ and $11\cdot18.5>200$. For a jump no larger than $200/k$ the distance in \eqref{eq:distance} is therefore at least a fixed positive multiple of its size. Together with the integral bound and the endpoint comparison this proves \eqref{eq:small}, since $18.5(a_2-a_1)>.64$.}
+{每个 $\mathcal S$ 中的正数至少为 $11$，且 $11\cdot18.5>200$。因此对不超过 $200/k$ 的跳幅，\eqref{eq:distance} 中的距离至少为该跳幅的固定正常数倍。结合积分上界和端点比较，由 $18.5(a_2-a_1)>.64$ 得 \eqref{eq:small}。}
+
+\bi{For a return of length $16$ outside the marks the model spacing is at least $18.5(16+2r)/k-O(k^{-2})$. Increase $C_2$ once more to make the open gap between the two corresponding covering intervals longer than $300/k$. No attained score lies in it. Each such interval is inside one jump gap. Their lengths add even when several are in the same gap. All discarded radii together cost $O((\log k)/k)$. The initial phases for this return occupy length $\omega$. By \eqref{eq:discrep} and summation by parts with $f_*'$ we obtain}
+{对标记以外长度为 $16$ 的返回，候选得分间隔至少为 $18.5(16+2r)/k-O(k^{-2})$。再增大 $C_2$，使对应的两个覆盖区间之间的开缺口长于 $300/k$。其中没有可取得分，每个这样的区间都包含于一个跳跃缺口。即使几个区间在同一个跳跃缺口中，仍可以把长度相加。扣除各半径的总代价为 $O((\log k)/k)$。这种返回的起始相位占据长度 $\omega$。由 \eqref{eq:discrep} 及对 $f_*'$ 分部求和得到}
+\[
+ \liminf_{j\to\infty}\sum_{\substack{s\in I_k\\ d_n(s)>300/k}}d_n(s)
+       \ \ge\ (16+2r)\omega\,[f_*(a_2)-f_*(a_1)]>.29,
+\]
+\bi{using $\omega>.02698$, $16+2r>16.82$ and \eqref{eq:deriv}. The individual bound in \eqref{eq:mass} is \eqref{eq:track}.}
+{其中用到 $\omega>.02698$、$16+2r>16.82$ 及 \eqref{eq:deriv}。式 \eqref{eq:mass} 中的单次跳幅界来自 \eqref{eq:track}。}
+\end{proof}
+
+\section{\bi{Other populations and proof record}{其他点数与证明记录}}
+\subsection{\bi{Arithmetic scope}{算术适用范围}}
+\bi{Write $\mathcal P(L)=2L^2/\sqrt3+(1+1/\sqrt3)L$. For every fixed $C>39/(8\sqrt3)-1/2$ the number of populations $2\le n\le X$ with at least $c\sqrt n$ jumps larger than $270/\sqrt n$ in $|\mathcal P(1/s)-n|\le C$ is $\Theta_C(\log X)$ for some absolute $c>0$. Indeed $1/s=\ell+O(k^{-3})$ in $I_k$, so the capacity difference has the same limit as in Paper V §8. The lower bound follows by geometric growth of \eqref{eq:pell} and Theorem~\ref{thm:main}. The matching and arithmetic count there give the upper bound even for a single event in this capacity window.}
+{记 $\mathcal P(L)=2L^2/\sqrt3+(1+1/\sqrt3)L$。存在绝对常数 $c>0$，对每个固定 $C>39/(8\sqrt3)-1/2$，在 $2\le n\le X$ 中，满足 $|\mathcal P(1/s)-n|\le C$ 的窗口内至少有 $c\sqrt n$ 个跳幅大于 $270/\sqrt n$ 的跳点的点数个数为 $\Theta_C(\log X)$。事实上 $I_k$ 内 $1/s=\ell+O(k^{-3})$，故容量差的极限与论文 V 第 8 节相同。由 \eqref{eq:pell} 的几何增长及定理~\ref{thm:main} 得下界。即使仅要求该容量窗口内出现一个事件，该节的匹配与算术计数也给出上界。}
+
+\bi{Related supplements \cite{ends} show that $b-a\asymp k^{-7}$ for the maximum spacing $b$ of the high class of Paper V. That class ceases to be feasible beyond $b$, yet $F_n(b)=F_n(b+)$. Over $[a,b]$ the jump losses sum to a limit greater than $5.7$ and the continuous decrease tends to zero. None of these endpoint assertions enters the proof of Theorem~\ref{thm:main}.}
+{相关附录 \cite{ends} 证明，对论文 V 高峰类的最大间距 $b$ 有 $b-a\asymp k^{-7}$。超过 $b$ 后这一类消失，而 $F_n(b)=F_n(b+)$。整个 $[a,b]$ 的跳幅和趋于大于 $5.7$ 的极限，连续下降趋于零。定理~\ref{thm:main} 的证明没有使用这些端点结论。}
+
+\bi{For every sufficiently large population, a separate comparison \cite{outer} gives $J(n)+K(n)\gg\sqrt n/\log^A n$ for some absolute $A$, where $K(n)$ counts continuous downward turns. Even when many disjoint narrow intervals show substantial losses, our method needs an additional bound on the range to force genuine jumps. A central hole permits incomplete rows, so the complete reflected cycle used in \eqref{eq:diag} is no longer available in general. Both divergence of $J$ through all integers and unboundedness of $K$ remain open here.}
+{对于每个充分大的点数，另一项比较 \cite{outer} 给出 $J(n)+K(n)\gg\sqrt n/\log^A n$，其中 $A$ 为绝对常数，$K(n)$ 计数连续下折。即使已有任意多个固定数目的窄区间且各段下降显著，沿本文方法强迫真跳跃仍需要控制各段的值域。中央空洞允许不完整的横排，\eqref{eq:diag} 所用的完整反射循环一般已不再具备。沿全体整数的 $J$ 趋于无穷及 $K$ 的无界性在这里仍未解决。}
+
+\subsection{\bi{What the checks cover}{核验范围}}
+\bi{The proof guide \cite{guide} lists all commands. The standard-library verifier \script{check} reads integer weights in \codefile{scripts/peak_paths/paths.json.gz}{paths.json.gz}. For the geometry it encloses $z$ to $2/2^{160}$ by squaring. Nonzero linear comparisons $(a+bz)/40000$ have $|a|,|b|<10^{14}$ and their signs are preserved by the nonzero integer norm of $39a+9b+b\sqrt3$. Capacities use an additional subtraction of $10^{15}$ units on the length grid $40000\cdot2^{160}$. Mass endpoints are dyadic with denominator $2^{26}$ and constants use outward integer bounds. The independent script \script{audit} repeats the arrangement and agrees on 19,601 pooled columns at each of two rational endpoints. The program \script{moving} tests the construction on seven grids. Uniform feasibility is proved in Section~\ref{sec:lower}. The numerical score bounds also use \codefile{scripts/check_vacancy_score.py}{check\_vacancy\_score.py}.}
+{核验指南 \cite{guide} 列出了全部命令。使用标准库的核验程序 \script{check} 读取 \codefile{scripts/peak_paths/paths.json.gz}{paths.json.gz} 中的整数权重。几何计算以平方将 $z$ 的误差控制在 $2/2^{160}$ 内。非零线性比较 $(a+bz)/40000$ 满足 $|a|,|b|<10^{14}$，由 $39a+9b+b\sqrt3$ 具有非零整数范数可知符号保持。容量在长度网格 $40000\cdot2^{160}$ 上再扣除 $10^{15}$ 单位。质量端点以 $2^{26}$ 为分母，常数向外取整。独立程序 \script{audit} 重建分区，在两个有理端点上均与全部 19,601 个合并列相符。\script{moving} 在七个网格上测试构造，一致可行性的证明见第~\ref{sec:lower} 节。得分数值界还使用 \codefile{scripts/check_vacancy_score.py}{check\_vacancy\_score.py}。}
+
+\bi{The Lean files \codefile{papers/paths/lean/ScoreCover.lean}{ScoreCover.lean} and \codefile{papers/paths/lean/PellWindow.lean}{PellWindow.lean} prove Lemma~\ref{lem:cover} for the actual square value function and the growth and residue conclusions from a geometric cover with a $100/k$ threshold in the subinterval $.46<h<.48$. The geometric input, the integer certificate and the sharper bounds \eqref{eq:mass}, \eqref{eq:small} and \eqref{eq:distance} are analytic or computational results. The manuscript has no end-to-end Lean verification.}
+{Lean 文件 \codefile{papers/paths/lean/ScoreCover.lean}{ScoreCover.lean} 和 \codefile{papers/paths/lean/PellWindow.lean}{PellWindow.lean} 针对正方形实际最优值证明引理~\ref{lem:cover}，并在子区间 $.46<h<.48$ 的几何覆盖假设下，以 $100/k$ 为阈值证明增长及剩余类推论。几何输入、整数证书与更强的 \eqref{eq:mass}、\eqref{eq:small}、\eqref{eq:distance} 属于解析或计算结果。全文尚未经 Lean 端到端核验。}
+
+\section*{\bi{Declarations}{声明}}
+\topic{\bi{Author contribution and use of artificial intelligence.}{作者贡献与人工智能使用说明。}}
+\bi{Runxuan Ma posed the questions and directed the research. The author used OpenAI Codex (GPT-6) for mathematical exploration, proof derivation, literature research, programming, formalization, drafting, translation and preparation of the figures. The author is responsible for the contents of this manuscript.}
+{马润轩提出研究问题并确定研究方向。作者使用 OpenAI Codex（GPT-6）进行数学探索、证明推导、文献研究、编程、形式化、文稿起草、翻译和制图。作者对文稿内容负责。}
+\topic{\bi{Competing interests.}{利益冲突。}}
+\bi{The author declares no financial or non-financial competing interests relevant to this work.}
+{作者声明没有与本文相关的经济或非经济利益冲突。}
+\topic{\bi{Data and code.}{数据与代码。}}
+\bi{All materials are available in the repository}{全部材料见仓库}
+\href{\repo}{\nolinkurl{RunxuanMa/dyadic-separation}}.
+
+\ifzh\clearpage\fi
+\begingroup
+\small\raggedright
+\ifzh\XeTeXlinebreaklocale "en"\fi
+\begin{thebibliography}{99}
+\bibitem{II} R. Ma. \href{\repo/blob/main/papers/polytopes/SeparationPolytopes.pdf}{Dyadic singularities in distance maximization under separation constraints}. Paper II, manuscript.
+\bibitem{IV} R. Ma. \href{\repo/blob/main/papers/surface/paperIV.pdf}{A sharp boundary term and stability for point packings in a square}. Paper IV, manuscript. See also \sq{SurfaceMatching} and \sq{ResidualModes}.
+\bibitem{V} R. Ma. \href{\repo/blob/main/papers/jumps/paperV.pdf}{Jumps and downward turns in the maximum distance sum in a square}. Paper V, manuscript.
+\bibitem{loc} R. Ma. \sq{TwoPeaks}, \sq{PeakSeparation} and \sq{PeakLocalization}. Supplements to Paper V on the two classes and finite-grid concentration.
+\bibitem{prim} R. Ma. \sq{InfiniteJumps}, §2, and \sq{VacancyScore}, §§2, 5. The discrete primitive, its continuous limit and integer bounds.
+\bibitem{path} R. Ma. \note{PathBound}, \note{MovingPeak} and \note{ScoreSteps}. Proof supplements to Paper VI.
+\bibitem{ends} R. Ma. \note{Endpoint}, \note{LowPeak}, \note{WholePeak} and \sq{SplitPeaks}. The high endpoint, strict improvement of low optimizers and total jump losses.
+\bibitem{outer} R. Ma. \note{ResonantTurns}, \note{WeightedSurface}, \note{OuterResonance} and \note{TurningPaths}. Research notes on all large populations.
+\bibitem{guide} R. Ma. \href{\repo/tree/main/papers/paths}{Proof and replay guide for Paper VI}. Scripts, certificate data, proof dependencies and Lean scope.
+\end{thebibliography}
+\endgroup
+\end{document}
