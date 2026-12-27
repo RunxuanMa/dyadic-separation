@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[实际位置与对角步代价](PhysicalPrices.md)证明共轭标号与所有中位标号至少相距 $ck$ 步，并给出 $O(\sqrt k)$ 步内的二次得分公式。即使指定两种极限相位，$t^0$ 处的可行构型仍能产生最低代价以上的任意固定损失。
+
+[Physical separation and price variation](PhysicalPrices.md) separates conjugate indices from all high-score medians. At the reference spacing every fixed excess over the minimum limiting cost is feasible with both limiting phases prescribed.
+
 [相位的最低代价](DigitPrices.md)把两条轨道合在一起，得到 $2+\sqrt3$ 进制中整数数字的显式正定二次型。固定首半圈相位后可在 $t^0$ 达到这个最低代价。有界代价下这些数字只有有界多个非零项，所有最低代价之和的闭包可数。每个偏离两主位置的相位至少要多付 $1/15$ 个归一化单位。更大间距的实际代价可能高于此下界，仍需控制该差额。
 
 [Minimum phase prices](DigitPrices.md) computes the least cost at every prescribed limiting placement and proves a uniform price gap outside the two principal positions. The [exact digit check](../../scripts/peak_paths/digit_prices.py) includes the single horizontal step and the short induced rotation.
