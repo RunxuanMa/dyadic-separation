@@ -7,7 +7,7 @@
 记 $F_n(t)$ 是单位正方形中最小间距至少为 $t$ 的 $n$ 点最大无序欧氏距离和。$J(n)$ 数内部真跳，$K(n)$ 数连续向下折点，$V(n)$ 只数其中右导数为 $-\infty$ 的点。详见[结果与量词](Results.md)。
 
 * [平方根折点](proofs/RootTurns.md)给出 $V(n)\to\infty$，故 $K(n)\to\infty$，沿全部整数成立。每个给定的固定正整数 $r$ 和每个充分大的 $n$，都可在指定的接近饱和但有固定正孔的密度带内找到 $r$ 个不同的 $t=1/m$。各点的平方根损失系数为 $\Theta_r(n^2)$。
-* [连续损失](proofs/ContinuousTurns.md)给出这些点各自都有宽度 $\asymp_r n^{-2}$ 的无跳窗口，窗口中的实际下降为 $\asymp_r n$。若先固定 $m^2-3q^2=1$ 的网格，窗口可同时覆盖整带 $\Theta(m^2)$ 个点数，累计纯连续损失 $\asymp m^4$。
+* [连续损失](proofs/ContinuousTurns.md)给出这些点各自都有宽度 $\asymp_r n^{-2}$ 的无跳窗口，窗口中的实际下降为 $\asymp_r n$。[逐点压力下界](proofs/ForcedStrip.md)与[统一开启](proofs/UniformOpening.md)还给出右侧每个子尺度上的双边估计 $F_n(1/m)-F_n(1/m+h)\asymp n^2\sqrt h$。若先固定 $m^2-3q^2=1$ 的网格，窗口可同时覆盖整带 $\Theta(m^2)$ 个点数，累计纯连续损失 $\asymp m^4$。
 * [统一急降](proofs/UniformWindows.md)与[排高表临界值](proofs/TableThreshold.md)研究更深的另一个窗口。在适当的固定带上，单个点数的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$，覆盖整带整数。这里 $1.2880981976<E_*\le1.298125$。尚未分离该窗口的连续份额。当前没有由本目录证明的 $A(X)$ 新下界。
 * [一阶经验测度](proofs/BoundaryDerivative.md)与[跨点数交换](proofs/Marginal.md)证明，在同一固定正孔带、有界亏损的条件下，点数改变量 $u$ 趋于无穷且 $|u|=O(\sqrt n)$ 时，扣除体项和表面项的增量是 $o(\sqrt n |u|)$。可将单次足够大的真跳传给同一间距附近一整段整数。该推论需要一个起始真跳。
 
@@ -16,6 +16,7 @@
 1. [自由边指定相位的拼接](proofs/RegisteredEdge.md)、[外部逐点位移界](proofs/NoBubbles.md)和[固定空洞带比较](proofs/BulkComparison.md)给出整数压缩开始时、所有实际全局最优者的外部位移极限。分组缺数论证见[有界错配时的得分第 4 节](proofs/BoundedScore.md)。
 2. [穿过孔的截段功估计](proofs/SlitWork.md)排除带竖向反力的自应力。[连续下折](proofs/ContinuousTurns.md)将平均下降与无跳结论相连。
 3. [精确贴墙带](proofs/PinnedStrip.md)将底、顶附近的小位移压为严格零。[平方根折点](proofs/RootTurns.md)辨认所有强制接触，定位下折并给出系数双边界。
+4. [带压缩量的墙带递推](proofs/ForcedStrip.md)给出下界。[近接触功](proofs/NearWork.md)允许尚未接触的点对与不等高的力偶。[斜截线与间隙费用](proofs/UniformOpening.md)给出任意小尺度下的实际构造。
 
 跨点数的另一条证明从[自由边平均点数修正](proofs/FreeMass.md)开始。将格相位同时带入自由边的局部极限，沿任意格向量平移内层后再接合，可确定改点数的极限代价及经验势的一阶项。这条论证不需要先证明折点。
 

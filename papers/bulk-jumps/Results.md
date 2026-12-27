@@ -18,11 +18,15 @@ $$
           \qquad c n^2\le A_{n,m}\le C n^2 .
    $$
    这是对每一固定点数的全局最优值作的右侧展开。没有主张余项在整个 $I$ 一致。
-3. 在 $I$ 中，$t_0$ 左侧的总损失为 $o(n)$，右侧介于 $cn$ 与 $Cn$。在右侧压力 $-t F_n'(t)/n^2\ge c m$ 的正则段承担 $\gg n$ 损失。
+3. 在 $I$ 中，$t_0$ 左侧的总损失为 $o(n)$，右侧介于 $cn$ 与 $Cn$。在右侧的每个正则点，归一压力 $-tF_n'(t)/n^2\ge c/\sqrt\sigma$，其中 $\sigma=m-1/t$。整个右半窗 $0<h\le(m-\lambda g^2)^{-1}-1/m$ 上一致有
+   $$
+         c n^2\sqrt h\le F_n(1/m)-F_n(1/m+h)\le C n^2\sqrt h .
+   $$
+   两端是常数倍估计。每个 $1/m$ 处全局最优者都可在单位方形移动各点至多 $C\sqrt h$ 以达到所要求的间距。
 4. 用移位连分数网，对每个固定 $r$ 及所有充分大的 $n$，能在指定面积带找到 $r$ 个不同整数 $m$，$C_0$ 可取依赖 $r$ 的常数。这证明 $V(n)\to\infty$，从而回答[论文 V](../jumps/paperV-body.tex)提出的 $K$ 无界性问题。
 5. 先固定 $m^2-3q^2=1,k=2q$，则 $mg\to1/2$。以上结论在整段 $\Theta(m^2)$ 个整数点数上同时成立。特别地，共用一个间距的竖直折点可有正比例多的点数。
 
-证明见 [RootTurns](proofs/RootTurns.md) 与 [ContinuousTurns](proofs/ContinuousTurns.md)。同一窗口不能由这些折点的个数推出真跳数。
+证明见 [RootTurns](proofs/RootTurns.md) 、[ContinuousTurns](proofs/ContinuousTurns.md)、[ForcedStrip](proofs/ForcedStrip.md) 与 [UniformOpening](proofs/UniformOpening.md)。同一窗口不能由这些折点的个数推出真跳数。
 
 ## 更深的急降
 
