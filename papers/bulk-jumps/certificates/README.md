@@ -146,3 +146,16 @@ python3 -B papers/bulk-jumps/certificates/radial_faces.py
 ```
 
 [TwoArms](../proofs/TwoArms.md) 的四组不等式共检查 6215908 对闭三角形胞元，最大单端深度 10。面检验第二轮覆盖边长至 1.819，检查 4570 个闭盒，最大深度 36。两者均含父胞元。
+
+### 无重号相位面积与单边超长
+
+在仓库根目录运行
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Wconversion -Werror -pedantic -O3 \
+  -fsanitize=undefined -fno-sanitize-recover=all -D_GLIBCXX_ASSERTIONS \
+  papers/bulk-jumps/certificates/phase_gap.cpp -o /tmp/bulk-gap
+/tmp/bulk-gap
+```
+
+[PhaseGap](../proofs/PhaseGap.md) 的局部角度估计检查 10268804 个长度和方向的闭盒，含父盒，最大深度 43。把程序顶部的尺度及两个常数 10000000、17320508、1547006 分别改为 20000000、34641016、3094011 再独立重分，四组分别为 812941、9436893、13317、123 个盒。单边结论中的相交对计数和概率估计是解析证明。
