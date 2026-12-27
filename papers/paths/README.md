@@ -8,7 +8,9 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 ## Distribution over integer populations · 有跳点数的分布
 
-[七条有跳数列](SevenOrbits.md)给出分布下界。充分大的每个 $(X,1.78856X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $7\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
+[九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
+
+[Nine orbits](NineOrbits.md) includes two new jumps just $\Theta(k^{-7})$ short of the actual packing maximum, on different orbits with parameters 26 and 44. The proof uses [localization of strict improvements](StrictLinks.md) and a [three-site construction](ThreeChain.md) with [rational checks](../../scripts/peak_paths/three_chain.py). The two jumps disappear into the packing endpoint in the scaled limit.
 
 [Seven orbits](SevenOrbits.md) gives a population with a genuine jump between $X$ and $2X$ for every sufficiently large $X$. The new [nine-site result](NineSites.md) uses [a load inequality](NineLoads.md), [transport on nine gaps](NineTests.md), [bounds on all competitors](NineGrid.md) and [two matching constructions](NineBuild.md). Its parameter is 47, shared with a different orbit.
 
@@ -279,6 +281,7 @@ python3 scripts/check_vacancy_score.py
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
 * [levels.py](../../scripts/peak_paths/levels.py) enumerates the signed phase exceptions and checks the arithmetic classification against [PhaseFrontier](PhaseFrontier.md).
 * [window_order.py](../../scripts/peak_paths/window_order.py) checks the concentration formula on finite supports and certifies the table of seven right limits. [regular_levels.py](../../scripts/peak_paths/regular_levels.py) verifies the arithmetic exception test and checks the velocity correction identities.
+* [three_chain.py](../../scripts/peak_paths/three_chain.py) checks the endpoint arithmetic of [NineOrbits](NineOrbits.md) and every short and long label for 296,208 starts over twelve sample placements.
 * [nine_loads.cpp](../../scripts/peak_paths/nine_loads.cpp) certifies the chain inequality of [NineLoads](NineLoads.md) on a tree of 80,175 nodes. [nine_sites.py](../../scripts/peak_paths/nine_sites.py) checks the population arithmetic and 3,776 cut intervals from [NineBuild](NineBuild.md).
 * [five_check.py](../../scripts/peak_paths/five_check.py) checks the [five-circle inequality](FiveTests.md) with integer arithmetic at 3,356 labeled vertices. [five_sites.py](../../scripts/peak_paths/five_sites.py) checks the distribution constants and 3,696 sample cut pieces in the matching construction.
 * [six_sites.py](../../scripts/peak_paths/six_sites.py) checks the growth constants, progression formulas and all three-layer cuts in the sample placements for [SixGrid](SixGrid.md).
