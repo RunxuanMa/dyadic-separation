@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[增长缺额下的无跳区间](WideExclusion.md)进一步证明，取 $M+\sqrt3 k=(1+\sqrt3)(2+\sqrt3)^j,n=(M+1)(k+1)/2$。对任意固定 $C>0$，每个充分大的数列项都在 $[T_n-Cn^{-37/25},T_n]$ 连续。任何可能的真跳都必须同时满足 $n^{37/25}(T_n-t)\to\infty$ 和 $\sqrt3 nt^2/2>a_*-O(n^{-1/2}\log n)$，后一条来自[边中点定理](../square/MidpointTransition.md)。两者间仍有极限长度为正的 $t\sqrt n$ 范围，尚未取得 $J(n)$ 的统一上界。
+
+[Growing jump-free interval](WideExclusion.md) extends the endpoint exclusion below to every fixed multiple of $n^{-37/25}$. The quantitative proof includes the angle bound for the dividing curve and the contribution of every possible force concentration in the central band.
+
 [参数 2 的端点无跳区间](DiagonalWork.md)向反方向给出限制。令 $M+\sqrt3 k=(1+\sqrt3)(2+\sqrt3)^j$，$n=(M+1)(k+1)/2$。对任意固定 $C>0$，每个充分大的数列项在 $[T_n-Cn^{-3/2},T_n)$ **没有真跳**，包括任意贴近端点的间距。证明对受压部分控制所有构型的横截接触力，未受压部分用[最优得分和中央横带](CentralWork.md)，任意靠近端点的部分用[有限网格排除](RegularLevels.md)。这仍未给出整个可行区间上的 $J(n)$ 上界。
 
 [Endpoint exclusion on the orbit of norm minus two](DiagonalWork.md) rules out every genuine jump with bounded capacity deficit on that orbit. It includes all arbitrarily small distances below the true endpoint. This leaves open the jump count at smaller spacings.
