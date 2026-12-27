@@ -141,6 +141,12 @@ $$
 
 [Three lattice phases](PhaseRigidity.md) gives a linear rigidity estimate, including values modulo the lattice. With [resonant turns](ResonantTurns.md) it yields $J(n)+K(n)\gg\sqrt n$ for every sufficiently large integer, a uniform distribution error of exact order $n^{-1/3}$ for supporting slopes and $\Theta(n^{1/3})$ arithmetic groups of contacts. These bounds do not yet separate genuine jumps from continuous turns for general populations.
 
+## 空洞边缘的接触力
+
+在固定小空洞、得分缺额 $d=O(1)$ 的条件下，[自由边缘替换](FreeEdge.md)和[边缘应力](BoundaryStress.md)证明，对全局最优或严格右迹最优构型，归一化的非负接触应力在极限中不给空洞边界任何质量。证明在边界处放大点集，通过互相抵消点数变化得到共同的每点价格。定向边权给出边缘直链的严格损失，沿可变高度拼接的晶格将其排除。[竖直压力比例](StressRatio.md)证明，对自应力或趋于无穷的归一化压力，在 $D_i<W(b)<D_{i-1}$ 内，竖直份额至多为 $\sqrt3 q_i/(p_i+\sqrt3 q_i)+o(1)$。这个上限对极限平衡方程是尖锐的。实际最优者能否持续产生这样的应力仍待判定。
+
+For optimal packings at bounded deficit and fixed small hole fraction, [a local replacement](FreeEdge.md) and [stress compactness](BoundaryStress.md) exclude concentration of contact stress on the free boundary. A [sharp bound on the vertical fraction](StressRatio.md) of the limiting stress uses the same rational records as the high-score threshold. It also applies to the regular points carrying rapid continuous loss. The constant checks in [free_edge.py](../../scripts/weighted_flux/free_edge.py) supplement the angular certificate.
+
 ## 局部缺陷与全局最优性
 
 [双空位替换](TwoVacancies.md)证明，在受力非零且势有固定余量的内区，若点集以 $m^{-c}$ 精度匹配到允许缺位的三角格，两个空位的距离至少为常数倍的 $\log m$，这里要求周围有文中规定的匹配范围。证明从一对相邻空位出发，逐轮将可严格增距的三角区域边长加倍。若全局最优构型或右迹最优构型在这样的内点附近局部收敛到三角格的有限重排，即使重排含离格点，净缺额也至多为一。
@@ -213,6 +219,7 @@ python3 bending.py
 python3 second_bend.py
 python3 front_depth.py
 python3 vacancies.py
+python3 free_edge.py
 ~~~
 
 作者马润轩提出研究问题和方向。作者使用 OpenAI Codex（GPT-6）探索数学方法、推导证明、编写程序和整理文稿。作者对稿件内容负责。作者声明无相关经济或非经济利益冲突。
