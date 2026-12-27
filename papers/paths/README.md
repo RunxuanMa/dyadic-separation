@@ -56,6 +56,14 @@ $$
 
 [Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage. [Reflected paths](ReflectedFans.md) strengthens the loss per interval to $\gg n^{5/4}/\log^B n$ and permits $r\le c n^{1/4}/\log^B n$ at widths $O(r^2 n^{-2})$. [Turning paths](TurningPaths.md) further raises the guaranteed loss to $\gg_\epsilon n^{(3-\epsilon)/2}$ for $r\le c_\epsilon n^{(1-\epsilon)/2}$ at the same width scale, for any fixed $0<\epsilon<1$. The path and determinant tests are in [fans.py](../../scripts/weighted_flux/fans.py). [Diagonal channels](DiagonalChannels.md) gives an explicit construction and a matching first order bound on the other side of the near coincidence. The integer tests of the steps and the reflected paths are in [channels.py](../../scripts/weighted_flux/channels.py).
 
+## 局部缺陷与全局最优性
+
+[双空位替换](TwoVacancies.md)证明，在受力非零且势有固定余量的内区，若点集以 $m^{-c}$ 精度匹配到允许缺位的三角格，两个空位的距离至少为常数倍的 $\log m$，这里要求周围有文中规定的匹配范围。证明从一对相邻空位出发，逐轮将可严格增距的三角区域边长加倍。若全局最优构型或右迹最优构型在这样的内点附近局部收敛到三角格的有限重排，即使重排含离格点，净缺额也至多为一。
+
+[指数尾部](ExponentialTails.md)证明，三角格在有限异常区外的平方可和位移，若保持每一条原单位边长度至少为一，则半径 $R$ 外的位移平方和至多是 $C e^{-cR}$。双空位构造表明指数中半径的一次幂是最优的。两个结论的指数常数尚不能直接对接。
+
+[Two vacancies](TwoVacancies.md) gives a strict local replacement in a triangular patch and implications for global and right-trace optimizers. [Exponential tails](ExponentialTails.md) proves a sharp decay order for square-summable lattice displacements outside a finite defective region.
+
 ## 论证结构与核验范围
 
 1. [整体匹配](../square/SurfaceMatching.md)、[两峰定理](../square/TwoPeaks.md)、[相位间隔](../square/PeakSeparation.md)、[定位](../square/PeakLocalization.md)及[得分原函数](../square/InfiniteJumps.md)适用于任意全局竞争者。对得分足够高且严格超过 $a$ 的间距，四个质量团离墙有固定物理距离。可以用一对相差 $T$ 的参考编号及其反射来表示，实际质量只要求一阶矩有界。
@@ -110,6 +118,7 @@ g++ -std=c++17 -O3 check.cpp -o /tmp/weighted-check
 /tmp/weighted-check wall.txt diag.txt mixed.txt
 python3 channels.py
 python3 fans.py
+python3 vacancies.py
 ~~~
 
 作者马润轩提出研究问题和方向。作者使用 OpenAI Codex（GPT-6）探索数学方法、推导证明、编写程序和整理文稿。作者对稿件内容负责。作者声明无相关经济或非经济利益冲突。
