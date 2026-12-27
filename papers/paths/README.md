@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[相位的最低代价](DigitPrices.md)把两条轨道合在一起，得到 $2+\sqrt3$ 进制中整数数字的显式正定二次型。固定首半圈相位后可在 $t^0$ 达到这个最低代价。有界代价下这些数字只有有界多个非零项，所有最低代价之和的闭包可数。每个偏离两主位置的相位至少要多付 $1/15$ 个归一化单位。更大间距的实际代价可能高于此下界，仍需控制该差额。
+
+[Minimum phase prices](DigitPrices.md) computes the least cost at every prescribed limiting placement and proves a uniform price gap outside the two principal positions. The [exact digit check](../../scripts/peak_paths/digit_prices.py) includes the single horizontal step and the short induced rotation.
+
 [两条可数旋转轨道](PhaseCodes.md)限制了所有偶数阶普通本原轨道的高分竞争者。在间距至少 $t^0$、得分损失至多 $C/k$ 时，首半圈中位标号的归一化坐标只能趋向两条可数轨道上的点。给定 $C$ 时，全部极限的闭包有零上盒维数。每个网格上的候选标号数从 $\asymp k^2$ 降到 $O(k(\log k)^{C'})$。另一维相位仍会影响最大间距。
 
 [Two countable rotation orbits](PhaseCodes.md) restrict all competitors within an arbitrary fixed multiple of $1/k$ of the reference optimum on every primitive even ordinary orbit. The proof combines an [exact affine test](../../scripts/peak_paths/phase_codes.py) with a quantitative estimate on finite grids.
