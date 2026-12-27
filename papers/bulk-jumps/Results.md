@@ -1,0 +1,35 @@
+# 结果与量词
+
+以下均为本分支的解析研究结论，证明依赖原仓库列出的几何估计。没有假定结论适用于尚未证明的点数范围。
+
+## 固定正空洞
+
+设 $\alpha=\sqrt3/2$。存在 $\delta>0$，任取 $1-\delta<a_0<a_1<1$ 及 $0<c_0<C_0<\infty$，当整数 $m$ 足够大且
+$$
+ k,n\in\mathbb N,\qquad g=m-\alpha k,\qquad
+ c_0\le mg\le C_0,\qquad a_0\le\alpha n/m^2\le a_1
+$$
+时，有只依赖这些区间的 $\lambda,c,C>0$，满足以下断言。
+
+1. $I=[(m+\lambda g^2)^{-1},(m-\lambda g^2)^{-1}]$ 完全位于可行间距内部，且 $t/T_n$ 一致小于一。每个闭约束全局最优者都有固定正半径的中央空洞。全区间无真跳。
+2. 在 $t_0=1/m$ 处有
+   $$
+      F_n(t_0)-F_n(t_0+h)=A_{n,m}\sqrt h+o_{n,m}(\sqrt h),
+          \qquad c n^2\le A_{n,m}\le C n^2 .
+   $$
+   这是对每一固定点数的全局最优值作的右侧展开。没有主张余项在整个 $I$ 一致。
+3. 在 $I$ 中，$t_0$ 左侧的总损失为 $o(n)$，右侧介于 $cn$ 与 $Cn$。在右侧压力 $-t F_n'(t)/n^2\ge c m$ 的正则段承担 $\gg n$ 损失。
+4. 用移位连分数网，对每个固定 $r$ 及所有充分大的 $n$，能在指定面积带找到 $r$ 个不同整数 $m$，$C_0$ 可取依赖 $r$ 的常数。这证明 $V(n)\to\infty$，从而回答[论文 V](../jumps/paperV-body.tex)提出的 $K$ 无界性问题。
+5. 先固定 $m^2-3q^2=1,k=2q$，则 $mg\to1/2$。以上结论在整段 $\Theta(m^2)$ 个整数点数上同时成立。特别地，共用一个间距的竖直折点可有正比例多的点数。
+
+证明见 [RootTurns](proofs/RootTurns.md) 与 [ContinuousTurns](proofs/ContinuousTurns.md)。同一窗口不能由这些折点的个数推出真跳数。
+
+## 更深的急降
+
+令 $E=2(m-1/t)/g^2$。排高表的宽高比容量 $D(r)$ 局部 $1/2$-Hölder 连续，严格或非严格宽高比上界给相同上确界。其临界值 $E_*=D(\sqrt3)$ 满足
+$$
+                    1.2880981976<E_*\le1.298125 .
+$$
+先取 $0<\epsilon<1$ 和 $0<\eta<E_*$，再取一个离一足够近、固定且不含一的面积带。对每个充分大的 Pell 网格，该带内所有整数点数在 $E_* -\eta$ 至 $E_*+\eta$ 的同一个区间，扣掉左端跳幅后的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$。这一区间的 $t$ 长度是 $(\eta/4+o(1))m^{-4}$。证明见 [TableThreshold](proofs/TableThreshold.md)。
+
+在 [HoleRounds](../paths/HoleRounds.md) 给出的固定幂次带上，$0\le m-1/t\le Dg^2$，$D$ 为足够大的常数，跨点数的总损失为 $\Theta(m^{5-2^{1-j}})$。由 [IntegerPaths 第 2 节](proofs/IntegerPaths.md)，控制平均竖力积分与最短贯穿链积分将足以强迫正密度真跳。这里尚未得到所需的两个上界。
