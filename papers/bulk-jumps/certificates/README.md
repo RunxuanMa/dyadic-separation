@@ -93,3 +93,17 @@ PYTHONDONTWRITEBYTECODE=1 python3 papers/bulk-jumps/certificates/short_bonds.py
 ## 最近格点相位
 
 在仓库根目录运行 `python3 papers/bulk-jumps/certificates/generic_phase.py`。用整数检查 [GenericPhase](../proofs/GenericPhase.md) 引理 3 的六个方向上界。两种方向导数与三种长边数共检查 $547+241+70283+205+17$ 个闭盒，包括父盒。正三角形角落的导数下界、从局部变差到周长的积分与重号概率的计算在正文解析证明。
+
+### 移动未用标号
+
+在仓库根目录运行
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Wconversion -Werror -pedantic -O3 \
+  -fsanitize=undefined -fno-sanitize-recover=all -D_GLIBCXX_ASSERTIONS \
+  papers/bulk-jumps/certificates/move_hole.cpp -o /tmp/bulk-move-hole
+/tmp/bulk-move-hole
+python3 -B papers/bulk-jumps/certificates/move_faces.py
+```
+
+[MoveHole](../proofs/MoveHole.md) 第 6 节的面不等式沿用 angle_budget.py 的整数弦长界。Python 检查 4759485 个三边长盒，深度 65。第 7 节的 C++ 程序在投影平面上按三角形四分，以两个方向的最小和界处理可能靠近空位的点。普通相邻对共检查 10384 对，深度 6。特殊点检查 1785 个中心胞元，8536164 次相邻对计算，44723 条缓存记录。
