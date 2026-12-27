@@ -64,6 +64,15 @@ $$
 
 [Weighted surface term](WeightedSurface.md) and [outer strips](OuterResonance.md) treat every sufficiently large population. For each fixed $r$ there are $r$ disjoint intervals of width $O_r(n^{-2})$ with loss at least $n$ each. The decrease includes continuous variation. The [angular and wall certificate](WeightedCertificate.md) gives the three coefficient tables, the integer verifier and the proof of its coverage. [Reflected paths](ReflectedFans.md) strengthens the loss per interval to $\gg n^{5/4}/\log^B n$ and permits $r\le c n^{1/4}/\log^B n$ at widths $O(r^2 n^{-2})$. [Turning paths](TurningPaths.md) further raises the guaranteed loss to $\gg_\epsilon n^{(3-\epsilon)/2}$ for $r\le c_\epsilon n^{(1-\epsilon)/2}$ at the same width scale, for any fixed $0<\epsilon<1$. The path and determinant tests are in [fans.py](../../scripts/weighted_flux/fans.py). [Bending of complete rows](RowBending.md) locates these losses within $.6158\le(m-\ell)/g^2\le.69$ for the positive mismatch $g=m-\sqrt3 k/2$. The two-stage deformation and the weighted variation bound are checked in [bending.py](../../scripts/weighted_flux/bending.py). [Diagonal channels](DiagonalChannels.md) gives an explicit construction and a matching first order bound on the other side of the near coincidence. The integer tests of the steps and the reflected paths are in [channels.py](../../scripts/weighted_flux/channels.py). [Clear channels](ClearChannels.md) extends the second order error bound to growing deficits. For fixed $r$ the resulting $r$ losses, including continuous variation, are each at least $n^{5/4-o(1)}$ in intervals of width $O_r(n^{-2})$ below the corresponding $1/m$.
 
+[空洞投影宽度](HoleWidth.md)求出了格子略高于正方形时，接近饱和的各个固定面积比例区间内的首项临界边长。设 $b=1-\sqrt3 n/(2m^2)$，$W(b)$ 是连续最优空洞在坐标 $x-y/\sqrt3$ 上的投影宽度。取首个满足 $p-q/\sqrt3<W(b)$ 的 $q\ge1$，其中 $p=\lceil q/\sqrt3\rceil$。在相邻纪录值之间，高分门槛为
+$$
+              m+\frac{\sqrt3 q}{p+\sqrt3 q}g-\Theta(g^2),
+                      \qquad g=\sqrt3 k/2-m>0 .
+$$
+这里 $k$ 为偶数，高分指 $d\le C(1+mg)$，$C$ 充分大。构造把两条割线分别倾斜到空洞内。全局上界使用[外圈晶格坐标](ExteriorCoordinates.md)在避开例外圆盘的路径上控制角度和边长误差。极限系数有两族算术台阶，它们随面积比例而变。尚不能从这些台阶直接计数同一个 $n$ 下的真跳跃。
+
+[The width of the hole](HoleWidth.md) determines the entire sequence of first-order coefficients near saturation on the tall-grid side. The two arithmetic families satisfy $3p^2-q^2=2,3$. [Exterior coordinates](ExteriorCoordinates.md) give real lattice labels outside small disks and bound the sum of squared changes there by $O(d^2/m)$. The tilted cuts and the upper records are tested in [hole_width.py](../../scripts/weighted_flux/hole_width.py).
+
 ## 整排弯曲与最优得分
 
 取 $g=m-\sqrt3 k/2>0$，设 $mg\to\infty$、$g\le m^{-\epsilon}$，面积参数 $\sqrt3 n/(2\ell^2)$ 从下方趋于 1。记 $E=2(m-\ell)/g^2$。对 $0\le E\le1$，[单前沿的得分定理](BendingScore.md)给出
@@ -160,6 +169,7 @@ cd scripts/weighted_flux
 g++ -std=c++17 -O3 check.cpp -o /tmp/weighted-check
 /tmp/weighted-check wall.txt diag.txt mixed.txt
 python3 channels.py
+python3 hole_width.py
 python3 clear_channels.py
 python3 fans.py
 python3 bending.py
