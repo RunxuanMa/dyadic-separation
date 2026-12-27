@@ -107,3 +107,17 @@ python3 -B papers/bulk-jumps/certificates/move_faces.py
 ```
 
 [MoveHole](../proofs/MoveHole.md) 第 6 节的面不等式沿用 angle_budget.py 的整数弦长界。Python 检查 4759485 个三边长盒，深度 65。第 7 节的 C++ 程序在投影平面上按三角形四分，以两个方向的最小和界处理可能靠近空位的点。普通相邻对共检查 10384 对，深度 6。特殊点检查 1785 个中心胞元，8536164 次相邻对计算，44723 条缓存记录。
+
+### 六条径向射线与总超长
+
+在仓库根目录运行
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Wconversion -Werror -pedantic -O3 \
+  -fsanitize=undefined -fno-sanitize-recover=all -D_GLIBCXX_ASSERTIONS \
+  papers/bulk-jumps/certificates/radial_ring.cpp -o /tmp/bulk-radial
+/tmp/bulk-radial
+python3 -B papers/bulk-jumps/certificates/radial_faces.py
+```
+
+[RadialBudget](../proofs/RadialBudget.md) 的扇形不等式检验了 2132257 对三角形胞元，用带符号 128 位整数处理四次修正项。面不等式程序以角差导数区间选样点，对六种附加项与符号的组合检查 4158 个闭盒。两种遍历均含父盒，最大深度分别为 20 和 36。
