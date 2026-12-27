@@ -125,6 +125,10 @@ $$
 
 ## 每个大点数下的多个极短下降区间
 
+[两轴有余量时的中央孔](OpenSquare.md)研究 $t=1/L$ 及 $a=\alpha n/L^2$ 在足够靠近一的任意固定内部紧区间内的情形。令 $A=k(L-M/2)/2,b=k(L-\alpha k)/2$。对任意固定 $C$，当 $0\le A,b\le C$ 时，充分大后没有真跳。若两者还都离零有固定距离，则正则处的 $-tF'_n(t)/n^2$ 一致趋近一个显式积分，比相应的宏观斜率绝对值小 $0.03$ 以上。每个充分大的点数都有任意给定常数条这样的无跳窗。证明使用平行分支的自由边拼接和中央截线计算，文中固定了所引版本。压缩区间仍可能有真跳。
+
+[Pressure with a central hole](OpenSquare.md) gives a global jump exclusion when both scaled slacks are bounded and nonnegative, and an integral formula for regular pressures on the strictly positive side. It applies to every sufficiently large population in any fixed inner band sufficiently close to saturation. It does not cover the full range of spacings.
+
 [带权边界项](WeightedSurface.md)使用连续最优势的正部，允许中央有占固定正面积的空洞。[外圈共振](OuterResonance.md)证明，对任意固定正整数 $r$，每个充分大的 $n$ 都有 $r$ 个互不相交的内部间距区间，各宽 $O_r(n^{-2})$，且每段最优值至少下降 $n$。也可取任意 $0<\epsilon<1/5$，使每个大点数有 $\gg_\epsilon n^{\epsilon/2}$ 段各宽 $O(n^{-3/2})$、下降量 $\gg n^{11/10}$。这些下降量包括连续变化。要在这些区间内推出真跳跃仍需进一步论证。
 
 [反射路径与横排弯曲](ReflectedFans.md)进一步证明，存在绝对常数 $B,c,c_1,C>0$，令 $b_n=n^{1/4}/\log^B n$，对每个充分大的 $n$ 和每个整数 $1\le r\le c b_n$，有 $r$ 个互不相交的内部间距区间，每段宽度至多 $Cr^2/n^2$，每段最优值下降至少 $c_1 n b_n$。在证明中，斜线逐级分散并到达起点的镜像，跨越不完整横排时只保留两端投影差，最后在保留的横排上积分位移梯度的行列式。此处的下降仍可包含连续部分。
