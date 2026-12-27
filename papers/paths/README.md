@@ -86,6 +86,16 @@ $$
 
 [The score at the threshold](CutScore.md) gives the common leading term for the optimal value and its strict right trace at the alternating construction. It determines the limiting displacement of both kinds of optimizers in the entire exterior up to symmetry, including the portions shadowed by the hole.
 
+## 空洞大小与全局损失的幂次
+
+[空洞传播轮数](HoleRounds.md)给出全局最优值和严格右迹的双边幂次估计。每个充分大的固定整数 $j$ 都对应一段面积比例，在每个充分大的 $n$ 上都能取到。令 $g=m-\sqrt3 k/2>0$，取 $C_0g^2\le\sigma\le m^{-\epsilon}$，则
+$$
+            F_n(1/m)-F_n(1/(m-\sigma))\asymp n m\,\sigma^{2^{-j}} .
+$$
+同样的估计适用于右端的严格右迹。这里 $j$ 是由连续空洞两个方向的宽度递推得到的轮数。证明用格线穿过先前可动点集来构造下一轮的移动，并对任意高分构型从外向内反推。区间的端点与点数一起改变。这个幂次不等于在固定点数下已经证明有相应阶数的连续下折。核验程序见 [hole_rounds.py](../../scripts/weighted_flux/hole_rounds.py)。
+
+[Dyadic powers of the global loss](HoleRounds.md) proves a two-sided estimate on the decrease of the actual optimum for every sufficiently small exponent of the form $2^{-j}$. Any fixed finite list of these powers occurs at every sufficiently large population in different intervals. The powers describe changing scales as the population grows, with the same order for the strict trace. They allow jumps as well as continuous variation.
+
 ## 整排弯曲与最优得分
 
 取 $g=m-\sqrt3 k/2>0$，设 $mg\to\infty$、$g\le m^{-\epsilon}$，面积参数 $\sqrt3 n/(2\ell^2)$ 从下方趋于 1。记 $E=2(m-\ell)/g^2$。对 $0\le E\le1$，[单前沿的得分定理](BendingScore.md)给出
@@ -184,6 +194,7 @@ g++ -std=c++17 -O3 check.cpp -o /tmp/weighted-check
 python3 channels.py
 python3 hole_width.py
 python3 alternating.py
+python3 hole_rounds.py
 python3 clear_channels.py
 python3 fans.py
 python3 bending.py
