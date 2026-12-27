@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[从远离峰心的质量收回间距](PressureRecovery.md)证明所有有界损失的全局最优者及逼近严格右迹者，其归一化得分损失都等于实际中位标号的价格之和加 $o(1)$。如果弥散质量会造成首阶损失，就能在严格更大的间距上恢复这部分得分。还须控制最优中位标号的移动和同分换支。
+
+[Pressure recovery](PressureRecovery.md) gives a two-sided score identity at the actual median indices by constructing a strictly better competitor whenever a positive part of the normalized loss would come from distant mass.
+
 [实际位置与对角步代价](PhysicalPrices.md)证明共轭标号与所有中位标号至少相距 $ck$ 步，并给出 $O(\sqrt k)$ 步内的二次得分公式。即使指定两种极限相位，$t^0$ 处的可行构型仍能产生最低代价以上的任意固定损失。
 
 [Physical separation and price variation](PhysicalPrices.md) separates conjugate indices from all high-score medians. At the reference spacing every fixed excess over the minimum limiting cost is feasible with both limiting phases prescribed.
