@@ -67,9 +67,9 @@ assert all(d < mod1(k * z) < 1 - d for k in range(1, 10) if k != 7)
 rmax = (9 * theta - mu) / (1 - theta * d)
 wmax = 4 * (11 + d * rmax)
 assert rmax < field("109.48") and wmax < field("78.29")
-assert c * (field(".40") * (field("109.48") - 4 * K) + field(".013") * (field("78.29") - 4 * K)) < field(
-    "22.27"
-)
+assert c * (
+    field(".40") * (field("109.48") - 4 * K) + field(".013") * (field("78.29") - 4 * K)
+) < field("22.27")
 print("ceilings", rmax.decimal(), wmax.decimal())
 u = 7 * z - 2
 assert 0 < u < field(".046") and 1 - 4 * u > 0

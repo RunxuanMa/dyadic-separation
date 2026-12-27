@@ -163,3 +163,13 @@ g++ -std=c++17 -Wall -Wextra -Wconversion -Werror -pedantic -O3 \
 ## 参数 47 的带负步四峰级
 
 从仓库根目录运行 `python3 -B papers/bulk-jumps/certificates/signed_four.py`。复用 signed.py 的 $\mathbb Q(\sqrt3)$ 运算，检验 [SignedFour](../proofs/SignedFour.md) 中 22 个不同的窗切口、严格余量、324 个空位偏移、两组剩余相位和七步截断后的二次式。只依赖 Python 标准库。
+
+## 参数 47 的严格定位及跳幅
+
+```bash
+python3 -B papers/bulk-jumps/certificates/signed_simplex.py
+python3 -B papers/bulk-jumps/certificates/three_minima.py
+python3 -B papers/bulk-jumps/certificates/full_47.py
+```
+
+第一项核对 [SignedSimplex](../proofs/SignedSimplex.md) 的仿射顺序和三种面，并在第 3 至 9 个实际有限格上复核 $T,Z$ 窗端点和空位两侧横步，有限例子只检查记号及取值。第二项验证 [ThreeMinima](../proofs/ThreeMinima.md) 的平移代价与常数。第三项验证 [Full47](../proofs/Full47.md) 的两轮仿射检验、77 与 89 步的返回公式和递推后参数范围。后续递推用主线 [two_limits.py](https://github.com/RunxuanMa/dyadic-separation/blob/1a5131f/scripts/peak_paths/two_limits.py) 的第二个矩形和四个平局检验。全部程序仅用 Python 标准库。

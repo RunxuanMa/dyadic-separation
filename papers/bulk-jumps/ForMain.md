@@ -118,3 +118,14 @@ $$
      \int V^2\le M_*+U-M_*U(1-h_-\{lz\})_+/l .
 $$
 这是由 $l$ 步和在去掉负原子后的下界对每一项先截断再积分。参数 47 用 $l=7$，将全部空位的 $r$ 上界由 $109.48$ 降至 $65$ 以下。
+
+## 九、参数 47 的跳幅常数和少一点的首项公式
+
+[Full47 定理 1](proofs/Full47.md) **无条件**给出 $(-1,4)$ 轨道
+$$
+       \lim k(F_n(t_4)-F_n(t_4+))
+               =47 c_1(2-\sqrt3)/16=.4310002838\ldots .
+$$
+与 [TwoLimits](https://github.com/RunxuanMa/dyadic-separation/blob/1a5131f/papers/paths/TwoLimits.md) 的 23 相同形式。这里不能直接套用 EvenReturns 的轨道假设。在 $t=c+\tau(R-\xi)$ 处，$c=(5z-1)/4,\tau=12z-7/2$，用 77 或 89 步平移得到相同的 $F$ 和 $\rho$，二次项系数为 $48\tau,(120-r)\tau$，$r=0,4$ 分别给闭值及右迹。先把 $\xi$ 限制到 $R\pm.002$，递推一次后即可使用 TwoLimits 第二个矩形及平局判别。
+
+[SignedSimplex 定理 1](proofs/SignedSimplex.md) 恢复少一点时全部八个正位置，包括与四个负步同相位的情形。[SignedLinks 定理 1](proofs/SignedLinks.md) 对任意小的严格增距仍强迫一条有界的正步连接。[ThreeMinima 定理 1](proofs/ThreeMinima.md) 将匹配类跳幅化为一个一维最小值函数的二阶差。由此少一点后的跳幅除以原跳幅，上极限至多 $2-\sqrt3$。仍需全平面单缺口性质才有对应的全局推论。

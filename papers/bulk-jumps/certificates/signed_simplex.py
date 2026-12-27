@@ -53,8 +53,7 @@ def check(r):
     pos = [xx for t in [x, y, Y, X] for xx in [t, 1 - t]]
     cuts = table(r)
     cuts += [
-        (p + half, q + half, d)
-        for p, q, d in table([r[2], r[3], r[0], r[1], r[4]])
+        (p + half, q + half, d) for p, q, d in table([r[2], r[3], r[0], r[1], r[4]])
     ]
     assert Counter(p for p, _, _ in cuts) == Counter([mod1(t - z) for t in pos] + S)
     assert Counter(q for _, q, _ in cuts) == Counter([mod1(t - z) for t in S] + pos)
@@ -89,7 +88,11 @@ for zeros in [(), (1,), (3,), (4,)]:
 
     for p, q in zip(events, events[1:] + [events[0] + 1]):
         m = mod1((p + q) / 2)
-        assert level_before(m) == level_after(m) == 1 + sum(lo < m < hi for lo, hi, _ in cuts)
+        assert (
+            level_before(m)
+            == level_after(m)
+            == 1 + sum(lo < m < hi for lo, hi, _ in cuts)
+        )
     links = [p for p in pos if mod1(p + z) in pos]
     assert len(links) == 2 * len(zeros)
     for i in zeros:
@@ -117,8 +120,12 @@ def finite(j, M, k):
     T = 2 * Lp * k - 1
     assert T * T % N == 1
     ii, ll = min(
-        ((i, l) for i in [M // 2, M // 2 + 1] for l in [k // 2, k // 2 + 1]
-         if (i + l) % 2 == 0),
+        (
+            (i, l)
+            for i in [M // 2, M // 2 + 1]
+            for l in [k // 2, k // 2 + 1]
+            if (i + l) % 2 == 0
+        ),
         key=lambda t: (2 * t[0] - M) ** 2 + 3 * (2 * t[1] - k) ** 2,
     )
     h = ((Lp * k * ii) + (1 - Lp * k) * ll) % N
@@ -148,13 +155,18 @@ def finite(j, M, k):
             assert len(set(neg + pos)) == 12
 
             def height(t, w):
-                return sum((u - t) % N < w for u in pos) - sum(
-                    (u - t) % N < w for u in neg
-                ) - 1
+                return (
+                    sum((u - t) % N < w for u in pos)
+                    - sum((u - t) % N < w for u in neg)
+                    - 1
+                )
 
             for w in [T, T + 1]:
-                assert all(height(t + dv, w) in (0, 1) for t in neg + pos
-                           for dv in (0, 1, -w, 1 - w))
+                assert all(
+                    height(t + dv, w) in (0, 1)
+                    for t in neg + pos
+                    for dv in (0, 1, -w, 1 - w)
+                )
             if m is not None:
                 assert (m + T) % N in pos
                 for idx in range(4):
