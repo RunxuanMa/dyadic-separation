@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[两排支撑的排除](TwoRows.md)给出一个不需要晶格假设的无跳判据。若有宽度 $10^5t$ 的竖条，某个全局最优构型在其内的点全部距上下墙之一至多 $\sqrt3\,t$，则 $t$ 不是跳跃点。证明先用刚性所需的约束数迫使连续两条边都有等边三角形支撑，再由严格转弯得到矛盾。这个条件取决于真实构型。
+
+[Two rows](TwoRows.md) rules out rigid crossings of two passages of depth at most $\sqrt3$ at unit separation. It includes equality, with an absolute length bound and no assumption on the orientation or the size of a possible jump.
+
 [一个格距的损失规律](OneStep.md)在 $d=\sqrt3nt^2/2-a_*\to0^+$，$t\log n=o(d^2)$ 时，确定了每个长度为 $t$ 的对数间距区间内，扣掉角点缩放后剩余得分损失的首项。以此首项为单位，所有局部极限 $B$ 满足 $B(x+1)=B(x)+1$。长度 $0<u\le1$ 的增量介于 $1-p(1-u)$ 和 $p(u)$ 之间，$p(u)=2\sqrt{u-u^2/4}/\sqrt3$。下界至少为 $u/3$。这里合计了真跳与连续损失。
 
 [One lattice step](OneStep.md) gives the limiting excess loss on every full step near the transition and two-sided bounds on every fractional step. The comparisons are by moving triangular patches in one direction and inserting staggered columns in the other.
