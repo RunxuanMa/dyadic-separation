@@ -13,6 +13,12 @@
 * [统一急降](proofs/UniformWindows.md)与[排高表临界值](proofs/TableThreshold.md)研究更深的另一个窗口。在适当的固定带上，单个点数的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$，覆盖整带整数。这里 $1.2913021019141568998<E_*\le1.2958203125$。尚未分离该窗口的连续份额。当前没有由本目录证明的 $A(X)$ 新下界。
 * [一阶经验测度](proofs/BoundaryDerivative.md)与[跨点数交换](proofs/Marginal.md)证明，在同一固定正孔带、有界亏损的条件下，点数改变量 $u$ 趋于无穷且 $|u|=O(\sqrt n)$ 时，扣除体项和表面项的增量是 $o(\sqrt n |u|)$。可将单次足够大的真跳传给同一间距附近一整段整数。该推论需要一个起始真跳。
 
+## 相邻点数与负错配
+
+[负错配删点](proofs/SignedVacancy.md)给出参数 23、26、44 三个主线真跳处的严格障碍。从原点数的任一闭可行者删去 $1\le p\le c k$ 点，新得分都低于 $n-p$ 点严格右迹，且差有固定正下界。后两条的原点数得分使用主线提交 a098b0e。新点数是否在同一处仍有真跳，须进一步比较不可补全的缺陷。
+
+[逐点交换](proofs/ShrinkingExchange.md)对有较多缺位的趋零孔给出另一种方法。[跳幅传递](proofs/ShrinkingTransfer.md)说明在有界亏损和足够大的起始跳幅下，可同一间距跨点数传递。两种错配符号皆可用。[人口二次项](proofs/VacancyProfile.md)计算正错配下跨越体容量的得分修正。
+
 ## 整段缺位点数的可行端点
 
 [表的自嵌递推和定价](proofs/TableRecursion.md)给出上面的新常数。[VacancyWindow](proofs/VacancyWindow.md) 把同一 $E_*$ 用在真正的可行端点。对任意固定 $0<\epsilon<1$，$0<g=m-\alpha k\le m^{-\epsilon}$，$N=\lceil(2m+1)(k+1)/2\rceil$，有

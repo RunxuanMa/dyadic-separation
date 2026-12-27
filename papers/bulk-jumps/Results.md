@@ -90,3 +90,6 @@ $$
 * [ShrinkingExchange](proofs/ShrinkingExchange.md) 在两种错配符号均可用。令 $u=\ell^2/\alpha+(1+1/\sqrt3)\ell-n$，$u/\ell^{2/3}\to\infty,\ u=o(\ell^2)$。在该文有界亏损条件下，单步增删均给 $F_{n+1}^\diamond-F_n^\diamond=P_n+O(\ell^{2/3}+\sqrt u\log(2\ell/\sqrt u))$，$P_n$ 显式。最近点到方心的距离为 $(1+o(1))\sqrt{\alpha u/\pi}/\ell$。
 * [ShrinkingTransfer](proofs/ShrinkingTransfer.md) 给出同一间距的跳幅累计比较，包括只有闭约束亏损界时的截断公式。对 $N=\ell^2/\alpha+(1+1/\sqrt3)\ell+O(1)$ 的端点，若完全等半径平台向下超过任意常数倍的 $\ell^{2/3}$，即能产生一段有大跳的点数。仅知端点渐近相等不能用此条件。
 
+## 负错配下的直接删除
+
+[SignedVacancy](proofs/SignedVacancy.md) 证明参数 23 的双原子真跳与 26、44 的近端点真跳处，$1\le p\le ck$ 时 $n-p$ 点严格右迹超过原点数全部闭可行者直接删除 $p$ 点后的最高分，差分别大于 $.54,1.18,.18$。后两项原点数上界引用主线提交 a098b0e。尚不知道 $n-p$ 点自身的跳幅。见[有限核验](certificates/README.md)。

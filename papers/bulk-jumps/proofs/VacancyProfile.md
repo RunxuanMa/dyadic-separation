@@ -110,4 +110,3 @@ $$
                         \longrightarrow \mathcal C(v)=C_1\sqrt E .
 $$
 这一步同样适用于任何固定表格的提升，右端换为相应剖面的 $\mathcal C$。结合 (2)、(5) 即证 (1)。一致断言由抽取违例子列得到。$\square$
-

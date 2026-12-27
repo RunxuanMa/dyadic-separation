@@ -20,3 +20,16 @@ g++ -O2 -std=c++17 -D_GLIBCXX_ASSERTIONS -fsanitize=undefined -fno-sanitize-reco
 第一项以有理数检查 [TableRecursion](../proofs/TableRecursion.md) 下界的递推不等式，并逐元生成两代实例。第二项不调用线性规划器，检查整数价格、滑动最小值、90824 条线段与 18517630 个内部能量截面。该文第 3 节证明为何这组检查足够覆盖任意多实数高度差。C++ 程序使用 GCC 或 Clang 的 128 位整数扩展。
 
 另可运行 `python3 papers/bulk-jumps/certificates/fold.py`。这是递推出现前的一个较小独立见证，宽 168、高 97，最低排能量严格超过 1.28886333878234。它的最后五排在宽 16 的小谷中先做两次高度折叠再插入一个满高峰。
+
+## 负错配的一点空位
+
+从仓库根目录运行
+
+```bash
+python3 papers/bulk-jumps/certificates/signed.py
+python3 papers/bulk-jumps/certificates/signed_grid.py
+```
+
+第一项用有理数对表示 $\mathbb Q(\sqrt3)$，核对 [SignedVacancy](../proofs/SignedVacancy.md) 三个相位见证的水平余量、方差、分离参数及得分比较最后的常数。单层还用区间交长度复算方差，两层分别检查两种顺序。$\Phi$ 的界来自正文引用的既有证明。
+
+第二项独立生成三张实际网，各删一个点。取指数 $j=4$，对 $D=23,26,44$ 分别留下 27989、104747、217183 点。坐标取有理数，边长改为 $Mk$，用整数逐条检查 83294、312941、649677 对短边及所有点的墙约束、位移界，再用位移界处理非近邻。得到实际归一参数分别大于 $.50,1,7.40$。本项取最接近目标相位的正权格步，未优化正原子的物理位置，验证的是实际可行性。没有在这三个样本网格上声称最优性或得分下界。
