@@ -190,3 +190,5 @@ python3 -B papers/bulk-jumps/certificates/patches.py
 ```
 
 [FreeRing](../proofs/FreeRing.md) 检查两点式的导数和六条端线。[HingePair](../proofs/HingePair.md) 检查四段长面不等式，单面常数已从 $1.49$ 提到 $1.51$。[OneLine](../proofs/OneLine.md) 与 [Patches](../proofs/Patches.md) 用整数对原六边形和展开后的七边形重建剖分、对点和边系数，程序不对实际点位采样。
+
+[截断罚项](../proofs/Capped.md)、[共用三角形](../proofs/Shared.md) 和[任意位置双长边](../proofs/TwoLines.md) 另需 `python3 -B papers/bulk-jumps/certificates/capped.py`、`python3 -B papers/bulk-jumps/certificates/two_lines.py`。前者复用 hinge_faces 的整数区间运算。将尺度由 $10^{12}$ 提到 $10^{14}$、$D$ 改用 $[1.04719755119659,1.04719755119660]$ 再核对，三项依次得到 $(815,7,1)$、$(11739,1329,451,5)$ 和 $343$ 个盒，含父盒。后者只检验权与剖分，不以有限抽样代替正文的格线分类。
