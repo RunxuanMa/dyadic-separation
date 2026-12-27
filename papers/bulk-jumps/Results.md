@@ -24,9 +24,9 @@ $$
    $$
    两端是常数倍估计。每个 $1/m$ 处全局最优者都可在单位方形移动各点至多 $C\sqrt h$ 以达到所要求的间距。
 4. 用移位连分数网，对每个固定 $r$ 及所有充分大的 $n$，能在指定面积带找到 $r$ 个不同整数 $m$，$C_0$ 可取依赖 $r$ 的常数。这证明 $V(n)\to\infty$，从而回答[论文 V](../jumps/paperV-body.tex)提出的 $K$ 无界性问题。
-5. 先固定 $m^2-3q^2=1,k=2q$，则 $mg\to1/2$。以上结论在整段 $\Theta(m^2)$ 个整数点数上同时成立。特别地，共用一个间距的竖直折点可有正比例多的点数。
+5. 先固定 $m^2-3q^2=1,k=2q$，则 $mg\to1/2$。例如取 $c_0=1/4,C_0=1$，以上结论在整段 $\Theta(m^2)$ 个整数点数上同时成立。特别地，共用一个间距的竖直折点可有正比例多的点数。
 
-证明见 [RootTurns](proofs/RootTurns.md) 、[ContinuousTurns](proofs/ContinuousTurns.md)、[ForcedStrip](proofs/ForcedStrip.md) 与 [UniformOpening](proofs/UniformOpening.md)。同一窗口不能由这些折点的个数推出真跳数。
+证明见 [RootTurns](proofs/RootTurns.md)、[ContinuousTurns](proofs/ContinuousTurns.md)、[ForcedStrip](proofs/ForcedStrip.md) 与 [UniformOpening](proofs/UniformOpening.md)。同一窗口不能由这些折点的个数推出真跳数。
 
 ## 更深的急降
 
@@ -55,3 +55,23 @@ $$
 其依据是[自由边平均点数修正为零](proofs/FreeMass.md)和[实变量表面项导数的辨认](proofs/BoundaryDerivative.md)。这些公式包含改变点数后的最优化。
 
 若右迹亏损 $D_n^+=O(n)$，且 $h_n=F_n(t)-F_n(t+)$ 满足 $h_n/\ell\to\infty$，则同一 $t$ 上有一整段以 $n$ 为中心的连续整数，均有至少 $h_n/2$ 的真跳。该段半宽与 $h_n/\ell$ 之比还能趋于无穷。若每个充分大的 Pell 网格有一个 $h_n\ge cn$ 的这种起始点，将推出 $A(X)/\sqrt X\to\infty$。当前这只是[跨点数推论](proofs/Marginal.md)中的条件结论。
+
+进一步，若只有 $D_n=O(n)$，对每个固定 $M>0$ 仍有
+$$
+ |\min(h_{n+u},Mn)-\min(h_n,Mn)|=o(\ell|u|)
+                      \qquad (|u|\to\infty,\ |u|=O(\ell)).
+$$
+因此上段的 $h_n\ge c n$ 起始跳跃传递只需**跳前有界**，见 [Marginal 第 4 节](proofs/Marginal.md)。若单次真跳达到 $cnm^{1-\epsilon}$，一般相邻点数界已可直接给出 $\gg m^{2-\epsilon}/\log m$ 个点数发生真跳。
+
+## 边中点相接
+
+这部分另取 $s=t\sqrt{\alpha n}$，$a=s^2$，$z=\log s$，$f_n(s)=F_n(t)/n^2$。[MidpointTransition](../square/MidpointTransition.md) 给出唯一临界面积 $0.13929<a_*<0.13986$，$s_*=\sqrt{a_*}$，$z_*=\log s_*$。
+
+1. [CornerConvexity](proofs/CornerConvexity.md) 给出 $0\le s^2\le a_*-C n^{-1/2}\log n$ 上 $f_n$ 的一致强凸性，排除真跳和向下折点。
+2. [MidpointResponse](proofs/MidpointResponse.md) 证明连续极限 $f$ 在 $s_*$ 是 $C^2$，且 $f''(s)-f''(s_*)=-c\sqrt{a_*-s^2}+o(\sqrt{a_*-s^2})$ 在左侧成立，$c>0$。该侧各个解析分支的运动曲率趋于一个 Lipschitz 函数，差出的曲率必须在**斜率向上变化**中出现。在这里任一长度 $C n^{-1/2}\log n$ 的子区间，只要包含于 $[s_*-\eta,s_*-C n^{-1/2}\log n]$，就有两种不等价的全局最优者在某间距共存并向上换支。$\eta>0$ 固定，详见 [UpwardSwitches](proofs/UpwardSwitches.md)。
+3. [NeckBudget](proofs/NeckBudget.md) 令 $A_n(z)$ 为两轴完整跨墙流除以 $n^2$。在 $I=[z_*,z_*+\delta]$，$\delta\to0,\ n^{1/4}\delta\to\infty$ 时，
+   $$
+      \sum_{z\in I} h_n(t)/n^2+\int_I A_n(z)\,dz
+                  =(8v^2/(3A)+o(1))\delta^3 .
+   $$
+   这里 $v,A>0$ 是边中点超额势的参数和外法向导数，使用质量 $a$ 的未归一化连续最优测度。单次真跳至多为 $O(n^{3/2}\delta^2)$，故若过流承担的比例一致小于一，便有 $\gg\delta\sqrt n$ 个真跳。尚无该比例的严格上界。

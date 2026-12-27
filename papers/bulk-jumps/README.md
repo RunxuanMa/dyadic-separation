@@ -11,6 +11,11 @@
 * [统一急降](proofs/UniformWindows.md)与[排高表临界值](proofs/TableThreshold.md)研究更深的另一个窗口。在适当的固定带上，单个点数的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$，覆盖整带整数。这里 $1.2880981976<E_*\le1.298125$。尚未分离该窗口的连续份额。当前没有由本目录证明的 $A(X)$ 新下界。
 * [一阶经验测度](proofs/BoundaryDerivative.md)与[跨点数交换](proofs/Marginal.md)证明，在同一固定正孔带、有界亏损的条件下，点数改变量 $u$ 趋于无穷且 $|u|=O(\sqrt n)$ 时，扣除体项和表面项的增量是 $o(\sqrt n |u|)$。可将单次足够大的真跳传给同一间距附近一整段整数。该推论需要一个起始真跳。
 
+## 边中点附近的另一条路线
+
+* [四角放大](proofs/CornerConvexity.md)证实边中点相接以前，除临界处缩小的误差带以外，有限点数的最优值一致强凸。由[连续形状导数](proofs/MidpointResponse.md)和[斜率分解](proofs/UpwardSwitches.md)，在临界值左侧一段固定区间，每个充分大的点数都有 $\gg\sqrt n/\log n$ 个不同的全局向上换支间距。它们不计入 $K$ 或 $J$。
+* [中线过流与真跳](proofs/NeckBudget.md)给出两者相加的累计公式。在刚连通、对数宽度 $\delta\to0$ 且 $n^{1/4}\delta\to\infty$ 的窗口，归一后两者之和等于显式正常数乘 $\delta^3(1+o(1))$。单次真跳至多为 $O(n^{3/2}\delta^2)$。这里仍允许完全由连续过流承担。
+
 ## 证明顺序
 
 1. [自由边指定相位的拼接](proofs/RegisteredEdge.md)、[外部逐点位移界](proofs/NoBubbles.md)和[固定空洞带比较](proofs/BulkComparison.md)给出整数压缩开始时、所有实际全局最优者的外部位移极限。分组缺数论证见[有界错配时的得分第 4 节](proofs/BoundedScore.md)。
