@@ -155,6 +155,10 @@ For optimal packings at bounded deficit and fixed small hole fraction, [a local 
 
 [Pointwise lattice matching](TwoLines.md) and [the edge moment bound](EdgeDecay.md) extend the force test to growing deficits. The [central face theorem](GrowingStress.md) shows that any rigid core leaves a positive fraction of noncore sites inside its central face. The estimates apply in polynomially many intervals for each sufficiently large population.
 
+[完整横带中的压力功](BandWork.md)在 $g=m-\alpha k\asymp1/m$、$d=O(1)$ 时给出墙边和内区的逐点匹配，远离闭空洞的每个紧区只需排除有限个极限位置。在完整的横带中，沿竖向接触力路径传递的归一化竖直位移，其首尾之差的绝对值按流量积分趋于零。这排除了单排大幅反复弯折承担一阶压力功的机制，仍需控制二阶项、异常位置和穿过空洞高度的横排。
+
+[Pressure on complete bands](BandWork.md) gives a uniform match up to flat walls away from a locally finite exceptional set in the exterior. Inside a complete horizontal band the vertical contact paths transport the scaled vertical displacement with vanishing integrated change. This rules out first-order work from repeated large bends concentrated on one row. The estimate allows second-order work and does not cover paths through the exceptional set or the hole region.
+
 ## 局部缺陷与全局最优性
 
 [双空位替换](TwoVacancies.md)证明，在受力非零且势有固定余量的内区，若点集以 $m^{-c}$ 精度匹配到允许缺位的三角格，两个空位的距离至少为常数倍的 $\log m$，这里要求周围有文中规定的匹配范围。证明从一对相邻空位出发，逐轮将可严格增距的三角区域边长加倍。若全局最优构型或右迹最优构型在这样的内点附近局部收敛到三角格的有限重排，即使重排含离格点，净缺额也至多为一。
