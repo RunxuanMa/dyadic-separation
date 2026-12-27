@@ -294,6 +294,8 @@ at an index with $j+1<R$, we have $\beta_j=\beta_{j+1}>0$. Indeed $W_{j+1}/W_j<2
 
 This gives several distinct rapid decreases with increasing powers of the population, in one interval of width $O(g/n)$ in separation. In particular, the number of repeated choices with the divergent ratio in §7 can grow by choosing successively smaller fixed area deficits. All the estimates on the global value use arbitrary competing configurations. The continuous path shows that contact geometry and the unshifted orders alone permit all these scales in one motion. At a repeated choice it remains necessary to resolve the narrower comparison between the displaced thresholds of §7, including competitors that can gain separation by moving the first layers. Even a divergent ratio of deficits across this comparison does not count a true jump.
 
+[FoldedCuts](FoldedCuts.md) extends (21) to a strictly larger range at every fixed positive width surplus. In particular the alternating packing there can be continued through the nominal second-order threshold with the same labels.
+
 For the finite indexing tests run
 
 ~~~sh

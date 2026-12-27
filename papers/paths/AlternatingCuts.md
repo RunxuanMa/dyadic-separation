@@ -6,6 +6,8 @@ The argument has three parts. Pair the two traces at small opposite offsets from
 
 [The score comparison](CutScore.md) treats both the maximum and its strict right trace at the explicit spacing, in the regime $mg\to\infty$.
 
+[FoldedCuts](FoldedCuts.md) shows why the convergence of the width matters. At fixed positive surplus the same alternating packing admits a continuous improvement of the quadratic coefficient.
+
 ## 1. The threshold
 
 Write $s=\sqrt3,\ \alpha=s/2,\ z=1/s$. Use the centered continuous hole, its projected width $W(b)$ in the coordinate $x-zy$ and the deficit $d$ of [HoleWidth §§1–2](HoleWidth.md). Take a sufficiently large **fixed** index $l$ and put

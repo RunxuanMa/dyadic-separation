@@ -104,6 +104,10 @@ $$
 
 [Many losses at a single near coincidence](OneResonance.md) gives any fixed number of distinct rapid decreases in one group, for every sufficiently large population. Each contains a jump or a downward turn. The deficit is determined up to constant factors except in specific second-order intervals where two successive rounds select the same rational slope. One continuous path of packings realizes all the uncorrected scales. At repeated slopes a different construction improves its deficit by a factor tending to infinity.
 
+[交替割线的连续变形](FoldedCuts.md)证明，空洞投影相对偶数号纪录值有固定正余量时，可以在保留原有点的条件下继续增距。变形使二阶缩短系数从 $4pq/(p+\sqrt3 q)^3$ 提高到它的一个严格大于一的固定倍数，改进量随余量缩小而退化。该结果也适用于连续两轮选中同一斜率的情形。文末给出三组网格的整数检验程序。
+
+[Opening the alternating cuts](FoldedCuts.md) gives a continuous deformation which strictly improves the second-order coefficient at fixed positive width surplus. It applies also at the repeated slopes of the preceding result.
+
 ## 整排弯曲与最优得分
 
 取 $g=m-\sqrt3 k/2>0$，设 $mg\to\infty$、$g\le m^{-\epsilon}$，面积参数 $\sqrt3 n/(2\ell^2)$ 从下方趋于 1。记 $E=2(m-\ell)/g^2$。对 $0\le E\le1$，[单前沿的得分定理](BendingScore.md)给出
