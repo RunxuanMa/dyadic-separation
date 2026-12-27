@@ -89,3 +89,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 papers/bulk-jumps/certificates/short_bonds.py
 ```
 
 [ShortBonds](../proofs/ShortBonds.md) 用独立常数在两种环点坐标和三角形边长盒上核验，共检查 317433、166149 和 196415 个闭盒子。
+
+## 最近格点相位
+
+在仓库根目录运行 `python3 papers/bulk-jumps/certificates/generic_phase.py`。用整数检查 [GenericPhase](../proofs/GenericPhase.md) 引理 3 的六个方向上界。两种方向导数与三种长边数共检查 $547+241+70283+205+17$ 个闭盒，包括父盒。正三角形角落的导数下界、从局部变差到周长的积分与重号概率的计算在正文解析证明。
