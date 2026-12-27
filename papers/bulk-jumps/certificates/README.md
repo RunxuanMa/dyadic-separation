@@ -132,3 +132,17 @@ git show 1a5131f:scripts/peak_paths/two_limits.py | python3 -B -
 ```
 
 [ExactFour](../proofs/ExactFour.md) 引理 3 的证书在 $\mathbb Q(\sqrt3)$ 上检查两个位置的首次返回（各三段），对受限最小者的 81 个分段作 698 次仿射检验，再验证四个原有区间的加强下界。第二条命令重放主线提交 1a5131f 的第二次诱导、412 和 496 次仿射检验及四个平局的符号判定，需本地已有该提交。定理 5 的补点和推论 6 的取整是解析证明。
+
+### 六点环的两条路径
+
+在仓库根目录运行
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Wconversion -Werror -pedantic -O3 \
+  -fsanitize=undefined -fno-sanitize-recover=all -D_GLIBCXX_ASSERTIONS \
+  papers/bulk-jumps/certificates/two_arms.cpp -o /tmp/bulk-two-arms
+/tmp/bulk-two-arms
+python3 -B papers/bulk-jumps/certificates/radial_faces.py
+```
+
+[TwoArms](../proofs/TwoArms.md) 的四组不等式共检查 6215908 对闭三角形胞元，最大单端深度 10。面检验第二轮覆盖边长至 1.819，检查 4570 个闭盒，最大深度 36。两者均含父胞元。

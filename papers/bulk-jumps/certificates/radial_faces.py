@@ -1,4 +1,4 @@
-"""Integer face inequalities in RadialBudget.md. Charge -1 omits the extra term."""
+"""Integer face inequalities in RadialBudget.md and TwoArms.md. Charge -1 omits the extra term."""
 
 from itertools import product
 from math import isqrt
@@ -6,7 +6,7 @@ from angle_budget import S, S2, chord
 
 assert __debug__
 s = isqrt(3 * S2)
-top = 1774 * S // 1000
+top, rate, scale = 1774 * S // 1000, 1000, 1500
 
 
 def fractions(a, b, p, q):
@@ -39,7 +39,7 @@ def derv(lo, hi, sig, charge, long):
         z, Z = fractions(
             co * S, co * S, isqrt(4 * S2 - r * r), isqrt(4 * S2 - l * l) + 1
         )
-        K = (1000 * long[j] - 827 * (charge == j)) * S
+        K = (rate * long[j] - 827 * (charge == j)) * S
         ds.append((a * 1000 + f + z + K, b * 1000 + g + Z + K))
     return ds
 
@@ -82,7 +82,7 @@ def check(lo, hi, sig, charge, long):
         delta += min(0, ds[j][0] * (r - m), ds[j][1] * (l - m))
     a, b, c = sample
     h = 4 * a * a * b * b - (a * a + b * b - c * c) ** 2
-    val = 250 * (isqrt(3 * h) // S - 3 * S) + 1000 * sum(
+    val = 250 * (isqrt(3 * h) // S - 3 * S) + rate * sum(
         t - s - 1 for t, j in zip(sample, long) if j
     )
     if charge >= 0:
@@ -91,7 +91,7 @@ def check(lo, hi, sig, charge, long):
     if val <= 0:
         return 0
     ch = chord(b, c, a)
-    if 1500 * ch < val:
+    if scale * ch < val:
         return 2
     if 10 * ch <= 7 * S and (val - 1160 * ch) * S2 > 55 * ch**3:
         return 2
@@ -126,6 +126,9 @@ def search(sig, charge):
 
 
 if __name__ == "__main__":
-    for j in (-1, 0, 2):
-        for sig in (-1160, 1160):
-            search(sig, j)
+    for n, rate, scale in ((1774, 1000, 1500), (1819, 1160, 1650)):
+        top = n * S // 1000
+        print("length limit and fee (thousandths)", n, rate)
+        for j in (-1, 0, 2):
+            for sig in (-1160, 1160):
+                search(sig, j)
