@@ -45,6 +45,10 @@ $$
 
 [Coupled circles](CycleWindows.md), [the square reduction](CycleGrids.md) and [the arithmetic count](CycleCounts.md) extend the limit classification and regular-interval exclusions to every fixed common divisor. They include an area inequality for two monotone functions, a parity correction at the first step and the exact residue laws for integer populations sampled from the orbits. Those laws do not give the density of integers with a true jump. Replay [cycle_counts.py](../../scripts/peak_paths/cycle_counts.py) for the exceptional cases and regression checks.
 
+[角点的影响](CornerScale.md)求出了每个极限下降层级在 $k^{-6}$ 间距尺度上的真实最优值得分极限。按参数界统计有极限下降的数列，迫使零个、一个、两个原子留在物理角点的比例分别趋于 $1/4,1/2,1/4$。在这一级尺度，离角的代价由两个独立样本之间的平均距离决定。[角点排除定理](CornerExclusions.md)分类了在指定间距由低分支胜出的全部层级，并在每个这样的层级上排除覆盖指定间距的一整段有限网格真跳跃。到参数 $Y$ 为止，这类层级有 $3\log Y/(2\log(2+\sqrt3))+O(1)$ 个。对其他层级，严格增距的高分支仍需单独分析。
+
+[The corner scale](CornerScale.md) determines the optimum on the $k^{-6}$ spacing scale around every limiting drop. The number of forced corner sites has limiting probabilities $1/4,1/2,1/4$ for zero, one and two. [Corner exclusions](CornerExclusions.md) classifies the cases where the lower-mass competitor wins at the explicit reference and proves an actual interval of continuity there. The integer replays are [corner_constant.py](../../scripts/peak_paths/corner_constant.py) and [corner_test.py](../../scripts/peak_paths/corner_test.py).
+
 记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
 $K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$
