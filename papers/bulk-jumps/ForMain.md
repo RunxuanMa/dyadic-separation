@@ -169,3 +169,15 @@ $$
 $D_p$ 允许从任一闭可行者删除。故所有可补回 $n$ 点的方案都严格败给右迹。特别地 $N(\ell T_{n-2}-1)/B\gg(\log k)^2$。无须全平面性质。**不能从此推出少点后的无跳**。
 
 证明把主线 [TwoVacancies 引理 1](../paths/TwoVacancies.md) 用在方心，使删两个相邻点就能释放一段长 $\asymp\log k$ 的横排。另一种情况直接取最佳中心删集内长 $\asymp\sqrt p$ 的排。令 $H=gq$ 为排半长，$q$ 为 $z$ 的收敛分母，沿排布置 $w_a=(H-|a|)^+$ 的负斜步。相邻横差只需估计两个分母块，可严格获得斜向伸长 $\gg B H^2/N$。另一部分位移沿正斜循环行进 $\lfloor6.964 k\rfloor$ 步再恢复，得分权差大于 $.0002$。第 8 节的整数积分也独立给出 $\Phi_c-\min\Phi>.000216163$。
+
+## 负错配减少固定多个点时的新尺度
+
+在 [CycleGrids](../paths/CycleGrids.md) 每一条固定轨道上，$p\ge2$ 固定时有
+$$
+    T_{n-p}-T_n\asymp \frac{\log^2 k}{k^5},
+   \qquad F_{n-p}(t(\mu)+)-D_p(t(\mu))\asymp\log^2 k
+                      \quad (|\mu|=O(1),\ t(\mu)\le T_n).
+$$
+两式均对全局真实问题成立。见 [TwoOpen](proofs/TwoOpen.md) 与 [LogUpper](proofs/LogUpper.md)。第二式右迹可换成闭值。少一点时仍有这两个上界，是否存在同阶下界要单独研究。
+
+[ExteriorMax](proofs/ExteriorMax.md) 的关键是即使切去有界多个移动盘，沿正斜步 $P$ 的投影在长段上仍有定量单侧控制。用底墙先后命中两个给定相位弧，排除大峰。由三向投影将盘半径倍增时滞留的误差压到平方，短排缺边从邻排补估。建议与主线 ExponentialTails 一起检查。这里得到的是反射**有限**方形中，任意有界净缺口的指数尾加 $O(B(1+r))$ 误差。作为应用，达到 $S(X)-U_p-O(\log^2 k)$ 的每个闭可行者（也包括右迹极限）只在物理方心 $O(\log k)$ 内允许有匹配缺陷。
