@@ -15,9 +15,9 @@ The starting problem is to maximize the sum of pairwise Euclidean distances in a
 | V | [Jumps and Downward Turns in the Maximum Distance Sum in a Square](papers/jumps/paperV.pdf) · [TeX](papers/jumps/paperV.tex) | [正方形内最大距离和的跳跃与向下折点](papers/jumps/paperV-zh.pdf) · [TeX](papers/jumps/paperV-zh.tex) |
 | VI | [Many Jumps of the Maximum Distance Sum in a Square](papers/paths/paperVI.pdf) · [TeX](papers/paths/paperVI.tex) | [正方形内最大距离和的多次跳跃](papers/paths/paperVI-zh.pdf) · [TeX](papers/paths/paperVI-zh.tex) |
 
-Each pair of editions shares the formulas in [Paper V's source](papers/jumps/paperV-body.tex) or [Paper VI's source](papers/paths/paperVI-body.tex). The [build instructions](#building-the-manuscripts) cover the six papers, two supplements and two research notes. In both languages the author declares no relevant financial or non-financial competing interests. Manuscripts and supplements distinguish written proofs from computational checks and Lean results. See the [verification record](VERIFICATION.md).
+Each pair of editions shares the formulas in [Paper V's source](papers/jumps/paperV-body.tex) or [Paper VI's source](papers/paths/paperVI-body.tex). The [build instructions](#building-the-manuscripts) cover the six papers, two supplements and three research notes. In both languages the author declares no relevant financial or non-financial competing interests. Manuscripts and supplements distinguish written proofs from computational checks and Lean results. See the [verification record](VERIFICATION.md).
 
-论文 V 和 VI 各自的两个版本均共用正文源码。六篇论文、两份补充材料和两份研究札记均提供中英文 PDF 与源码。作者声明无与论文相关的经济或非经济利益冲突。解析论证、有限计算和 Lean 证明的范围见[核验记录](VERIFICATION.md)。
+论文 V 和 VI 各自的两个版本均共用正文源码。六篇论文、两份补充材料和三份研究札记均提供中英文 PDF 与源码。作者声明无与论文相关的经济或非经济利益冲突。解析论证、有限计算和 Lean 证明的范围见[核验记录](VERIFICATION.md)。
 
 | Supplements and notes · 补充材料与札记 | English | 中文 |
 |:--|:--|:--|
@@ -25,6 +25,7 @@ Each pair of editions shares the formulas in [Paper V's source](papers/jumps/pap
 | I · Twelve sites · 十二点全区间分类 | [PDF](papers/square/TwelveSites.pdf) · [TeX](papers/square/TwelveSites.tex) | [PDF](papers/square/TwelveSites-zh.pdf) · [TeX](papers/square/TwelveSites-zh.tex) |
 | II · Local fourth roots in the square · 正方形内的局部四次根 | [PDF](papers/fourth-root/SquareFourthLean-en.pdf) · [TeX](papers/fourth-root/tex/SquareFourthLean-en.tex) | [PDF](papers/fourth-root/SquareFourthLean.pdf) · [TeX](papers/fourth-root/tex/SquareFourthLean.tex) |
 | V · Jumps and downward turns · 跳跃与向下折点 | [PDF](papers/square/SquareJumps.pdf) · [TeX](papers/square/SquareJumps.tex) | [PDF](papers/square/SquareJumps-zh.pdf) · [TeX](papers/square/SquareJumps-zh.tex) |
+| IV–VI · Planar lattice rigidity from three reciprocal directions · 从三个倒格方向推出平面晶格刚性 | [PDF](papers/paths/phase-rigidity.pdf) · [TeX](papers/paths/phase-rigidity.tex) | [PDF](papers/paths/phase-rigidity-zh.pdf) · [TeX](papers/paths/phase-rigidity-zh.tex) |
 
 ## Paper IV · Boundary term and stability · 边界项与稳定性
 
@@ -197,7 +198,7 @@ The [square packing estimate](papers/square/SquareSurface.md) bounds the number 
 
 [Global matching](papers/square/SurfaceMatching.md) uses this estimate without a hypothesis on the reflection shortfall. Within a bounded deficit the side satisfies $2\ell=M+O(1/\ell)=\sqrt3 k+O(1/\ell)$ for integers $M,k$, and the population is at most $\lceil(M+1)(k+1)/2\rceil$. At equality every packing matches the corresponding checkerboard with maximum displacement tending to zero. Consequently **all seven checkerboard families attain the packing endpoint** for every sufficiently large member, uniquely up to symmetry. These spacings are excluded from the interior jump count.
 
-[Matching with a growing deficit](papers/paths/LatticePhases.md) shows that for each fixed $0<\beta<1/2$ only $X^{2\beta+o(1)}$ integers in $(X,2X]$ admit any feasible spacing with $P(1/t)-n\le n^\beta$. The count concerns feasibility alone. The problem for all populations requires spacings outside these windows.
+[Matching with a growing deficit](papers/paths/LatticePhases.md) and [planar lattice rigidity](papers/paths/phase-rigidity.pdf) show that for each fixed $0<\beta<1/2$ precisely $\Theta_\beta(X^{2\beta})$ integers in $(X,2X]$ admit any feasible spacing with $P(1/t)-n\le n^\beta$. The count concerns feasibility alone. The problem for all populations requires spacings outside these windows.
 
 The [full row endpoint proof](papers/square/RowEndpoints.md) also settles the four remaining values $1,6,9,13$ without imposing a row condition on competitors. Together these results strengthen the logarithmic bound above to **finitely many populations with a jump witness having a core that skips no levels along one axis**. For every sufficiently large population, each core of each jump witness must have contacts skipping levels in both coordinate directions.
 
@@ -314,7 +315,7 @@ bash scripts/papers.sh
   for src in papers/square/{UnitSquareDistances-zh,OnlineResource1-zh,TwelveSites-zh,SquareJumps,SquareJumps-zh}.tex \
              papers/polytopes/SeparationPolytopes-zh.tex \
              papers/surface/paperIV{,-zh}.tex papers/jumps/paperV{,-zh}.tex \
-             papers/paths/paperVI{,-zh}.tex; do
+             papers/paths/{paperVI,phase-rigidity}{,-zh}.tex; do
     build_tex xelatex "$src"
   done
   for stem in SquareFourthLean SquareFourthLean-en; do

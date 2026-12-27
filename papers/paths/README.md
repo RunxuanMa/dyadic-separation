@@ -66,6 +66,8 @@ $$
 
 ## 联合计数与支撑斜率
 
+**Planar lattice rigidity · 平面晶格刚性**　[English PDF](phase-rigidity.pdf) · [中文 PDF](phase-rigidity-zh.pdf) · [Shared source · 共用源码](phase-rigidity-body.tex)
+
 [三相位刚性](PhaseRigidity.md)将格点匹配中的 $d\log^A(2+\ell)$ 改进为 $d$，从而使上面的容量窗口计数达到 $\Theta(X^{2\beta})$（$0<\beta<1/2$）。证明利用倒格的三个方向在各个发散频率尺度上共同选取一个频率，再用频率中位数固定参考旋转。
 
 结合[共振区间上的下折与跳跃](ResonantTurns.md)，[三相位刚性第 8 节](PhaseRigidity.md)证明，对每个充分大的整数 $n$，

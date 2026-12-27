@@ -1,0 +1,561 @@
+% Source for both editions. Compile phase-rigidity.tex or phase-rigidity-zh.tex with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[no-math]{fontspec}
+\ifzh
+  \long\def\bi#1#2{#2}
+  \setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]
+  \setsansfont{Noto Sans CJK SC}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus 1pt
+  \linespread{1.11}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\figurename}{图}
+\else
+  \long\def\bi#1#2{#1}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \linespread{1.04}
+\fi
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,booktabs,titlesec,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{muted}{HTML}{526A7B}
+\def\papertitle{\bi{Planar Lattice Rigidity from Three Reciprocal Directions}{从三个倒格方向推出平面晶格刚性}}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Runxuan Ma},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}\bi{Planar lattice rigidity}{从三个倒格方向推出平面晶格刚性}}
+\fancyhead[R]{\sffamily\small\color{muted}Runxuan Ma}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\newtheoremstyle{geo}{8pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{\bi{Theorem}{定理}}[section]
+\newtheorem{lemma}[theorem]{\bi{Lemma}{引理}}
+\newtheorem{prop}[theorem]{\bi{Proposition}{命题}}
+\newtheorem{corollary}[theorem]{\bi{Corollary}{推论}}
+\newtheorem{inputlemma}[theorem]{\bi{Supplementary lemma}{补充引理}}
+\renewcommand{\proofname}{\bi{Proof}{证明}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\repo}{https://github.com/RunxuanMa/dyadic-separation}
+\newcommand{\sq}[1]{\href{\repo/blob/main/papers/square/#1.md}{\texttt{#1}}}
+\newcommand{\leanmod}[1]{\href{\repo/blob/main/Separation/#1.lean}{\texttt{#1}}}
+\newcommand{\codefile}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1}\quad}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\urlstyle{same}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\note}[1]{\href{\repo/blob/main/papers/paths/#1.md}{\texttt{#1}}}
+\newcommand{\Rot}{\mathcal R}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\RP}{\mathcal P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\avint}{\mathop{\rlap{\hskip .14em\raise .2ex\hbox{\tiny$-$}}\int}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}\bfseries \bi{Research note}{研究札记}\hfill
+\bi{Geometric rigidity and point packings}{几何刚性与点堆积}}\par
+\vspace{5pt}\hrule\vspace{12pt}
+\noindent{\raggedright\color{ink}\fontsize{21}{27}\selectfont\bfseries
+\bi{Planar Lattice Rigidity from\\Three Reciprocal Directions}{从三个倒格方向推出平面晶格刚性}\par}
+\medskip
+\noindent{\large Runxuan Ma}\qquad\bi{Independent researcher, Sydney, Australia}{独立研究者，澳大利亚悉尼}\par
+\smallskip
+\topic{\bi{Abstract.}{摘要}}
+\bi{We study local Euclidean coordinates in the plane taken modulo lattice translations and a finite group of lattice rotations. We bound the $L^2$ distance from one global rigid coordinate system by a sum of local fitting errors, with a constant independent of the size of the square. No global lift of the coordinates is assumed. The main compactness argument uses three reciprocal vectors of sum zero. They define three nearly transported complex phases with product close to one. A Fourier multiplier can be moved from one phase to another in a trilinear integral. This forces concentration at a single frequency at each diverging scale. A median fixes the rotation, and a summation over scales gives the linear estimate. For the maximum distance sum of separated points in a square, the result yields at least $c\sqrt n$ genuine jumps and continuous downward turns counted together for every sufficiently large $n$.}
+{研究平面中的局部欧氏坐标，坐标值按晶格平移取商，标架按有限晶格旋转群取商。证明到一套整体刚性坐标的 $L^2$ 距离受局部拟合误差之和控制，常数与正方形大小无关，且无须假设局部坐标可整体提升。紧性证明使用三个和为零的倒格向量。它们给出三个近似满足输运关系的复相位，乘积接近一。在三线性积分中，可以把傅里叶乘子从一个相位转移到另一个相位，由此迫使每个趋于无穷的尺度上的频率集中到一点。用中位数固定旋转，再对尺度求和，得到线性估计。将其用于正方形内有最小间距约束的最大距离和，可知对每个充分大的 $n$，真跳跃和连续下折的合计数至少为 $c\sqrt n$。}
+\par\medskip
+\noindent\textbf{\bi{Keywords}{关键词}}\quad
+\bi{lattice defects, geometric rigidity, Fourier multipliers, distance energy}{晶格缺陷，几何刚性，傅里叶乘子，距离能量}\par
+\noindent\textbf{MSC 2020}\quad 74G65, 42B15, 52C15
+
+\section{\bi{Local coordinates and the global estimate}{局部坐标与整体估计}}\label{sec:main}
+\bi{Let $\Lambda\subset\R^2$ be a lattice of rank two. Let $\Rot$ be any subgroup of the rotations preserving it. This is a finite group. Identify}
+{设 $\Lambda\subset\R^2$ 是秩为二的晶格，$\Rot$ 是保持该晶格的旋转群的任一子群。该群有限。作如下等同}
+\[
+  (U,y)\sim(gU,gy+\lambda),\qquad U\in SO(2),\quad y\in\R^2,
+                          \quad g\in\Rot,\quad\lambda\in\Lambda .
+\]
+\bi{On these classes use the metric}
+{在这些等价类上使用度量}
+\[
+ d_\Lambda((U,y),(V,z))
+   =\min\bigl(1,\min_{g\in\Rot}\{\norm{U-gV}+\dist(y-gz,\Lambda)\}\bigr),
+\]
+\bi{with the matrix operator norm. The group acts by isometries for the product distance. A direct isometry $A(x)=Ux+a$ gives the field $[A](x)=(U,A(x))$ of classes. For a measurable field $\FF$ on the plane and a square $Q$, set}
+{其中矩阵取算子范数。群作用保持乘积距离。保向等距映射 $A(x)=Ux+a$ 给出商空间中的场 $[A](x)=(U,A(x))$。对平面上的可测场 $\FF$ 和正方形 $Q$，令}
+\[
+  E(Q)=\min_A\left(\frac1{|Q|}\int_Q
+                   d_\Lambda(\FF(x),[A](x))^2\,dx\right)^{1/2},
+       \qquad Q_r(x)=x+[-r,r]^2 .
+\]
+\bi{The minimum exists by compactness modulo translations. Omit $x$ for center zero.}
+{平移取商后的紧性保证最小值存在。中心在零时省略 $x$。}
+
+\begin{theorem}\label{thm:main}
+\bi{Let $\nu$ be a locally finite positive measure. Suppose that}
+{设 $\nu$ 是局部有限的正测度。若}
+\begin{equation}\label{eq:unit}
+                   E(Q_1(x))\le\nu(Q_{40}(x))\qquad(x\in\R^2),
+\end{equation}
+\bi{then for some $C$ depending only on $\Lambda,\Rot$,}
+{则存在仅依赖 $\Lambda,\Rot$ 的 $C$ 使}
+\begin{equation}\label{eq:main}
+           R E(Q_R(x))\le C\,\nu(Q_{40R}(x))
+                        \qquad(x\in\R^2,\ R\ge1).
+\end{equation}
+\end{theorem}
+
+\bi{The left side is half the unnormalized $L^2$ fitting error. For a direct way to specify $\nu$, assign to each unit grid square a point mass at its center equal to the supremum of $E(Q_1(x))$ for $x$ in that grid square. The result allows arbitrary local lattice translations in the best fits. In particular, continuing such fits around a defect need not give the same real translation.}
+{左边等于未归一化 $L^2$ 拟合误差的一半。可对单位网格的每个小正方形，在其中心放置一个质点，质量取该格内所有 $x$ 对应的 $E(Q_1(x))$ 的上确界，由此直接给出 $\nu$。局部最佳拟合可以选用任意格平移。特别地，绕缺陷延拓拟合时，实平移量可以发生改变。}
+
+\bi{The power of $R$ is sharp. Take two distinct fixed translation classes with rotation $I$ on opposite sides of a line, using the fields $x\mapsto(I,x+a_\pm)$. A fixed multiple of length measure on the line suffices in \eqref{eq:unit}. On squares centered on the line, $E$ stays bounded below. Indeed a fit with vanishing error would have to agree to vanishing error with the two different isometries throughout the square by Lemma~\ref{lem:compare} below.}
+{式中 $R$ 的幂次是最优的。在一条直线两侧分别使用 $x\mapsto(I,x+a_\pm)$，取两个不同的平移类。\eqref{eq:unit} 中取直线上长度测度的固定倍数即可。若正方形以该直线上的点为中心，$E$ 有正的统一下界。否则由下文引理~\ref{lem:compare}，趋于零的拟合误差将迫使两个不同的等距映射在整个正方形内误差趋于零。}
+
+\topic{\bi{Related work.}{相关工作。}}
+\bi{Geometric rigidity of gradients is central to the theorem of Friesecke, James and M\"uller \cite{FJM}. For incompatible fields see \cite{MSZ,CG}. In planar crystals, finite lattice symmetries and grain boundaries enter the models of \cite{FKS,FGS}. Here the variable includes the coordinate itself modulo translations. Local comparison is the only input. The proof uses a transport commutator related to \cite{DL} and frequency localization in the spirit of \cite{Tar}. We give the details for the piecewise fields we need. The proof of Theorem~\ref{thm:main} is independent of the packing applications, the earlier logarithmic estimate \cite{notes} and all numerical certificates.}
+{Friesecke、James 与 M\"uller 的定理 \cite{FJM} 研究梯度的几何刚性。非相容场的结果见 \cite{MSZ,CG}。平面晶体的有限晶格对称和晶界出现在 \cite{FKS,FGS} 的模型中。本文的变量包含按平移取商的坐标值，输入只有局部比较。证明使用与 \cite{DL} 相关的输运交换子估计和与 \cite{Tar} 思路相近的频率局部化方法。所需分片场的论证在下文给出。定理~\ref{thm:main} 的证明独立于堆积应用、先前的对数估计 \cite{notes} 和所有数值证书。}
+
+\begin{lemma}\label{lem:compare}
+\bi{Let $A,B$ be orientation-preserving similarities, also allowing constant maps. If $\dist(A(x)-B(x),\Lambda)\le h$ on a fixed positive fraction of a disk of radius $r$ and $h$ is sufficiently small, their linear parts differ by $O(h/r)$ and, after one lattice translation, their values differ by $O(h)$ on any fixed enlargement of the disk. For direct isometries the same holds for $d_\Lambda([A],[B])\le h$ after aligning by one rotation in $\Rot$.}
+{设 $A,B$ 是保向相似映射，也允许常值映射。在半径 $r$ 的圆盘中，若有固定正比例的点满足 $\dist(A(x)-B(x),\Lambda)\le h$ 且 $h$ 充分小，则两线性部分相差 $O(h/r)$，作一次格平移后，两映射在该圆盘任意固定倍的扩大盘内相差 $O(h)$。对于保向等距映射，若给定的条件是 $d_\Lambda([A],[B])\le h$，还允许先用 $\Rot$ 中的一个旋转对齐，结论同样成立。}
+\end{lemma}
+\begin{proof}
+\bi{The difference of the linear parts is complex multiplication. If the image disk under the difference has positive radius $u$, its fraction within distance $h$ of lattice points is at most $C h^2(1+u)^2/u^2$. Thus $u\le C h$. The constant case is immediate. For the class metric the aligning rotation is unique when $h$ is small, by the separation of the finite group.}
+{两线性部分之差是一个复乘法。若差映射的像圆盘半径为 $u>0$，由格点计数，其中距格点不超过 $h$ 的面积比例至多为 $C h^2(1+u)^2/u^2$，故 $u\le C h$。常值情形显然。对商度量，有限群中不同元素有正距离，故 $h$ 充分小时对齐旋转唯一。}
+\end{proof}
+
+\bi{We may use \eqref{eq:main} for $1\le R\le R_0$ with a constant depending on any fixed $R_0$. Cover by boundedly many unit-radius squares contained in $Q_R(x)$, with successive centers at distance at most one along a connected grid including the extreme allowed coordinates. Their $40$-fold enlargements are contained in $Q_{40R}(x)$. If its mass is small, Chebyshev and the lemma align the isometries on overlaps, hence over the bounded cover. For larger mass use $E\le1$.}
+{对任意固定的 $R_0$，允许常数依赖它时，\eqref{eq:main} 在 $1\le R\le R_0$ 已成立。用含于 $Q_R(x)$ 的有界多个半径为一的正方形覆盖它，中心沿连通网格排列，相邻间距至多为一，且包含各坐标的允许极值。它们的四十倍扩大均含于 $Q_{40R}(x)$。若后者质量小，用切比雪夫不等式和引理在交叠处对齐等距映射，再沿有界覆盖传递。质量较大时用 $E\le1$。}
+
+\section{\bi{Compactness of three transported phases}{三个输运相位的紧性}}\label{sec:compact}
+\bi{Write $J$ for counterclockwise rotation through $90^\circ$. Fix three nonzero, pairwise nonparallel vectors $t_j$ of sum zero and unit vectors $e_j$ perpendicular to them. On a fixed open square $D$, let $f_j$ be sequences of complex functions and $b_j$ sequences of bounded vector fields, for $1\le j\le3$. Suppress the sequence index. Use a finite polygonal subdivision, allowed to vary, with $b_j$ constant and $f_j$ smooth up to the sides on each polygon. Suppose}
+{记 $J$ 为逆时针旋转 $90^\circ$。固定三个非零、两两不平行且和为零的向量 $t_j$，取分别与其垂直的单位向量 $e_j$。在固定开正方形 $D$ 上，设 $f_j$ 为复值函数序列，$b_j$ 为有界向量场序列，$1\le j\le3$。省略序列下标。使用可随序列变化的有限多边形剖分，在每个多边形内 $b_j$ 为常量，$f_j$ 光滑到边。假设}
+\begin{align}
+ |f_j|&\le1,\qquad f_1f_2f_3\to1\quad\text{in }L^1(D),\label{eq:product}\\
+ \norm{b_j}_\infty&\le C,\quad \norm{b_j}_1+|D b_j|(D)\to0,
+ \quad (e_j+b_j)\cdot\nabla f_j=0\quad\bi{\text{on open cells}}{\text{在开胞腔内}},\label{eq:transport}\\
+ &\hspace{1cm}\sum_{S}\int_S |[f_j]|\,d\mathcal H^1\to0 .\label{eq:jumps}
+\end{align}
+\bi{The sum is over internal sides, brackets denote jumps, and $|D b_j|(D)$ is the same sum for $b_j$. Use Fourier transform with sign $-2\pi\ii x\cdot\xi$.}
+{求和遍历内边，方括号表示两侧迹之差，$|D b_j|(D)$ 是 $b_j$ 的相应跳差积分和。傅里叶变换采用 $-2\pi\ii x\cdot\xi$ 的符号约定。}
+
+\begin{theorem}\label{thm:compact}
+\bi{Fix a nonzero smooth cutoff $\psi$ compactly supported in $D$. If zero is a median of $t_1\cdot\xi$ under $|\widehat{\psi f_1}(\xi)|^2\,d\xi$ for each member of the sequence, the triples are precompact in $L^2_{\rm loc}(D)$. All limits have the form}
+{取一个非零光滑截断函数 $\psi$，支集紧含于 $D$。若对序列的每一项，零都是测度 $|\widehat{\psi f_1}(\xi)|^2\,d\xi$ 下 $t_1\cdot\xi$ 的中位数，则三元组在 $L^2_{\rm loc}(D)$ 中预紧。一切极限均形如}
+\[
+           \exp(2\pi\ii(c_j+\omega t_j\cdot x)),\quad
+                \omega\in\R,\quad c_1+c_2+c_3=0\pmod1 .
+\]
+\end{theorem}
+
+\subsection{\bi{A commutator and directional concentration}{交换子和方向集中}}
+\bi{Throughout this proof let $L\to\infty$ be arbitrary. For real $a\in C_c^\infty(\R^2)$ let $P_a$ have multiplier $a(\xi/L)$, extending the inputs by zero. Its kernel $K_L(y)=L^2K(Ly)$ has uniformly bounded integral norm, with $K$ rapidly decreasing. For $v=f_j$ or $v=\overline{f_j}P_a f_j$ we claim}
+{在本证明中任取 $L\to\infty$。对实值 $a\in C_c^\infty(\R^2)$，令 $P_a$ 为符号 $a(\xi/L)$ 的乘子算子，输入作零延拓。其核 $K_L(y)=L^2K(Ly)$ 的积分范数一致有界，$K$ 快速衰减。对于 $v=f_j$ 或 $v=\overline{f_j}P_a f_j$，我们断言}
+\begin{equation}\label{eq:direction}
+                       \partial_{e_j}v\to0\quad\text{in }H^{-1}_{\rm loc}(D).
+\end{equation}
+
+\bi{Indeed put $A=e_j+b_j$. Then $\diver(A f_j)$ has vanishing total variation inside $D$ by \eqref{eq:transport}--\eqref{eq:jumps}. Subtracting $K_L*\diver(A f_j)$ from $A\cdot\nabla P_a f_j$ gives}
+{事实上，令 $A=e_j+b_j$。由 \eqref{eq:transport}--\eqref{eq:jumps}，$\diver(A f_j)$ 在 $D$ 内的总变差趋于零。从 $A\cdot\nabla P_a f_j$ 中减去 $K_L*\diver(A f_j)$ 得}
+\[
+             \int \nabla K_L(y)\cdot(A(x)-A(x-y))f_j(x-y)\,dy .
+\]
+\bi{On a relatively compact subdomain and for $|y|$ smaller than the buffer, the integral in $x$ of $|A(x)-A(x-y)|$ is at most $|y|\,|D b_j|(D)$ by counting segments crossing each side. Use $\int |y|\,|\nabla K_L(y)|\,dy=O(1)$. For larger translations use rapid decay. The bounded boundary measure from extension by zero gives a convolution tending to zero in the subdomain. Hence $A\cdot\nabla P_a f_j\to0$ locally in $L^1$.}
+{在相对紧的子域上，对小于缓冲距离的 $|y|$，按线段穿过的各条边求和，得到 $|A(x)-A(x-y)|$ 对 $x$ 的积分至多为 $|y|\,|D b_j|(D)$。使用 $\int |y|\,|\nabla K_L(y)|\,dy=O(1)$。较大的平移用快速衰减处理。零延拓产生的有界边界测度在子域上的卷积也趋于零。故 $A\cdot\nabla P_a f_j$ 在局部 $L^1$ 中趋于零。}
+
+\bi{The second choice of $v$ has vanishing jump integral locally and vanishing integral norm of its derivative along $A$ within cells. Thus in both cases $\partial_{e_j}v$ is locally a small measure plus the divergence of a small $L^2$ vector, using $\norm{b_jv}_2\to0$. To obtain \eqref{eq:direction}, truncate any smooth real test of $H^1$ norm at most one smoothly to magnitude $2M$, leaving it unchanged below $M$ and keeping the derivative of the truncation bounded independently of $M$. The two terms tested against this truncation tend to zero for fixed $M$. Test the remainder directly against $\partial_{e_j}v$. Its cost is $O(1/M)$ by the uniform bound on $v$, Cauchy--Schwarz and the support area $O(1/M^2)$.}
+{第二种 $v$ 的局部跳差积分趋于零，胞腔内沿 $A$ 的导数的局部积分范数也趋于零。由 $\norm{b_j v}_2\to0$，两种情形下 $\partial_{e_j}v$ 在局部均为小测度与小 $L^2$ 向量的散度之和。为得 \eqref{eq:direction}，将任意 $H^1$ 范数至多为一的光滑实测试函数光滑截断到绝对值至多 $2M$，在绝对值低于 $M$ 时保持原值，截断映射的导数一致有界。用截断后的函数测试这两项，固定 $M$ 时结果趋于零。余项直接与 $\partial_{e_j}v$ 配对。由 $v$ 的一致上界、柯西不等式和 $O(1/M^2)$ 的支集面积，代价为 $O(1/M)$。}
+
+\bi{For a smooth cutoff $\chi$ compactly supported in $D$, $\partial_{e_j}(\chi v)$ thus consists of a term small in $H^{-1}$ and one bounded in $L^2$. Plancherel gives, for each $\zeta>0$ and $H\to\infty$,}
+{对支集紧含于 $D$ 的光滑截断函数 $\chi$，$\partial_{e_j}(\chi v)$ 由一个在 $H^{-1}$ 中小的项和一个 $L^2$ 有界项组成。由 Plancherel 公式，对任意 $\zeta>0$ 和 $H\to\infty$，}
+\begin{equation}\label{eq:cone}
+ \int_{|\xi|\ge H,\ |\xi\cdot e_j|>\zeta|\xi|}
+                           |\widehat{\chi v}(\xi)|^2\,d\xi\to0 .
+\end{equation}
+
+\subsection{\bi{Transferring a multiplier}{转移乘子}}
+\bi{Take three real smooth compactly supported symbols satisfying}
+{取三个实值光滑紧支符号，满足}
+\begin{equation}\label{eq:symbols}
+                         a_1(st_1)=a_2(st_2)=a_3(st_3)=a_0(s)
+                            \qquad(s\in\R).
+\end{equation}
+\bi{Any one can be prescribed, by extending its line restriction on each other line and using transverse cutoffs. With $P_j=P_{a_j}$ we have}
+{任一个均可预先给定，只需将它在线上的限制转移到另外两条直线，再作横向截断延拓。记 $P_j=P_{a_j}$，则}
+\begin{align}
+ \int\chi (P_1f_1) f_2 f_3
+      &=\int\chi f_1(P_2f_2) f_3+o(1),\label{eq:move}\\
+ \int\chi(P_1 f_1)(P_2 f_2)f_3
+      &=\int\chi (P_1^2 f_1)f_2 f_3+o(1).\label{eq:double}
+\end{align}
+\bi{These are ordinary products. The identities also hold after permutations. First absorb $\chi$ into the three inputs by taking three smooth spatial cutoffs of product $\chi$, for example $\chi$ and two functions equal to one on its support. Moving each cutoff across its multiplier costs $O(1/L)$ in $L^2$ and $L^\infty$ on bounded inputs of bounded support by the first absolute moment of the kernel.}
+{式中均为普通乘积。置换指标后等式仍成立。先在三个输入上分别乘以乘积为 $\chi$ 的光滑空间截断函数，例如 $\chi$ 和两个在其支集上等于一的函数。在有界且支集有界的输入上，由核的绝对一阶矩，每个截断与相应乘子交换次序造成的 $L^2$ 和 $L^\infty$ 误差均为 $O(1/L)$。}
+
+\bi{Each integral has a factor localized to $|\xi|\le A_0L$ with $A_0$ fixed, bounded in $L^\infty$. Insert smooth radial cutoffs equal to one on $|\xi|\le BL$ and zero beyond $2BL$ in all inputs. Take $B$ sufficiently large depending on $A_0$ and the angles. To see the error is $o(1)$, in a difference term a second factor has frequencies of magnitude at least $BL$, so a third can be restricted to magnitudes at least $BL/2$. In these two discard frequencies outside small fixed double cones about their respective lines $\R t_j$ by \eqref{eq:cone}. The cost is $o(1)$ by $L^2,L^2,L^\infty$. In the cones the sum of the two frequencies has magnitude at least a fixed positive fraction of the larger magnitude, by nonparallelism. The integral then vanishes by Fourier support. One can first bound all frequencies and take $L^2$ limits. This justifies the insertion even when two inputs originally had frequencies much higher than $L$.}
+{每个积分中都有一个因子频率限制在 $|\xi|\le A_0L$ 内，$A_0$ 固定，且该因子在 $L^\infty$ 中有界。给所有输入加光滑径向截断，在 $|\xi|\le BL$ 时为一，在 $2BL$ 以外为零。根据 $A_0$ 和夹角把 $B$ 取得充分大。为证误差为 $o(1)$，在差项中第二个因子的频率模至少是 $BL$，故第三个可限制到模至少是 $BL/2$。在这两个因子中由 \eqref{eq:cone} 舍去各自直线 $\R t_j$ 周围固定小双锥以外的频率。用 $L^2,L^2,L^\infty$ 得代价 $o(1)$。在双锥内，由不平行性，两个频率之和的模至少是较大模的固定正比例。此时由频率支集知积分为零。可以先限制所有频率，再取 $L^2$ 极限。因此即使两个输入原本含有远高于 $L$ 的频率，截断仍成立。}
+
+\bi{Take $h\cdot t_1=1$, $h\cdot t_2=-1$, so $h\cdot t_3=0$. On the cut inputs we can replace $P_1,P_2$ by the multipliers with symbols $a_0(h\cdot\xi/L)$ and $a_0(-h\cdot\xi/L)$ respectively at $o(1)$ cost in $L^2$. Indeed continuous symbols agreeing on the relevant line are interchangeable on the bounded rescaled frequency ball. Separate $|\xi|\le\delta L$, using continuity at zero, then use \eqref{eq:cone} followed by narrowing the cone. The new operators are integrals of translations along $h$ with rapidly decreasing weights. They preserve the required bounds. The third cut input changes by $o(1)$ in $L^2$ under translation by $yh/L$ for each fixed $y$ by the same line argument with the translation symbol. Move the translations on the first factor to the other two by changing variables and use dominated convergence to ignore their effect on the third. This reverses the sign on the second and proves \eqref{eq:move}. Moving the second multiplier to the first when the latter already has one proves \eqref{eq:double}.}
+{取 $h\cdot t_1=1$、$h\cdot t_2=-1$，则 $h\cdot t_3=0$。在截断后的输入上，可将 $P_1,P_2$ 分别换成符号为 $a_0(h\cdot\xi/L)$ 和 $a_0(-h\cdot\xi/L)$ 的乘子，$L^2$ 误差为 $o(1)$。事实上，对缩放后的有界频率球，两连续符号只要在相应直线上相等就可互换。先分出 $|\xi|\le\delta L$ 用零点连续性，再用 \eqref{eq:cone} 并收窄双锥。新算子是沿 $h$ 方向平移的快速衰减加权积分，保留所需上界。对任意固定 $y$，沿 $yh/L$ 平移对第三个截断输入的 $L^2$ 影响为 $o(1)$，因为平移符号可用同一条直线论证。变换变量将第一个因子上的平移移到另两个因子上，由控制收敛可忽略对第三个的影响，第二个因子上的符号反向，从而得到 \eqref{eq:move}。将第二个乘子移到已有一个乘子的第一个因子上，就得到 \eqref{eq:double}。}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.82,>=Stealth,line join=round]
+ \foreach \a in {0,120,240}{
+   \begin{scope}[rotate=\a]
+   \fill[mist] (0,0)--(-7:2.5) arc(-7:7:2.5)--cycle;
+   \fill[mist] (0,0)--(173:2.5) arc(173:187:2.5)--cycle;
+   \draw[muted!65] (-2.5,0)--(2.5,0);
+   \draw[accent,very thick,->] (0,0)--(1.95,0);
+   \end{scope}
+ }
+ \node[ink,right] at (2,0.32) {$t_1$};
+ \node[ink,left] at (120:2.3) {$t_2$};
+ \node[ink,left] at (240:2.3) {$t_3$};
+ \draw[rust,thick,->] (0,0)--(-30:2.3) node[right]{$h$};
+ \draw[rust] (-30:.3)--(.4098,.1098)--(60:.3);
+ \begin{scope}[xshift=7cm,yshift=-.4cm]
+ \draw[ink,very thick,->] (0,0)--(3.1,0) node[midway,below]{$s t_1$};
+ \draw[accent,very thick,->] (3.1,0)--(1.55,2.685) node[midway,right]{$s t_2$};
+ \draw[rust,very thick,->] (1.55,2.685)--(0,0) node[midway,left]{$s t_3$};
+ \node[muted] at (1.55,-1) {$s t_1+s t_2+s t_3=0$};
+ \end{scope}
+\end{tikzpicture}
+\caption{\bi{The three frequency lines for a triangular lattice. The vector $h$ is perpendicular to $t_3$. The only triples on these lines that add to zero have a common scalar $s$.}{三角格的三条频率直线。向量 $h$ 垂直于 $t_3$。三条直线上的向量之和为零时，三个倍数必为同一个 $s$。}}
+\end{figure}
+
+\subsection{\bi{One frequency at every diverging scale}{每个发散尺度上的单一频率}}
+\bi{Set $w_j=\bar f_j P_j f_j$. For every nonnegative smooth compactly supported $\chi$ we have}
+{令 $w_j=\bar f_j P_j f_j$。对任意非负光滑紧支 $\chi$ 有}
+\begin{align*}
+ \int\chi |w_1|^2&=\int\chi |P_1 f_1|^2+o(1)
+        =\int\chi (P_1^2 f_1) f_2 f_3+o(1)\\
+    &=\int\chi w_1 w_2+o(1)=\int\chi |w_2|^2+o(1).
+\end{align*}
+\bi{The first line uses $|f_j|\to1$ in all finite $L^p$, self-adjointness for real symbols, the cutoff commutator and $\bar f_1-f_2f_3\to0$ by \eqref{eq:product}. The second uses \eqref{eq:double}, $\bar f_1\bar f_2-f_3\to0$ and the same calculation with indices switched. Thus}
+{第一行使用 $|f_j|$ 在任意有限 $L^p$ 中趋于一、实符号算子的自伴性、截断交换子和由 \eqref{eq:product} 得到的 $\bar f_1-f_2f_3\to0$。第二行使用 \eqref{eq:double}、$\bar f_1\bar f_2-f_3\to0$ 以及交换指标后的同一计算。因此}
+\[
+        w_1-\bar w_2,\quad w_2-\bar w_3,\quad w_3-\bar w_1
+                                    \ \to\ 0\quad\text{in }L^2_{\rm loc}(D).
+\]
+\bi{Hence the three agree locally to $o(1)$ in $L^2$ and their imaginary parts vanish in the limit. By \eqref{eq:direction} two independent derivatives of each tend to zero in $H^{-1}_{\rm loc}$. After passing to a subsequence all converge strongly in $L^2_{\rm loc}$ to a common real constant. Indeed any weak limit is constant. Subtract it and multiply by a smooth compactly supported cutoff. The result and both its first derivatives tend to zero in $H^{-1}$, using compactness from $L^2$ on bounded support into $H^{-1}$ for the cutoff derivative terms. Together the three norms control the $L^2$ norm by Plancherel.}
+{故三者局部 $L^2$ 差为 $o(1)$，且虚部在极限中消失。由 \eqref{eq:direction}，每个函数的两个独立方向导数在 $H^{-1}_{\rm loc}$ 中趋于零。取子列后它们在 $L^2_{\rm loc}$ 中强收敛到同一个实常数。事实上任一弱极限都是常数。减去它并乘以光滑紧支截断后，所得函数及两个一阶导数在 $H^{-1}$ 中都趋于零。这里对截断的导数项使用有界支集上从 $L^2$ 到 $H^{-1}$ 的紧性。由 Plancherel 公式，三个范数合起来控制 $L^2$ 范数。}
+
+\bi{For any nonzero $\phi\in C_c^\infty(D)$ look at the distribution of $\xi/L$ under the probability measure}
+{对任一非零 $\phi\in C_c^\infty(D)$，考察下列概率测度下 $\xi/L$ 的分布}
+\begin{equation}\label{eq:prob}
+                |\widehat{\phi f_j}(\xi)|^2\,d\xi/\norm{\phi f_j}_2^2 .
+\end{equation}
+\bi{Every limit on the one-point compactification of $\R^2$ is a point mass, at infinity or on $\R t_j$. Fix a subsequence giving a limit and any real test $a_j\in C_c^\infty(\R^2)$. Choose \eqref{eq:symbols} and a further subsequence giving the constant $c$ above. By the cutoff commutator and strong convergence of $w_j$, the test has limiting mean $c$ and second moment $c^2$, using $\norm{P_j(\phi f_j)}_2^2$ for the latter. Thus the fixed limit has zero variance on each test. The tests separate points including infinity, and \eqref{eq:cone} gives the line restriction.}
+{在 $\R^2$ 的单点紧化上，每个极限都是点质量，位于无穷远点或 $\R t_j$ 上。固定给出极限的子列以及任意实测试 $a_j\in C_c^\infty(\R^2)$。作 \eqref{eq:symbols} 中的选择，再取给出上述常数 $c$ 的子列。由截断交换子及 $w_j$ 的强收敛，该测试的极限均值为 $c$，极限二阶矩为 $c^2$，后者使用 $\norm{P_j(\phi f_j)}_2^2$。因此固定的极限对每个测试的方差为零。这些测试能分离包括无穷远点在内的所有点，而 \eqref{eq:cone} 给出直线限制。}
+
+\subsection{\bi{The median and the limit functions}{中位数和极限函数}}
+\bi{For $\phi=\psi$ and $j=1$ the unscaled probabilities \eqref{eq:prob} are tight. Otherwise for some fixed $\lambda\in(0,1)$ the quantile of $|\xi|$ of order $\lambda$ tends to infinity on a subsequence. Indeed a tail of mass $\delta>0$ beyond diverging radii permits $\lambda=1-\delta/2$. Since the measures have densities, take $L$ with exactly mass $\lambda$ inside radius $L$. For a limit of the scaled distributions the closed unit disk has mass at least $\lambda$ and its closed exterior including infinity at least $1-\lambda$. Thus the single atom is on $\R t_1$ at distance one. But both closed half-planes from $t_1\cdot\xi=0$, with infinity added, have mass at least half by the median assumption. This is impossible.}
+{当 $\phi=\psi$、$j=1$ 时，未缩放的概率测度 \eqref{eq:prob} 族紧。否则某个固定 $\lambda\in(0,1)$ 对应的 $|\xi|$ 分位数沿子列趋于无穷。例如在趋于无穷的半径之外还有质量 $\delta>0$ 时可取 $\lambda=1-\delta/2$。因测度有密度，取使半径以内质量恰为 $\lambda$ 的 $L$。缩放分布的任一极限在闭单位圆盘上质量至少为 $\lambda$，在含无穷远点的闭外部质量至少为 $1-\lambda$。因此唯一原子在 $\R t_1$ 上且距原点为一。但由中位数假设，以 $t_1\cdot\xi=0$ 为界的两个闭半平面加上无穷远点后质量都至少为一半。矛盾。}
+
+\bi{Tightness extends to every $j,\phi$. Use any $L\to\infty$ and $a_j$ satisfying \eqref{eq:symbols}, between zero and one, equal to one near zero. They can for instance be radial functions of $|\xi|/|t_j|$. Tightness for $\psi f_1$ gives $\int|\psi|^2 w_1\to\norm{\psi}_2^2$ so all strong subsequential constants are one. Thus the mass outside the frequency support of each rescaled multiplier tends to zero for any $\phi$. This proves tightness and therefore local precompactness by Plancherel and pointwise Fourier convergence on bounded frequency sets along weakly converging subsequences.}
+{紧性可传给一切 $j,\phi$。任取 $L\to\infty$ 和满足 \eqref{eq:symbols}、值在零与一之间且零点附近等于一的 $a_j$，例如 $|\xi|/|t_j|$ 的同一径向函数。由 $\psi f_1$ 的紧性，$\int|\psi|^2 w_1\to\norm{\psi}_2^2$，故一切强收敛子列所得常数均为一。因此对任一 $\phi$，每个缩放乘子的频率支集以外的质量趋于零。这就证明紧性。沿弱收敛子列，傅里叶变换在有界频率集上逐点收敛，配合 Plancherel 公式即可得到局部预紧性。}
+
+\bi{By \eqref{eq:direction} each limit is a function of $t_j\cdot x$, and by \eqref{eq:product} the product is one. In a small rectangle of the first two coordinates the third is minus their sum. Express the first factor as the conjugate product of the others and integrate against a smooth probability density of the second coordinate supported inside the rectangle. Translation continuity in $L^1$ gives a continuous representative of the first factor. Permute the coordinates in smaller neighborhoods to obtain all three. Take local continuous logarithms. Comparing equal shifts in the first two coordinates shows that the increments depend only on the shift and agree. Continuity of these additive increments gives affine functions of equal slope. On overlaps the slopes and constant phases agree. This proves Theorem~\ref{thm:compact}.}
+{由 \eqref{eq:direction}，每个极限都是 $t_j\cdot x$ 的函数，且由 \eqref{eq:product} 三者乘积等于一。在前两个坐标的小矩形内，第三个坐标为它们之和的相反数。将第一个因子写为另两个因子乘积的共轭，对第二个坐标用支集在矩形内部的光滑概率密度积分。由 $L^1$ 平移连续性得到第一个因子的连续代表。置换坐标，在更小的邻域内得到全部三个连续代表。取局部连续对数。比较前两个坐标的等量平移，增量相同且仅依赖于平移量。由可加增量的连续性得到斜率相等的仿射函数。交叠处的斜率和常相位相合，定理~\ref{thm:compact} 得证。}
+
+\section{\bi{Choosing the frame}{选择标架}}\label{sec:frame}
+\bi{We prove uniformly under \eqref{eq:unit} that}
+{在 \eqref{eq:unit} 下，一致地有}
+\begin{equation}\label{eq:small}
+                 \nu(Q_{40R})/R\to0\quad\Longrightarrow\quad E(Q_R)\to0 .
+\end{equation}
+\bi{Take a sequence, allowing the fields and measures to vary. Bounded radii were covered in Section~\ref{sec:main}. Assume $R\to\infty$ and use $x$ in the open square $D=Q_3^\circ$ so that the physical point is $Rx$. On the physical unit square tiles meeting this region use the best fits $A_i(y)=U_i y+a_i$ on the concentric squares of radius two with errors $\varepsilon_i$. By bounded overlap $\sum\varepsilon_i\le C\nu(Q_{40R})=o(R)$. On two adjacent tiles, when the errors are small, Lemma~\ref{lem:compare} aligns their rotations and values within $C(\varepsilon_i+\varepsilon_{i'})$ on the tiles, by Chebyshev on the overlap of the larger squares. For large errors use boundedness of the metric.}
+{取任意序列，允许场和测度变化。有界半径已在第~\ref{sec:main} 节处理。设 $R\to\infty$，在开方形 $D=Q_3^\circ$ 中用坐标 $x$，相应的物理点为 $Rx$。对与此区域相交的物理单位方格，在同心半径二的正方形上取最佳拟合 $A_i(y)=U_i y+a_i$，误差记为 $\varepsilon_i$。由有界重叠，$\sum\varepsilon_i\le C\nu(Q_{40R})=o(R)$。相邻小格若误差小，在扩大正方形的交叠处用切比雪夫不等式，再用引理~\ref{lem:compare}，可使两者在小格上的旋转与值对齐到 $C(\varepsilon_i+\varepsilon_{i'})$ 以内。误差大时用度量有界性。}
+
+\bi{The total jump integral of the tile rotations modulo $\Rot$ is $o(1)$ in the normalized square. Thus they are within $o(1)$ in $L^1$ of a sequence of constant classes. Indeed, compare two points along a horizontal then vertical segment and average the jump sum over both points. Take representatives $B$ of these constant classes and pass to a subsequence on which $B$ converges. Choose a basis $m_1,m_2$ of the reciprocal lattice and $m_3=-m_1-m_2$. Set}
+{小格旋转模去 $\Rot$ 后，在归一化正方形上的跳差积分和是 $o(1)$。因此存在常值类序列与之 $L^1$ 距离为 $o(1)$。只需在任意两点间先水平再竖直地连接，对跳差和按两点平均即可。取这些常值类的代表 $B$，并取子列使 $B$ 收敛。取倒格的一组基 $m_1,m_2$，令 $m_3=-m_1-m_2$。记}
+\[
+             e_j=\lim B^t m_j/|m_j|,\qquad
+             t_j=\lim J B^t m_j .
+\]
+
+\bi{Fix a small angular radius $\sigma>0$ with disjoint $4\sigma$ neighborhoods of the elements of $\Rot$, and $4\sigma<1$. Within class distance $2\sigma$ of $B$ in angle take the unique representative $U_i$ that close to $B$, applying the corresponding rotation to $A_i$. Let $\chi_i$ be a smooth cutoff of the class angle equal to one below $\sigma/2$ and zero above $\sigma$, with values in $[0,1]$. For any rotation $B'$ at vanishing distance from $B$ put}
+{取小角半径 $\sigma>0$，使 $\Rot$ 中各元素的 $4\sigma$ 邻域互不相交，且 $4\sigma<1$。对与 $B$ 的类角距在 $2\sigma$ 以内者，取在该角距以内的唯一代表 $U_i$，并对 $A_i$ 作相应旋转。令 $\chi_i$ 为类角距的光滑截断，在 $\sigma/2$ 以下为一，在 $\sigma$ 以上为零，值在 $[0,1]$ 中。对与 $B$ 距离趋于零的任意旋转 $B'$，令}
+\begin{equation}\label{eq:wave}
+      f_j(x)=\chi_i\exp\bigl(2\pi\ii\,m_j\cdot(A_i(Rx)-B'Rx)\bigr).
+\end{equation}
+\bi{On adjacent tiles with nonzero cutoff, small errors require the already chosen alignment. Lattice translations disappear on exponentiation. Use the cutoff's Lipschitz bound at a zero. Thus \eqref{eq:jumps} follows from $C\sum\varepsilon_i/R=o(1)$, and the product in \eqref{eq:product} is $\chi_i^3\to1$ in $L^1$.}
+{非零截断的相邻两格若误差充分小，则必按已选代表对齐。取指数后格平移消失。截断为零处用其 Lipschitz 界。故由 $C\sum\varepsilon_i/R=o(1)$ 得 \eqref{eq:jumps}，而 \eqref{eq:product} 的乘积为 $\chi_i^3$，在 $L^1$ 中趋于一。}
+
+\bi{Write $U_i(B')^t$ as rotation through $\gamma_i$ on the support. For $e_j'=(B')^t m_j/|m_j|$ the phase gradient up to a scalar and a perpendicular vector are}
+{在截断支集上记 $U_i(B')^t$ 的旋转角为 $\gamma_i$。对 $e_j'=(B')^t m_j/|m_j|$，相位梯度去掉标量因子后以及它的一个垂直向量分别为}
+\[
+       (\cos\gamma_i-1)e_j'-\sin\gamma_i\,J e_j',\qquad
+                              e_j'-\tan(\gamma_i/2)J e_j'.
+\]
+\bi{Use the second vector as $e_j+b_j$, tapering the tangent coefficient smoothly to zero outside the support by angle $2\sigma$. The $L^1$ and variation bounds of \eqref{eq:transport} follow from those of the rotation classes. This exact tilted transport avoids accumulating a quadratic angular error on long segments.}
+{将第二个向量取为 $e_j+b_j$，在支集外光滑减小正切系数，至角距 $2\sigma$ 时使之为零。式 \eqref{eq:transport} 的 $L^1$ 界和变差界由旋转类的相应界得到。这个精确的倾斜输运关系避免了平方角误差沿长线段累积。}
+
+\bi{For $B'=B$ the median $M$ of $t_1\cdot\xi$ in \eqref{eq:prob} for $j=1$, $\phi=\psi$, satisfies $M=o(R)$. The total variation of $\psi f_1$ is $o(R)$ by \eqref{eq:jumps} and the integral of the open-tile gradient, using convergence of the rotation classes. Hence its squared $L^2$ translation difference is at most $o(R)|y|$ at shift $y$ by boundedness and the $L^1$ translation estimate. Average over a disk of shifts of radius $1/R$. By Plancherel the resulting multiplier for the squared norm is bounded below by a positive constant on $|\xi|\ge cR$ for every fixed $c>0$. In fact the average of $|1-\exp(2\pi\ii \xi\cdot y)|^2$ vanishes only at zero and tends to two as $|\xi|/R\to\infty$. This proves the median estimate.}
+{取 $B'=B$。在 \eqref{eq:prob} 中取 $j=1$、$\phi=\psi$，则 $t_1\cdot\xi$ 的中位数 $M$ 满足 $M=o(R)$。由 \eqref{eq:jumps} 以及开格内梯度的积分，$\psi f_1$ 的总变差为 $o(R)$，这里用到旋转类的收敛。由有界性和 $L^1$ 平移估计，其平移 $y$ 后的差的 $L^2$ 范数平方至多为 $o(R)|y|$。对半径 $1/R$ 的平移圆盘取平均。由 Plancherel 公式，对任意固定 $c>0$，所得平方范数乘子在 $|\xi|\ge cR$ 上有正下界。事实上 $|1-\exp(2\pi\ii \xi\cdot y)|^2$ 的盘平均仅在零频率为零，在 $|\xi|/R\to\infty$ 时趋于二。这就证明了中位数估计。}
+
+\bi{Choose $B'$ by rotating $B$ through an angle tending to zero so that}
+{将 $B$ 旋转一个趋于零的角得到 $B'$，使}
+\[
+                        R\,t_1\cdot((B')^t-B^t)m_1=M .
+\]
+\bi{The derivative in angle at zero divided by $R$ tends to $-|m_1|^2$. This changes \eqref{eq:wave} by plane waves, shifting the first median exactly to zero. Apply Theorem~\ref{thm:compact}. On a subsequence choose $a$ with $m_j\cdot a=c_j\bmod1$ from the limit. Rotate $B'$ on the left by $-\omega/R$ to get $U_*$. Uniformly in $Q_1$,}
+{左端在零角处的导数除以 $R$ 趋于 $-|m_1|^2$。式 \eqref{eq:wave} 因而乘上平面波，第一个中位数恰好移至零。应用定理~\ref{thm:compact}。取子列后，由极限选取 $m_j\cdot a=c_j\bmod1$ 的 $a$。在左边将 $B'$ 再旋转 $-\omega/R$ 得到 $U_*$。在 $Q_1$ 中一致地有}
+\[
+                   m_j\cdot(U_*-B')Rx=\omega t_j\cdot x+o(1).
+\]
+\bi{Thus $A_i(Rx)$ converges in distance modulo the lattice to $U_*Rx+a$ in measure, using the two reciprocal basis coordinates. The rotations already agree in measure and the original field has squared integral discrepancy $O(R^{-2}\sum\varepsilon_i^2)=o(1)$ from the assigned fits in normalized coordinates. Boundedness of the metric proves \eqref{eq:small} by the subsequence argument.}
+{于是由两个倒格基坐标知，$A_i(Rx)$ 与 $U_*Rx+a$ 的模晶格距离依测度趋于零。旋转已经依测度相合，原场和所选拟合在归一化坐标中的平方积分误差为 $O(R^{-2}\sum\varepsilon_i^2)=o(1)$。由度量有界性和子列论证得 \eqref{eq:small}。}
+
+\section{\bi{Quantitative control across scales}{跨尺度定量控制}}\label{sec:scale}
+
+\subsection{\bi{An additive equation on most lines}{大部分直线上的可加方程}}
+\bi{Let $\T=\R/\Z$ with its usual distance. We include the following elementary lemma from \cite{notes}.}
+{令 $\T=\R/\Z$，取通常距离。这里给出 \cite{notes} 中的初等引理。}
+\begin{lemma}\label{lem:pex}
+\bi{Let $G_j\subset[-8,8]$ be measurable, each missing length at most $.001$. Suppose measurable functions $g_j:G_j\to\T$ satisfy}
+{设可测集 $G_j\subset[-8,8]$ 各缺失长度至多 $.001$。设可测函数 $g_j:G_j\to\T$ 满足}
+\[
+    \norm{g_1(x_1)+g_2(x_2)+g_3(x_3)}_{\T}\le b
+       \quad (x_j\in G_j,\ x_1+x_2+x_3=0).
+\]
+\bi{Then for $\omega\in\R$ and $a_j\in\T$ with $\sum a_j=0$ one has $g_j(x)=a_j+\omega x+O(b)$ on $G_j\cap[-3,3]$, with an absolute constant.}
+{则存在 $\omega\in\R$ 和 $\sum a_j=0$ 的 $a_j\in\T$，使得在 $G_j\cap[-3,3]$ 上有 $g_j(x)=a_j+\omega x+O(b)$，其中常数为绝对常数。}
+\end{lemma}
+\begin{proof}
+\bi{Take $b$ small. For $|h|\le1$ compare increments at admissible pairs $x,x+h$ with $|x|\le4$. In different indices the pairs starting at $x,y$ have increments agreeing within $2b$ when $-x-y-h$ is good in the remaining index. To compare two pairs of the same index take a common $y\in[-1,1]$ in another index, excluding length at most $.004$. Using also good pairs in $[-1,1]$ as intermediates shows all tested increments agree within $O(b)$.}
+{取 $b$ 小。对 $|h|\le1$，比较合格点对 $x,x+h$ 的增量，其中 $|x|\le4$。在不同指标中，若 $-x-y-h$ 对剩下的指标合格，则起于 $x,y$ 的点对的增量相差至多 $2b$。比较同一指标的两对时，在另一指标取公共的 $y\in[-1,1]$，排除长度至多 $.004$。再用 $[-1,1]$ 中起始的合格点对作中介，知一切所考察的增量相差 $O(b)$。}
+
+\bi{Exponentiate the first increments by $z\mapsto e^{2\pi\ii z}$ and integrate over admissible starts in $[-1,1]$. This nonzero integral is continuous in $h$ by translation continuity in $L^1$, extending by zero outside the good sets. Normalize and lift the phase to a continuous real function $G(h)$ with $G(0)=0$. Every tested increment equals $G(h)+O(b)$ modulo one. Use a common good triple $x,x+h,x+h+k$ with $|x|\le1$ in the first index to get}
+{用 $z\mapsto e^{2\pi\ii z}$ 将第一指标的增量指数化，并对 $[-1,1]$ 内合格的起点积分。该积分非零，且由好集外的零延拓及 $L^1$ 平移连续性知其关于 $h$ 连续。归一化并将相位提升为实连续函数 $G(h)$，令 $G(0)=0$。每个所考察的增量模一等于 $G(h)+O(b)$。在第一指标取 $|x|\le1$ 的公共合格三点 $x,x+h,x+h+k$，可得}
+\[
+             |G(h+k)-G(h)-G(k)|\le Cb,\qquad |h|,|k|,|h+k|\le1 .
+\]
+\bi{Indeed the difference is near an integer on a connected domain and vanishes at zero. For $|h|\le1/4$ average $G(x+h)-G(x)$ over $[0,1/2]$. The average is $G(h)+O(b)$, vanishes at zero and has derivative $2(G(1/2+h)-G(h))=2G(1/2)+O(b)$. Thus $G(h)=\omega h+O(b)$ there. Connect good points in $[-3,3]$ by boundedly many good steps of length at most $1/4$. Finally use one good triple of sum zero to correct one constant by $O(b)$.}
+{这是因为差在连通域上接近整数且在原点为零。对 $|h|\le1/4$，将 $G(x+h)-G(x)$ 在 $[0,1/2]$ 上平均。该平均为 $G(h)+O(b)$，在零点为零，导数为 $2(G(1/2+h)-G(h))=2G(1/2)+O(b)$。故在此范围内 $G(h)=\omega h+O(b)$。在 $[-3,3]$ 中可用有界多个长度至多 $1/4$ 的合格步连接好点。最后用一组合格的和为零的三点，将一个常数调整 $O(b)$。}
+\end{proof}
+
+\subsection{\bi{The induction and discarded squares}{归纳与舍去的方形}}
+\bi{We prove \eqref{eq:main} with constant $K$ by induction on the radius, using smaller radii below $R/2$. Translate to center zero and put $M=\nu(Q_{40R})$. We can assume $0<M<R/K$, since the other cases follow by boundedness or the bounded-radius argument at this particular radius. Fix the reciprocal basis of Section~\ref{sec:frame}, put $B_0=\max(1,\max_j |m_j|)$ and use parameters}
+{以半径归纳证明常数为 $K$ 的 \eqref{eq:main}，归纳步骤只用低于 $R/2$ 的半径。平移中心到零，记 $M=\nu(Q_{40R})$。可假设 $0<M<R/K$，其他情况由有界性或对这个特定半径使用有界半径论证即得。固定第~\ref{sec:frame} 节的倒格基，记 $B_0=\max(1,\max_j |m_j|)$，使用参数}
+\[
+                       t_j(x)=m_j\cdot J Ux/(B_0 r).
+\]
+\bi{For any rotation $U$, $|t_j|<2$ on $Q_r$. Choose $A\ge10$ so that the common point of lines with parameters $|t_j|\le8$ of sum zero is in $Q_{Ar}$, possible by the basis property. Put $r=R/(1000A)$. First estimate on $Q_r$ or its translates centered in $Q_R$, in coordinates relative to each center. All implied constants can depend on the lattice.}
+{对任意旋转 $U$，在 $Q_r$ 上都有 $|t_j|<2$。由基的性质，可取 $A\ge10$，使参数满足 $|t_j|\le8$ 且和为零时三条直线的交点落在 $Q_{Ar}$ 中。取 $r=R/(1000A)$。先在 $Q_r$ 或其中心位于 $Q_R$ 的平移方形上估计，坐标相对各自中心。隐常数允许依赖晶格。}
+
+\bi{Subdivide the square of side $4Ar$ dyadically down to sides in $[1,2)$. For each tile $i$ of side $s_i$ use its best fit $A_i$ with rotation $U_i$ and error $\varepsilon_i$ on the concentric square of radius $s_i$. Write $M_i$ for the mass of its $40$-fold enlargement. These enlargements lie in the original $Q_{40R}$, and $\sum M_i\le C M$ per scale. Thus}
+{将边长 $4Ar$ 的正方形逐次四等分，直至边长落在 $[1,2)$。对边长 $s_i$ 的每个小格 $i$，在同心半径 $s_i$ 的正方形上取最佳拟合 $A_i$，记旋转为 $U_i$，误差为 $\varepsilon_i$。以 $M_i$ 记该方形四十倍扩大后的质量。扩大方形均在原来的 $Q_{40R}$ 内，每一尺度上 $\sum M_i\le CM$。因此}
+\[
+          \varepsilon_i\le\min(1,K M_i/s_i),\qquad
+          \varepsilon_i\le C(s_0)M_i\quad(s_i\le s_0)
+\]
+\bi{by induction and the bounded-radius estimate, with $s_0>2$ to be chosen. Fix a sufficiently small $\delta>0$. By \eqref{eq:small}, for some $\kappa>0$ one has $\varepsilon_i\le\delta$ if $M_i\le\kappa s_i$. Take $K$ large enough that the root passes this test, and write $U$ for its rotation. Cover tiles failing the test by disks of total radii $O(M)$. Indeed choose disjoint $40$-fold enlargements greedily in decreasing size. Their triples cover the failed ones, and their radii sum to $O(M/\kappa)$. Retain a leaf if it and all its ancestors pass.}
+{这里用了归纳假设与有界半径估计，$s_0>2$ 待选。固定充分小的 $\delta>0$。由 \eqref{eq:small}，存在 $\kappa>0$，只要 $M_i\le\kappa s_i$ 即有 $\varepsilon_i\le\delta$。取 $K$ 充分大使根方形通过该检验，以 $U$ 记其旋转。未通过检验的方形可用半径和为 $O(M)$ 的圆盘覆盖。事实上，按大小递减依次选互不相交的四十倍扩大方形，其三倍扩大覆盖全部未通过者，半径和为 $O(M/\kappa)$。仅保留自身和全部祖先均通过的叶格。}
+
+\subsection{\bi{Summing angular errors}{对角度误差求和}}
+\bi{Align each retained chain to $U$ using Lemma~\ref{lem:compare} on overlaps. Each change of rotation at scale $s$ is at most $C(\varepsilon_i+\varepsilon_{\rm parent})/s$. Their sum on a chain is $O(\delta)$ by geometric summation. Thus neighboring retained leaves use consistent rotations. For a retained leaf write $\gamma_i=\norm{U_i-U}$. At scales $s\ge s_0$ one has}
+{在交叠处使用引理~\ref{lem:compare} 将每条保留链与 $U$ 对齐。在尺度 $s$ 处旋转变化至多为 $C(\varepsilon_i+\varepsilon_{\rm parent})/s$。等比求和得到每条链上的总和为 $O(\delta)$，所以相邻的保留叶格使用一致的旋转。对保留叶格记 $\gamma_i=\norm{U_i-U}$。在尺度 $s\ge s_0$ 上有}
+\[
+             \sum_{s_i=s}\varepsilon_i^2
+                    \le C\min(KM/s,(KM/s)^2).
+\]
+\bi{The $L^2$ norm on retained leaves of the rotation change at this scale is bounded by a constant times the square root of the squared error sum at the scale and its parent, since a tile has area $s^2$. Use the triangle inequality over scales and sum both geometric bounds. On the finitely many scales below $s_0$ use $C(s_0)M_i$ and the bound one. With $T=C(s_0)+K/s_0$, increasing the first constant as needed, we get}
+{因格面积为 $s^2$，保留叶格上该尺度的旋转变化的 $L^2$ 范数至多为该尺度及其父尺度误差平方和开方的常数倍。对各尺度用三角不等式，分别对两条等比界求和。在低于 $s_0$ 的有限个尺度用 $C(s_0)M_i$ 和界一。令 $T=C(s_0)+K/s_0$，按需增大第一项常数，得}
+\begin{equation}\label{eq:sum}
+     \sum_{\bi{\rm retained}{\text{保留叶格}}}\gamma_i^2+
+          \sum_{\bi{\rm leaves}{\text{叶格}}}\varepsilon_i^2
+                 \le C\min(TM,T^2M^2).
+\end{equation}
+\bi{Unsubscripted constants from now on are independent of $s_0,K$.}
+{下文未注明依赖的常数均与 $s_0,K$ 无关。}
+
+\subsection{\bi{From line weights to a rigid map}{由直线权重得到刚性映射}}
+\bi{For the line $t_j(x)=t$, count one for every covering disk met and $\varepsilon_i+\gamma_i^2$ for each retained leaf whose closure is met, restricting to $Q_{Ar}$. Call the sum $w_j(t)$. By projection widths, bounded leaf sizes, \eqref{eq:sum} and the linear sum bound on the leaf errors,}
+{对直线 $t_j(x)=t$，在 $Q_{Ar}$ 内每遇到一个覆盖圆盘计一，每遇到一个保留叶格的闭包计 $\varepsilon_i+\gamma_i^2$。以 $w_j(t)$ 记总和。由投影宽度、叶格边长有界、\eqref{eq:sum} 和叶格误差的一次和估计，}
+\begin{equation}\label{eq:lines}
+                          \int w_j(t)\,dt\le C T M/r .
+\end{equation}
+\bi{On any line with $w=w_j(t)\le\eta_0$, for a small fixed $\eta_0<1$, the phase}
+{对任何满足 $w=w_j(t)\le\eta_0$ 的直线，取固定小量 $\eta_0<1$，则相位}
+\[
+                           m_j\cdot(A_i(x)-Ux)\pmod1
+\]
+\bi{oscillates by at most $Cw$ on its whole portion in $Q_{Ar}$. Indeed no disk is met, and at a tile boundary the phase jump costs $C(\varepsilon_i+\varepsilon_{i'})$ by comparison on doubled leaves. Include all incident tiles at a corner. Assign boundary points consistently. The derivative along $U^t m_j/|m_j|$ inside the tile has magnitude $|m_j|\gamma_i^2/2$ by the cosine identity. This explains the need for the squared angular estimate.}
+{在 $Q_{Ar}$ 中的整段直线上振荡至多为 $Cw$。事实上直线不遇圆盘，叶格交界处通过双倍叶格上的比较，得相位跳差至多为 $C(\varepsilon_i+\varepsilon_{i'})$。经过顶点时计入所有相邻格，边界点作一致归属。格内沿 $U^t m_j/|m_j|$ 的导数绝对值由余弦恒等式等于 $|m_j|\gamma_i^2/2$。这就是需要角度平方估计的原因。}
+
+\bi{Put $b=C_1 TM/r$ with a sufficiently large fixed $C_1$. This is small when $T/K$ is small. In $[-8,8]$ each family has bad set $\{w_j>b\}$ of length at most $.001$ by \eqref{eq:lines}. For a good line take the phase at its point nearest the origin. For three good parameters of sum zero their phases sum to $O(b)$ modulo one, by moving to their common point. Lemma~\ref{lem:pex} therefore gives constants $a_j$ of sum zero modulo one and a common $\omega$. On every line $|t|\le2$, $w\le\eta_0$,}
+{取充分大的固定 $C_1$，令 $b=C_1 TM/r$。当 $T/K$ 小时 $b$ 也小。由 \eqref{eq:lines}，在 $[-8,8]$ 中每一族的坏集 $\{w_j>b\}$ 长度至多为 $.001$。对好线取距原点最近处的相位。将三条参数和为零的好线的相位移到交点，可知其和模一为 $O(b)$。由引理~\ref{lem:pex} 得到模一之和为零的常数 $a_j$ 和公共的 $\omega$。在每条 $|t|\le2$、$w\le\eta_0$ 的线上有}
+\[
+              m_j\cdot(A_i(x)-Ux)=a_j+\omega t+O(b+w)\pmod1 .
+\]
+\bi{For $b<w\le\eta_0$ use an intersection with a second good parameter in $[-1/2,1/2]$ such that the third is also good. Its magnitude is at most three. Choose $a$ with $m_j\cdot a=a_j\bmod1$ and put}
+{对 $b<w\le\eta_0$ 的情形，取第二个好参数在 $[-1/2,1/2]$ 中，使第三个也好，用三线交点即可。第三个参数绝对值至多为三。取 $m_j\cdot a=a_j\bmod1$ 的 $a$，令}
+\[
+                       B(x)=(I+(\omega/(B_0r))J)Ux+a .
+\]
+\bi{Write $w_{(2)}$ for the middle of the three weights at a point of $Q_r$. When $w_{(2)}\le\eta_0$, the two smaller weights and the basis property of each pair give}
+{记 $Q_r$ 内一点的三个权重的中间值为 $w_{(2)}$。当 $w_{(2)}\le\eta_0$ 时，利用两个较小权重及任意一对倒格向量都构成基，得}
+\begin{equation}\label{eq:distance}
+                \dist(A_i(x)-B(x),\Lambda)\le C(b+w_{(2)}).
+\end{equation}
+\bi{The integral of $w_{(2)}^2$ on $Q_r$ is $O(T^2M^2)$. Bound the middle square by the sum of the pair products and use \eqref{eq:lines} in each pair of independent coordinates. Hence the exceptional area where two weights exceed $\eta_0$ is $O(T^2M^2)$. This includes all discarded leaves there.}
+{$w_{(2)}^2$ 在 $Q_r$ 上的积分为 $O(T^2M^2)$。用两两乘积之和控制中间值的平方，再在每一对独立坐标中用 \eqref{eq:lines} 即可。故至少两个权重超过 $\eta_0$ 的例外面积为 $O(T^2M^2)$，包括这里全部被舍去的叶格。}
+
+\bi{For the final normalization, on at least nine tenths of $Q_r$ all three weights are at most $b$, increasing $C_1$ if necessary. On most of $Q_r$ the root fits the original field within $C\min(\delta,KM/r)$ by Chebyshev. The selected leaves fit it within $C TM/r$ on most of their area by \eqref{eq:sum}. Thus on at least half of $Q_r$ the root and leaf fits use their already aligned rotations, and by \eqref{eq:distance} the root isometry and $B$ have small fixed value discrepancy modulo translations, also bounded by $C KM/r$. Lemma~\ref{lem:compare} gives}
+{最后作归一化。必要时增大 $C_1$，则 $Q_r$ 至少十分之九的面积上三个权重均不超过 $b$。由切比雪夫不等式，在 $Q_r$ 的大部分上，根方形拟合原场的误差至多为 $C\min(\delta,KM/r)$。由 \eqref{eq:sum}，选取的叶格在其大部分面积上误差至多为 $C TM/r$。故在 $Q_r$ 至少一半面积上，根与叶格的比较使用既定的旋转对齐。由 \eqref{eq:distance}，根等距映射与 $B$ 模平移的值差小于固定小量，且至多为 $C KM/r$。由引理~\ref{lem:compare} 得}
+\[
+                           |\omega|\le C\min(1,KM/r).
+\]
+\bi{Normalize the linear part of $B$ to a rotation, keeping $a$ unchanged. The cost in values is $O(\omega^2/r)$, and the rotation is within $O(|\omega|/r)$ of $U$. Both are $O(KM/r^2)$, absorbed by $O(TM/r)$ for $r\ge s_0$. Use \eqref{eq:sum}, \eqref{eq:distance} and the bounded metric on the exceptional area to obtain $E(Q_r)\le C TM/r$.}
+{将 $B$ 的线性部分归一化为旋转，保持 $a$ 不变。值的代价为 $O(\omega^2/r)$，所得旋转与 $U$ 相差 $O(|\omega|/r)$。两者都是 $O(KM/r^2)$，在 $r\ge s_0$ 时可吸收到 $O(TM/r)$ 内。由 \eqref{eq:sum}、\eqref{eq:distance} 及例外区域上度量有界，得到 $E(Q_r)\le C TM/r$。}
+
+\bi{Cover the original $Q_R$ by a fixed grid of overlapping translates with adjacent centers at most $r$ apart. Align their maps by Lemma~\ref{lem:compare}, using the smallness of $T/K$. This gives $E(Q_R)\le C' TM/R$ with $C'$ independent of $s_0,K$. First choose $s_0$ large, then $K$ large, so $T/K=C(s_0)/K+1/s_0$ satisfies every smallness requirement and $C'T\le K$. Increase $K$ also to cover $R\le1000A s_0$ by Section~\ref{sec:main}. This closes the induction and proves Theorem~\ref{thm:main}.}
+{用固定网格上的相互交叠的平移方形覆盖原 $Q_R$，使相邻中心间距至多 $r$。因 $T/K$ 小，可由引理~\ref{lem:compare} 对齐各映射。得到 $E(Q_R)\le C' TM/R$，其中 $C'$ 与 $s_0,K$ 无关。先取 $s_0$ 充分大，再取 $K$ 充分大，使 $T/K=C(s_0)/K+1/s_0$ 满足全部小量要求，且 $C'T\le K$。再按第~\ref{sec:main} 节增大 $K$ 以覆盖 $R\le1000A s_0$ 的情形。归纳完成，定理~\ref{thm:main} 得证。}
+
+\section{\bi{The square and the number of downward events}{正方形与下降事件的计数}}\label{sec:pack}
+\bi{We record the application with its external geometric inputs explicit. For $n$ points $X$ in the unit square let $\delta(X)$ be the least distance, $S(X)$ the sum of distances over unordered pairs, and}
+{最后给出应用，并明确标出外部几何输入。对单位正方形内的 $n$ 点集 $X$，以 $\delta(X)$ 表示最小距离，$S(X)$ 表示无序点对距离和，令}
+\[
+            T_n=\max_X\delta(X),\qquad
+            F_n(t)=\max_{\delta(X)\ge t}S(X).
+\]
+\bi{Here $J(n)$ counts distinct $0<t<T_n$ with $F_n(t)>F_n(t+)$. At points of continuity $K(n)$ counts the strict inequality $F'_{n,-}(t)>F'_{n,+}(t)$, including right derivative $-\infty$, in the same open interval.}
+{这里 $J(n)$ 计数满足 $F_n(t)>F_n(t+)$ 的不同 $0<t<T_n$。在同一开区间的连续点中，$K(n)$ 计数满足 $F'_{n,-}(t)>F'_{n,+}(t)$ 的点，包括右导数为 $-\infty$ 的情形。}
+\begin{corollary}\label{cor:joint}
+\bi{For every sufficiently large integer $n$ there are at least $c\sqrt n$ disjoint intervals in $(0,T_n)$ of lengths $O(1/n)$, each containing a genuine jump or a continuous downward turn. Each has loss at least $c n^{3/2}$. In particular}
+{对每个充分大的整数 $n$，在 $(0,T_n)$ 中存在至少 $c\sqrt n$ 个彼此不交且长度为 $O(1/n)$ 的区间，每段均含有真跳跃或连续下折，且每段下降量至少为 $c n^{3/2}$。特别地，}
+\begin{equation}\label{eq:joint}
+                            J(n)+K(n)\ge c\sqrt n .
+\end{equation}
+\end{corollary}
+
+\bi{Use $s=\sqrt3$, $\alpha=s/2$, $D=\sqrt n$, $\ell=1/t$, $x=t\sqrt{\alpha n}$ and $a=x^2$. Restrict $x$ to a fixed compact interval of positive length sufficiently close to one on the left, with maximum strictly below one. All spacings here are strictly feasible by averaging the count on translates of a slightly dilated triangular lattice. Use $Q=[-1/2,1/2]^2$. Write $\rho_a$ for the probability density on $Q$ maximizing the distance energy $\mathcal E(\rho)=\iint |z-y|\rho(z)\rho(y)\,dz\,dy$ under the bound $1/a$. It is the indicator of a superlevel set of its potential $V_a$, divided by $a$, with threshold $\tau_a$. The hole is central, and the potential exceeds the threshold uniformly near the sides. Put}
+{取 $s=\sqrt3$、$\alpha=s/2$、$D=\sqrt n$、$\ell=1/t$、$x=t\sqrt{\alpha n}$、$a=x^2$。把 $x$ 限制在一的左侧充分靠近一的固定正长度闭区间上，最大值严格小于一。由稍放大的三角格在平移下的平均点数可知这些间距都严格可行。取 $Q=[-1/2,1/2]^2$。记 $\rho_a$ 为 $Q$ 上以 $1/a$ 为上界且使距离能量 $\mathcal E(\rho)=\iint |z-y|\rho(z)\rho(y)\,dz\,dy$ 最大的概率密度。它等于自身势 $V_a$ 的超水平集的示性函数除以 $a$，阈值记为 $\tau_a$。空洞位于中央，靠近各边时势一致高于阈值。记}
+\[
+ \begin{split}
+ B_a&=\int_W(V_a-\tau_a)_+\,d\mathcal H^1,\qquad
+ P_n(x)=f(x)+g(x)/D ,\\
+ f(x)&=\tfrac12\mathcal E(\rho_a),\qquad
+ g(x)=(1+1/s)\sqrt\alpha\,B_a/x ,
+ \end{split}
+\]
+\bi{where $W$ is any side. We use the following results from Papers II, IV, V and the geometric supplements \cite{II,IV,V,weighted,reflection}.}
+{其中 $W$ 为任一边。使用论文 II、IV、V 及几何附录 \cite{II,IV,V,weighted,reflection} 的下列结果。}
+
+\begin{enumerate}
+\item \bi{The function $f$ is $C^{1,1}$ and $g$ is Lipschitz on this band. The discrete $F_n$ is left continuous with finitely many analytic pieces, convex on each open piece. An interval with neither kind of interior event has nondecreasing slopes across its interior joins.}
+{$f$ 在该区间为 $C^{1,1}$，$g$ 为 Lipschitz 函数。离散函数 $F_n$ 左连续，只有有限个解析段，每个开段上凸。若一个区间内部无两类事件，则其内部各接合处的斜率均不下降。}
+
+\item \bi{For an optimizer put $d=1+n(P_n(x)-F_n(t)/n^2)_+$. The weighted surface comparison gives $F_n(t)/n^2\le P_n(x)+C/n$. In a region near the walls of fixed positive normalized thickness the reflected triangulation has total distortion $O(d)$. More explicitly, at separation one in a square of side $\ell$, complete to saturation as in the weighted estimate, enlarge the walls by $O(\ell^{-4})$ to generic position and project shallow sites to the walls. Reflect repeatedly across the four side lines. The triangulation is periodic with periods twice the enlarged side. In the given region its triangles have uniform shape and size bounds and}
+{对最优构型令 $d=1+n(P_n(x)-F_n(t)/n^2)_+$。带权边界比较给出 $F_n(t)/n^2\le P_n(x)+C/n$。靠墙固定正归一化厚度的区域内，反射三角剖分的总畸变为 $O(d)$。具体地，在点距为一、边长为 $\ell$ 的尺度，按带权估计作饱和补点和 $O(\ell^{-4})$ 的一般位置扩墙，将浅层点投影到墙上，反复关于正方形两对边反射。三角剖分以扩大边长的两倍为周期。上述区域内，三角形形状和大小有统一控制，且}
+\[
+                 \sum_T \max_{e\subset T}\bigl||e|-1\bigr|\le C d
+\]
+\bi{in any fixed number of periods. The triangulation respects both reflections except on area $O(d)$. These are local conclusions, permitting defects and a macroscopic central hole.}
+{在任意固定个数的周期内成立。除面积 $O(d)$ 的区域外，三角剖分与两种反射相容。这些局部结论容许缺陷和宏观中央空洞。}
+
+\item \bi{At $t=1/m$ for an integer $m$ with $0<m-\alpha\lfloor m/\alpha\rfloor=h<1/2$, one has}
+{当 $m$ 为整数且 $0<m-\alpha\lfloor m/\alpha\rfloor=h<1/2$ 时，在 $t=1/m$ 有}
+\begin{equation}\label{eq:lower}
+                   F_n(t)/n^2\ge P_n(x)-C(1+mh)/n .
+\end{equation}
+\bi{Here the constants are uniform for small fixed $h$ as well as for $h\to0$. Indeed take the triangular grid in $[0,m]^2$ with rows at heights $\alpha j$ starting at abscissas $0,1/2$ alternately. In the quadrature of \cite{weighted}, the top strip of normalized width $h/m$ costs $O(1+mh)$ in the raw potential sum. The lattice count discrepancy on convex sublevels is $O(m)$. Keeping the highest $n$ potentials changes the threshold selection by $O(m)$ sites in a level band of width $O(1/m)$. The centered-cell comparison gives distance energy of the empirical discrepancy $O(m^{-2})$ in absolute value. These are the estimates of \note{OuterResonance}, Section 4, with the top strip retained.}
+{常数对固定小 $h$ 和趋于零的 $h$ 一致。事实上，在 $[0,m]^2$ 中取行高 $\alpha j$、行首横坐标交替为 $0,1/2$ 的三角格。在 \cite{weighted} 的求积中，归一化宽度 $h/m$ 的顶条带给未归一化势和带来 $O(1+mh)$ 的误差。凸次水平集上的格点计数差为 $O(m)$。保留势最大的 $n$ 个点时，相对阈值选择改动的 $O(m)$ 个点均在宽度 $O(1/m)$ 的势带内。中心胞元比较给出经验测度之差的距离能量绝对值为 $O(m^{-2})$。这些是 \note{OuterResonance} 第四节保留顶条带误差后的估计。}
+\end{enumerate}
+
+\begin{proof}[\bi{Proof of Corollary~\ref{cor:joint}}{推论~\ref{cor:joint} 的证明}]
+\bi{Use the unit triangular lattice. On each triangle of the reflected triangulation map it affinely onto an elementary lattice triangle preserving orientation. Take the polar rotation and the value of this map as the class field. The class is independent of the chosen elementary triangle and cyclic marking. Condition \eqref{eq:unit} holds for a fixed multiple of the measure assigning the displayed distortion to each triangle centroid. Indeed the affine derivative is within a constant times this error of its polar rotation by the Gram matrix. Along a shared edge choose the two images to agree there. Rotations then agree up to the two errors by comparison on the tangent. Sum over the bounded patch of adjacent triangles meeting a unit square, as in \cite{reflection}.}
+{使用单位三角格。将反射剖分的每个三角形保向仿射映到一个格基本三角形，取该映射的极分解旋转和值作为商空间场。等价类与所选基本三角形及循环标记无关。将上述畸变作为质量置于每个三角形的重心，取固定倍数即满足 \eqref{eq:unit}。事实上，由 Gram 矩阵，仿射导数与极分解旋转的差至多是畸变的常数倍。共边两侧的像可在共边上相合，在切向上比较可知两旋转相差至多两个误差之和的常数倍。沿与单位方形相交的有界邻接三角形片求和即可，见 \cite{reflection}。}
+
+\bi{We claim}
+{我们断言}
+\begin{equation}\label{eq:arith}
+                 \omega(\ell):=\dist(2\ell,\Z)+\dist(2\ell,s\Z)
+                                       \le C d/D .
+\end{equation}
+\bi{Only $d/D$ small matters. Cover a connected, slightly narrower neighborhood of the reflected walls over a fixed number of periods by finitely many squares of radii comparable to $D$, whose fortyfold enlargements stay in the distortion region. Use Theorem~\ref{thm:main} and compare on overlaps of comparable size along a spanning tree. A single isometry with rotation $U$ fits the field with root mean square error $O(d/D)$ there.}
+{只须考虑 $d/D$ 小的情形。在固定多个周期上，取反射墙附近略窄的连通区域，用半径与 $D$ 同阶的有限个正方形覆盖，保证四十倍扩大仍在畸变控制区域。用定理~\ref{thm:main} 并沿生成树在同阶大小的重叠上比较，得一个旋转为 $U$ 的统一等距映射，其均方根拟合误差为 $O(d/D)$。}
+
+\bi{Periodicity now puts $2\ell U e$ within $O(d/D)$ of $\Lambda$ for each coordinate unit vector $e$, comparing typical points and their translates. For either axial reflection with linear part $S$, the class transforms by a lattice reflection $H$ in its target, so the comparison of fits is between direct isometries of linear parts $U$ and $HUS$. One can use the origin at the lower left corner for the two reflections. Their agreement to $O(d/D)$ on a positive fraction follows by Chebyshev and the exceptional area bound. Lemma~\ref{lem:compare} shows that $U$ takes the coordinate axes within $O(d/D^2)$ in angle of perpendicular lattice mirror axes. Correct the rotation by this amount, losing $O(d/D)$ in values. After interchanging axes if needed, the periods parallel to the resulting axes in the triangular lattice belong to $\Z$ and $s\Z$. Lattice vectors sufficiently close to these axes lie on them by discreteness of the normal projections. This proves \eqref{eq:arith}, absorbing the wall perturbation.}
+{由周期性，比较典型点和周期平移后的点，得对每个坐标单位向量 $e$，$2\ell Ue$ 与 $\Lambda$ 的距离为 $O(d/D)$。对线性部分为 $S$ 的任一轴反射，商空间场在像端按某个格反射 $H$ 变换，因此所比较的两个保向等距映射的线性部分为 $U$ 和 $HUS$。对两种反射可均取左下角为原点。由切比雪夫不等式和例外面积界，两者在固定正比例上相差 $O(d/D)$。由引理~\ref{lem:compare}，$U$ 将坐标轴映至与两条正交晶格镜轴的角距为 $O(d/D^2)$ 以内。按此量修正旋转，值的误差为 $O(d/D)$。必要时交换坐标轴，则三角格沿所得两轴的周期分别属于 $\Z$ 和 $s\Z$。因法向投影离散，充分靠近这些轴的格向量必落在轴上。这就证明 \eqref{eq:arith}，其中已吸收墙的扰动。}
+
+\bi{Combining \eqref{eq:arith} with the definition of $d$ and the weighted upper bound gives}
+{将 \eqref{eq:arith} 与 $d$ 的定义和带权上界结合，得}
+\begin{equation}\label{eq:upper}
+              F_n(t)/n^2\le P_n(x)+C/n-c\,\omega(\ell)/D .
+\end{equation}
+\bi{Choose a fixed small $h_0>0$. The integers $m$ with $x_m=\sqrt{\alpha n}/m$ in the middle half of the band form a block of length comparable to $D$. A positive fraction have $0<m-\alpha\lfloor m/\alpha\rfloor<h_0$ by equidistribution of the irrational rotation $1/\alpha$. For each such $m$ take}
+{取固定小量 $h_0>0$。使 $x_m=\sqrt{\alpha n}/m$ 在所选区间中央一半内的整数 $m$ 构成长与 $D$ 同阶的整数块。由无理旋转 $1/\alpha$ 的均匀分布，其中固定正比例满足 $0<m-\alpha\lfloor m/\alpha\rfloor<h_0$。对每个这样的 $m$ 取}
+\[
+                   t_m=1/m,\qquad t_m^\pm=1/m\pm1/(10m^2).
+\]
+\bi{These intervals are disjoint for large $n$. At both ends $\omega(1/t_m^\pm)$ is bounded below by a fixed positive constant. The midpoint error of $P_n$ is $O(D^{-2})$ by the stated smoothness and Lipschitz bounds. Take $h_0$ sufficiently small. Then \eqref{eq:lower} and \eqref{eq:upper} give}
+{对大 $n$ 这些区间互不相交。两端的 $\omega(1/t_m^\pm)$ 都有固定正下界。由前述光滑性与 Lipschitz 界，$P_n$ 的中点误差为 $O(D^{-2})$。取 $h_0$ 充分小，由 \eqref{eq:lower} 和 \eqref{eq:upper} 得}
+\[
+       F_n(t_m)-\tfrac12\big(F_n(t_m^-)+F_n(t_m^+)\big)
+                                                        \ge c n^{3/2}.
+\]
+\bi{Monotonicity gives the loss. Without either kind of event inside, convexity on the pieces and nondecreasing slopes at their joins give the opposite midpoint inequality. At the left endpoint a right jump can only raise the value used on the chord, and the right endpoint uses left continuity. This proves the corollary.}
+{由单调性得下降量。若内部两种事件都没有，则各段凸性和接合处斜率不下降给出相反的中点不等式。左端点发生向右跳降只会抬高用于作弦的端点值，右端点使用左连续性。推论得证。}
+\end{proof}
+
+\bi{At most $O(\sqrt n)$ disjoint intervals can each lose $c n^{3/2}$ by the total distance bound. This counts intervals with a specified loss. It gives no such upper bound on individual events of arbitrarily small size. Paper VI \cite{VI} separates genuine jumps from continuous motion on one Pell sequence. The question whether $J(n)$ tends to infinity through all integers remains open here.}
+{由距离和总界，每段下降至少 $c n^{3/2}$ 的不交区间至多有 $O(\sqrt n)$ 个。这一计数要求区间有指定下降量，并未给出任意小事件个数的相应上界。论文 VI \cite{VI} 沿一条 Pell 序列区分了真跳跃与连续运动。沿全体整数是否有 $J(n)$ 趋于无穷，在这里仍是开放问题。}
+
+\section*{\bi{Declarations}{声明}}
+\topic{\bi{Contribution and use of artificial intelligence.}{作者贡献及人工智能使用说明。}}
+\bi{Runxuan Ma posed the problem and set the research direction. The author used OpenAI Codex (GPT-6) for mathematical exploration, proof derivation, literature searches, drafting, translation and preparation of the figure. The author is responsible for the manuscript.}
+{马润轩提出问题并确定研究方向。作者使用 OpenAI Codex（GPT-6）进行数学探索、证明推导、文献检索、文稿起草、翻译和制图。作者对文稿内容负责。}
+\topic{\bi{Competing interests.}{利益冲突。}}
+\bi{The author declares no financial or non-financial competing interests relevant to this work.}
+{作者声明没有与本文相关的经济或非经济利益冲突。}
+\topic{\bi{Verification.}{核验范围。}}
+\bi{The rigidity and compactness proofs are analytic. The square application uses the external geometric results and integer checks identified above. No end-to-end Lean verification is claimed. All project materials are available at}
+{刚性和紧性证明为解析证明。正方形应用使用上文指出的外部几何结论和整数核验。全文尚未经 Lean 端到端核验。项目材料见}
+\href{\repo}{\nolinkurl{RunxuanMa/dyadic-separation}}.
+
+\begingroup
+\small\raggedright
+\ifzh\XeTeXlinebreaklocale "en"\fi
+\begin{thebibliography}{99}
+\bibitem{FJM} G. Friesecke, R. D. James and S. M\"uller. \href{https://doi.org/10.1002/cpa.10048}{A theorem on geometric rigidity and the derivation of nonlinear plate theory from three-dimensional elasticity}. Comm. Pure Appl. Math. 55 (2002), 1461--1506.
+\bibitem{MSZ} S. M\"uller, L. Scardia and C. I. Zeppieri. \href{https://doi.org/10.1512/iumj.2014.63.5330}{Geometric rigidity for incompatible fields and an application to strain-gradient plasticity}. Indiana Univ. Math. J. 63 (2014), 1365--1396.
+\bibitem{CG} S. Conti and A. Garroni. \href{https://doi.org/10.5802/crmath.161}{Sharp rigidity estimates for incompatible fields as a consequence of the Bourgain Brezis div-curl result}. C. R. Math. 359 (2021).
+\bibitem{FKS} M. Friedrich, L. Kreutz and B. Schmidt. \href{https://doi.org/10.1007/s00205-021-01615-w}{Emergence of rigid polycrystals from atomistic systems with Heitmann--Radin sticky disk energy}. Arch. Ration. Mech. Anal. (2021).
+\bibitem{FGS} M. Fortuna, A. Garroni and E. Spadaro. \href{https://doi.org/10.1002/cpa.22245}{On the Read--Shockley energy for grain boundaries in 2D polycrystals}. Comm. Pure Appl. Math. (2025).
+\bibitem{DL} R. J. DiPerna and P.-L. Lions. \href{https://doi.org/10.1007/BF01393835}{Ordinary differential equations, transport theory and Sobolev spaces}. Invent. Math. 98 (1989).
+\bibitem{Tar} L. Tartar. \href{https://doi.org/10.1017/S0308210500020606}{H-measures, a new approach for studying homogenisation, oscillations and concentration effects in partial differential equations}. Proc. Roy. Soc. Edinburgh Sect. A 115 (1990).
+\bibitem{notes} R. Ma. \note{LatticePhases}, \note{PhaseRigidity} and \note{ResonantTurns}. Notes on growing deficits, the triangular case and the distribution of supporting slopes.
+\bibitem{II} R. Ma. \href{\repo/blob/main/papers/polytopes/SeparationPolytopes.pdf}{Dyadic singularities in distance maximization under separation constraints}. Paper II.
+\bibitem{IV} R. Ma. \href{\repo/blob/main/papers/surface/paperIV.pdf}{A sharp boundary term and stability for point packings in a square}. Paper IV.
+\bibitem{V} R. Ma. \href{\repo/blob/main/papers/jumps/paperV.pdf}{Jumps and downward turns in the maximum distance sum in a square}. Paper V.
+\bibitem{VI} R. Ma. \href{\repo/blob/main/papers/paths/paperVI.pdf}{Many jumps of the maximum distance sum in a square}. Paper VI.
+\bibitem{weighted} R. Ma. \note{WeightedSurface}, \note{WeightedCertificate}, \note{OuterResonance} and \sq{TurnTransport}. The weighted boundary inequality, integer certificate, grid estimates and continuum comparison.
+\bibitem{reflection} R. Ma. \sq{SurfaceMatching}, \note{ReflectedFans} and \note{LatticePhases}. Local reflection, triangle estimates and period comparisons.
+\end{thebibliography}
+\endgroup
+\end{document}
