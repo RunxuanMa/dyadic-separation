@@ -25,7 +25,7 @@
 
 [逐点交换](proofs/ShrinkingExchange.md)对有较多缺位的趋零孔给出另一种方法。[跳幅传递](proofs/ShrinkingTransfer.md)说明在有界亏损和足够大的起始跳幅下，可同一间距跨点数传递。两种错配符号皆可用。[人口二次项](proofs/VacancyProfile.md)计算正错配下跨越体容量的得分修正。
 
-[平面单缺口的角度加权](proofs/VacancyAngles.md) 证明平方可和重排的非平凡反例必须有一点离最近格点超过 $3/8$ 个格距。全平面问题仍未完全解决。
+[平面单缺口的角度加权](proofs/VacancyAngles.md) 证明平方可和重排的非平凡反例必须有一点离最近格点超过 $3/8$ 个格距。[原单位边的限制](proofs/ShortBonds.md) 还表明，任何最近格点指派都必须有重复标号，或有一对相邻标号的距离超过 $\sqrt3$。全平面问题仍未完全解决。
 
 ## 整段缺位点数的可行端点
 

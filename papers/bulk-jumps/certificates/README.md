@@ -81,3 +81,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 papers/bulk-jumps/certificates/angle_budget.py
 ```
 
 [VacancyAngles](../proofs/VacancyAngles.md) 在没有射线长度限制时得到半径 0.375。证书分别检查环边两套坐标、长边旁的三个导数界和两类三角形的角差。全部区间用整数端点及整数平方根，每步保留公共边界。普通面检查了 500307 个盒子，两个可取等端点的小邻域由正文给出解析证明。
+
+## 短边条件下覆盖最近格点六边形
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 papers/bulk-jumps/certificates/short_bonds.py
+```
+
+[ShortBonds](../proofs/ShortBonds.md) 用独立常数在两种环点坐标和三角形边长盒上核验，共检查 317433、166149 和 196415 个闭盒子。
