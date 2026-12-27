@@ -75,6 +75,10 @@ $$
 
 [The cost of bending](BendingScore.md) identifies the optimal score and limiting front for $0\le E\le1$. [The second bend](SecondBend.md) gives the fourth-root order of the additional loss just past this profile, and an exact continuation of the grid at full height. The limit is taken first in the population and then in the excess over $E=1$.
 
+[有限构型的增距阶数](FrontDepth.md)与[严格局部最优性](FrontMaxima.md)把上述现象落实到每个充分大的点数。给定 $\lambda>0$，至少有 $c_\lambda\sqrt n$ 个不同内部间距 $t$，各有严格局部最优构型 $X$，满足 $0\le F_n(t)-S(X)\le\lambda n^{3/2}$。在 $X$ 的一个固定邻域内，增距 $u$ 时的最优得分损失为 $b_X u^{1/4}+o_X(u^{1/4})$，其中 $b_X>0$。这些局部最优值尚不能计入全局下折数。通过中央空洞的路径下标可用 [front_depth.py](../../scripts/weighted_flux/front_depth.py) 复核。
+
+[Opening at full height](FrontDepth.md) and [local maxima](FrontMaxima.md) give sharp local maxima of deletion depth two at $\gg_\lambda\sqrt n$ different spacings for every sufficiently large population, within $\lambda n^{3/2}$ of the global value for any fixed $\lambda>0$. At these maxima the local loss has exact leading power $1/4$. The global comparison on this finer scale remains open.
+
 ## 联合计数与支撑斜率
 
 **Planar lattice rigidity · 平面晶格刚性**　[English PDF](phase-rigidity.pdf) · [中文 PDF](phase-rigidity-zh.pdf) · [Shared source · 共用源码](phase-rigidity-body.tex)
@@ -160,6 +164,7 @@ python3 clear_channels.py
 python3 fans.py
 python3 bending.py
 python3 second_bend.py
+python3 front_depth.py
 python3 vacancies.py
 ~~~
 
