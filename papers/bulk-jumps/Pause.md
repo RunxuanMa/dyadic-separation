@@ -1,0 +1,32 @@
+# 副分支暂停交接
+
+2026-12-27 UTC，按要求暂停。研究分支为 `research/bulk-jumps`，暂停前最后的研究提交为 `491da5a`。本页只整理进度，末节的草案不计入成果。恢复需等用户明确指示。Lean 验证仍按要求后置。
+
+## 已存档的结果
+
+完整入口见[目录](README.md)、[量词](Results.md)、[给主线的说明](ForMain.md)、[未决问题](Open.md)和[计算证书](certificates/README.md)。各篇独立定义符号，尤其要留意 $N$ 有时是循环长度，有时是网格点数。
+
+* **减少一点，负错配。** [参数 23 四原子级](proofs/ExactFour.md)在原来的同一有限间距，单空位匹配类跳幅为 $(0.2109150325\ldots+o(1))/k$。要推出无条件的全局真跳，须排除得分足够高的严格可行非匹配者。全平面单缺口性质是充分条件。[参数 11](proofs/OpeningBall.md)对应窗口在匹配类内无跳。[参数 47](proofs/OrderedPair.md)给出有序极小值比较，有限样本首项为零不能排除更小跳幅。
+* **固定减少至少两点，负错配。** [TwoOpen](proofs/TwoOpen.md) 和 [LogUpper](proofs/LogUpper.md) 给出全局比较。对固定轨道、固定 $p\ge2$，$T_{n-p}-T_n\asymp (\log k)^2/k^5$。在有界循环参数且原 $n$ 点可行处，少点后的全局右迹超过任意可补回 $n$ 点的闭构型最高分，差额为 $\Theta((\log k)^2)$。这排除了靠直接删除传递原跳点的办法，仍允许其他构型产生跳跃。
+* **正错配。** [VacancyWindow](proofs/VacancyWindow.md) 与 [StripCapacity](proofs/StripCapacity.md) 夹住改变可行端点首项所需的缺位规模。$m$ 为整数、$g=m-\alpha k\asymp 1/m$、目标压缩为固定 $E>E_*$ 的 $Eg^2/2$ 时，最小缺位数对每个固定 $\epsilon>0$ 最终超过 $k^{1-\epsilon}$，且至多 $C_E k/\log k$。这里比较的是最大可行间距。尚未找到独立的正错配全局真跳起点。
+* **普通整数与中央空洞。** [RootTurns](proofs/RootTurns.md) 给出沿全体整数 $K(n)\to\infty$ 的证明稿。[较深急降区](proofs/UniformWindows.md) 尚未排除全由连续下降承担。本分支没有据此增加 $A(X)$ 下界。
+
+## 相邻点数的恢复入口
+
+用户最近的优先顺序是跳跃传递、主线负错配、正错配起例。参数 23 的目标是直接给严格右迹上界，闭侧已有可行见证。可先看 [ExactFour](proofs/ExactFour.md)、[LocalLoad](proofs/LocalLoad.md)、[TwoLines](proofs/TwoLines.md)。任何非平凡单缺口反例都须在每个无平局无重号相位有至少三条原单位边变长至严格超过 $\sqrt3$。全局最优者还有局部载荷约束。[SlowTail](proofs/SlowTail.md) 和 [Outgoing](proofs/Outgoing.md) 对大收益情形有额外要求。尚未把这些条件合成排除定理。
+
+## 暂存的未核草案，不能引用为结论
+
+暂停时在试图改进上述端点下界。以下只为恢复时保留参数和待查环节，未经完整推导、独立核验或形式化。
+
+1. 先不带权。令 $h=\sqrt{\log m}$，$G=|m-\alpha k|\asymp1/m$，$\ell=m-\sigma$，$0\le\sigma=O(G^2)$，取 [VacancyWindow](proofs/VacancyWindow.md) 的 $d_c$。希望在 $d_c\le m e^{-C_*h}$ 仍可推出正号和 $2\sigma/G^2\le E_*+o(1)$。用 [TurningPaths §1](../paths/TurningPaths.md) 的分层筛选，阈值改成 $e^{-100Kh}$，$K$ 大且 $C_*\gg K$。在整张反射网中按总半径 $D$ 删盘，盘外位移上界记 $H$。补零后尝试用 [HoleRounds (9)](../paths/HoleRounds.md) 控制能量 $\sum|\Delta u|^2\lesssim m H^2$。
+2. 取 $\lambda=G+e^{10Kh} H^2$，指数系数固定，不随各轮改变。用完整横排端点控制水平分量。自距目标水平镜面 $d$ 的一排出发，水平符号依次为 $+,-,+$，三段斜步长度取 $2\lfloor d/4\rfloor,2\lfloor d/2\rfloor$ 和补足 $2d$ 的余量。拟按起始列计坏路径，末点差一个横步的情形另用平方和。目标为除 $o(m^2)$ 个顶点外得到 $O(\lambda)$。再按 HoleRounds §4 的转向树，以局部质量阈值 $e^{-t}R$、长度倍率 $e^{t/3}$、最后多转一次得到
+   $$
+   D'\lesssim e^t(D+m e^{-10Kh}),\qquad
+   H'\lesssim \exp(C\log m/t)\lambda .
+   $$
+   试取 $t_j=h/(j+1)^2$，约 $\lceil\log_2\log m\rceil$ 轮，再用 $Kh$ 清理一轮。须核对常数、反射延拓、盘的累计及最后的 $H/G$ 界。
+3. 若达到 $H/G\le e^h$ 且 $D\le m e^{-8Kh}$，拟在含竖向反射的整条矩形上补零。核对密墙横边、投影恢复和补零切边后，用 [RowBending §3](../paths/RowBending.md) 累计竖向负变差，再按 [RowClocks §2](../paths/RowClocks.md) 过滤起止排、稀疏抽排和取最大包络。须保证实际每排的水平平方和在这些操作后仍保持下界。半整数 $m$ 没有两端都贴墙的长排，另有按转向处所需的单侧水平界调整奇偶的想法，未核。
+4. 带权版本拟把中心半径 $r\ell$ 内的点清出，改填留出两单位间隔的三角网。设 $b=1-\alpha n/\ell^2$ 且 $d$ 为得分亏损参数，试用外部权下界和角度计数，将补后容量亏损估成 $O(r\ell+d/r^2)$，取 $r$ 与 $\max(\sqrt b,(d/\ell)^{1/3})$ 同阶。尚需检查饱和补点、圆周截断及表面误差。
+
+这些草案即使成立也只涉及端点与总损失。真实内部跳跃仍须严格比较同一有限间距的闭值和右迹。
