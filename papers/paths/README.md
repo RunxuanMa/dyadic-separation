@@ -14,6 +14,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Two countable rotation orbits](PhaseCodes.md) restrict all competitors within an arbitrary fixed multiple of $1/k$ of the reference optimum on every primitive even ordinary orbit. The proof combines an [exact affine test](../../scripts/peak_paths/phase_codes.py) with a quantitative estimate on finite grids.
 
+[第三排的离墙条件](WallPins.md)处理深度刚超过 $\sqrt3\,t$ 的情况。存在绝对常数 $L_0,\epsilon_0>0$。若在宽度 $L_0t$ 的竖条中，点到上下墙的较短距离都不超过 $(\sqrt3+\epsilon)t$，其中 $0<\epsilon\le\epsilon_0$，则真跳处的每个全局最优构型、每个刚核都必须在条内有点离最近水平墙的距离属于 $(0,10\epsilon t]$。即使允许沿墙留任意空隙也成立。
+
+[The third row](WallPins.md) forces points strictly off the wall at depth $O(\epsilon)$ in every sufficiently long substrip of a rigid passage of depth at most $\sqrt3+\epsilon$ in units of the separation. This applies to arbitrary packings and allows unequal gaps in the wall row.
+
 [两排支撑的排除](TwoRows.md)给出一个不需要晶格假设的无跳判据。若有宽度 $10^5t$ 的竖条，某个全局最优构型在其内的点全部距上下墙之一至多 $\sqrt3\,t$，则 $t$ 不是跳跃点。证明先用刚性所需的约束数迫使连续两条边都有等边三角形支撑，再由严格转弯得到矛盾。这个条件取决于真实构型。
 
 [Two rows](TwoRows.md) rules out rigid crossings of two passages of depth at most $\sqrt3$ at unit separation. It includes equality, with an absolute length bound and no assumption on the orientation or the size of a possible jump.
