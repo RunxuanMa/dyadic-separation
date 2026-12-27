@@ -53,6 +53,10 @@ $$
 
 [One corner](OneCorner.md) gives the exact square packing radius by a quadratic equation on four infinite sequences, all sufficiently large terms. Up to symmetry the only freedom at maximum separation is a single site near a corner. It also excludes jumps in an interval of length $c k^{-7}$ just below the maximum. The [sample checks](../../scripts/peak_paths/one_corner.py) certify feasibility on the finite examples, without an effective cutoff for optimality.
 
+[角点附近的接触压力](CornerPressure.md)证明六条数列上各有宽度为 $k^{-6}$ 量级的区间，真实得分连续下降超过 $.0026$，区间内没有真跳。压力平衡还要求邻近真跳点对应的主要位移集中到单一半径。参数 39 的这一结论与同一点数下四原子窗口内的多次真跳形成对照。
+
+[Corner pressure](CornerPressure.md) proves a fixed positive loss carried entirely by continuous variation on six sequences in a window of width of order $k^{-6}$. A stressed packing must concentrate its main displacement at a single radius. The numerical bounds use [corner_constant.py](../../scripts/peak_paths/corner_constant.py) and [corner_arc.py](../../scripts/peak_paths/corner_arc.py).
+
 记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
 $K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$

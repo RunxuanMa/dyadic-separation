@@ -115,7 +115,7 @@ print("Pure and mixed at the corner and at (512,479)/1000:",
       float(a0), float(a1))
 print("Absolute error at either point:", float(delta))
 print("Upper bound for 1+Phi(0)/(-min Phi):", float(1+(a0+delta)/(-a1-delta)))
-assert a0-delta > F(656, 1000)
+assert a0-delta > F(65690, 100000) and a0+delta < F(65721, 100000)
 assert a1+delta < -F(34, 100)
 assert a0+delta+F(19282, 10000)*(a1+delta) < 0
 print("Verified 2.64 < 1+Phi(0)/(-min Phi) < 2.9282, using -min Phi < 0.4.")
