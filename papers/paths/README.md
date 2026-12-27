@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[偶数阶相位回归](EvenReturns.md)和[间距上界](ThinPressure.md)对无穷多条不同轨道给出统一结果。每条轨道上有两个相距 $\asymp k^{-7}$ 的内部间距，最优值之差为 $\Theta(1/k)$，右端换成严格可行者的上确界也有同样的量级。尚未分离连续下降与跳跃的份额，因此不计入上述九条数列。[整数核验](../../scripts/peak_paths/even_returns.py)覆盖五种阶数的三十张网格。
+
+[Even returns](EvenReturns.md) and [the bound at high score](ThinPressure.md) give a common induced rotation and a path inequality at unbounded even orders. On an infinite family the loss is of order $1/k$ on an interval of width of order $k^{-7}$, for both the closed and the strict comparison at its right endpoint.
+
 [增长缺额下的无跳区间](WideExclusion.md)进一步证明，取 $M+\sqrt3 k=(1+\sqrt3)(2+\sqrt3)^j,n=(M+1)(k+1)/2$。对任意固定 $C>0$，每个充分大的数列项都在 $[T_n-Cn^{-37/25},T_n]$ 连续。任何可能的真跳都必须同时满足 $n^{37/25}(T_n-t)\to\infty$ 和 $\sqrt3 nt^2/2>a_*-O(n^{-1/2}\log n)$，后一条来自[边中点定理](../square/MidpointTransition.md)。两者间仍有极限长度为正的 $t\sqrt n$ 范围，尚未取得 $J(n)$ 的统一上界。
 
 [Growing jump-free interval](WideExclusion.md) extends the endpoint exclusion below to every fixed multiple of $n^{-37/25}$. The quantitative proof includes the angle bound for the dividing curve and the contribution of every possible force concentration in the central band.
