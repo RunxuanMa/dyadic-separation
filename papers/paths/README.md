@@ -6,6 +6,12 @@ Runxuan Ma · Paper VI and research notes · 论文 VI 及研究札记
 
 For the population in the parameter 39 construction of Paper V, the number of genuine right drops is at least a constant times the square root of the population, for all sufficiently large terms of that sequence. The proof uses [a finite extremal inequality](PathBound.md) and [estimates for all competing packings](MovingPeak.md). The [full loss decomposition](WholePeak.md) also gives $\Theta(k)$ jumps larger than $100/k$ in a specified interval, and [the low-peak argument](LowPeak.md) proves continuity at the maximum separation of the high class. The [jump sizes](ScoreSteps.md) have an additional restriction from an induced rotation. In a second, overlapping interval there are $\Theta(k)$ jumps larger than $300/k$ with total size greater than $.29$. The integer certificate, its scope, and replay commands are given below. This is a research manuscript. The global argument has not been verified end to end in Lean.
 
+## Distribution over integer populations · 有跳点数的分布
+
+[五条有跳数列](FiveOrbits.md)将已有的四条数列与[参数 27 的六原子构造](SixSites.md)合并。充分大的每个 $(X,3.816X)$ 中都能找到一个整数 $n$，使跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。只要求一跳时可缩小到 $(X,2.805X)$。到 $X$ 为止有跳的点数至少有 $5\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
+
+[Five orbits](FiveOrbits.md) gives these population counts. The new square-root bound at $M+\sqrt3 k=3\sqrt3(2+\sqrt3)^j$ uses [analytic tests on three layers](LayerTests.md), [a sharp separation estimate](SixGrid.md) and [the actual score comparison](SixSites.md). It allows a continuous split at one of the six sites. An [integer replay](../../scripts/peak_paths/six_sites.py) checks the arithmetic and sample cut identities.
+
 ## 结论
 
 沿论文 V 的同一条序列
@@ -269,6 +275,7 @@ python3 scripts/check_vacancy_score.py
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
 * [levels.py](../../scripts/peak_paths/levels.py) enumerates the signed phase exceptions and checks the arithmetic classification against [PhaseFrontier](PhaseFrontier.md).
 * [window_order.py](../../scripts/peak_paths/window_order.py) checks the concentration formula on finite supports and certifies the table of seven right limits. [regular_levels.py](../../scripts/peak_paths/regular_levels.py) verifies the arithmetic exception test and checks the velocity correction identities.
+* [six_sites.py](../../scripts/peak_paths/six_sites.py) checks the growth constants, progression formulas and all three-layer cuts in the sample placements for [SixGrid](SixGrid.md).
 * [four_orbits.py](../../scripts/peak_paths/four_orbits.py) checks the six affine cells and progression formulas of [FourOrbits](FourOrbits.md).
 * [two_atoms.py](../../scripts/peak_paths/two_atoms.py) verifies the jump and population ratio bounds, the initial table and the sparse window checks of [TwoAtoms](TwoAtoms.md).
 * [populations.py](../../scripts/peak_paths/populations.py) checks 42 placements on seven odd-$k$ grids and the sample progression counts of [Populations](Populations.md).
