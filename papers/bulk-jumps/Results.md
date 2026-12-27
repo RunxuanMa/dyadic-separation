@@ -83,3 +83,10 @@ $$
  T_n=1/m+(E_*+o_\epsilon(1))g^2/(2m^2).
 $$
 当 $n=N$ 且 $mg$ 在正紧区间时，[FullEndpoint](proofs/FullEndpoint.md) 给 $2(m-1/T_N)/g^2\le E_*+O(m^{-1/5})$。在同一条件下，[FullTransfer](proofs/FullTransfer.md) 证明在 $1/m$ 为平方根下折，左邻 $0\le1/t-m\le C_1/m^2$ 无真跳。这些结论不需假设有宏观中央孔。
+
+## 过体容量的得分和相邻点数
+
+* [VacancyProfile](proofs/VacancyProfile.md) 给出 $mg\asymp1$、$0\le E_m\le1$ 的一致比较。整网 $N$ 删去 $p\le C m$ 个点，$F_{N-p}^\diamond-F_N^\diamond=-pD_m-\frac{\log(1+\sqrt2)}{2\pi}p^2+o(m^2)$，$D_m$ 是该文参考整网到中心的距离和。
+* [ShrinkingExchange](proofs/ShrinkingExchange.md) 在两种错配符号均可用。令 $u=\ell^2/\alpha+(1+1/\sqrt3)\ell-n$，$u/\ell^{2/3}\to\infty,\ u=o(\ell^2)$。在该文有界亏损条件下，单步增删均给 $F_{n+1}^\diamond-F_n^\diamond=P_n+O(\ell^{2/3}+\sqrt u\log(2\ell/\sqrt u))$，$P_n$ 显式。最近点到方心的距离为 $(1+o(1))\sqrt{\alpha u/\pi}/\ell$。
+* [ShrinkingTransfer](proofs/ShrinkingTransfer.md) 给出同一间距的跳幅累计比较，包括只有闭约束亏损界时的截断公式。对 $N=\ell^2/\alpha+(1+1/\sqrt3)\ell+O(1)$ 的端点，若完全等半径平台向下超过任意常数倍的 $\ell^{2/3}$，即能产生一段有大跳的点数。仅知端点渐近相等不能用此条件。
+
