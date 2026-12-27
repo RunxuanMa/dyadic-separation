@@ -2,6 +2,8 @@
 
 Let $A(X)=\#\{2\le n\le X:J(n)>0\}$. We give a lower bound with an explicit coefficient, a bound on multiplicative gaps and arithmetic progressions containing infinitely many large values of $J$. The main geometric step is that the two parities of the parameter 39 orbit both work. The earlier restriction to even exponents matters to one of the phase reductions and we supply the missing argument.
 
+**Update.** [TwoAtoms](TwoAtoms.md) proves genuine jumps for two additional orbits. Their individual jump sizes have positive limits. Combining the three families triples the coefficient in the lower bound for $A(X)$ and puts a witness in every sufficiently large $(X,5X)$. The stronger square-root jump **count** here still refers to the parameter 39 family.
+
 ## 1. Populations on the full orbit
 
 Put $\lambda=2+\sqrt3$, $L=\lambda^2=7+4\sqrt3$. Write

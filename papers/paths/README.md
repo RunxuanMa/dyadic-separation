@@ -22,6 +22,10 @@ $$
 
 [Population counts](Populations.md) extends the square-root lower bound to both parities of the Pell exponent. Every sufficiently large $(X,(7+4\sqrt3)X)$ contains such a population. The note gives the exact count of residue classes hit modulo powers of two, with a limiting proportion of $25/96$. This does not determine the density of populations with jumps.
 
+[双原子跳跃](TwoAtoms.md)在原格间距以下，给出参数 11 和 23 的两列新点数，每列充分大的项都有一次真跳跃，跳幅分别超过 $.12$、$.15$，并求出跳幅极限。与参数 39 合并，到 $X$ 为止有真跳的点数至少为 $3\log X/\log(7+4\sqrt3)-O(1)$。每个充分大的 $(X,5X)$ 内至少有一个这样的点数。模 $2^d$（$d\ge7$），三列合计恰好到达 $85/128$ 的剩余类。这个比例只计算到达的剩余类。
+
+[Two-atom jumps](TwoAtoms.md) gives two more families of populations, with individual jumps tending to positive constants. Together the three orbits give at least $3\log X/\log(7+4\sqrt3)-O(1)$ populations with a jump up to $X$ and at least one in each sufficiently large $(X,5X)$. They reach exactly $85/128$ of all residue classes modulo $2^d$ for $d\ge7$.
+
 记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
 $K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$
@@ -208,6 +212,7 @@ python3 scripts/peak_paths/chain.py
 python3 scripts/peak_paths/corner_windows.py
 python3 scripts/peak_paths/frontier.py
 python3 scripts/peak_paths/populations.py
+python3 scripts/peak_paths/two_atoms.py
 python3 scripts/check_vacancy_score.py
 ~~~
 
@@ -217,6 +222,7 @@ python3 scripts/check_vacancy_score.py
 * [check_split_peaks.py](../../scripts/check_split_peaks.py) is a separate rank check for the longer construction used for the first jump. It is unnecessary for the count in the smaller window.
 * [Endpoint](Endpoint.md) uses four additional checks. They treat horizontal starts crossing a wall, reflected groups, three or four successive sites, and the exact corner construction. Its last comparison uses the integer bounds on the score primitive. This endpoint result is independent of the count in the moving window.
 * [LowPeak](LowPeak.md) treats the low score by a window variance inequality and an improving velocity. [WholePeak](WholePeak.md) extends the moving comparison to horizontal walls and uses the same integer bounds on the score primitive in §7.
+* [two_atoms.py](../../scripts/peak_paths/two_atoms.py) verifies the jump and population ratio bounds, the initial table and the sparse window checks of [TwoAtoms](TwoAtoms.md).
 * [populations.py](../../scripts/peak_paths/populations.py) checks 42 placements on seven odd-$k$ grids and the sample progression counts of [Populations](Populations.md).
 * [frontier.py](../../scripts/peak_paths/frontier.py) enumerates the three arithmetic exceptions in [PhaseFrontier §4](PhaseFrontier.md) and checks sample recurrences and population residues using only integer arithmetic.
 * The optional [generator](../../scripts/peak_paths/generate.py) uses SciPy to search for weights. To generate a fresh certificate in a separate directory, copy the Python files there before running it. Its floating point proposals have no role in the acceptance criteria.
