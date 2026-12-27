@@ -144,3 +144,7 @@ $$
 ## 参数 47 的有限价格
 
 [有序最小值](proofs/OrderedPair.md) 把少一点匹配类的跳幅写成 $C_k\Gamma_k/k+O(k^{-2})$。其中 $\Gamma_k$ 可直接用两列有限价格的最小值得到。五个网格上的整数检验均给 $\Gamma_k=0$，不确定 $k^{-2}$ 级的得分差。[单点删除估计](proofs/KernelSums.md) 也适用于任意固定公因数的负错配轨道。
+
+## 两个及以上空位
+
+[TwoOpen](proofs/TwoOpen.md) 对任意固定负错配整网、任意有界参数 $\mu$ 且 $t=(1+\mu B/N)/\ell\le T_n$，给出真实的全局得分比较。对 $2\le p\le\epsilon n$ 一致有 $F_{n-p}(t+c(p+\log^2 k)/k^5)-D_p(t)\ge c(p+\log^2 k)$。任一能在原间距补回 $n$ 点的构型都不能达到 $F_{n-p}(t+)$。$p=1$ 的行为须单独处理。

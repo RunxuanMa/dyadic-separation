@@ -202,3 +202,14 @@ python3 -B ordered_pair.py | /tmp/ordered_pair
 ```
 
 [OrderedPair 第 5 节](../proofs/OrderedPair.md) 包含数值和取整证明。首个程序用整数区间求两个标量方程的根，结果由第二个程序按行接收。输出依次为轨道指数、区间左端、右端、第一列最小位置、第一列间隙下界、第二列最小位置、第二列间隙下界。需检查共有五行。最大网格有约十亿个反射指标，利用半周期及滚动行和，只保存两个短区间的增量。请保留断言，使用支持 128 位整数的编译器。
+
+## 双空位和斜向位移
+
+对 [TwoOpen](../proofs/TwoOpen.md) 从仓库根目录运行以下标准库程序。
+
+```bash
+python3 -B papers/bulk-jumps/certificates/diagonal_work.py
+python3 -B papers/bulk-jumps/certificates/open_grid.py
+```
+
+第一项以严格整数区间计算沿 $\tau=6.964$ 反射线段的连续得分权差，可独立于 CenterWeight 使用。第二项在六个小网格上沿实际 $(1,1)$ 步建层，遍历全部反射位置，核对 (5)、(7)、两方向的投影、横步及墙法向。输出依次为 $M,k,g,q$、总指标数、负步数和 $2N\|\nabla_W f_0\|_\infty$。小网格只检查代数与反射实现，无穷族的得分和可行性由正文证明。

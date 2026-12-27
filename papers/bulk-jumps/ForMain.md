@@ -158,3 +158,14 @@ $$
 [有序最小值](proofs/OrderedPair.md) 直接保留有限价格，第二项必须取 $p_{j-T}$。在 $0<u\le\delta_k/2$ 上分别求 $p_i+p_{j-T}$ 在 $i\le j$ 和 $i=j$ 的最小值。后者减前者为 $\Gamma_k$。少一点匹配类在原精确 $t_4$ 的跳幅为 $C_k\Gamma_k/k+O(k^{-2})$，$C_k\to4.76780178\ldots$。$j=3,\ldots,7$ 的五个有限格都已用整数证明 $\Gamma_k=0$，不代表已经验证这些格的无跳。
 
 可单独引用 [KernelSums](proofs/KernelSums.md) 的双向指数和界。对任意固定公因数轨道、有界参数的整网，删去方心有界物理距离内指定一点，删除费用相对未变形格的误差是 $O(k^{-2})$。另见有序最小值第 3 节的有界步移动，可用来补偿将分裂峰收回中位数时的一阶导数误差。
+
+## 十四、任意固定负错配轨道，删两点即可获得发散的严格优势
+
+[TwoOpen 定理 1 和推论 2](proofs/TwoOpen.md) 适用于 CycleGrids 的全部固定轨道。在其有界参数处 $t=(1+\mu B/N)/\ell\le T_n$，有常数 $c,\epsilon>0$ 使
+$$
+ F_{n-p}\big(t+c L_p/k^5\big)-D_p(t)\ge c L_p,\qquad
+              L_p=p+(\log k)^2,\quad 2\le p\le\epsilon n.
+$$
+$D_p$ 允许从任一闭可行者删除。故所有可补回 $n$ 点的方案都严格败给右迹。特别地 $N(\ell T_{n-2}-1)/B\gg(\log k)^2$。无须全平面性质。**不能从此推出少点后的无跳**。
+
+证明把主线 [TwoVacancies 引理 1](../paths/TwoVacancies.md) 用在方心，使删两个相邻点就能释放一段长 $\asymp\log k$ 的横排。另一种情况直接取最佳中心删集内长 $\asymp\sqrt p$ 的排。令 $H=gq$ 为排半长，$q$ 为 $z$ 的收敛分母，沿排布置 $w_a=(H-|a|)^+$ 的负斜步。相邻横差只需估计两个分母块，可严格获得斜向伸长 $\gg B H^2/N$。另一部分位移沿正斜循环行进 $\lfloor6.964 k\rfloor$ 步再恢复，得分权差大于 $.0002$。第 8 节的整数积分也独立给出 $\Phi_c-\min\Phi>.000216163$。

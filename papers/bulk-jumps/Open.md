@@ -8,6 +8,8 @@
 
 ## 跨点数传递的缺口
 
+[两个空位](proofs/TwoOpen.md) 已在任意固定负错配轨道、有界参数处把全部可补回类排除到全局右迹以下。对于 $p\ge2$ 的剩余构型，是否有同量级上界，是否能在新尺度产生真跳，仍然未知。[有序最小值](proofs/OrderedPair.md) 给出参数 47 的更细单空位判据，$k\Gamma_k$ 是否无界尚待研究。
+
 [参数 47 的四峰级](proofs/Full47.md) 已确定原跳幅的系数。少一点的匹配类也有 [ThreeMinima (2)](proofs/ThreeMinima.md) 的精确首项公式。[LostLeading](proofs/LostLeading.md) 已证 $\Lambda_k=2W_4-W_0-W_8=O(\sqrt{\log k/k})$。仍可能有 $O(\sqrt{\log k}/k^{3/2})$ 范围内的真跳。
 
 [跨点数交换](proofs/Marginal.md)在有界亏损时辨认了增量的第一修正。低代价交换允许一次改变许多点，尚不知道能否只增删一个点就有同样的小误差。若跳到右迹后亏损已无界，目前只对截断跳幅证明了同样的双向差值界。
