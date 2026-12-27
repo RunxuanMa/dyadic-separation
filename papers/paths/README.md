@@ -18,6 +18,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Two limiting return coordinates](TwoLimits.md) gives the exact leading jump size for the four-site spacing at parameter 23. It also shows that all higher even orders in the ordinary strip lose only $o(1/k)$ on an initial interval of comparable width. [Contact strings](ContactStrings.md) gives a necessary condition on any rigid core and a test for membership in the right trace.
 
+[六行构造](ExtraRows.md)把下述损失定理推广到按范数统计占正比例的本原轨道。取偶数阶 $h$ 充分大，$0<1+\sqrt3-2\sqrt3/(\sqrt3 h-b)<1/1500$。每条轨道先令网格趋大，在宽度 $\asymp_{b,h} k^{-7}$ 的区间内有 $\asymp h^3/k$ 的得分损失，比较常数与阶数无关。[整数核验](../../scripts/peak_paths/extra_rows.py)覆盖 361,268 段窗口。这里尚未得到新轨道的真跳计数。
+
+[Six extra rows](ExtraRows.md) proves a loss comparable to $h^3/k$ for a positive proportion of primitive orbits ordered by norm. The comparison constants in this iterated limit are independent of the order $h$.
+
 [偶数阶相位回归](EvenReturns.md)和[间距上界](ThinPressure.md)对无穷多条不同轨道给出统一结果。每条轨道上有两个相距 $\asymp k^{-7}$ 的内部间距，最优值之差为 $\Theta(1/k)$，右端换成严格可行者的上确界也有同样的量级。尚未分离连续下降与跳跃的份额，因此不计入上述九条数列。[整数核验](../../scripts/peak_paths/even_returns.py)覆盖五种阶数的三十张网格。
 
 [Even returns](EvenReturns.md) and [the bound at high score](ThinPressure.md) give a common induced rotation and a path inequality at unbounded even orders. On an infinite family the loss is of order $1/k$ on an interval of width of order $k^{-7}$, for both the closed and the strict comparison at its right endpoint.
@@ -289,6 +293,10 @@ python3 scripts/peak_paths/check.py
 python3 scripts/peak_paths/audit.py
 python3 scripts/peak_paths/moving.py
 python3 scripts/peak_paths/returns.py
+python3 scripts/peak_paths/even_returns.py
+python3 scripts/peak_paths/two_limits.py
+python3 scripts/peak_paths/two_site.py
+python3 scripts/peak_paths/extra_rows.py
 python3 scripts/check_split_peaks.py
 python3 scripts/peak_paths/wall.py
 python3 scripts/peak_paths/chain.py
