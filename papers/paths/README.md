@@ -75,6 +75,14 @@ $$
 
 [增长缺额下的匹配与计数](LatticePhases.md)把论文 IV 的格点周期限制推广到随边长增长的缺额。对任意固定 $0<\beta<1/2$，在 $X<n\le 2X$ 中，能在某个可行间距 $s$ 满足 $P(1/s)-n\le n^\beta$ 的点数仅有 $X^{2\beta+o(1)}$ 个。这是可行性限制，全体点数的跳跃问题需要研究更大的缺额。
 
+[缺陷圆盘和装箱临界边长](DefectCircles.md)进一步给出首项精确的[整数点数分布律](CapacityLaw.md)。记 $d_n=\mathcal P(1/T_n)-n$。对 $H\to\infty$、$H=o(\sqrt X)$，
+$$
+             \#\{X<n\le2X:d_n\le H\}\sim\tfrac32 (\log 2)H^2 .
+$$
+这些整数聚集在 $\Theta(H)$ 段长度 $O(H)$ 的区间中，段间至少相距常数倍 $X/H$。因而在缺额不超过 $H$ 的间距内有真跳的点数也受这一上界限制。固定整数缺额上限为 3 时，进入此范围的点数恰有 67 条数列，忽略有限个初始项。前述四条有真跳的数列均在其中。[装箱加法常数](PackingConstant.md)还证明 $\limsup_{L\to\infty}(N(L)-\mathcal P(L))=1-1/\sqrt3$，并把超过此值的幅度限制到 $1/L$ 阶。
+
+[Growing disks around defects](DefectCircles.md) give a first-order packing threshold. The [integer distribution law](CapacityLaw.md) yields a sharp equivalent for the count in a sublinear capacity window, the limiting joint law, and a discrete spectrum for bounded deficits. The [sharp additive packing constant](PackingConstant.md) is $1-1/\sqrt3$ in the limit superior. The proofs restrict feasible spacings. They do not bound the number of true jumps outside the window.
+
 ## 每个大点数下的多个极短下降区间
 
 [带权边界项](WeightedSurface.md)使用连续最优势的正部，允许中央有占固定正面积的空洞。[外圈共振](OuterResonance.md)证明，对任意固定正整数 $r$，每个充分大的 $n$ 都有 $r$ 个互不相交的内部间距区间，各宽 $O_r(n^{-2})$，且每段最优值至少下降 $n$。也可取任意 $0<\epsilon<1/5$，使每个大点数有 $\gg_\epsilon n^{\epsilon/2}$ 段各宽 $O(n^{-3/2})$、下降量 $\gg n^{11/10}$。这些下降量包括连续变化。要在这些区间内推出真跳跃仍需进一步论证。
@@ -237,6 +245,7 @@ python3 scripts/peak_paths/four_orbits.py
 python3 scripts/peak_paths/window_order.py
 python3 scripts/peak_paths/regular_levels.py
 python3 scripts/peak_paths/cycle_counts.py
+python3 scripts/peak_paths/capacity_law.py
 python3 scripts/check_vacancy_score.py
 ~~~
 
