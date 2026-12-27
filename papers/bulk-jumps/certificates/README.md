@@ -159,3 +159,7 @@ g++ -std=c++17 -Wall -Wextra -Wconversion -Werror -pedantic -O3 \
 ```
 
 [PhaseGap](../proofs/PhaseGap.md) 的局部角度估计检查 10268804 个长度和方向的闭盒，含父盒，最大深度 43。把程序顶部的尺度及两个常数 10000000、17320508、1547006 分别改为 20000000、34641016、3094011 再独立重分，四组分别为 812941、9436893、13317、123 个盒。单边结论中的相交对计数和概率估计是解析证明。
+
+## 参数 47 的带负步四峰级
+
+从仓库根目录运行 `python3 -B papers/bulk-jumps/certificates/signed_four.py`。复用 signed.py 的 $\mathbb Q(\sqrt3)$ 运算，检验 [SignedFour](../proofs/SignedFour.md) 中 22 个不同的窗切口、严格余量、324 个空位偏移、两组剩余相位和七步截断后的二次式。只依赖 Python 标准库。

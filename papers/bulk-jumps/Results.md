@@ -92,6 +92,12 @@ $$
 
 ## 负错配下的直接删除
 
+参数 47 的 $(-1,4)$ 轨道在 $t_4$ 满足 $F_{n-p}(t_4+k^{-d})>D_p(t_4)+.0021$，对所有充分大的 $j$ 和 $1\le p\le ck$ 一致，$d$ 是某固定正整数。单空位匹配类删一点后，闭值与右迹皆为
+$$
+       S(X)-C_X(q_0)+(47\sqrt3/128)\,4K(P_*+\Delta_\Phi)+o(1).
+$$
+这里 $K=1/(4z-1),\ z=(12+\sqrt3)/47$。若全平面单缺口性质成立，常数项推广到全局最优值。见 [SignedFour](proofs/SignedFour.md)。
+
 [SignedVacancy](proofs/SignedVacancy.md) 证明参数 23 的双原子真跳与 26、44 的近端点真跳处，$1\le p\le ck$ 时 $n-p$ 点严格右迹超过原点数全部闭可行者直接删除 $p$ 点后的最高分，差分别大于 $.54,1.18,.18$。后两项原点数上界引用主线提交 a098b0e。尚不知道 $n-p$ 点自身的跳幅。见[有限核验](certificates/README.md)。
 
 在参数 11 的双原子一级，直接删除的相应差大于 $.00037$。[OpeningBall](proofs/OpeningBall.md) 在 $|\mu-\mu_2|\le1/2$ 排除全部单空位匹配类的跳点。在参数 23 的四原子一级，[FourTransfer](proofs/FourTransfer.md) 在相同的有限间距 $t_4$ 得到
