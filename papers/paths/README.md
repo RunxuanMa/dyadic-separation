@@ -41,6 +41,10 @@ $$
 
 [Window order](WindowOrder.md) gives a sharp concentration theorem at arbitrary irrational window lengths, and the full signed limiting profile. [Grid motion](GridMotion.md) and [regular levels](RegularLevels.md) exclude actual jumps throughout $(0,T_n)\cap[(1-c/N)/\ell,1/\ell]$ for a class of primitive orbits of limiting proportion $1-\log 2/\log(2+\sqrt3)$ by norm. These exclusions are restricted to spacings close to the grid.
 
+[多条相位轨道的方差](CycleWindows.md)和[任意固定公因数的方格](CycleGrids.md)取消了互素假设。[数列分布](CycleCounts.md)给出完整分类。按 $0<3k^2-M^2\le Y$ 计数，每条数列只计一次。当 $Y$ 趋于无穷时，有极限下降的比例趋于 $\log2/\log(2+\sqrt3)$。另有约 $47.37\%$ 的数列可保证在原格间距下方的指定区间内没有有限点数的真跳跃。前一类的极限下降可以位于原格间距上方，因此这两个统计对象可能重叠。所选数列的点数有 $5/8$ 为偶数，这里先在固定范数界下令点数上限趋于无穷，再令范数界趋于无穷。
+
+[Coupled circles](CycleWindows.md), [the square reduction](CycleGrids.md) and [the arithmetic count](CycleCounts.md) extend the limit classification and regular-interval exclusions to every fixed common divisor. They include an area inequality for two monotone functions, a parity correction at the first step and the exact residue laws for integer populations sampled from the orbits. Those laws do not give the density of integers with a true jump. Replay [cycle_counts.py](../../scripts/peak_paths/cycle_counts.py) for the exceptional cases and regression checks.
+
 记 $a$ 为论文 V 的显式四原子间距，$b$ 为高峰类实际最大间距。由[拆分构造](../square/SplitPeaks.md)、[有限网格定位](../square/PeakLocalization.md)和[高峰端点定理](Endpoint.md)，记
 $K=3+4\sqrt3$，$Q=39K^2/(2\sqrt3)$，$D_0=(21\sqrt3-33)/2$，则
 $$
@@ -232,6 +236,7 @@ python3 scripts/peak_paths/levels.py
 python3 scripts/peak_paths/four_orbits.py
 python3 scripts/peak_paths/window_order.py
 python3 scripts/peak_paths/regular_levels.py
+python3 scripts/peak_paths/cycle_counts.py
 python3 scripts/check_vacancy_score.py
 ~~~
 
