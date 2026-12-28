@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[成对横边与切割的集中](PairedTests.md)把有限网格压力上界的误差压到 $O((\log k)^2/N)$，除非每个槽位的最优检验亏量都集中在不同链几乎重合的行之间。只要一个槽位保留一段正长度、正亏量的区间，估计就成立。附[有理插值检查](../../scripts/peak_paths/paired_tests.py)。
+
+[Paired tests](PairedTests.md) bounds the pressure error in terms of the spread of a minimizing test. The estimate includes finite angles approaching the endpoints of gaps.
+
 [有限行的实际得分](PricedRows.md)把归一化损失在 $[\eta/\log k,c/\log k]$ 的最优者限制到宽度 $O(k^{-15/2}\sqrt{\log k})$ 的间距窗。记录实际整数中心和有限行的平均偏移后，距离和误差为 $O(\log k/k^2)$。证明使用[有限角度上的双向压力比较](GridPressure.md)，对上界保留真实网格的行序。尚未排除平均偏移和换支填满全部分数。
 
 [Finite row prices](PricedRows.md) localizes all the optimal values at logarithmically small losses and gives a first moment correction to the price, using [pressure at finite angles](GridPressure.md). This includes strict traces.
