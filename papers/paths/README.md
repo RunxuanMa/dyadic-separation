@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[边墙上的采样](WallSampling.md)处理不同链在极限中共轭相位重合的情形。对 $4\mid h$ 的普通本原偶数阶且 $h>4$，归一化损失不超过 $c/\log k$ 的全部竞争者有同一个可精确刻画的最大极限压力。达到该压力时，极限中发生分裂的行数有统一上界。[整数检查](../../scripts/peak_paths/wall_sampling.py)覆盖两种奇偶性。这仍允许压力附近的连续下降。
+
+[Sampling the walls](WallSampling.md) identifies the limiting maximum pressure at small loss even for coincident limiting conjugate orbits. It also controls the number of fractional entries and the intermediate tails at equality.
+
 [第二相位中的物理分离](SecondSeparation.md)证明，$4\mid h$ 且归一化损失至多 $c/\log k$ 时，不同链的共轭行即使在有限网格上也相距超过 $3k$ 步。关键是平均距离势在另一条对角线上的严格导数符号。附[整数区间证书](../../scripts/peak_paths/transverse.py)。
 
 [Physical separation in the second phase](SecondSeparation.md) excludes close conjugate rows of distinct chains at small loss by a transverse derivative estimate and the arithmetic of the phase classes.
@@ -18,7 +22,7 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Finite profiles](FiniteProfiles.md) reduces the supremum over separate orbits and arbitrary summable columns to finitely many compact polynomial problems. It gives a linear bound for the small tails in terms of the pressure deficit.
 
-[有序压力的有限网格构造](ImplementRows.md)证明，当不同链的共轭相位轨道互不重合时，可用这些位置的最低极限代价实现严格小于有序压力上界的每个正值。行与格点重合可通过重排消去。尚需控制不同轨道的重合，以及最优压力附近的次阶变化。附[横边和反射检查](../../scripts/peak_paths/implement_rows.py)。
+[有序压力的有限网格构造](ImplementRows.md)证明，当不同链的共轭相位轨道互不重合时，可用这些位置的最低极限代价实现严格小于有序压力上界的每个正值。行与格点重合可通过重排消去。不同轨道的重合在上述边墙采样的范围内已经处理。附[横边和反射检查](../../scripts/peak_paths/implement_rows.py)。
 
 [Implementing the pressure table](ImplementRows.md) gives a converse to the signed test at the minimum price for separate conjugate orbits. At a positive excess the pressure must saturate or two of these orbits must coincide.
 
