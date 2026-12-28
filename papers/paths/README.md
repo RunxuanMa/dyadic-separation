@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[第二相位中的物理分离](SecondSeparation.md)证明，$4\mid h$ 且归一化损失至多 $c/\log k$ 时，不同链的共轭行即使在有限网格上也相距超过 $3k$ 步。关键是平均距离势在另一条对角线上的严格导数符号。附[整数区间证书](../../scripts/peak_paths/transverse.py)。
+
+[Physical separation in the second phase](SecondSeparation.md) excludes close conjugate rows of distinct chains at small loss by a transverse derivative estimate and the arithmetic of the phase classes.
+
 [最大压力的有限化](FiniteProfiles.md)给出一个只依赖于种子的行数上界。在共轭轨道互不重合的类中，计算压力上确界只需有限个紧集上的多项式优化，给定代数的第一相位后该值也是实代数数。证明还把接近等号时的全部小尾之和控制在压力亏损以内。
 
 [Finite profiles](FiniteProfiles.md) reduces the supremum over separate orbits and arbitrary summable columns to finitely many compact polynomial problems. It gives a linear bound for the small tails in terms of the pressure deficit.
