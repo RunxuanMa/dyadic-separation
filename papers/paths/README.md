@@ -324,9 +324,9 @@ $$
 $$
  J(n)+V(n)+\frac{r^2 L(n)}{c'_\epsilon n^{(7-\epsilon)/2}}\ge r .
 $$
-在同一子序列上若真跳跃和竖直下折的合计数有界，有限下折就必须承担至少 $n^{7/2-o(1)}$ 量级的总斜率降幅。当前尚不能排除这一情形。
+这一估计本身允许真跳跃和竖直下折的合计数沿子列有界。后续[论文 VII](../turns/paperVII-zh.pdf) 在固定中央孔的面积带上逐个定位连续平方根折点，证明 $V(n)\to\infty$，由此排除了该情形。[论证与核验](../turns/README.md)同时列出首段连续损失和真跳幅的范围。
 
-[Three lattice phases](PhaseRigidity.md) gives a linear rigidity estimate, including values modulo the lattice. With [resonant turns](ResonantTurns.md) it yields $J(n)+K(n)\gg\sqrt n$ for every sufficiently large integer, a uniform distribution error of exact order $n^{-1/3}$ for supporting slopes and $\Theta(n^{1/3})$ arithmetic groups of contacts. These bounds do not yet separate genuine jumps from continuous turns for general populations.
+[Three lattice phases](PhaseRigidity.md) gives a linear rigidity estimate, including values modulo the lattice. With [resonant turns](ResonantTurns.md) it yields $J(n)+K(n)\gg\sqrt n$ for every sufficiently large integer, a uniform distribution error of exact order $n^{-1/3}$ for supporting slopes and $\Theta(n^{1/3})$ arithmetic groups of contacts. [Paper VII](../turns/paperVII.pdf) separately proves $V(n)\to\infty$, and hence $K(n)\to\infty$, through all integers. The all-population divergence of the genuine jump count $J(n)$ remains open.
 
 ## 空洞边缘的接触力
 

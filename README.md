@@ -2,9 +2,9 @@
 
 Runxuan Ma · Research manuscripts · 研究稿
 
-The starting problem is to maximize the sum of pairwise Euclidean distances in a square as the required minimum separation increases. Papers I and II give exact examples and a general theory. Papers III and IV study the geometry of the feasible packings. Paper V returns to the global maximum at large populations. Paper VI proves a square-root lower bound on the number of genuine jumps along an explicit sequence.
+The starting problem is to maximize the sum of pairwise Euclidean distances in a square as the required minimum separation increases. Papers I and II give exact examples and a general theory. Papers III and IV study the geometry of the feasible packings. Paper V returns to the global maximum at large populations. Paper VI proves a square-root lower bound on the number of genuine jumps along an explicit sequence. Paper VII locates continuous square-root turns for every sufficiently large population and proves that their number tends to infinity.
 
-本系列从正方形内的距离和最大化出发。论文 I 与 II 给出精确分类和一般理论。论文 III 研究固定容器内完全卡塞的构型数量与密度，论文 IV 研究近最密堆积。论文 V 利用这些几何问题中发展出的工具，研究大点数下全局最优值的跳跃和连续下折。论文 VI 沿显式点数序列证明真跳跃次数的平方根下界。
+本系列从正方形内的距离和最大化出发。论文 I 与 II 给出精确分类和一般理论。论文 III 研究固定容器内完全卡塞的构型数量与密度，论文 IV 研究近最密堆积。论文 V 利用这些几何问题中发展出的工具，研究大点数下全局最优值的跳跃和连续下折。论文 VI 沿显式点数序列证明真跳跃次数的平方根下界。论文 VII 对每个充分大的点数定位连续平方根折点，证明这类折点的数目趋于无穷。
 
 | Paper · 论文 | English | 中文 |
 |:--|:--|:--|
@@ -14,10 +14,11 @@ The starting problem is to maximize the sum of pairwise Euclidean distances in a
 | IV | [A sharp boundary term and stability for point packings in a square](papers/surface/paperIV.pdf) · [TeX](papers/surface/paperIV.tex) | [正方形内点堆积的尖锐边界项与稳定性](papers/surface/paperIV-zh.pdf) · [TeX](papers/surface/paperIV-zh.tex) |
 | V | [Jumps and Downward Turns in the Maximum Distance Sum in a Square](papers/jumps/paperV.pdf) · [TeX](papers/jumps/paperV.tex) | [正方形内最大距离和的跳跃与向下折点](papers/jumps/paperV-zh.pdf) · [TeX](papers/jumps/paperV-zh.tex) |
 | VI | [Many Jumps of the Maximum Distance Sum in a Square](papers/paths/paperVI.pdf) · [TeX](papers/paths/paperVI.tex) | [正方形内最大距离和的多次跳跃](papers/paths/paperVI-zh.pdf) · [TeX](papers/paths/paperVI-zh.tex) |
+| VII | [Square-Root Singularities of the Maximum Distance Sum in a Square for Every Large Population](papers/turns/paperVII.pdf) · [TeX](papers/turns/paperVII.tex) | [正方形内最大距离和的平方根奇异性](papers/turns/paperVII-zh.pdf) · [TeX](papers/turns/paperVII-zh.tex) |
 
-Each pair of editions shares the formulas in [Paper V's source](papers/jumps/paperV-body.tex) or [Paper VI's source](papers/paths/paperVI-body.tex). The [build instructions](#building-the-manuscripts) cover the six papers, two supplements and three research notes. In both languages the author declares no relevant financial or non-financial competing interests. Manuscripts and supplements distinguish written proofs from computational checks and Lean results. See the [verification record](VERIFICATION.md).
+Both editions of each of [Paper V](papers/jumps/paperV-body.tex), [Paper VI](papers/paths/paperVI-body.tex) and [Paper VII](papers/turns/paperVII-body.tex) share a common source for all equations. The [build instructions](#building-the-manuscripts) cover the seven papers, two supplements and three research notes. In both languages the author declares no relevant financial or non-financial competing interests. Manuscripts and supplements distinguish written proofs from computational checks and Lean results. See the [verification record](VERIFICATION.md).
 
-论文 V 和 VI 各自的两个版本均共用正文源码。六篇论文、两份补充材料和三份研究札记均提供中英文 PDF 与源码。作者声明无与论文相关的经济或非经济利益冲突。解析论证、有限计算和 Lean 证明的范围见[核验记录](VERIFICATION.md)。
+论文 V、VI 和 VII 各自的两个版本均共用正文源码。七篇论文、两份补充材料和三份研究札记均提供中英文 PDF 与源码。作者声明无与论文相关的经济或非经济利益冲突。解析论证、有限计算和 Lean 证明的范围见[核验记录](VERIFICATION.md)。
 
 | Supplements and notes · 补充材料与札记 | English | 中文 |
 |:--|:--|:--|
@@ -39,7 +40,7 @@ The linear coefficient is sharp along a sequence. [Boundary estimates](papers/sq
 
 ## Jumps and continuous turns · 跳跃问题进展
 
-Let $J(n)$ count interior spacings with a strict right drop of the optimal value, and $K(n)$ count continuous downward turns, including an infinite negative right derivative.
+Let $J(n)$ count interior spacings with a strict right drop of the optimal value, and $K(n)$ count continuous downward turns, including an infinite negative right derivative. Write $V(n)\le K(n)$ for the continuous turns with right derivative $-\infty$.
 
 | Question · 问题 | Status · 结论 |
 |:--|:--|
@@ -47,13 +48,20 @@ Let $J(n)$ count interior spacings with a strict right drop of the optimal value
 | How frequently can jumps be guaranteed? · 有跳点数的分布如何？ | [Nine orbits · 九条数列](papers/paths/NineOrbits.md) give an integer with $J(n)\ge1$ in every sufficiently large $(X,1.63722 X)$ and one with $J(n)\ge c\sqrt n$ in $(X,2.32802 X)$. 自然密度仍未知。 |
 | How many jumps and downward turns occur together? · 两类事件的总数如何增长？ | [Analytic estimate](papers/paths/PhaseRigidity.md) $J(n)+K(n)\gg\sqrt n$ for every sufficiently large $n$. The [Lean bound](papers/square/FiniteProof.md) has exponent $1/4$. **对所有充分大的点数成立。** |
 | Can a single population have arbitrarily many different jump spacings as $n$ varies? · 同一点数下的真跳跃次数能否任意大？ | **Yes · 是。** [Paper VI](papers/paths/paperVI.pdf) gives $J(n)\ge c\sqrt n$ on the same parameter-39 sequence. |
-| Does $J(n)\to\infty$ through all populations? Is $K(n)$ unbounded? · 是否所有大点数的跳跃次数均趋于无穷？下折点数是否无界？ | Both remain open. 两者仍未解决。 |
+| Do continuous downward turns proliferate through all populations? · 连续下折点数是否沿全部整数趋于无穷？ | **Yes · 是。** [Paper VII](papers/turns/paperVII.pdf) proves $V(n)\to\infty$ and hence $K(n)\to\infty$. [中文稿](papers/turns/paperVII-zh.pdf)给出每个充分大点数的平方根折点。 |
+| Does $J(n)\to\infty$ through all populations? · 真跳跃次数是否沿全部整数趋于无穷？ | **Open · 待解决。** The growth rate of $V(n)$ is also open. $V(n)$ 的定量增长率也待确定。 |
 
 [Proof and replay guide · 证明及核验说明](papers/paths/README.md) · [Full loss decomposition · 全窗口损失分解](papers/paths/WholePeak.md)
 
 For $M+\sqrt3 k=(3+4\sqrt3)(2+\sqrt3)^{2j}$ and $n=(M+1)(k+1)/2$, the proof gives $\Theta(k)$ distinct interior jumps larger than $300/k$ in a window of width $\Theta(k^{-8})$ for all sufficiently large $j$. The [high endpoint](papers/paths/Endpoint.md) itself is a [point of continuity](papers/paths/LowPeak.md). These are research proofs with finite certificates. End-to-end Lean verification remains open.
 
 沿同一条 Pell 序列，充分大的每一项都有 $\Theta(k)$ 个跳幅大于 $300/k$ 的跳点集中在宽度为 $\Theta(k^{-8})$ 的区间内。整个高峰窗口内，跳幅之和趋于大于 $5.7$ 的常数，最大跳幅为 $\Theta(k^{-1})$，连续损失趋于零。高峰类最大间距 $b$ 本身是连续点。证明包含有限计算证书，尚未全部形式化。
+
+[Paper VII · Proofs and checks · 论文 VII 证明与核验](papers/turns/README.md)
+
+Fix any positive integer $r$. For every sufficiently large $n$, there are $r$ disjoint jump-free intervals of length comparable to $n^{-2}$ in a fixed near-saturation band with a central hole. Each contains a spacing $1/m$ at which every optimizer has deletion depth one. At fixed $n,m$ the loss for an increment $h\downarrow0$ is asymptotic to $A_{n,m}\sqrt h$ with $A_{n,m}\asymp n^2$. Uniform two-sided bounds hold throughout the short right window. On the larger first compression interval the total jump loss is $o(n)$.
+
+任给正整数 $r$，每个充分大的 $n$ 都有 $r$ 个互不相交的无跳区间，区间长度与 $n^{-2}$ 同阶。每段都包含一个整数倒数 $1/m$，该处每个最优者的删除深度均为一。固定 $n,m$ 时，右侧损失的首项为 $A_{n,m}\sqrt h$，系数与 $n^2$ 同阶。整个短右窗有一致双边估计。延伸到第一段压缩，连续下降承担首阶损失，累计真跳幅为 $o(n)$。真跳点的归一化参数若有聚点，只能是 $1/4$ 或 $1$。
 
 A disappearing feasible component causes a jump only if no globally maximizing configuration is accessible from larger spacings. The [rigid-cell construction](papers/square/CentralRoom.md) illustrates why counting jammed arrangements alone does not determine the global jump count. Paper V's distribution law weights events by widths of supporting slope intervals.
 
@@ -297,7 +305,7 @@ The [proof index](papers/polytopes/AUDIT.md#numbered-results-in-sections-15) cov
 
 Run the following commands from the repository root using TeX Live with pdfLaTeX, XeLaTeX, Latin Modern, Noto Serif CJK SC, Noto Sans CJK SC, DejaVu Sans Mono, TikZ and the standard LaTeX packages. The [Paper III instructions](papers/jamming/README.md) also cover its BibTeX files and figure sources.
 
-在仓库根目录运行下列命令。论文 IV 的两版各自含图。论文 V 和 VI 的两个入口各与相应的正文源码放在同一目录。两份四次根札记共用图形源码，保留原中文 PDF 名称。编译文稿不会运行证明程序。
+在仓库根目录运行下列命令。论文 IV 的两版各自含图。论文 V、VI 和 VII 的两个入口各与相应的正文源码放在同一目录。两份四次根札记共用图形源码，保留原中文 PDF 名称。编译文稿不会运行证明程序。
 
 ```bash
 bash scripts/papers.sh
@@ -316,7 +324,8 @@ bash scripts/papers.sh
   for src in papers/square/{UnitSquareDistances-zh,OnlineResource1-zh,TwelveSites-zh,SquareJumps,SquareJumps-zh}.tex \
              papers/polytopes/SeparationPolytopes-zh.tex \
              papers/surface/paperIV{,-zh}.tex papers/jumps/paperV{,-zh}.tex \
-             papers/paths/{paperVI,phase-rigidity}{,-zh}.tex; do
+             papers/paths/{paperVI,phase-rigidity}{,-zh}.tex \
+             papers/turns/paperVII{,-zh}.tex; do
     build_tex xelatex "$src"
   done
   for stem in SquareFourthLean SquareFourthLean-en; do

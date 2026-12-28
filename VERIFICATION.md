@@ -1,6 +1,6 @@
 # Verification record
 
-## Papers IV, V and VI proof dependencies
+## Papers IV through VII proof dependencies
 
 The [bilingual index](README.md) links both editions of each paper. The references below identify the underlying arguments and the scope of existing checks. Typesetting either edition runs no mathematical verification.
 
@@ -9,8 +9,13 @@ The [bilingual index](README.md) links both editions of each paper. The referenc
 | IV · [English](papers/surface/paperIV.pdf) · [中文](papers/surface/paperIV-zh.pdf) | The [boundary estimate](papers/square/SquareSurface.md), [orientation and replacement inequalities](papers/square/WallFlux.md), and [global matching](papers/square/SurfaceMatching.md) are written arguments with the finite inequalities documented [below](#defect-exchanges-and-reflected-counts). The [seven staggered families](papers/square/ResidualRows.md) and [four full-row families](papers/square/RowEndpoints.md) concern sufficiently large members. The bound is one-sided. |
 | V · [English](papers/jumps/paperV.pdf) · [中文](papers/jumps/paperV-zh.pdf) | The [joint count](#square-jumps) and weighted distribution have finite-grid proofs in Lean. Section 3 presents an analytic treatment of the distribution. Sections 5–7 use Paper IV, [two peaks](papers/square/TwoPeaks.md), [phase separation](papers/square/PeakSeparation.md), [localization](papers/square/PeakLocalization.md) and [the final comparison](papers/square/InfiniteJumps.md). The [infinite sequence](#infinitely-many-populations-with-jumps) has a written proof with finite checks and a partial Lean development. |
 | VI · [English](papers/paths/paperVI.pdf) · [中文](papers/paths/paperVI-zh.pdf) | The [global competition estimates](papers/paths/MovingPeak.md), [integer certificate](papers/paths/PathBound.md) and [induced rotation](papers/paths/ScoreSteps.md) yield the square-root jump lower bound on a subsequence. The [Lean supplement](papers/paths/lean/README.md) covers the score-cover lemma and implications of the analytic window input. |
+| VII · [English](papers/turns/paperVII.pdf) · [中文](papers/turns/paperVII-zh.pdf) | [Proof and replay guide](papers/turns/README.md). The analytic arguments use exterior matching, contact work and finite displacements. The [row and arithmetic regressions](papers/turns/certificates/audit.py) and [opening checks](papers/turns/certificates/opening.py) use integer and rational arithmetic. No Lean claim. |
 
-论文 IV 的尖锐一次项针对统一上界，端点唯一性结论针对指定族中充分大的成员。论文 V 的分布定理统计支撑斜率的宽度。参数 39 的一列点数给出无穷多个不同的 $n$ 满足 $J(n)>0$。后续[移动窗口证明](papers/paths/MovingPeak.md)对同一序列给出 $J(n)\gg\sqrt n$。$K(n)$ 是否无界仍未解决。论文 IV 至 VI 均未声称全文已由 Lean 验证。
+论文 IV 的尖锐一次项针对统一上界，端点唯一性结论针对指定族中充分大的成员。论文 V 的分布定理统计支撑斜率的宽度。参数 39 的一列点数给出无穷多个不同的 $n$ 满足 $J(n)>0$。后续[移动窗口证明](papers/paths/MovingPeak.md)对同一序列给出 $J(n)\gg\sqrt n$。论文 VII 证明 $V(n)\to\infty$，因而 $K(n)\to\infty$，两者均沿全部正整数成立。$J(n)$ 沿全部整数的发散性仍待解决。论文 IV 至 VII 均未声称全文已由 Lean 验证。
+
+## Square-root turns through all populations
+
+Paper VII, Theorems 1.1 and 1.2, treats continuous turns at inverse integers. The [wall-strip proof](papers/turns/proofs/PinnedStrip.md) handles both parities, including a possible exceptional column above a short bottom row. The [lower bound](papers/turns/proofs/ForcedStrip.md) and [finite opening](papers/turns/proofs/UniformOpening.md) are uniform on a short window. [The first profile](papers/turns/proofs/FrontCost.md) and [the two-wing argument](papers/turns/proofs/FrontStress.md) give Theorem 6.1 on cumulative losses. The two possible limiting jump parameters are necessary conditions. See the [audit and replay instructions](papers/turns/README.md) for the scope of each check.
 
 ## Many genuine jumps on one grid
 

@@ -1,0 +1,695 @@
+% Source for both editions. Compile paperVII.tex or paperVII-zh.tex with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[no-math]{fontspec}
+\ifzh
+  \long\def\bi#1#2{#2}
+  \setmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]
+  \setsansfont{Noto Sans CJK SC}
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip=0pt plus 1pt
+  \linespread{1.11}
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\figurename}{图}
+\else
+  \long\def\bi#1#2{#1}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \linespread{1.04}
+\fi
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,booktabs,titlesec,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{163653}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{rust}{HTML}{A0442C}
+\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{muted}{HTML}{526A7B}
+\def\papertitle{\bi{Square-Root Singularities of the Maximum Distance Sum in a Square for Every Large Population}{正方形内最大距离和的平方根奇异性}}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Runxuan Ma},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}\bi{Square-root singularities in a square}{正方形内最大距离和的平方根奇异性}}
+\fancyhead[R]{\sffamily\small\color{muted}Runxuan Ma}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\newtheoremstyle{geo}{8pt}{6pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{geo}
+\newtheorem{theorem}{\bi{Theorem}{定理}}[section]
+\newtheorem{lemma}[theorem]{\bi{Lemma}{引理}}
+\newtheorem{prop}[theorem]{\bi{Proposition}{命题}}
+\newtheorem{corollary}[theorem]{\bi{Corollary}{推论}}
+\newtheorem{inputlemma}[theorem]{\bi{Supplementary lemma}{补充引理}}
+\renewcommand{\proofname}{\bi{Proof}{证明}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\repo}{https://github.com/RunxuanMa/dyadic-separation}
+\newcommand{\pp}[1]{\href{\repo/blob/main/papers/turns/proofs/#1.md}{\textsf{#1}}}
+\newcommand{\note}[1]{\href{\repo/blob/main/papers/paths/#1.md}{\textsf{#1}}}
+\newcommand{\sq}[1]{\href{\repo/blob/main/papers/square/#1.md}{\textsf{#1}}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\bfseries\color{ink}#1}\quad}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\bcal}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\urlstyle{same}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}\bfseries Paper VII \enspace / \enspace
+\bi{Research manuscript}{中文稿}\hfill\bi{Discrete geometry}{离散几何}}\par
+\vspace{4pt}{\color{accent}\hrule height 1.1pt}\vspace{12pt}
+\noindent{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+\bi{Square-Root Singularities of the Maximum\\Distance Sum in a Square for Every\\Large Population}{正方形内最大距离和的平方根奇异性\\[2pt]{\fontsize{15}{19}\selectfont 对所有充分大的点数成立的计数定理}}\par}
+\medskip
+\noindent{\large Runxuan Ma}\qquad\bi{Independent researcher, Sydney, Australia}{独立研究者，澳大利亚悉尼}\par
+\smallskip
+\topic{\bi{Abstract.}{摘要。}}
+\bi{We maximize the sum of pairwise distances among $n$ points of a unit square subject to a minimum separation $t$. For each fixed $r$, every sufficiently large $n$ has at least $r$ distinct interior separations $1/m$ where the maximum is continuous with right derivative $-\infty$. The loss at $1/m+h$ is asymptotic to $A_{n,m}\sqrt h$ with $A_{n,m}\asymp n^2$. Each such point lies in a jump-free interval of length comparable to $n^{-2}$, with uniform square-root bounds on the side of increasing separation. To compare all competitors we retain their free boundary while replacing the exterior array. The resulting displacement limits exclude vertical self-stress. We also determine the first compression profile and prove that its cumulative jump loss is $o(n)$.}
+{在单位正方形内放置 $n$ 个点，要求最小间距至少为 $t$，并最大化点对距离和。任给正整数 $r$，对每个充分大的 $n$，至少有 $r$ 个不同的内部间距 $1/m$，使最大值连续且右导数为负无穷。从折点将间距增至 $1/m+h$ 时，损失渐近于 $A_{n,m}\sqrt h$，其中 $A_{n,m}\asymp n^2$。每个折点都位于长度与 $n^{-2}$ 同阶的无跳区间内，在间距增大的一侧，损失满足一致的平方根上下界。通过保留中央孔的原有自由边层并置换外围阵列，我们比较全部竞争构型，再用所得位移极限排除竖向自应力。本文还确定第一段压缩的得分曲线，并证明累计跳幅为 $o(n)$。}
+\par\smallskip
+\noindent{\small\textbf{\bi{Keywords}{关键词}}\quad
+\bi{distance sum, separation, triangular lattice, contact forces}{距离和，最小间距，三角格，接触力}\qquad
+\textbf{MSC 2020}\quad 52C15, 52C35, 90C26}\par
+
+\section{\bi{The count and the local law}{折点计数与局部规律}}\label{sec:main}
+\bi{Put $Q=[0,1]^2$. For $x\in Q^n$ define}
+{令 $Q=[0,1]^2$。对 $x\in Q^n$ 定义}
+\[
+ S(x)=\sum_{i<j}|x_i-x_j|,\quad
+ \delta(x)=\min_{i<j}|x_i-x_j|,\quad
+ T_n=\max_x\delta(x),\quad F_n(t)=\max_{\delta(x)\ge t}S(x).
+\]
+\bi{We count distinct values of $t$ in $(0,T_n)$. A jump means $F_n(t)>F_n(t+)$. At a continuous downward turn $F'_{n,-}(t)>F'_{n,+}(t)$, with both derivatives taken in the direction of increasing $t$. Write $J(n),K(n)$ for these counts and $V(n)$ for the turns with $F'_{n,+}(t)=-\infty$, following Paper V \cite{V}.}
+{只计 $(0,T_n)$ 内不同的间距。真跳点满足 $F_n(t)>F_n(t+)$。连续向下折点满足 $F'_{n,-}(t)>F'_{n,+}(t)$，左右导数均按 $t$ 增大的方向计算。沿用论文 V \cite{V} 的记号，分别记这两类数目为 $J(n),K(n)$，另记右导数为负无穷的连续下折点数为 $V(n)$。}
+
+\begin{theorem}\label{th:all}
+\bi{Through the full sequence of integers,}
+{当 $n$ 沿全部正整数趋于无穷时，}
+\[
+ \lim_{n\to\infty} V(n)=\lim_{n\to\infty} K(n)=+\infty .
+\]
+\bi{In fact let $\alpha=\sqrt3/2$. There is $\delta_0>0$ such that for every $1-\delta_0<a_0<a_1<1$ and every fixed positive integer $r$, each sufficiently large $n$ has $r$ distinct integers $m$ with $a_0<\alpha n/m^2<a_1$ and}
+{具体地，令 $\alpha=\sqrt3/2$。存在 $\delta_0>0$，使得任取 $1-\delta_0<a_0<a_1<1$ 和固定正整数 $r$，对每个充分大的 $n$ 均有 $r$ 个不同整数 $m$ 满足 $a_0<\alpha n/m^2<a_1$，且}
+\begin{equation}\label{eq:jet}
+ F_n(1/m)-F_n(1/m+h)=A_{n,m}\sqrt h+o_{n,m}(\sqrt h),
+ \qquad A_{n,m}\asymp_{a_0,a_1,r}n^2 .
+\end{equation}
+\bi{Here $h\downarrow0$ with $n,m$ fixed. The $r$ turns lie in disjoint jump-free intervals of lengths comparable to $n^{-2}$ in the same band.}
+{这里固定 $n,m$ 后令 $h\downarrow0$。这 $r$ 个折点分别位于同一面积带内互不相交的无跳区间中，区间长度与 $n^{-2}$ 同阶。}
+\end{theorem}
+
+\bi{Paper V proved $J(n)+K(n)\gg n^{1/4}$. The three-direction estimate \cite{phase} raises the joint bound to $\gg\sqrt n$. Paper VI \cite{VI} separates out true jumps along a sequence approaching the packing endpoint. A joint count gives no lower bound on either summand on its own. Here we exhibit continuous turns for every large $n$ at an area fraction bounded away from one. The construction fixes $r$ before choosing $n$ and gives no power-law rate for $V(n)$.}
+{论文 V 证明了 $J(n)+K(n)\gg n^{1/4}$，三个方向的刚性估计 \cite{phase} 将联合下界提高到 $\gg\sqrt n$。论文 VI \cite{VI} 在趋近装填极限的数列上分离出真跳跃。要单独估计连续折点，需要确定下降过程中的连续性。本文对每个大点数都在与一保持固定距离的面积比例内找到连续折点。构造先固定 $r$ 再取 $n$，尚未确定 $V(n)$ 的幂次增长率。}
+
+\subsection{\bi{An integer width with a small height surplus}{整数宽度与微小的高度余量}}
+\bi{Scale a configuration by $\ell=1/t$. Physical sites $X_i=\ell x_i$ now have unit minimum separation in $[0,\ell]^2$. The score is always $S_\ell(X)=S(X/\ell)$. Put $s=\sqrt3$ and fix}
+{将构型放大 $\ell=1/t$ 倍。物理点 $X_i=\ell x_i$ 在 $[0,\ell]^2$ 内，最小间距下限为一。得分始终用 $S_\ell(X)=S(X/\ell)$。记 $s=\sqrt3$，固定}
+\begin{equation}\label{eq:data}
+ \begin{gathered}
+  m,k,n\in\mathbb N,\quad g=m-\alpha k,\quad
+ 0<c_0\le mg\le C_0,\quad a_m=\alpha n/m^2\in I=[a_0,a_1],\\
+ \ell=m-\sigma,\quad E=2\sigma/g^2,\qquad t_m(E)=(m-Eg^2/2)^{-1}.
+ \end{gathered}
+\end{equation}
+\bi{The constants below may depend on $I,c_0,C_0$. All estimates hold for sufficiently large $m$. The reference labels are $(i/2,\alpha j)$ with $0\le i\le2m$, $0\le j\le k$, $i+j$ of one parity. An interchange of axes and the parity may depend on the optimizer.}
+{以下常数可依赖 $I,c_0,C_0$，估计均对充分大的 $m$ 成立。参照标号为 $(i/2,\alpha j)$，其中 $0\le i\le2m$，$0\le j\le k$，$i+j$ 取同一奇偶性。允许依最优者选择轴序和奇偶性。}
+
+\begin{theorem}\label{th:local}
+\bi{For some $0<\lambda<1/8$ the interval}
+{存在 $0<\lambda<1/8$，使得区间}
+\[
+ [t_-,t_+]=[(m+\lambda g^2)^{-1},(m-\lambda g^2)^{-1}]
+ \subset (0,T_n),\qquad t_0=1/m
+\]
+\bi{contains no jump. Its only turn with infinite right slope in absolute value is $t_0$. Every maximizer at $t_0$ has deletion depth one in the sense of Paper II \cite{II}. Equation \eqref{eq:jet} holds with $A_{n,m}\asymp n^2$, and uniformly}
+{内没有真跳跃。右导数为负无穷的折点恰有 $t_0$ 一处。在 $t_0$ 的每个最优者都具有论文 II \cite{II} 所定义的删除深度一。式 \eqref{eq:jet} 成立，$A_{n,m}\asymp n^2$，并且一致地有}
+\begin{equation}\label{eq:uniform}
+ F_n(t_-)-F_n(t_0)=o(n),\qquad
+ F_n(t_0)-F_n(t_0+h)\asymp n^2\sqrt h\quad(0<h\le t_+-t_0).
+\end{equation}
+\bi{In physical coordinates every maximizer at $t_0$ admits a displacement of sup norm $O(\sqrt\sigma)$ into a unit-separated configuration in $[0,m-\sigma]^2$ for $0<\sigma\le\lambda g^2$.}
+{在物理坐标中，任一 $t_0$ 处的最优者均可通过最大位移 $O(\sqrt\sigma)$ 变为 $[0,m-\sigma]^2$ 内的单位分离构型，其中 $0<\sigma\le\lambda g^2$。}
+\end{theorem}
+
+\begin{proof}[\bi{Proof of Theorem~\ref{th:all} from Theorem~\ref{th:local}}{由定理~\ref{th:local} 推出定理~\ref{th:all}}]
+\bi{Reserve a closed subinterval strictly inside $I$. The corresponding integers $m$ fill an interval of length $\asymp_I\sqrt n$. Split it into $r$ blocks of consecutive integers of lengths $L\gg_I\sqrt n/r$. Set $\theta=2/\sqrt3$. Consecutive convergent denominators of $\theta$ have bounded ratio, since $|4q^2-3p^2|\ge1$ gives $|\theta-p/q|\gg q^{-2}$ near $\theta$. The largest such denominator $q\le L$ satisfies $q\gg L$.}
+{在 $I$ 内部预留一个非退化闭子区间。相应的整数 $m$ 占有长度 $\asymp_I\sqrt n$ 的区间。将它分成 $r$ 个连续整数块，每块长 $L\gg_I\sqrt n/r$。取 $\theta=2/\sqrt3$。由 $|4q^2-3p^2|\ge1$，在 $\theta$ 附近有 $|\theta-p/q|\gg q^{-2}$，故 $\theta$ 的相邻连分数收敛分母之比有界。取不超过 $L$ 的最大收敛分母 $q$，则 $q\gg L$。}
+
+\bi{Within each block the first $q$ multiples of $\theta$ modulo one lie within circular distance $1/q$ of a translated $q$-grid, term by term. Take a grid point between $2/q$ and $3/q$. For the associated $m$ set $k=\lfloor\theta m\rfloor$. Then $0<g\le4\alpha/q$ and $4g(m+\alpha k)$ is a positive integer. Thus $1/8<mg\le C_I r$. Apply Theorem~\ref{th:local} with these fixed bounds. Each interval has length $2\lambda g^2/(m^2-\lambda^2 g^4)\asymp_{I,r}n^{-2}$, whereas distinct centers differ by at least $c_I/n$. The reserved margin keeps all intervals inside the band $a_0<\alpha nt^2<a_1$.}
+{在每一块中，前 $q$ 个 $\theta m$ 的小数部分与平移后的 $q$ 等分网逐项相差至多 $1/q$（圆周距离）。取 $2/q$ 与 $3/q$ 之间的一个网点，对相应的 $m$ 取 $k=\lfloor\theta m\rfloor$。于是 $0<g\le4\alpha/q$，且 $4g(m+\alpha k)$ 为正整数。因此 $1/8<mg\le C_I r$。以这些固定界应用定理~\ref{th:local}。每个区间长 $2\lambda g^2/(m^2-\lambda^2g^4)\asymp_{I,r}n^{-2}$，不同中心相距至少 $c_I/n$，预留余量保证全部区间落在 $a_0<\alpha nt^2<a_1$ 内。}
+\end{proof}
+\bi{The proof of Theorem~\ref{th:local} occupies Sections~\ref{sec:bulk}--\ref{sec:lift}. Section~\ref{sec:profile} extends the analysis to $0\le E\le1$. Detailed geometric proofs are linked at their points of use and form part of the argument \cite{guide}.}
+{定理~\ref{th:local} 的证明见第~\ref{sec:bulk} 至~\ref{sec:lift} 节。第~\ref{sec:profile} 节将分析延伸到 $0\le E\le1$。正文各处链接的详细几何证明属于论证的一部分 \cite{guide}。}
+
+\section{\bi{A comparison over all packings}{对全部堆积的比较}}\label{sec:bulk}
+\bi{The delicate scale is $n$. Moving the outer rows by $O(1/m)$ in physical units can change the score by this amount. Replacing the edge of the central hole by a fresh lattice can also cost order $n$. We therefore keep the old sites along this edge while changing the exterior.}
+{关键的得分尺度为 $n$。在物理坐标中将外围各排移动 $O(1/m)$，就能使得分改变这一量级。将中央孔边缘换成一张新格网也可能付出同阶代价。因此我们在改动外围时保留原有的孔边层。}
+
+\subsection{\bi{Geometric inputs}{几何准备}}
+\bi{Let $a=\alpha n/\ell^2$. Among probability densities $0\le\rho\le 1/a$ on $Q$, let $\rho_a$ maximize $\EE(\rho)=\iint |x-y|\rho(x)\rho(y)\dif x\dif y$. Write}
+{令 $a=\alpha n/\ell^2$。在 $Q$ 上满足 $0\le\rho\le 1/a$ 的概率密度中，取使 $\EE(\rho)=\iint |x-y|\rho(x)\rho(y)\dif x\dif y$ 最大的 $\rho_a$。记}
+\[
+ V_a(x)=\int_Q |x-y|\rho_a(y)\dif y,\quad
+ \rho_a=a^{-1}\one_{\{V_a>\tau_a\}},\qquad K_a=\{V_a\le\tau_a\}\cap Q .
+\]
+\bi{The threshold identity follows by first variation. The potential is symmetric under the square group, uniformly strongly convex and $C^2$. Indeed the Hessian kernel is bounded by inverse distance, and the mass outside any sufficiently thin strip is bounded below. As $a$ increases to one the convex hole $K_a$ shrinks to the center. On our compact band the boundary is smooth of class $C^2$ with strictly positive curvature. We use \sq{PopulationThreshold} and \note{WeightedSurface}, \S1, for these facts and the central disk free of sites in every maximizer \cite{surface}.}
+{阈值等式来自一阶变分。势函数具有正方形的全部对称性，一致强凸且属于 $C^2$ 类。其 Hessian 核受倒距离控制，且任一足够窄的条带外的质量有正下界。当 $a$ 增至一，凸孔 $K_a$ 收缩到方心。在所取紧带内，孔边界为严格正曲率的 $C^2$ 曲线。上述性质以及每个最优者均有中央空盘的结论见 \sq{PopulationThreshold} 和 \note{WeightedSurface} 第 1 节 \cite{surface}。}
+
+\bi{With $B_a$ the integral of $(V_a-\tau_a)_+$ along one side, put}
+{记 $B_a$ 为 $(V_a-\tau_a)_+$ 沿一条边的积分，置}
+\[
+ \bcal_n(\ell)=\tfrac12 n^2\EE(\rho_a)+n(1+1/s)\ell B_a,\qquad
+ d=1+\big((\bcal_n(\ell)-S_\ell(X))/n\big)_+ .
+\]
+\bi{The weighted packing estimate gives $S_\ell\le\bcal_n+O(n)$. At $|\sigma|=O(g^2)$ with $\limsup E<1$, the reverse inequality up to $O(n)$ holds at a competitor. For $\sigma\le0$ lift the upper half of the reference array by $g$. For $\sigma>0$ put $b=\sqrt{2\sigma-\sigma^2}$, $\Delta=g-\sigma$. On rows $j\le\lfloor k/2\rfloor$ give sites with $i/(2m)\le j/(2m)+m^{-1/2}$ displacement $(0,b)$ and the rest $(-\sigma,0)$. Reverse centrally for the upper half, subtracting the lower displacement from $(-\sigma,\Delta)$.}
+{带权堆积估计给出 $S_\ell\le\bcal_n+O(n)$。当 $|\sigma|=O(g^2)$ 且 $\limsup E<1$，可构造得分至少为 $\bcal_n-O(n)$ 的竞争者。若 $\sigma\le0$，将上半网抬高 $g$。若 $\sigma>0$，令 $b=\sqrt{2\sigma-\sigma^2}$，$\Delta=g-\sigma$。在 $j\le\lfloor k/2\rfloor$ 的各排将 $i/(2m)\le j/(2m)+m^{-1/2}$ 的点移动 $(0,b)$，其余点移动 $(-\sigma,0)$。上半区按中心反转的标号计算，再从 $(-\sigma,\Delta)$ 中减去相应位移。}
+
+\bi{A horizontal step across the cut has squared length $(1-\sigma)^2+b^2=1$. Diagonal transitions gain height, and $b\le\Delta$ keeps the middle interface feasible. Choosing the $n$ highest potential labels gives the comparison by the cell estimate of \note{OuterResonance}, \S4 and \note{BendingScore}, \S6. Thus $d=O(1)$ for all optimizers.}
+{穿过切口的横步长平方为 $(1-\sigma)^2+b^2=1$。斜步过渡时高度增加，中央接缝由 $b\le\Delta$ 保证可行。选取势最高的 $n$ 个标号，应用 \note{OuterResonance} 第 4 节与 \note{BendingScore} 第 6 节的胞估计即得比较。因此每个最优者均有 $d=O(1)$。}
+
+\bi{Take a subsequence on which $a_m\to a_*$ and $mg\to G$. Write $K=K_{a_*}$. For bounded $d$ we need three consequences of the geometric estimates in \cite{phase,surface}.}
+{取子列使 $a_m\to a_*$、$mg\to G$，写 $K=K_{a_*}$。对有界的 $d$，以下使用 \cite{phase,surface} 的三个几何推论。}
+\begin{enumerate}
+\item \bi{On relative compact subsets of $Q\setminus K$, the sites match one parity of the grid with bounded total squared physical error and boundedly many omissions on each side. Away from a locally finite exceptional set the matching is complete with error $O(1/m)$. See \note{BandWork}, \S6 and \pp{Inputs}, \S1, including $\ell>m$.}
+{在 $Q\setminus K$ 的相对紧集上，实际点与某一奇偶类格点匹配，物理误差平方和有界，两边未配数均有界。除局部有限个例外点外，匹配完整且误差为 $O(1/m)$。见 \note{BandWork} 第 6 节和 \pp{Inputs} 第 1 节，其中包括 $\ell>m$ 的情形。}
+\item \bi{At each group of omissions at bounded mutual distance, the number of unmatched labels minus unmatched sites is $q_D\ge0$. Equality restores the local limiting lattice after finite relabelling. This is the plane, half-plane and quadrant comparison of Paper IV \cite{IV}, applied locally with a square-summable tail.}
+{将相距有界的未配项分组。每组未配标号数减未配点数为 $q_D\ge0$。等号时，经有限重排恢复局部极限格。这是论文 IV \cite{IV} 的整平面、半平面和直角比较在平方可和位移尾下的局部应用。}
+\item \bi{Let $\xi$ be physical signed distance to $\ell\partial K_a$, positive outwards. In a fixed tubular neighborhood use a saturated completion and its Delaunay triangles, with $\eta_T$ the longest side minus one. Then}
+{记 $\xi$ 为到 $\ell\partial K_a$ 的带符号物理距离，向孔外为正。在固定管状邻域内取饱和补点及 Delaunay 三角剖分，记 $\eta_T$ 为最长边减一。则}
+\begin{equation}\label{eq:edge}
+ \sum_{\rm old}(-\xi_p)_+ +\sum_{\rm added}(\xi_p)_+
+           +\sum_T(\xi_T)_+\eta_T\le C m .
+\end{equation}
+\bi{The first term includes all sites inside the hole. For the empirical probability $\mu$ we also have $-n\EE(\mu-\rho_a)\le C$. Both follow by keeping the deficit terms in \note{BoundaryStress}, (6)--(7).}
+{第一项包括孔内全部点。对经验概率 $\mu$ 还有 $-n\EE(\mu-\rho_a)\le C$。保留 \note{BoundaryStress} 式 (6)--(7) 中的亏损项即得两式。}
+\end{enumerate}
+
+\subsection{\bi{Patching at the free boundary}{沿自由边拼接}}
+\begin{inputlemma}\label{lem:edge}
+\bi{Suppose $d=O(1)$ with the preceding frame. Suppose a target array of the same parity at $\ell'=m+O(g^2)$ has physical displacement $O(g)$, unit separation, and total truncated cell excess and uncovered area $O(1)$ away from the square walls. Let $W'$ be its bounded limiting displacement divided by $g$. For $X_P=P+gW_P$ let $w$ be a local weak limit of $W$ off $K$. With $W_0=(0,\one_{\{y>1/2\}})$ put}
+{设在上述参考系内 $d=O(1)$。在 $\ell'=m+O(g^2)$ 处取相同奇偶性的单位分离目标网，物理位移为 $O(g)$，离开方形墙后截断胞总超额与未覆盖面积之和为 $O(1)$。记目标位移除以 $g$ 后的有界极限为 $W'$。对 $X_P=P+gW_P$，令 $w$ 为 $W$ 在 $K$ 外的局部弱极限。取 $W_0=(0,\one_{\{y>1/2\}})$，记}
+\[
+ \LL(w)=\int_{Q\setminus K}\nabla V_{a_*}\cdot(W_0-w).
+\]
+\bi{For the piecewise constant targets used here,}
+{对本文使用的分片常数目标，有}
+\begin{equation}\label{eq:patch}
+ \liminf\frac{F_n(1/\ell')-S_\ell(X)}{n}
+ \ \ge\ \frac G\alpha\big(\LL(w)-\LL(W')\big)
+       +\sum_D q_D(V_{a_*}(z_D)-\tau_{a_*}),
+\end{equation}
+\bi{where any finite set of exterior groups with limiting locations $z_D$ may be retained. The integrand in $\LL(w)$ is nonnegative and vanishes almost everywhere only if $w=W_0$ almost everywhere.}
+{其中可保留任意有限个外部组，$z_D$ 为其极限位置。$\LL(w)$ 的被积函数非负，且等号几乎处处成立时 $w=W_0$ 几乎处处成立。}
+\end{inputlemma}
+
+\begin{proof}
+\bi{We give the comparison and specify the detailed estimates in \pp{RegisteredEdge} and \pp{BulkComparison}. On a complete patch separation implies $(e\cdot\Delta W)_-\le g|\Delta W|^2/2$ for all three lattice directions $e$. Triangular interpolation with a cutoff gives $\sum|\Delta W|^2=O(m)$ there. In fact the three projections control the symmetric gradient, and for a compactly supported field $U$,}
+{下面给出比较过程，详细估计见 \pp{RegisteredEdge} 和 \pp{BulkComparison}。在完整小片上，由分离条件，对三个格向 $e$ 均有 $(e\cdot\Delta W)_-\le g|\Delta W|^2/2$。带截断的三角插值给出 $\sum|\Delta W|^2=O(m)$。事实上三个投影控制对称梯度，且对紧支撑场 $U$ 有}
+\begin{equation}\label{eq:korn}
+ \int|\nabla U|^2\le2\int|\operatorname{sym}\nabla U|^2 .
+\end{equation}
+\bi{This follows by integration by parts. Multiplying the $L^1$ estimate for the symmetric gradient by its supremum allows absorption of the term with factor $g$. In the limit $\partial_e(e\cdot w)\ge0$ on almost every line. Finitely many exceptional points on each compact set have null projections in the transverse coordinates.}
+{分部积分即得此式。对称梯度的 $L^1$ 估计乘以上确界，可将含 $g$ 的项吸收到左边。极限中沿几乎每条相应直线有 $\partial_e(e\cdot w)\ge0$。紧集内有限个例外点在横截坐标上的投影为零测集。}
+
+\bi{Write $w=(u,v)$. Below the hole both side walls force $u=0$, and the bottom wall and the two diagonals give $v\ge0$. In the lower left quadrant outside the hole, $u\ge0$. Put $P=|\partial_xV_{a_*}|$, $R=|\partial_yV_{a_*}|$. If $P<sR$, the down-right ray has positive potential derivative, misses the hole by convexity and gives $sv\ge u$. Otherwise a downward ray gives $sv\ge-u$. Near the left wall one can use the down-right ray. Hence $Pu+Rv\ge0$, strictly for nonzero $w$ away from the symmetry axes. Reflections give the claimed sign in the other quadrants, measuring top displacement from the upper wall.}
+{写 $w=(u,v)$。在孔底以下，两侧墙迫使 $u=0$，底墙和两斜向给出 $v\ge0$。孔外左下象限有 $u\ge0$。记 $P=|\partial_xV_{a_*}|$，$R=|\partial_yV_{a_*}|$。若 $P<sR$，右下射线的势导数为正，由凸性避开孔，得到 $sv\ge u$。其余情形沿向下射线得 $sv\ge-u$，靠左墙时可用右下射线。于是 $Pu+Rv\ge0$，在对称轴外对非零 $w$ 严格成立。其余象限用反射，上半区从顶墙度量位移。}
+
+\bi{For the comparison itself fix $\eta>0$. Sample the edge by uniform physical arclength. At dyadic depth $q$ the expected sum of local defects in a box of size comparable to $q$ is summable over scales by \eqref{eq:edge}. Comparing rigid fits on successive overlapping boxes with the prescribed exterior frame gives pointwise matching error $<\epsilon/q$ except on events summable in the dyadic scale (\pp{RegisteredEdge}, Lemma 1). The frame is kept fixed. A fresh phase at each box would change the cost at the order being measured.}
+{比较时先固定 $\eta>0$。按物理弧长均匀取根。在二进制深度 $q$，取边长与 $q$ 同阶的盒，由 \eqref{eq:edge} 其局部缺陷的期望在各尺度可求和。将重叠盒上的刚性拟合逐层与指定的外部参考系比较，除概率可求和的事件外，逐点配对误差小于 $\epsilon/q$（\pp{RegisteredEdge} 引理 1）。在各盒中独立重选相位会改变当前量级的费用，因此全程保留同一参考系。}
+
+\bi{In normal and tangential coordinates choose a graph of depth $H$ through matched boxes. Near-tangential short edges control where its slope must vanish. On retained old sites direct near edges towards increasing normal coordinate, both ways at ties. Move a site towards the hole by the supremum of $C\epsilon/H$ over reachable seam sites. The displacement is nonincreasing along each directed edge, so old distances do not shrink. A crossing step has positive normal projection bounded below outside the discarded arcs. The displacement therefore pays the matching error. Proposition 3 there gives total old displacement at most $\eta m$ and exceptional cost $\le\eta m$ with weight $1+|\xi|$. Its last step transfers a fixed finite choice on each long arc back to the finite square.}
+{在法向和切向坐标中，沿匹配良好的盒选取深度为 $H$ 的图。近切向短边决定图上哪些位置需令斜率为零。对保留的旧点，将近边向法坐标增加的方向定向，相等时双向。将每个点向孔内移动，距离为可达接缝点的 $C\epsilon/H$ 上确界。移动量沿每条有向边不增，因此旧点间距不会缩短。在保留的弧段上，跨缝步的法向投影有正下界，足以补偿配对误差。该文命题 3 给出旧点位移和至多为 $\eta m$，例外区按 $1+|\xi|$ 加权的费用也至多为 $\eta m$。最后一步将每条长弧上的有限选择移回有限方形。}
+
+\bi{Cut off $V_a-\tau_a$ smoothly within an exterior potential band of width $2r$ and retain the whole negative side. Compare the sums of this part by Voronoi cells truncated at radius $1/\sqrt3$. The area excess above $\alpha$ is nonnegative and bounds the first moment. Across the seam take cells by common label. In the transition band the two second moments cancel to $o_r(1)$ by the squared matching bound at fixed $r$. This yields a loss at most $C(\eta+r)+o_r(1)$ in the potential sum and a count error $O(\eta m)+O_r(1)$. Restore the count in a fixed physical band by the hole, deleting on the low side or inserting in a vacant inner strip.}
+{在势差宽 $2r$ 的孔外带内对 $V_a-\tau_a$ 作光滑截断，负侧全部保留。用半径 $1/\sqrt3$ 的截断 Voronoi 胞比较这一部分的和。超过 $\alpha$ 的面积非负并控制一阶矩。跨缝胞按共同标号取舍。在过渡带内，固定 $r$ 后由匹配平方界，两套二阶矩相消至 $o_r(1)$。势和损失至多 $C(\eta+r)+o_r(1)$，点数误差为 $O(\eta m)+O_r(1)$。在孔边固定物理宽度的带中删除低势点，或向孔内空带补点，恢复原点数。}
+
+\bi{For the resulting change $\nu$ of empirical probability, paired transport outside the tube and spreading the remaining sites to their cells give $-n\EE(\nu)\le C(r+\eta^2)+o_r(1)$ by \pp{BulkComparison}, \S3.3. The distance kernel is negative semidefinite on zero-mass measures by projection onto lines. Cauchy--Schwarz bounds the cross term by $C(\sqrt r+\eta)+o_r(1)$ after division of the score by $n$. The uncut exterior now contributes by first variation with factor $G/\alpha$, plus exactly the omitted labels weighted at their limiting locations. Let $\eta,r\downarrow0$, using the sign proved above and bounded convergence for the target. The change of denominator costs $O(n^2|\ell'-\ell|/m)=o(n)$. This proves \eqref{eq:patch}.}
+{设经验概率的改变量为 $\nu$。管外配对运输，其余点铺至各胞，由 \pp{BulkComparison} 第 3.3 节得 $-n\EE(\nu)\le C(r+\eta^2)+o_r(1)$。向直线投影可知距离核在零质量测度上负半定。得分除以 $n$ 后，由 Cauchy--Schwarz 不等式交叉项至多为 $C(\sqrt r+\eta)+o_r(1)$。其余外部部分的一阶变分系数为 $G/\alpha$，另有未配标号在极限位置的加权贡献。令 $\eta,r\downarrow0$，使用上述符号及目标场的有界收敛。更换分母的费用为 $O(n^2|\ell'-\ell|/m)=o(n)$，证得 \eqref{eq:patch}。}
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+\bi{If $E$ stays bounded with $E_+\to0$, all maximizers have complete labels locally off $K$, with locally bounded $W$. Off the middle horizontal line $W\to W_0$ locally uniformly, including at walls and corners. For $\sigma\le0$ the gain over $F_n(1/m)$ is $o(n)$. For fixed $0<E<1$ the loss from $F_n(1/m)$ is at least $c_E n$ for some $c_E>0$.}
+{若 $E$ 有界且 $E_+\to0$，则所有最优者在 $K$ 外局部都有完整标号，$W$ 局部有界。避开中央水平线时 $W\to W_0$ 局部一致，包括墙与角。若 $\sigma\le0$，比 $F_n(1/m)$ 多出的得分为 $o(n)$。若 $0<E<1$ 固定，则相对 $F_n(1/m)$ 的损失至少为 $c_E n$，其中 $c_E>0$。}
+\end{corollary}
+\begin{proof}
+\bi{Use the competitor of Section~\ref{sec:bulk} at the same width. Its limit for $E_+\to0$ is $W_0$. Both terms on the right of \eqref{eq:patch} must vanish. Relabelling the zero-deficit groups gives complete matching with maximum physical error $o(1)$. For $\sigma\le0$ also compare to width $m$ and use monotonicity.}
+{在原边长处用第~\ref{sec:bulk} 节的竞争者。$E_+\to0$ 时它的极限为 $W_0$，故 \eqref{eq:patch} 右边两项均为零。将零缺数组重排，得到最大物理误差 $o(1)$ 的完整匹配。对 $\sigma\le0$ 再与边长 $m$ 比较并用单调性。}
+
+\bi{Here is the upgrade to pointwise control (\pp{NoBubbles}). If $m$ times the physical error is unbounded on a compact set, maximize the error weighted by distance to the artificial boundary in a larger set. Write $M$ for the error there, so $mM\to\infty$ along a subsequence. Zoom to radius $R=1/M$ and divide errors by $M$. On fixed enlarged balls the new field is bounded with bounded $L^2$ norm on the whole limiting domain. By \eqref{eq:korn} the original squared edge differences there sum to $O(M)$, so the limit has nonnegative directional strains. Local $L^1$ compactness follows by expressing the cutoff field as a convolution of its bounded symmetric gradient measure with derivatives of the planar fundamental solution.}
+{下面说明如何得到逐点控制（\pp{NoBubbles}）。若某紧集上物理误差乘 $m$ 无界，在稍大区域内按到人工边界的距离加权取极大点。记该点的物理误差为 $M$，则沿子列 $mM\to\infty$。取尺度 $R=1/M$，将误差除以 $M$。新场在放大后的每个固定球内有界，在整个极限域上 $L^2$ 范数有界。由 \eqref{eq:korn}，原场在这些球内沿边差的平方和为 $O(M)$，故极限的三个方向应变非负。将截断场写成其有界对称梯度测度与平面基本解导数的卷积，得到局部 $L^1$ 紧性。}
+
+\bi{Horizontal monotonicity and square integrability force the horizontal component to vanish, using long rows from the wall on a half-line. Adding the two diagonal inequalities gives vertical monotonicity, hence zero again, with zero extension across a horizontal wall. A fixed positive projection into the interior would persist along $cR$ steps. At each of the last half of these steps one of the two directions at $60^\circ$ has at least half that projection. Parallel disjoint continuations give order $R^2$ nonzero values, contradicting $L^1$ convergence. At a corner the two wall inequalities, one inward diagonal and comparison with adjacent long rows give the same conclusion. This contradicts the normalized maximum. Now repeat the last argument at scale $m$ after subtraction of $W_0$ on each half.}
+{由水平单调性和平方可积性，水平分量为零，半直线情形从墙上的长排出发。两斜向不等式相加得到竖直单调性，跨水平墙补零后同样得零。若某朝内的投影有固定正下界，它会保持 $cR$ 步。在后半段的每一步，转 $60^\circ$ 的两方向中有一个投影至少为原来的一半。沿互不相交的平行射线延伸，得到与 $R^2$ 同阶个非零值，违反 $L^1$ 收敛。在角点用两墙条件、一条朝内斜向和相邻长排比较，结论相同。这与归一化极大值矛盾。最后在每个半区减去 $W_0$，以 $m$ 为尺度重复末步。}
+
+\bi{If at fixed $E>0$ the loss were $o(n)$ on a subsequence, comparison to $m$ would give the same conclusion. In a full-width strip below $K$, $\sup|W|=o(1)$, so the cutoff argument for \eqref{eq:korn} gives $\sum|\Delta W|^2=o(m)$ on a smaller strip. But every long row has $m$ horizontal steps of total horizontal projection at most $m-\sigma$. Each projection is at least $\sqrt{1-g^2(\Delta W_y)^2}$. Thus $\sum_{\rm row}(\Delta W_y)^2\ge E-o(1)$ on order $m$ rows, a contradiction.}
+{若固定 $E>0$ 时某子列损失为 $o(n)$，与 $m$ 比较得到同样的结论。在孔底以下的全宽带内 $\sup|W|=o(1)$，故 \eqref{eq:korn} 的截断论证在稍窄的带内给出 $\sum|\Delta W|^2=o(m)$。然而每个长排有 $m$ 个横步，水平投影之和至多 $m-\sigma$，每步投影至少 $\sqrt{1-g^2(\Delta W_y)^2}$。因此有与 $m$ 同阶个长排各满足 $\sum_{\rm row}(\Delta W_y)^2\ge E-o(1)$，矛盾。}
+\end{proof}
+
+\section{\bi{Vertical reactions and continuity}{竖向反力与连续性}}\label{sec:stress}
+\bi{A nonnegative equilibrium has contact loads $l_{pq}$, outward wall normals $\nu$ and reactions $b_{p,\nu}\ge0$ on active walls, with}
+{非负平衡由接触荷载 $l_{pq}$、活跃墙的外法向 $\nu$ 和反力 $b_{p,\nu}\ge0$ 构成，满足}
+\begin{equation}\label{eq:force}
+ f_p-\sum_q l_{pq}d_{pq}=\sum_\nu b_{p,\nu}\nu,\qquad
+ d_{pq}=X_q-X_p,\quad |d_{pq}|=1 .
+\end{equation}
+\bi{Write $B_x,B_y$ for total reactions at the right and top walls respectively. A self-stress has $f=0$. A force estimate for general $f$ will also control the derivative.}
+{以 $B_x,B_y$ 分别表示右墙和顶墙总反力。自应力指 $f=0$。对一般 $f$ 的力估计还将用于控制导数。}
+
+\begin{lemma}\label{lem:stress}
+\bi{Under the first hypothesis of Corollary~\ref{cor:small}, for all maximizers and all equilibria, $B_y\le C\sum_p|f_p|$.}
+{在推论~\ref{cor:small} 的首个假设下，对所有最优者及全部平衡有 $B_y\le C\sum_p|f_p|$。}
+\end{lemma}
+\begin{proof}
+\bi{Suppose $B_y=1$ and $\sum|f_p|=o(1)$. Every horizontal cut avoiding the sites carries vertical force $1+o(1)$. In unit coordinates put}
+{反设 $B_y=1$ 且 $\sum|f_p|=o(1)$。任意避开点的横截线都传递竖力 $1+o(1)$。在单位坐标中令}
+\[
+ \Sigma_m=\sum_{pq}l_{pq}d_{pq}\otimes d_{pq}\,
+          \HH^1\!\restriction [X_p/\ell,X_q/\ell]
+\]
+\bi{with each contact counted once. The $yy$ mass is $1+o(1)$ by the vertical coordinate test. Take a horizontal band through the empty central disk. In its two wings test with $(x\phi(y)^2,0)$ and $((x-1)\phi(y)^2,0)$ joined in the empty rectangle, where $\phi$ cuts off within the band. The wall terms vanish. Positivity gives}
+{每条接触计一次。竖坐标测试给 $yy$ 总量 $1+o(1)$。取穿过空盘的横带，在两翼分别用 $(x\phi(y)^2,0)$ 和 $((x-1)\phi(y)^2,0)$ 测试，在空矩形内连接，$\phi$ 为带内截断。墙项为零，半正定性给出}
+\[
+ \int\phi^2\dif\Sigma_{m,xx}\le
+ 2\left(\int\phi^2\dif\Sigma_{m,xx}\int|\phi'|^2\dif\Sigma_{m,yy}\right)^{1/2}+o(1).
+\]
+\bi{Thus the trace is locally bounded even if $B_x$ diverges. After reflection across the walls choose a rectangle by averaging its four cuts. Decompose each coordinate flow into monotone paths in this rectangle. Their total weight is bounded, and a disk of radius $r$ intercepts projected length at most $2r$ on each path. This gives a trace bound $Cr$ in the smaller band and a uniform bound per edge.}
+{因此即使 $B_x$ 发散，迹仍局部有界。将墙反射后，平均选取矩形的四条截线。在矩形内将每个坐标的力流分解为单调路径。其总权有界，每条路径在半径 $r$ 的盘内的投影长度至多 $2r$。由此在更窄带内有迹界 $Cr$ 及单边一致界。}
+
+\topic{\bi{The two tips.}{孔的左右端。}}
+\bi{The weak limit vanishes on an open neighborhood of each horizontal extremum of $K$. We spell out the inputs for this local assertion in \pp{SlitWork}, \S2. Inside $K$ there is no trace by \eqref{eq:edge} and the edge bound. On a short boundary arc the divergence equation forces any trace on the curve to be tangential. The disk estimate makes it absolutely continuous in arclength. By \note{BoundaryStress}, \S\S3--5, outside a physical tube of radius $R$ the contribution near the arc of directions separated from the three lattice axes tends to zero as $R\to\infty$. In a fixed tube a positive limiting load would extend in both tangent directions to an infinite unit chain by equilibrium. The finite exchange test in \note{FreeEdge} excludes this at almost every normal. The remaining three directions all have normal projections bounded away from zero. Thus there is no boundary trace. The two triangular tests of \note{StressRatio}, \S2, with bases inside the hole, give the open neighborhoods.}
+{弱极限在 $K$ 的左右极点各有一个开邻域为零。这个局部结论的具体条件见 \pp{SlitWork} 第 2 节。在 $K$ 内部由 \eqref{eq:edge} 和单边荷载界知迹为零。在短边界弧上，散度方程迫使曲线上的应力沿切向，圆盘界保证它对弧长绝对连续。由 \note{BoundaryStress} 第 3 至 5 节，在半径 $R$ 的物理管外，弧旁偏离三个格向的方向贡献随 $R\to\infty$ 消失。在固定管内，极限正荷载由平衡沿切线两侧延伸成无限单位链。\note{FreeEdge} 的有限换点检验对几乎处处的法向排除了这种链。其余三格向的法向投影绝对值均有正下界，故弧上无迹。再应用 \note{StressRatio} 第 2 节中底边位于孔内的两次三角形测试，得到所需开邻域。}
+
+\topic{\bi{Work up to a moving cut.}{可变截线上的功。}}
+\bi{In the left wing cut vertically between labels $I$ and $I+1$ inside this zero-trace region just outside $K$. Cut horizontally on opposite sides of the middle line at distances comparable to $\delta_m\downarrow0$ sufficiently slowly. Averaging as in \pp{SlitWork}, \S3 makes the vertical cut load and the uncounted central flux $o(1)$ and gives uniform convergence to $W_0$ at both end rows. For columns $i+1,\dots,I$ write $A_i^\pm$ for top and bottom vertical flux, $Q_i$ for horizontal force from horizontal edges at the left cut, $c_i$ for the diagonal load there. Summing \eqref{eq:force} gives}
+{在左翼稍离 $K$ 的零迹区内，在标号 $I$ 与 $I+1$ 间纵切。在中线两侧各取一道横截线，距离与足够慢趋零的 $\delta_m$ 同阶。按 \pp{SlitWork} 第 3 节取平均，可令纵切荷载与未计入的中央通量均为 $o(1)$，且两端排一致趋于 $W_0$。对第 $i+1,\dots,I$ 列，记上下竖通量为 $A_i^\pm$、左切口横边的水平分力为 $Q_i$、该处斜边荷载为 $c_i$。求和 \eqref{eq:force} 得}
+\[
+ Q_i\le (A_i^++A_i^-)/s+o(1),\quad
+ |A_i^+-A_i^-|\le Cc_i+o(1),\qquad \sum_i c_i=O(m\delta_m).
+\]
+\bi{Put $W=(U,V)$, $D_j=(g/2)\sum l|\Delta W|^2$ over horizontal edges internal to columns $j,\ldots,I$, and $T_i=\sum l d_x U_{\rm right}$ over horizontal crossings oriented rightward. Testing by $W$ gives}
+{写 $W=(U,V)$。对第 $j$ 列至第 $I$ 列的内部横边，记 $D_j=(g/2)\sum l|\Delta W|^2$。对从左向右穿过切口的横边，记 $T_i=\sum l d_x U_{\rm right}$。用 $W$ 测试得}
+\[
+ D_{i+1}=A_i^+-T_i+O(c_i)+o(1),\qquad
+ (s/2)Q_i-T_i\le D_{i+1}+Cc_i+o(1).
+\]
+\bi{Indeed $d\cdot\Delta W=g|\Delta W|^2/2$ on contacts, and the internal diagonal work is $O(gm\delta_m)$. Away from the wall by $C\delta_m$, follow the two diagonal directions to both end rows. Summed separation gives $|U|/s-o(1)\le V\le 1-|U|/s+o(1)$. On a horizontal contact $|\Delta U|=O(g)$, hence $|\Delta W|^2\le C d_x(s/2-U_{\rm right})+o(1)$. The matching constant $s/2$ yields}
+{事实上接触上有 $d\cdot\Delta W=g|\Delta W|^2/2$，内部斜边功为 $O(gm\delta_m)$。当离墙超过 $C\delta_m$，沿两斜向到达上下端排。分离不等式求和得 $|U|/s-o(1)\le V\le1-|U|/s+o(1)$。横边接触上 $|\Delta U|=O(g)$，故 $|\Delta W|^2\le C d_x(s/2-U_{\rm right})+o(1)$。两式中的 $s/2$ 恰好相同，得到}
+\begin{equation}\label{eq:tail}
+ 0\le D_i-D_{i+1}\le Cg(D_{i+1}+c_i+o(1)).
+\end{equation}
+\bi{Iterate from $D_I=0$. The product is bounded since $mg=O(1)$, and the $o(m)$ cuts nearest the wall cost $O(g)$ each. Thus $D_0=o(1)$. Testing the full wing now gives top flux $o(1)$ since $U=0$ at wall contacts. Reflect for the other wing. This contradicts unit flux.}
+{从 $D_I=0$ 递推。因 $mg=O(1)$，乘积有界，靠墙的 $o(m)$ 个切口各花费 $O(g)$。故 $D_0=o(1)$。在整个翼上测试，因墙接触处 $U=0$，顶口竖通量为 $o(1)$。另一翼反射处理。这与单位通量矛盾。}
+\end{proof}
+
+\bi{A subsequence contradiction now gives the estimate uniformly for $|\sigma|\le\lambda g^2$ for some fixed $\lambda>0$. Every self-stress there is horizontal by the vertical coordinate test. A rigid core would have a positive spanning family of active normals and a positive self-stress, impossible with horizontal support alone. Paper II therefore rules out jumps. A nonzero horizontal self-stress requires a straight unit chain joining the walls. At nonintegral $\ell$ this is impossible, so strict linearized opening gives a finite right derivative. The constructed arrays also work at a slightly greater compression, keeping the interval interior.}
+{由子列反证，存在固定 $\lambda>0$，使估计在 $|\sigma|\le\lambda g^2$ 一致成立。由竖坐标测试，每个自应力均为水平。刚核要求活跃法向正张成并存在正自应力，纯水平支撑无法满足。因此由论文 II 排除跳跃。非零水平自应力需要连接两墙的单位直链。$\ell$ 非整数时不存在这种链，严格一阶打开给出有限右导数。前述阵列在稍大的压缩量下仍可行，保证窗口位于内部。}
+
+\section{\bi{Exact rows and the lower bound}{精确直排与损失下界}}\label{sec:pin}
+\bi{Use $f_p=\nabla_p S(x)/n^2$ in \eqref{eq:force}. The gradient is taken in unit coordinates. Every linearized feasible velocity is feasible on a short positive ray, by convexity of squared distance. Polarity gives an equilibrium. Testing by position and by velocity along any regular optimal arc gives, respectively,}
+{在 \eqref{eq:force} 中取 $f_p=\nabla_p S(x)/n^2$，梯度对单位坐标求。由距离平方的凸性，每个线性化可行速度沿足够短的正射线都可行，故极性给出平衡。分别用位置和正则最优弧上的速度测试得}
+\begin{equation}\label{eq:pressure}
+ B_x+B_y=F_n(t)/n^2+t\sum_{pq}l_{pq},\qquad
+ -t F'_n(t)/n^2=t\sum_{pq}l_{pq}.
+\end{equation}
+
+\begin{prop}\label{pr:pressure}
+\bi{At $\sigma=0$ every maximizer agrees exactly with the reference lattice on strips of height $\gg m$ along the bottom and, after reflection, the top. At $0<\sigma\le\lambda g^2$, after decreasing $\lambda$, every score equilibrium satisfies $B_x\gg1/\sqrt\sigma$.}
+{当 $\sigma=0$，每个最优者在底部以及反射后的顶部都具有高度 $\gg m$ 的精确参照格带。缩小 $\lambda$ 后，在 $0<\sigma\le\lambda g^2$，每个得分平衡均满足 $B_x\gg1/\sqrt\sigma$。}
+\end{prop}
+\begin{proof}
+\bi{It suffices to work along sequences with $\sigma/g^2\to0$ and $\sigma\ge0$. On a fixed thin bottom strip $Z=X-P=(u,v)=o(1/m)$ uniformly by Corollary~\ref{cor:small}. Also $B_y\le C$. Write $m^2 f_p=(b_p,-d_p)$. We have $0<c\le d_p\le C$, adjacent $d_p$ ratios tend to one and $|b_p|\le\gamma d_p$ for a fixed $1<\gamma<2/s$. Indeed the force converges after normalization to the potential gradient by truncating the kernel near the origin. Convexity and reflection across a diagonal give $|\partial_xV|\le-\partial_yV$ at the bottom. Use continuity to pass to a strip.}
+{只需考虑 $\sigma/g^2\to0$、$\sigma\ge0$ 的序列。在固定薄底带内，由推论~\ref{cor:small}，$Z=X-P=(u,v)=o(1/m)$ 一致成立，且 $B_y\le C$。写 $m^2f_p=(b_p,-d_p)$。有 $0<c\le d_p\le C$，邻点 $d_p$ 之比趋一，并对固定 $1<\gamma<2/s$ 有 $|b_p|\le\gamma d_p$。事实上在原点附近截断力核后，归一化的力收敛到势梯度。由凸性和对角线反射，底边上 $|\partial_xV|\le-\partial_yV$。用连续性扩展至薄带。}
+
+\bi{Rows with $m+1$ labels are long. Number them $0,1,\dots$ from below. Stop at long row $H$, and on the strip up to that row set}
+{含 $m+1$ 个标号的排称为长排，从下至上编号为 $0,1,\dots$。取底部至长排 $H$ 的一段，记}
+\[
+ M_H=\max |Z|,\qquad L_H=\sum |Z|,\qquad E_H=\sum_{\rm grid\ edges}|\Delta Z|^2.
+\]
+\bi{For each long row in the fixed strip let $r_j$ be the minimum among its two side reactions and all horizontal components of its row contact forces, including zeros for missing contacts. Set $R=\sum_j r_j\le B_x$. For all sufficiently large $H$ and $N\le h<H\le m/2$ in the strip we claim}
+{在固定底带的每个长排上，取两端墙反力与各横边接触水平分力的最小值 $r_j$，缺边和未接触墙记零。置 $R=\sum_j r_j\le B_x$。对带内足够大的 $H$ 和 $N\le h<H\le m/2$，我们证明}
+\begin{equation}\label{eq:strip}
+ \begin{aligned}
+ 2(H+1)\sigma\le E_H&\le C\min\{m M_H^2,M_H L_H\},\\
+ L_H&\le C m^2(E_H+\sigma R),\\
+ (H-h)^2 M_h&\le C L_H+C(H-h)^2E_H .
+ \end{aligned}
+\end{equation}
+
+\topic{\bi{Propagation for both parities.}{两种奇偶性的传递。}}
+\bi{A horizontal step satisfies $\Delta u\ge-|\Delta Z|^2/2$. Thus on a long row the end conditions imply $\max|u|\le\frac12\sum_{\rm row}|\Delta Z|^2$, and the sum is at least $2\sigma$. For the upper bounds on $E_H$, use bounded degree and extend by zero in \eqref{eq:korn}. The boundary projection cost is $O(mM_H)$, so $E_H\le C M_H(E_H+m M_H)$.}
+{横步满足 $\Delta u\ge-|\Delta Z|^2/2$。故在长排上由端点条件有 $\max|u|\le\frac12\sum_{\rm row}|\Delta Z|^2$，该平方和至少为 $2\sigma$。对 $E_H$ 的上界，用度数有界和补零后的 \eqref{eq:korn}。边界投影费用为 $O(mM_H)$，故 $E_H\le C M_H(E_H+mM_H)$。}
+
+\bi{On an upward diagonal step with horizontal sign $\varepsilon$ we have $s\Delta v\ge-\varepsilon\Delta u-|\Delta Z|^2$. Denote two successive long rows by $A_i,D_i$, and their intermediate short row by $S_i$ at $i+1/2$. With errors $e_r$ summing to $O(E_H)$ over levels,}
+{在水平符号为 $\varepsilon$ 的向上斜步上有 $s\Delta v\ge-\varepsilon\Delta u-|\Delta Z|^2$。记相邻两长排为 $A_i,D_i$，中间短排为横坐标 $i+1/2$ 的 $S_i$。各层误差 $e_r$ 的和为 $O(E_H)$，且}
+\begin{equation}\label{eq:prop}
+ \begin{aligned}
+ v(D_{i\pm1})&\ge v(A_i)-e_r,\\
+ v(S_i)&\ge\min\{v(A_i),v(A_{i+1})\}+|u(S_i)|/s-e_r,\\
+ \max\{v(D_i),v(D_{i+1})\}&\ge v(S_i)+|u(S_i)|/s-e_r .
+ \end{aligned}
+\end{equation}
+\bi{Use two equal signs in the first line and the favorable sign in each of the others. Take $e_r$ to be a constant times the sum of squared differences in these rows and connecting edges.}
+{第一行沿同号方向走两步，另两行各选有利符号。取 $e_r$ 为这些排及相连边上差的平方和乘以常数。}
+
+\bi{A short bottom row requires care. Its good successors need not cover long row 0. For example in the two-row first-order cone give the short row velocity $(1,0)$, and the long row horizontal velocity zero and vertical velocities $-1/s,1/s,\ldots,1/s$. All first-order inequalities hold. Instead let $a_i$ be the horizontal displacement in the short bottom row, $B=\sum|a_i|$ and $b=\max|a_i|$. For the sites $L_{0,i}$ of long row 0,}
+{短底排需另作处理。每个短排点都有好后继，仍可能漏掉长排 0 的某个点。例如在两排的一阶锥中，令短排速度为 $(1,0)$，长排水平速度为零，竖速度依次为 $-1/s,1/s,\ldots,1/s$，所有一阶不等式均成立。为此记短底排水平位移为 $a_i$，$B=\sum|a_i|$，$b=\max |a_i|$。对长排 0 的点 $L_{0,i}$ 有}
+\begin{equation}\label{eq:exception}
+ a_i\le a_j+E_H/2\ (i<j),\qquad
+ s v(L_{0,i})\ge\max\{a_{i-1},-a_i\}-CE_H ,
+\end{equation}
+\bi{omitting absent terms. At most one column can fall below $-C'E_H$, since two such columns $i<j$ would require $a_i>E_H$ and $a_{j-1}<-E_H$. Every site two long levels up has at least two distinct ancestors by two moves of $\pm1$ within $[0,m]$ for $m\ge3$. Thus from long row 2 onwards $v\ge-CE_H$. In the first two levels the additional errors have sum $O(B)$ and maximum $O(b)$ by \eqref{eq:prop}. For a long bottom row take $B=b=0$ directly.}
+{省去不存在的项。至多一列会低于 $-C'E_H$，否则两列 $i<j$ 要求 $a_i>E_H$ 且 $a_{j-1}<-E_H$。当 $m\ge3$，从长排 2 的任一点在 $[0,m]$ 内走两次 $\pm1$ 步，至少有两个不同的长排 0 前驱。因此从长排 2 起 $v\ge-CE_H$。最初两层的额外误差由 \eqref{eq:prop} 控制，总和为 $O(B)$，最大为 $O(b)$。若底排为长排，直接取 $B=b=0$。}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.83cm,font=\small\sffamily]
+\foreach \j in {0,1,2} {
+ \foreach \i in {0,...,4} {
+ \draw[muted!30] (2*\i,\j*1.65) -- (2*\i+1,\j*1.65-.825) -- (2*\i+2,\j*1.65);
+ }}
+\foreach \j in {0,1,2} {
+ \draw[muted!40] (0,\j*1.65)--(10,\j*1.65);
+ \foreach \i in {0,...,5} \fill[muted] (2*\i,\j*1.65) circle(2pt);
+ \node[anchor=west,text=ink] at (10.35,\j*1.65){\bi{Long row}{长排} \j};
+}
+\foreach \j in {0,1,2} {
+ \draw[muted!40] (1,\j*1.65-.825)--(9,\j*1.65-.825);
+ \foreach \i in {0,...,4} \fill[muted] (2*\i+1,\j*1.65-.825) circle (1.6pt);
+ \node[anchor=west,text=muted] at (10.35,\j*1.65-.825){\bi{Short row}{短排}};
+}
+\foreach \j in {0,1} \foreach \i in {0,...,4} {
+ \draw[muted!30] (2*\i,\j*1.65)--(2*\i+1,\j*1.65+.825)--(2*\i+2,\j*1.65);
+}
+\draw[accent,very thick,-{Stealth}] (4,0)--(2,1.65)--(0,3.3);
+\draw[rust,very thick,-{Stealth}] (0,0)--(2,1.65);
+\fill[rust] (0,0) circle (3.4pt);
+\fill[accent] (4,0) circle (3.4pt);
+\fill[accent] (0,3.3) circle (3.4pt);
+\node[text=rust,anchor=east] at (-.18,0){\bi{Exception}{例外点}};
+\end{tikzpicture}
+\caption{\bi{Two ancestors at the wall. Even if the left endpoint of long row 0 is exceptional, column 2 of that row reaches the same site in long row 2. Edges are drawn with a compressed vertical scale.}{墙边的两个前驱。即使长排 0 的左端点例外，该排第 2 列也能到达长排 2 的同一点。图中竖直比例经压缩。}}
+\end{figure}
+
+\topic{\bi{Strict cost and work.}{严格代价与功。}}
+\bi{Put $P_*=\sum d_p(v_p+C_0'E_H)_+$ with $C_0'$ large. Charge each intermediate short site its own term and half of a favorable successor's term. Multiplicity is at most two. By \eqref{eq:prop} this gives $P_*\ge(2/s-o(1))\sum_{\rm intermediate} d_p|u_p|-CB$. Since $\gamma<2/s$, a fixed fraction remains. For each bottom site the bound $|a_i|/s$ propagates through $N$ long rows by alternating between its two adjacent columns, with cumulative error absorbed by $C_0'E_H$ and multiplicity at most four. Thus $P_*\ge cNB$. Choose $N$ large enough to pay all $O(B)$ terms from the remaining fraction. The long-row horizontal terms cost $O(mE_H)$. Consequently}
+{置 $P_*=\sum d_p(v_p+C_0'E_H)_+$，其中 $C_0'$ 充分大。为每个中间短排点计入自身的项及一个好后继的一半，重数至多二。由 \eqref{eq:prop}，$P_*\ge(2/s-o(1))\sum_{\rm intermediate} d_p|u_p|-CB$。因 $\gamma<2/s$，还留有固定比例。每个底排 $|a_i|/s$ 可在相邻两列间交替传递到 $N$ 个长排，累计误差由 $C_0'E_H$ 吸收，重数至多四。故 $P_*\ge cNB$。取 $N$ 足够大，用留出的比例支付全部 $O(B)$ 项。长排水平项花费 $O(mE_H)$。因此}
+\[
+ c L_H-Cm^2 E_H\le \sum(d_p v_p-b_p u_p)=-m^2\sum f_p\cdot Z_p .
+\]
+\bi{The diagonal loads across each row cut are bounded by the vertical balance. Horizontal balance bounds the total variation of the horizontal flow in each row. Thus after accounting separately for $r_j$ all residual forces are bounded. When $r_j>0$, the row has $m$ contacts with horizontal projections $a_e$ and $\sum(1-a_e)=\sigma$. Its common flow contributes $r_j\sum(1-a_e)/a_e\le2\sigma r_j$ to contact work. This accounting does not subtract a bent chain as a self-stress. Right-wall work costs another $\sigma$ times the reaction, the residual part being $O(E_H)$ over the strip. At the top cut use $v\ge-CE_H$ and $|u|\le CE_H$. Thus $-\sum f_p\cdot Z_p\le C(E_H+\sigma R)$.}
+{由竖直平衡，每个排口的斜边荷载和有界。水平平衡控制每排横向力流的总变差。故将 $r_j$ 单独核算后，其余力均有界。当 $r_j>0$，该排有 $m$ 条接触，水平投影 $a_e$ 满足 $\sum(1-a_e)=\sigma$。公共流量的接触功为 $r_j\sum(1-a_e)/a_e\le2\sigma r_j$。这里弯曲的链仍参与平衡，只将功分开计算。右墙功还需付反力乘 $\sigma$，其余量在整段上为 $O(E_H)$。在上口利用 $v\ge-CE_H$ 和 $|u|\le CE_H$。故 $-\sum f_p\cdot Z_p\le C(E_H+\sigma R)$。}
+
+\bi{For the last line of \eqref{eq:strip}, some long site up to row $h$ has $v\ge cM_h-CE_H$. If $b\ge\epsilon M_h$ use the good successor of the largest bottom displacement. Otherwise the early errors are $O(\epsilon M_h)$ and one applies \eqref{eq:prop} at a maximum. Moving toward the farther side with two-step returns gives at least $(j+1)/2$ distinct descendants $j$ levels up for $j\le H-h$. Sum their bounds. See \pp{PinnedStrip}, \S\S2--5, for the full count.}
+{为证 \eqref{eq:strip} 末行，在长排 $h$ 及以下找一个 $v\ge cM_h-CE_H$ 的长排点。若 $b\ge\epsilon M_h$，用底排最大水平位移的好后继。否则早期误差为 $O(\epsilon M_h)$，在极大点用 \eqref{eq:prop}。朝较远一侧行走并用往返补步，在往上第 $j$ 层至少有 $(j+1)/2$ 个不同后继，其中 $j\le H-h$。求和得证。完整计数见 \pp{PinnedStrip} 第 2 至 5 节。}
+
+\topic{\bi{Iteration at arbitrarily small scales.}{任意小尺度的递推。}}
+\bi{Put $z_H=mM_H$, $w=m\sqrt\sigma$, $e=m\sigma R$. Then \eqref{eq:strip} yields for $h,H\asymp m$}
+{置 $z_H=mM_H$、$w=m\sqrt\sigma$、$e=m\sigma R$。由 \eqref{eq:strip}，当 $h,H\asymp m$ 有}
+\[
+ z_h\ge c w,\qquad z_h\le C\big(m/(H-h)\big)^2(z_H^2+e).
+\]
+\bi{Suppose $\sigma=0$ or $R\sqrt\sigma\to0$ with $\sigma>0$. With $\beta$ small let $H_j=\lfloor\beta m(1+2^{-j})\rfloor$, $W_*=\max\{w,m^{-4}\}$ and $J=\lceil\log_2(4\log_2(1/W_*))\rceil$. Up to $J$ the gaps are $\gg m2^{-j}$. For $D$ large, $y_j=D4^{j+1}z_{H_j}$ satisfies $y_{j+1}\le\max\{y_j^2,C16^j e\}$. Since $y_0=o(1)$ and $16^J e=o(\sqrt{W_*})$, $y_J=o(\sqrt{W_*})$.}
+{设 $\sigma=0$，或 $\sigma>0$ 且 $R\sqrt\sigma\to0$。取充分小的 $\beta$，令 $H_j=\lfloor\beta m(1+2^{-j})\rfloor$、$W_*=\max\{w,m^{-4}\}$ 和 $J=\lceil\log_2(4\log_2(1/W_*))\rceil$。至第 $J$ 步间距均 $\gg m2^{-j}$。取充分大的 $D$，则 $y_j=D4^{j+1}z_{H_j}$ 满足 $y_{j+1}\le\max\{y_j^2,C16^j e\}$。因 $y_0=o(1)$ 且 $16^J e=o(\sqrt{W_*})$，有 $y_J=o(\sqrt{W_*})$。}
+
+\bi{If $w\ge m^{-4}$, one more step to $h=\lfloor\beta m/2\rfloor$ gives $z_h=o(w)$, impossible. Otherwise $m^2 M_{H_J}=o(1)$, and absorbing $E_{H_J}\le C M_{H_J}L_{H_J}$ gives $L_{H_J}\le C m^2\sigma R$. At zero this pins the whole strip. At positive compression we obtain $z_h\le Ce=o(w)$, again impossible. This proves the proposition, including compressions below every inverse power of $m$ (\pp{ForcedStrip}).}
+{若 $w\ge m^{-4}$，再取 $h=\lfloor\beta m/2\rfloor$ 递推一步就有 $z_h=o(w)$，矛盾。否则 $m^2 M_{H_J}=o(1)$，将 $E_{H_J}\le C M_{H_J}L_{H_J}$ 吸收得 $L_{H_J}\le C m^2\sigma R$。零压缩时整段精确固定。正压缩时得 $z_h\le Ce=o(w)$，仍矛盾。故命题成立，包括压缩量小于 $m$ 的任意负幂的情形（\pp{ForcedStrip}）。}
+\end{proof}
+
+\bi{Integrate \eqref{eq:pressure} using $\dif t/t=\dif\sigma/(m-\sigma)$. The finite analytic partition of Paper II and continuity on our window give}
+{由 $\dif t/t=\dif\sigma/(m-\sigma)$ 对 \eqref{eq:pressure} 积分。论文 II 的有限解析分割及窗口内的连续性给出}
+\begin{equation}\label{eq:lower}
+ F_n(t_0)-F_n(1/(m-\sigma))\ge c n m\sqrt\sigma .
+\end{equation}
+
+\section{\bi{Opening all rows at once}{同时打开全部直排}}\label{sec:lift}
+\bi{A velocity at a single optimizer does not control how quickly noncontacts become active as $m$ varies. We use one finite system that includes all pairs of length at most $1+m^{-1/2}$ and all walls within $m^{-1/2}$ of a site. Fix any maximizer at $t_0$. For such near pairs use the actual vector $d=(a,b)=X_q-X_p$ and write $\kappa=(|d|^2-1)/2$. Let $w_{p,\nu}$ denote the wall gap.}
+{单个最优者的速度无法控制 $m$ 变化时未接触点对会多快接触。我们在同一个有限系统中计入距离至多 $1+m^{-1/2}$ 的全部点对和距离点至多 $m^{-1/2}$ 的墙。固定 $t_0$ 处任一最优者。对近点对使用实际差向量 $d=(a,b)=X_q-X_p$，记 $\kappa=(|d|^2-1)/2$，以 $w_{p,\nu}$ 表示墙距。}
+
+\begin{lemma}\label{lem:near}
+\bi{Allow nonnegative loads in \eqref{eq:force} on near pairs and near walls. In addition to $f$ allow any vertical couples whose two ends are both above or both below a fixed central horizontal band. Then}
+{允许在 \eqref{eq:force} 的近点对与近墙上取非负荷载。除 $f$ 外允许任意竖向力偶，每对的两个端点均在某固定中央横带之上或均在其下。则}
+\begin{equation}\label{eq:near}
+ B_y\le C(F+G_0/g),\qquad F=\sum |f_p|,\quad
+ G_0=\sum l_{pq}\kappa_{pq}+\sum b_{p,\nu}w_{p,\nu}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\bi{Normalize a counterexample by $B_y=1$, $F=o(1)$, $G_0=o(g)$. Couple forces cancel on every horizontal cut within the band. Integrating these cuts controls the local $yy$ mass with tensor density $l\,d\otimes d/|d|$. Transfer each side reaction to the wall by a normal segment, adding trace at most $G_0/m$. A near edge is Delaunay even after saturation since its diameter disk contains no third site when its length is below $\sqrt2$. Thus the local argument at the tips in Lemma~\ref{lem:stress} applies.}
+{反例归一化为 $B_y=1$、$F=o(1)$、$G_0=o(g)$。带内每条横截线上力偶相消，对截线积分控制张量密度 $l\,d\otimes d/|d|$ 的局部 $yy$ 质量。以法向线段将侧反力移到墙上，增加的迹至多 $G_0/m$。近边长度小于 $\sqrt2$，其直径盘容不下第三点，故饱和补点后仍是 Delaunay 边。于是引理~\ref{lem:stress} 在孔两端的局部论证适用。}
+
+\bi{In the tail work identity $d\cdot\Delta W=g|\Delta W|^2/2+\kappa/g$, the extra cost is $o(1)$ uniformly over cuts. On horizontal edges $|\Delta U|\le\kappa/g+Cg$. Those with $\kappa/g>\epsilon_m$ carry total load $o(1)$ for $\epsilon_m\downarrow0$ sufficiently slowly. Their error inside the parentheses of \eqref{eq:tail} still has the factor $g$ outside. The near-wall work in the full wing costs at most $G_0/g$. The same iteration contradicts unit flux, as detailed in \pp{NearWork}.}
+{在尾段功恒等式 $d\cdot\Delta W=g|\Delta W|^2/2+\kappa/g$ 中，额外费用对所有截线一致为 $o(1)$。横边上 $|\Delta U|\le\kappa/g+Cg$。取足够慢趋零的 $\epsilon_m$，则 $\kappa/g>\epsilon_m$ 的边总荷载为 $o(1)$。它们带来的误差在 \eqref{eq:tail} 的括号内，仍乘有外面的 $g$。整翼测试中近墙功至多为 $G_0/g$。相同递推与单位通量矛盾，详见 \pp{NearWork}。}
+\end{proof}
+
+\subsection{\bi{Choosing a transverse step}{选择跨线步}}
+\bi{Let $\sigma=\delta\tau^2$, where $\delta>0$ will be fixed, and work along $\tau/g\to0$. Consider a near-edge path $P$ from the left near wall to the right near wall with every $a_e>0$. If its length in steps is $L$ and $G_P=w_L+w_R+\sum_P\kappa_e/a_e$, then}
+{令 $\sigma=\delta\tau^2$，其中 $\delta>0$ 待定，先沿 $\tau/g\to0$ 论证。考虑一条从左近墙到右近墙、每步均有 $a_e>0$ 的近边路径 $P$。记步数为 $L$，$G_P=w_L+w_R+\sum_P\kappa_e/a_e$，则}
+\[
+ \sum_P b_e^2/a_e\ge2(L-m),\qquad G_P\ge(m-L)/2 .
+\]
+\bi{Use $b^2/a\ge1/a-a\ge2(1-a)$ and $\kappa/a\ge(a-1)_+/2$. Call the path short if $L=m$ and $G_P\le\eta_0$ for a small absolute $\eta_0$. Then}
+{这里用了 $b^2/a\ge1/a-a\ge2(1-a)$ 和 $\kappa/a\ge(a-1)_+/2$。当 $L=m$ 且 $G_P\le\eta_0$ 时称为短链，其中 $\eta_0$ 是充分小的绝对常数。此时}
+\begin{equation}\label{eq:chain}
+ \sum_P|a_e-1|\le5G_P,\quad \sum_P b_e^2\le12G_P,\quad
+ G_P=\tfrac12\sum_P\big(b_e^2-(a_e-1)^2\big)/a_e .
+\end{equation}
+\bi{The identity follows by expanding $\kappa/a$. Short chains are disjoint because a site has at most one such neighbor on either side by unit separation. There are at most $2m$ chains by the starting strip. Their vertical oscillation is $O(\sqrt m)$, so the central empty disk keeps them outside a fixed central band.}
+{恒等式由展开 $\kappa/a$ 得到。单位分离保证每点在每侧至多有一个这样的邻点，故短链互不相交。由起点带知短链至多有 $2m$ 条。竖向摆幅为 $O(\sqrt m)$，故中央空盘将它们挡在一个固定中央带之外。}
+
+\bi{Select those with $G_P\le D\tau^2$ for a large fixed $D$. Take $M$ equally spaced amplitudes in $[1,2]$ and $\zeta=1/(4M)$. By \eqref{eq:chain} at most $48D$ steps per selected chain can have $|b_e/\tau-A|<\zeta$ for some amplitude $A$, and each excludes at most one. Taking $M$ large and averaging yields a common $A$ with at most $m/200$ excluded edges in total.}
+{取充分大的固定 $D$，选中 $G_P\le D\tau^2$ 的短链。在 $[1,2]$ 中等距取 $M$ 个幅度，置 $\zeta=1/(4M)$。由 \eqref{eq:chain}，每条所选链至多有 $48D$ 步能对某个幅度 $A$ 满足 $|b_e/\tau-A|<\zeta$，每步至多排除一个幅度。取足够大的 $M$，平均可得一个公共 $A$，总共至多有 $m/200$ 条禁边。}
+
+\bi{In the labelled strip about $x=.025+y/s$ take $\phi=1$ on $i\le I_j$, zero on the right. Start at the correct parity nearest $.05m$, increase by one per row and by two more whenever the crossing is excluded, repeating as needed. The extra drift is at most $.005+o(1)$ in unit width, inside the complete strip. Thus $\phi$ is nondecreasing up diagonals and nonincreasing on rightward horizontal steps. Every short chain crosses exactly once since it cannot use a diagonal in the strip. Let $\mathcal S$ consist of the crossings on selected chains.}
+{在 $x=.025+y/s$ 附近的标号带内，令 $\phi$ 在 $i\le I_j$ 取一、右侧取零。起点取正确奇偶性中最接近 $.05m$ 的整数，以后逐排加一，每遇到禁边再加二，直至通过。额外漂移在单位宽度中至多为 $.005+o(1)$，仍在完整网带内。于是 $\phi$ 沿向上斜步不减，沿向右横步不增。短链在带中不能走斜步，因此恰好穿线一次。记所选短链的穿线边集为 $\mathcal S$。}
+
+\subsection{\bi{A finite displacement by duality}{由对偶得到有限位移}}
+\bi{We seek velocities of bounded maximum norm satisfying}
+{我们寻找最大范数有界的速度，使得}
+\begin{equation}\label{eq:lp}
+ \begin{aligned}
+ d_{pq}\cdot(v_q-v_p)&\ge-\kappa_{pq}/\tau
+                       -A^2\tau\one_{\mathcal S}(pq)/2,\\
+ -\nu\cdot v_p&\ge-w_{p,\nu}/\tau+\delta\tau\one_{\{\nu_x+\nu_y=1\}},\\
+ v_{p,y}-v_{q,y}&\ge A\qquad(pq\in\mathcal S,\ p\text{ \bi{left}{在左}}).
+ \end{aligned}
+\end{equation}
+\bi{Then $X+\tau v$ works. The squared velocity term on selected edges pays the entire allowed deficit. All distant pairs and walls are safe since $\tau=o(m^{-1/2})$. Give the three sets of rows nonnegative weights $l,b_{p,\nu},c_e$ respectively, set $a_*'=\sum c_e$, and write the weighted left side as $-f\cdot v$. The $c_e$ are vertical couples in Lemma~\ref{lem:near}. By strict separation of the image of the closed ball from the translated positive orthant, feasibility in a ball of radius $C$ is equivalent to}
+{则 $X+\tau v$ 可行。所选边上的速度平方项足以支付允许的全部亏损。因 $\tau=o(m^{-1/2})$，远边与远墙均安全。给三组约束分别赋非负权 $l,b_{p,\nu},c_e$，令 $a_*'=\sum c_e$，将加权左端写成 $-f\cdot v$。这里 $c_e$ 形成引理~\ref{lem:near} 中的竖向力偶。对闭球的像和平移后的正交锥作严格分离，半径 $C$ 球内的可行性等价于对全部权重有}
+\begin{equation}\label{eq:dual}
+ \delta\tau(B_x+B_y)-G_0/\tau
+           -A^2\tau\sum_{\mathcal S}l_e/2+A a_*'\le C F .
+\end{equation}
+
+\bi{Set $Y=B_y+F$. The vertical position test gives $\sum l_e b_e^2\le mY+G_0+C_D\tau a_*'$. Decompose the horizontal force $l_e a_e$ into increasing paths, keeping wall and body endpoints separate. The wall-to-wall flows $r_P$ satisfy $\sum r_PG_P\le G_0$. Paths longer than $m$ use the vertical test, shorter paths and expensive $m$-step paths use the gap bound. Body endpoints cost at most $2F$. All flows except short chains therefore total at most $T_0=C_D(mY+G_0+\tau a_*')$. Their horizontal crossing flux is $O(T_0)$ too, since each repeat requires a diagonal return with $b_e^2/a_e$ bounded below.}
+{记 $Y=B_y+F$。竖坐标测试给 $\sum l_e b_e^2\le mY+G_0+C_D\tau a_*'$。将水平分力 $l_e a_e$ 分解为向右路径，区分墙端和体力端。贯通流量 $r_P$ 满足 $\sum r_P G_P\le G_0$。长于 $m$ 步的路径用竖坐标测试，更短以及费用高的 $m$ 步路径用间隙界。体力端至多花费 $2F$。因此除短链外流量至多为 $T_0=C_D(mY+G_0+\tau a_*')$。其穿线横流也是 $O(T_0)$，因为每次重复穿越都需要一次 $b_e^2/a_e$ 有正下界的斜向返回。}
+
+\bi{Test by $(0,\phi)$. Diagonal terms have favorable sign. Crossing horizontal edges have $|b_e|=O(g)$. With $e(P)$ the unique short-chain crossing we obtain}
+{用 $(0,\phi)$ 测试。斜边项符号有利，穿线横边上 $|b_e|=O(g)$。以 $e(P)$ 表示短链的唯一穿线边，得到}
+\[
+ B_x\le T_0+\sum_{\rm short}r_P,\qquad
+ a_*'\le Y+CgT_0+\sum_{\rm short}r_P(b_{e(P)})_+/a_{e(P)}.
+\]
+\bi{Absorb $O_D(g\tau a_*')$ on the left. By \eqref{eq:near} the cost $O_D(Y+G_0)$ is bounded by $C_D F+o(G_0/\tau)$. Using \eqref{eq:dual}, it remains for each short chain to show}
+{将 $O_D(g\tau a_*')$ 吸收到左边。由 \eqref{eq:near}，费用 $O_D(Y+G_0)$ 至多为 $C_D F+o(G_0/\tau)$。代回 \eqref{eq:dual}，对每条短链只需证明}
+\[
+ \delta\tau-(1-o(1))G_P/\tau+
+ (1+o(1))A(b_e)_+/a_e-\frac{A^2\tau}{2a_e}\one_{\mathcal S}(e)\le0 .
+\]
+\bi{For unselected chains use $(b_e)_+/a_e\le C\sqrt{G_P}$ and choose $D$ large. On selected chains $a_e=1+O_D(\tau^2)$ and $G_P\ge b_e^2/2-O_D(\tau^4)$ by \eqref{eq:chain}. Dividing the left side by $\tau$ gives at most $\delta-\tfrac12(A-(b_e)_+/\tau)^2+o(1)$. Choose $\delta=\zeta^2/8$. This proves \eqref{eq:dual} uniformly over the weights. A counterexample sequence with $\sigma/g^2\to0$ and unbounded required displacement divided by $\sqrt\sigma$ is now impossible. See \pp{UniformOpening} for the estimates before absorption.}
+{未选链用 $(b_e)_+/a_e\le C\sqrt{G_P}$，取 $D$ 充分大。所选链由 \eqref{eq:chain} 有 $a_e=1+O_D(\tau^2)$ 且 $G_P\ge b_e^2/2-O_D(\tau^4)$。左边除以 $\tau$ 后至多为 $\delta-\tfrac12(A-(b_e)_+/\tau)^2+o(1)$。取 $\delta=\zeta^2/8$，即对全部权重一致证明 \eqref{eq:dual}。由此排除了 $\sigma/g^2\to0$ 且所需位移除以 $\sqrt\sigma$ 无界的反例序列。吸收前的各项估计见 \pp{UniformOpening}。}
+
+\begin{proof}[\bi{Completion of Theorem~\ref{th:local}}{定理~\ref{th:local} 的证明收尾}]
+\bi{Scaling back moves each site by $O(\sqrt\sigma/m)$ in the unit square. Together with \eqref{eq:lower} and $h=\sigma/[m(m-\sigma)]$ this proves \eqref{eq:uniform}. For fixed $n,m$ the semialgebraic one-sided expansion of Paper II now has leading power $1/2$ with the asserted coefficient bounds. The left derivative is finite.}
+{缩回单位方形后每点位移为 $O(\sqrt\sigma/m)$。结合 \eqref{eq:lower} 与 $h=\sigma/[m(m-\sigma)]$ 即得 \eqref{eq:uniform}。固定 $n,m$ 后，论文 II 的半代数单侧展开必有首项幂次 $1/2$ 及所述系数界。左导数有限。}
+
+\bi{For clarity, let $C_x$ be the linearized feasible cone at a maximizing unit configuration $x$. By polarity its identically tight rows are exactly the supports of nonnegative self-stresses, hence the edges and side endpoints of straight spanning rows $R$. Such rows exist by Proposition~\ref{pr:pressure}. Choose a cone vector strict on all other constraints by addition. Its vertical components admit arbitrary sufficiently small perturbations, so no contacting pair has its full relative velocity forced to vanish. This is precisely depth one. Paper II's coefficient formula reduces to}
+{具体地，令 $C_x$ 为单位坐标最优构型 $x$ 的线性化可行锥。由极性，锥上恒紧的行恰为非负自应力的支撑，即贯通直排 $R$ 的各边和两端墙。命题~\ref{pr:pressure} 保证直排存在。相加得到在其余约束上均严格的锥向量。其竖分量允许任意充分小的扰动，故没有接触点对的整个相对速度被迫为零。这正是深度一。论文 II 的系数公式化为}
+\[
+ A_{n,m}=\min_{x\ {\rm optimal}}\ \min_{z=(u,v)\in C_x}
+ \left\{-\nabla S(x)\cdot z:\ 
+       \sum_{pq\in R}(v_q-v_p)^2\ge2\quad\forall R\right\}.
+\]
+\bi{Indeed $u$ vanishes on each straight row. For the coefficient of $h$ in the position expansion the horizontal increments must be at least $1-m(v_q-v_p)^2/2$. Sum along the row for necessity and take these increments starting at zero for sufficiency. The rows are disjoint. See \pp{RootTurns} for an independent cone estimate of the coefficient.}
+{事实上 $u$ 在每条直排上为零。位置展开的 $h$ 项系数在横向的增量至少为 $1-m(v_q-v_p)^2/2$。逐排求和给出必要性，从零起按此下界取增量给出充分性。各直排互不相交。另一个直接从锥估计系数的证明见 \pp{RootTurns}。}
+\end{proof}
+
+\section{\bi{The first compression profile}{第一段压缩的得分曲线}}\label{sec:profile}
+\bi{Use $u$ for the row coordinate, $y=su$ in the lower half, and $1-y=su$ in the upper half. Define}
+{以 $u$ 表示排坐标，下半区 $y=su$，上半区 $1-y=su$。定义}
+\[
+ T=\frac1{2s},\qquad w_a(x,u)=-\partial_y V_a(x,su),\qquad
+ C(a)=\frac{2s}{\alpha}\int_0^T\int_0^u w_a(x,u)\dif x\dif u .
+\]
+\bi{The function $C$ is continuous and positive on $I$ by symmetry, strict convexity and continuity of the potential gradient. For an interval $B$ write $\CC_n(B)=\int_B -F_n'(t)\dif t$ over regular pieces, and $\HH_n(B)=\sum_{t\in B}(F_n(t)-F_n(t+))$. The two terms sum to $F_n(p)-F_n(q)$ for $B=[p,q)$, by the finite analytic partition and left continuity.}
+{$C$ 在 $I$ 上连续且为正，这来自对称性、严格凸性和势梯度的连续依赖。对区间 $B$，记 $\CC_n(B)=\int_B -F_n'(t)\dif t$，在正则段上积分，另记 $\HH_n(B)=\sum_{t\in B}(F_n(t)-F_n(t+))$。由有限解析分割和左连续性，当 $B=[p,q)$ 时二者之和为 $F_n(p)-F_n(q)$。}
+
+\begin{theorem}\label{th:profile}
+\bi{Under \eqref{eq:data}, uniformly for $0\le u_1\le u_2\le1$ with $B_{12}=[t_m(u_1),t_m(u_2))$,}
+{在 \eqref{eq:data} 下，令 $0\le u_1\le u_2\le1$，$B_{12}=[t_m(u_1),t_m(u_2))$，则一致地有}
+\begin{equation}\label{eq:profile}
+ \begin{aligned}
+ \CC_n(B_{12})&=nmg\,C(a_m)(\sqrt{u_2}-\sqrt{u_1})+o(n),\\
+ \HH_n([t_m(0),t_m(1)])&=o(n).
+ \end{aligned}
+\end{equation}
+\bi{All accumulation values of parameters $E\in[0,1]$ supporting genuine jumps lie in $\{1/4,1\}$. No existence assertion at either parameter is needed.}
+{第一段内真跳点的参数 $E\in[0,1]$ 的聚点均属于 $\{1/4,1\}$。此结论无需假定两处有真跳点逼近。}
+\end{theorem}
+
+\subsection{\bi{A lower bound on the cost of bending}{弯折费用的下界}}
+\bi{Pass to a subsequence with $a_m\to a$, $mg\to G$, $E_m\to E\in[0,1]$, $A=\sqrt E$. Define a front on each half by choosing $z=x$ or $1-x$ and imposing displacement $(0,A\one_{\{z<u\}})$ in the coordinates measured from that half's horizontal wall. For the upper half this means actual limiting vertical displacement $1-A\one_{\{z<u\}}$. Choose opposite sides for the comparison array $W_A$. Then $\LL(W_A)=\alpha A C(a)$. The construction in Section~\ref{sec:bulk} works when $\sqrt{2\sigma-\sigma^2}\le g-\sigma$. Otherwise at $E_m\to1$ use the two bends of \note{SecondBend}, \S5. The secondary height tends to zero in units of $g$. Both constructions work for either parity, including strict approximations to the endpoint. Only $O(m)$ sites are next to interfaces, with relative displacements $O(g)$, as required in Lemma~\ref{lem:edge}.}
+{取子列使 $a_m\to a$、$mg\to G$、$E_m\to E\in[0,1]$，令 $A=\sqrt E$。每半区选 $z=x$ 或 $1-x$，在从本侧水平墙量起的坐标中取位移 $(0,A\one_{\{z<u\}})$，得到一条前沿。上半区实际竖向位移极限即为 $1-A\one_{\{z<u\}}$。比较场 $W_A$ 取两侧相反，则 $\LL(W_A)=\alpha A C(a)$。当 $\sqrt{2\sigma-\sigma^2}\le g-\sigma$，用第~\ref{sec:bulk} 节构造。否则在 $E_m\to1$ 时用 \note{SecondBend} 第 5 节的两次弯折，次要弯折高度以 $g$ 为单位趋零。两种构造对两种奇偶性都适用，包括从严格侧逼近端点。接缝旁有 $O(m)$ 个点，相对位移 $O(g)$，符合引理~\ref{lem:edge}。}
+
+\bi{We show that every exterior limit satisfies $\LL(w)\ge\alpha A C(a)$, and identify equality. Below $u_*=\min_{K_a}y/s$, $w=(0,v)$ with $v\ge0$. Diagonal monotonicity implies $v(x',u')\ge v(x,u)$ at Lebesgue points when $u'-u>|x'-x|$. Write $M_r(u)=\int_r^{1-r}v(x,u)\dif x$ and $M=M_0$. For almost every such $u$, all $c\ge0$ and $0\le r\le1/2$,}
+{下面证明每个外部极限都满足 $\LL(w)\ge\alpha A C(a)$ 并确定等号。令 $u_*=\min_{K_a}y/s$。在 $u_*$ 以下有 $w=(0,v)$、$v\ge0$。由斜向单调性，在 Lebesgue 点之间，当 $u'-u>|x'-x|$ 时 $v(x',u')\ge v(x,u)$。记 $M_r(u)=\int_r^{1-r}v(x,u)\dif x$、$M=M_0$。对几乎所有这样的 $u$、任意 $c\ge0$ 和 $0\le r\le1/2$，有}
+\begin{equation}\label{eq:height}
+ \begin{aligned}
+ M(u)&\ge Au,\qquad M_r(u)\ge A(u-r)_+,\\
+ Au&\le\sqrt{uc\int_0^1\min\{v(x,u),c\}\dif x}
+               +\int_0^1(v(x,u)-c)_+\dif x .
+ \end{aligned}
+\end{equation}
+\bi{Here the quadratic estimate is essential. On complete long rows $\sum(\Delta V)^2\ge E_m-o(1)$. On a closed band avoiding the finitely many exceptional heights the row variation estimate of \note{RowBending}, \S\S2--4, bounds the number of steps with $|\Delta V|>q$ by $Cm/q$. For a nondecreasing Lipschitz truncation $\psi$, the sum of $(|\Delta\psi(V)|-\mu)_+$ over retained rows, divided by $m$, is bounded in the limit by the increase of $\int\psi(v)$ between end rows. There are $o(m)$ discarded rows. These applications, including variable cutoff levels, are proved in \pp{FrontCost}, \S3.}
+{这里平方估计至关重要。完整长排上 $\sum(\Delta V)^2\ge E_m-o(1)$。在避开有限个例外高度的闭带中，\note{RowBending} 第 2 至 4 节的排变差估计将 $|\Delta V|>q$ 的步数控制在 $Cm/q$ 以内。对非减 Lipschitz 截断 $\psi$，保留各排上 $(|\Delta\psi(V)|-\mu)_+$ 的和除以 $m$ 后，极限上界为两端排间 $\int\psi(v)$ 的增量。舍去的排有 $o(m)$ 个。具体应用及可变截断高度的处理见 \pp{FrontCost} 第 3 节。}
+
+\bi{Split the heights below zero, between zero and $c$, and above $c$. The weak bound makes the average squared truncation error $O(\mu\log(2/\mu))$. On each row use Cauchy--Schwarz on the middle part and the absolute sum on the others. The negative part has zero limiting increase. Let $\mu\downarrow0$, combine the intervals by Cauchy--Schwarz and shrink the deleted neighborhoods. This gives the second line, and the identity truncation gives $M\ge Au$. For $r<u$ choose a quantile $c$ at time $u-r$ with}
+{在零和 $c$ 两处分割高度。弱估计使平均平方截断误差为 $O(\mu\log(2/\mu))$。逐排对中段用 Cauchy--Schwarz 不等式，对其余段用绝对值和，负段极限增量为零。令 $\mu\downarrow0$，用 Cauchy--Schwarz 不等式合并各时段，再缩小去掉的邻域。这给出第二行，恒等截断给出 $M\ge Au$。对 $r<u$，在 $u-r$ 时刻选取分位数 $c$ 使}
+\[
+ |\{v>c\}|\le1-2r\le|\{v\ge c\}|.
+\]
+\bi{Expanding each level set by radius $r$ leaves length at least the smaller of its original length and $1-2r$ in $[r,1-r]$. Hence $M_r(u)\ge c(1-2r)+\int(v(x,u-r)-c)_+\dif x$. Apply the second line of \eqref{eq:height} at $u-r$ using $1-2r\ge\sqrt{T-r}$, then extend in $r$ by continuity.}
+{各超水平集膨胀半径 $r$ 后，在 $[r,1-r]$ 内的长度至少为原长与 $1-2r$ 中较小者。故 $M_r(u)\ge c(1-2r)+\int(v(x,u-r)-c)_+\dif x$。由 $1-2r\ge\sqrt{T-r}$，在 $u-r$ 时刻使用 \eqref{eq:height} 第二行，再对 $r$ 连续延拓。}
+
+\topic{\bi{Rows cut by the hole.}{被孔截断的排。}}
+\bi{Let $P=-\nabla V_a\cdot w$ on the lower half, zero in the hole. Put $D(u)=\int_0^1P(x,su)\dif x-A\int_0^u w_a(x,u)\dif x$. The weight increases strictly up to $x=.36$, and between $.36$ and $.5$ it stays above the value at $.36$. Indeed for $a=1$ the weight divided by $1/2-su$ is the integral from zero to one of}
+{下半区令 $P=-\nabla V_a\cdot w$，孔内取零。置 $D(u)=\int_0^1P(x,su)\dif x-A\int_0^u w_a(x,u)\dif x$。权函数在 $x\le.36$ 严格递增，在 $.36$ 至 $.5$ 间不低于 $.36$ 处的值。事实上 $a=1$ 时权函数除以 $1/2-su$ 后，等于下式对 $z$ 从零到一的积分}
+\[
+ \frac{2}{\sqrt{(x-z)^2+(1-su)^2}+\sqrt{(x-z)^2+(su)^2}} .
+\]
+\bi{This kernel decreases strictly in $|x-z|$. Removing the small hole changes the Hessian by $O(\sqrt{1-a})$ and the third derivatives by $o(1)$ on $x\le.4$. Reflection about midheight preserves the estimates after division. For $u<u_*$ integrate by layers to obtain}
+{此核随 $|x-z|$ 严格下降。去掉小孔使 Hessian 改变 $O(\sqrt{1-a})$，在 $x\le.4$ 使三阶导数改变 $o(1)$。中线反射使除法后的估计仍成立。当 $u<u_*$ 时分层积分得}
+\[
+ D(u)\ge w_a(0,u)(M(u)-Au)
+ +\int_0^{.36}\partial_x w_a(r,u)[M_r(u)-A(u-r)_+]\dif r\ge0 .
+\]
+
+\bi{Take a regular early row $p\in[.03,.04]$ and the two side strips of width $.08$. The last inequality bounds the mass outside these strips by $C D(p)$ and $M(p)\le Ap+C D(p)$. If $H$ is the essential supremum inside them, \eqref{eq:height} at $c=H$ gives $H\ge A-C D(p)$ by the arithmetic-geometric mean inequality. For $u_*<u<T$ expand the two early profiles inwards by $\Delta=u-p$, taking the local supremum over distance $<\Delta$. Their support stays within $.34$ of the sides. The cone order up to $u_*$ and then one diagonal projection bound $P$ below by this expanded height times $w_a$, since $|\partial_xV_a|>w_a/s$ there.}
+{取早期正常排 $p\in[.03,.04]$ 和两侧宽 $.08$ 的带。上式将带外质量控制在 $C D(p)$ 以内，且 $M(p)\le Ap+C D(p)$。若 $H$ 是带内本性上确界，在 \eqref{eq:height} 取 $c=H$ 并用算术几何平均不等式得 $H\ge A-C D(p)$。当 $u_*<u<T$ 时，将两侧早期轮廓向内膨胀 $\Delta=u-p$，即取距离小于 $\Delta$ 内的局部上确界。支撑离墙小于 $.34$。先用至 $u_*$ 的锥单调性，再用一个斜向投影，因该处 $|\partial_xV_a|>w_a/s$，得到 $P$ 至少为所扩高度乘 $w_a$。}
+
+\bi{After trimming $r$ at both walls the expanded mass is at least $A(u-r)_+-CD(p)$. For $r\ge\Delta$ translate the earlier trimmed set by $\Delta$. For $r<\Delta$ each nonempty level below $H$ gains at least $\Delta-r$ in one wing. Integrating in layers gives $D(u)\ge-CD(p)$. Average over $p$, then integrate in $u$. Since $T-u_*=O(\sqrt{1-a})$, decreasing $\delta_0$ gives}
+{在两侧各截去 $r$ 后，膨胀质量至少为 $A(u-r)_+-CD(p)$。若 $r\ge\Delta$，将先前截过的集合平移 $\Delta$。若 $r<\Delta$，在 $H$ 以下每个非空层至少在一翼增加 $\Delta-r$。对层积分得 $D(u)\ge-CD(p)$。先对 $p$ 平均，再对 $u$ 积分。因 $T-u_*=O(\sqrt{1-a})$，减小 $\delta_0$ 即有}
+\[
+ \int_0^T D(u)\dif u\ge\tfrac12\int_0^{u_*}D(u)\dif u\ge0 .
+\]
+
+\bi{Apply this on both halves. Comparing to width $m$ in \eqref{eq:patch} gives the lower bound on the loss. Conversely start at width $m$ and compare to a target at $E_m+\epsilon_m$ with $\epsilon_m\downarrow0$. This also controls the right trace. The subsequence principle yields uniformly}
+{上下两半分别应用此式。在 \eqref{eq:patch} 中与边长 $m$ 比较，得损失下界。反过来从边长 $m$ 出发，目标取 $E_m+\epsilon_m$，其中 $\epsilon_m\downarrow0$。这也控制右迹。由子列原理一致地有}
+\begin{equation}\label{eq:total}
+ \frac{F_n(1/m)-F_n(t_m(E))}{nmg}=C(a_m)\sqrt E+o(1)
+ \qquad(0\le E\le1).
+\end{equation}
+\bi{Equality forces complete exterior matching and $M_r(u)=A(u-r)_+$ below $u_*$. Consequently $v(x,u)+v(1-x,u)=A$ for $0<x<u$ and both terms vanish outside the two side strips of width $u$. Monotonicity first makes the terms constant in time, then constant on each side by the cone order. In \eqref{eq:height} take $c$ to be the larger constant. Then $A^2\le cA$, so one side carries the entire height. Equality in the expanded-profile bound extends this description to the broken rows (\pp{FrontCost}, \S5). If both halves choose the same side, vertical ordering across the middle gives $A\le1-A$.}
+{等号迫使外部标号完整，且在 $u_*$ 以下 $M_r(u)=A(u-r)_+$。于是 $0<x<u$ 时 $v(x,u)+v(1-x,u)=A$，两侧宽 $u$ 的条带之外高度均为零。由单调性，两项先各自对时间恒定，再由锥单调性在各侧恒定。在 \eqref{eq:height} 中取 $c$ 为较大的常数，则 $A^2\le cA$，故一侧承担全部高度。膨胀轮廓界的等号将此描述延伸到断排（\pp{FrontCost} 第 5 节）。若两半选同一侧，跨中线的竖向次序要求 $A\le1-A$。}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=4.2cm,y=4.2cm,font=\small\sffamily]
+\foreach \xshift/\i in {0/0,1.53/1}{
+\begin{scope}[shift={(\xshift,0)}]
+\fill[mist] (0,0)--(.288675,.5)--(0,.5)--cycle;
+\ifnum\i=0
+\fill[orange!18] (0,1)--(.288675,.5)--(0,.5)--cycle;
+\draw[rust,thick] (0,1)--(.288675,.5);
+\else
+\fill[orange!18] (1,1)--(.711325,.5)--(1,.5)--cycle;
+\draw[rust,thick] (1,1)--(.711325,.5);
+\fi
+\draw[ink,thick] (0,0) rectangle (1,1);
+\draw[muted,dashed] (0,.5)--(1,.5);
+\filldraw[fill=white,draw=muted] (.5,.5) circle[radius=.073];
+\draw[accent,thick] (0,0)--(.288675,.5);
+\node[accent] at (.092,.39) {$A$};
+\ifnum\i=0
+\node[rust] at (.092,.61) {$A$};
+\node[text=ink] at (.5,1.105) {\bi{Same side}{同侧}};
+\node at (.5,-.115) {$q_L=1-2A,\quad q_R=1$};
+\else
+\node[rust] at (.908,.61) {$A$};
+\node[text=ink] at (.5,1.105) {\bi{Opposite sides}{对侧}};
+\node at (.5,-.115) {$q_L=q_R=1-A$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{\bi{Limiting fronts. Shaded triangles carry inward displacement of height $A$ in units of $g$. The central hole is schematic. The first zero of a remaining height $q$ occurs at $A=1/2$ or $A=1$, respectively.}{极限前沿。阴影三角形内向位移以 $g$ 为单位，高度为 $A$。中央孔为示意。两种排列的剩余高度 $q$ 分别在 $A=1/2$ 和 $A=1$ 首次为零。}}
+\end{figure}
+
+\subsection{\bi{Locating all possible jumps}{定位所有可能的真跳跃}}
+\begin{proof}[\bi{Proof of Theorem~\ref{th:profile}}{定理~\ref{th:profile} 的证明}]
+\bi{On one wing let $b=A$ if the bottom front lies there and zero otherwise. Let $c=1-A$ if the top front lies there and one otherwise. Put $q=c-b$. Repeat the cuts of Lemma~\ref{lem:stress}. At distance from the wall below $T-K_1\delta_m$ the end heights approach $(b,c)$, and beyond $T+K_1\delta_m$ they approach $(0,1)$. Across the full end rows $U=o(1)$, the bottom height is at most $b+o(1)$ and the top height at least $c-o(1)$. At the front itself take horizontal and transverse diagonal projections from either side over distance $\epsilon$, then let $\epsilon\downarrow0$. The accumulated error is $O(mg\epsilon)+o(1)$.}
+{在一翼中，若下前沿在此翼则取 $b=A$，否则取零。若上前沿在此翼则取 $c=1-A$，否则取一。置 $q=c-b$。重复引理~\ref{lem:stress} 的截线选择。离墙小于 $T-K_1\delta_m$ 时端排高度趋于 $(b,c)$，超过 $T+K_1\delta_m$ 时趋于 $(0,1)$。整个端排上 $U=o(1)$，下端高度至多 $b+o(1)$，上端高度至少 $c-o(1)$。在前沿本身，从两侧取距离 $\epsilon$ 内的水平和横穿前沿的斜向投影，再令 $\epsilon\downarrow0$，累计误差为 $O(mg\epsilon)+o(1)$。}
+
+\bi{Use $q_i=q$ on the first range and $q_i=1$ on the second. The one-sided bounds on the whole tail give $(sq_i/2)Q_i-T_i\le D_{i+1}+Cc_i+o(1)$. The diagonal bounds give $|\Delta V|\le q_i-2|U_{\rm right}|/s+o(1)$ on crossing contacts. Hence \eqref{eq:tail} persists, charging $O(g)$ on each of the $o(m)$ wall and front cuts. We get $D_0=o(1)$ and $q A^+\le o(1)$ for the full wing, where $A^+$ is its top flux. For details see \pp{FrontStress}, \S\S2--3.}
+{在第一区间取 $q_i=q$，第二区间取 $q_i=1$。全尾段的单侧界给出 $(s q_i/2)Q_i-T_i\le D_{i+1}+Cc_i+o(1)$。由斜向界，穿线接触满足 $|\Delta V|\le q_i-2|U_{\rm right}|/s+o(1)$。故 \eqref{eq:tail} 继续成立，在靠墙和前沿的 $o(m)$ 个切口上各付 $O(g)$。得到 $D_0=o(1)$ 及整翼上的 $q A^+\le o(1)$，其中 $A^+$ 是该翼的顶口通量。详见 \pp{FrontStress} 第 2 至 3 节。}
+
+\bi{If both heights $q$ are positive, unit flux is impossible. The self-stress argument excludes every jump along such a sequence. The same-side pair has heights $(1-2A,1)$ up to reflection, the opposite pair $(1-A,1-A)$. Thus jumps can accumulate only at $E=1/4$ and $E=1$, with the indicated orientations. Outside fixed neighborhoods of these values there are eventually no jumps. By monotonicity and \eqref{eq:total}, including the right trace at one, the sum inside neighborhoods of radius $\epsilon$ divided by $n$ has upper limit $O(\epsilon)$. Let $\epsilon\downarrow0$ and use the loss identity.}
+{若两翼的 $q$ 均为正，单位通量就不可能出现。由自应力论证排除该序列上的真跳点。允许反射时，同侧两翼的高度为 $(1-2A,1)$，对侧为 $(1-A,1-A)$。因此真跳点只可能在同侧的 $E=1/4$ 和对侧的 $E=1$ 聚集。固定这两个值的邻域后，充分大时邻域外没有跳点。由单调性及包括 $E=1$ 处右迹的 \eqref{eq:total}，半径 $\epsilon$ 的邻域内跳幅总和除以 $n$ 后上极限为 $O(\epsilon)$。令 $\epsilon\downarrow0$，使用损失恒等式即得结论。}
+\end{proof}
+
+\topic{\bi{A common spacing.}{共同间距。}}
+\bi{For $m^2-3q^2=1$ take $k=2q$. Then $mg=m/(m+\sqrt3q)\to1/2$. All $\asymp m^2$ integers $n$ in the band share the same square-root turn $1/m$. Summing \eqref{eq:profile} with mesh $\alpha/m^2$ gives}
+{当 $m^2-3q^2=1$ 时取 $k=2q$。于是 $mg=m/(m+\sqrt3q)\to1/2$。面积带内与 $m^2$ 同阶个整数 $n$ 共用同一平方根折点 $1/m$。以步长 $\alpha/m^2$ 对 \eqref{eq:profile} 求和得}
+\[
+ \sum_{n:\,a_m\in I}\CC_n(B_{12})=
+ \frac{m^4}{2\alpha^2}(\sqrt{u_2}-\sqrt{u_1})
+       \int_{a_0}^{a_1}a C(a)\dif a+o(m^4).
+\]
+\bi{The corresponding total jump loss on the full closed interval is $o(m^4)$. The rate of growth of $V(n)$ and divergence of $J(n)$ through all integers remain open.}
+{对应闭区间上的总跳幅为 $o(m^4)$。$V(n)$ 的增长速度及 $J(n)$ 是否沿全部整数趋于无穷仍待解决。}
+
+\clearpage
+\section*{\bi{Reading the estimates}{如何使用这些估计}}
+\bi{There are two orders of limits. For fixed $n,m$ one may first take $h\downarrow0$ in \eqref{eq:jet}. For a growing sequence of populations one may instead keep $E$ fixed in \eqref{eq:total}. In the second limit $\sqrt{h}\sim g\sqrt{E/2}/m$ for $E>0$. Both laws give the same scale of loss, but the absolute remainder $o(n)$ in \eqref{eq:total} may exceed the main term when $E$ tends to zero. The pointwise pressure bound and finite opening in Sections~\ref{sec:pin} and~\ref{sec:lift} supply the uniform estimate at those smaller scales.}
+{本文用到两种极限次序。固定 $n,m$ 时可在 \eqref{eq:jet} 中先令 $h\downarrow0$。当点数增长时，也可在 \eqref{eq:total} 中固定 $E$。后一种极限中，若 $E>0$，则 $\sqrt h\sim g\sqrt{E/2}/m$。两个规律给出的损失尺度一致，但当 $E$ 趋于零时，\eqref{eq:total} 中的绝对余项 $o(n)$ 可能超过主项。第~\ref{sec:pin}、\ref{sec:lift} 节的逐点压力下界和有限位移构造给出了这些更小尺度的一致估计。}
+
+\bi{The count $K(n)$ also has a shorter proof. Compare the two secants at $t_0$ using Corollary~\ref{cor:small} at $E=\pm2\lambda$. The left loss is $o(n)$ and the right loss is at least $c n$ over asymptotically equal lengths. By Section~\ref{sec:stress} the interval is continuous. Without a downward turn the convex analytic pieces of Paper II would join to a convex function, contradicting the ordering of the two secant slopes. Thus the arithmetic argument in Section~\ref{sec:main} already gives $K(n)\to\infty$ before the exact location and exponent are determined. See \pp{ContinuousTurns}.}
+{$K(n)$ 还有一个较短的证明。在 $E=\pm2\lambda$ 处用推论~\ref{cor:small} 比较 $t_0$ 两侧的割线。两段长度渐近相等，左侧损失为 $o(n)$，右侧损失至少为 $c n$。由第~\ref{sec:stress} 节，整个区间连续。若没有下折，论文 II 中各个凸解析段就会拼成凸函数，与两侧割线斜率的次序矛盾。因此在确定折点的精确位置与指数之前，第~\ref{sec:main} 节的算术论证就已给出 $K(n)\to\infty$。详见 \pp{ContinuousTurns}。}
+
+\section*{\bi{Proof materials and declarations}{证明材料与声明}}
+\bi{The linked supplements \cite{guide} contain the detailed analytic arguments. The \href{\repo/blob/main/papers/turns/certificates/audit.py}{row and arithmetic tests} include the exceptional-column example and 97,625 bottom-row patterns. The \href{\repo/blob/main/papers/turns/certificates/opening.py}{opening checks} verify rational margins and 8,192 staircases. These finite tests do not replace the limiting arguments. No Lean verification is claimed for this paper.}
+{链接的补充材料 \cite{guide} 给出详细解析论证。\href{\repo/blob/main/papers/turns/certificates/audit.py}{排传递与算术测试}包括例外列反例和 97,625 组底排模式，\href{\repo/blob/main/papers/turns/certificates/opening.py}{开启测试}核验有理数余量及 8,192 组阶梯截线。极限论证由解析证明给出。本文未作 Lean 形式化核验。}
+
+\bi{Runxuan Ma posed the questions and directed the research. The author used OpenAI Codex (GPT-6) for mathematical exploration, proofs, programming, review, drafting, translation and figures. The author is responsible for the manuscript and declares no relevant financial or non-financial competing interests.}
+{马润轩提出问题并确定研究方向。作者使用 OpenAI Codex（GPT-6）进行数学探索、证明推导、编程、复核、文稿起草、翻译和制图。作者对文稿负责，并声明没有与本文相关的经济或非经济利益冲突。}
+
+\begingroup
+\small\raggedright
+\ifzh\XeTeXlinebreaklocale "en"\fi
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{II} R. Ma. \href{\repo/blob/main/papers/polytopes/SeparationPolytopes.pdf}{Dyadic singularities in distance maximization under separation constraints}. Paper II, manuscript.
+\bibitem{IV} R. Ma. \href{\repo/blob/main/papers/surface/paperIV.pdf}{A sharp boundary term and stability for point packings in a square}. Paper IV, manuscript. See \sq{SurfaceMatching} and \sq{ResidualModes}.
+\bibitem{V} R. Ma. \href{\repo/blob/main/papers/jumps/paperV.pdf}{Jumps and downward turns in the maximum distance sum in a square}. Paper V, manuscript.
+\bibitem{VI} R. Ma. \href{\repo/blob/main/papers/paths/paperVI.pdf}{Many jumps of the maximum distance sum in a square}. Paper VI, manuscript.
+\bibitem{phase} R. Ma. \href{\repo/blob/main/papers/paths/phase-rigidity.pdf}{Planar lattice rigidity from three reciprocal directions}. See also \note{BandWork} and \note{ResonantTurns}.
+\bibitem{surface} R. Ma. \note{WeightedSurface}, \note{OuterResonance}, \note{BoundaryStress}, \note{FreeEdge} and \note{StressRatio}. Supplements on weighted packings and equilibria.
+\bibitem{guide} R. Ma. \href{\repo/tree/main/papers/turns}{Proofs and verification guide for Paper VII}. Includes \pp{Inputs}, \pp{ContinuousTurns}, \pp{RootTurns}, \pp{UniformOpening}, \pp{FrontCost} and \pp{FrontStress}.
+\end{thebibliography}
+\endgroup
+\end{document}
