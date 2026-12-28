@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[物理极小点集的零维定理](ZeroDimension.md)进一步证明上盒维数为 **零**。距最低值 $r^2$ 以内的点只需 $\exp(O(\sqrt{\log(1/r)}))$ 个边长 $r$ 的小方格覆盖。对任一固定普通本原偶数阶，全部列共同选择物理带的可能数为 $k^{o(1)}$。若每条链的共轭相位还限制在长 $O(\sqrt{\log k/k})$ 的区间，实际整数中心的组合也只有 $k^{o(1)}$ 种。附[四次多项式与地址逆序的精确检查](../../scripts/peak_paths/zero_dimension.py)。
+
+[Zero box dimension](ZeroDimension.md) gives a subpower count for all physical band choices jointly. Four separated near contacts of the rescaled potential determine a long suffix of the address of a small interval.
+
 [得分势极小点集的空缺](PorousMinima.md)证明 $\Phi$ 的极小点集上盒维数严格小于一。每个足够小的尺度上，距极小值在该尺度平方以内的点也有定量覆盖估计。[实际物理带的计数](PhysicalBands.md)给出 $P_m=\ell\Phi(\pi(m+1/2))+O(\log k)$。因此有界损失的中位标号只占 $O(k^{1/2-\gamma})$ 条物理带，其中 $\gamma>0$。这给单个中心的计数省去一个幂次，多列同时移动仍需处理。
 
 [Porous minima](PorousMinima.md) proves a dimension bound for the physical minimum set. [Physical bands](PhysicalBands.md) transfers it to the discrete score with a logarithmic error and counts possible centers in an arbitrary conjugate interval.
