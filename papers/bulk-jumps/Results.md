@@ -38,6 +38,16 @@ $$
 
 在 [HoleRounds](../paths/HoleRounds.md) 给出的固定幂次带上，$0\le m-1/t\le Dg^2$，$D$ 为足够大的常数，跨点数的总损失为 $\Theta(m^{5-2^{1-j}})$。由 [IntegerPaths 第 2 节](proofs/IntegerPaths.md)，控制平均竖力积分与最短贯穿链积分将足以强迫正密度真跳。这里尚未得到所需的两个上界。
 
+### 固定孔分界和压力
+
+在上述 $mg\asymp1$ 的设置下，孔面积 $1-\alpha n/m^2\to b>0$ 充分小，$E$ 有界。写 $d=1+((\mathcal B_n(\ell)-S)/n)_+$，$R_0$ 是孔在 $(\xi,w)$ 坐标中的 $|\xi|+|w|$ 最大值。若 $\limsup E<\Theta(R_0)$，则右迹亏损 $O(1)$。若 $\liminf E>\Theta(R_0)$，则闭值亏损至少 $c\sqrt m$。见 [SlitTables](proofs/SlitTables.md)。对每个 $\gamma>0$ 可选固定正孔带，使同一网格的九个不交开窗各有至少 $c n m^{1-\gamma}$ 的总损失，每窗均有真跳或连续下折，见 [NineBands](proofs/NineBands.md)。
+
+令 $L=\log(2m),\ l=\log(2L)$，$\sigma=m-1/t\asymp m^{-2}$。对真实全局最优者的实际非负平衡，$B_x,B_y$ 为右墙、上墙反力和。已证明的对象和界如下。
+
+* $d\le\ell^{\epsilon_*}$ 时，正则点取体力 $\nabla S/n^2$ 有 $B_x=o(m^{3/2}\sqrt{d L l}(1+B_y))$。局部量的完整界见 [PortPressure (1)](proofs/PortPressure.md)。
+* $d=O(1)$ 时，每个非负自应力有 $B_x\le C m L^{3/4}B_y$，且两个孔尖的一个固定邻域中每条横截线上的竖力至多 $C B_x/m^2$。见 [FacePressure](proofs/FacePressure.md)。
+* [WindowSum (3)](proofs/WindowSum.md) 的窄窗内，在有界亏损部分，若 $B_y\le L^{1/4}/\log L$，且两尖任意固定邻域外的最短链最小流弯曲功至少为 $2\eta\sigma p$，$p=-tF'_n/n^2,\ \eta>0$ 固定，则这些正则点的累计连续损失为 $o(n)$。见 [TipWork §5](proofs/TipWork.md)。
+
 ## 同一间距的点数增量
 
 只要求 $|m-\ell|+|\alpha k-\ell|=O(1/\ell)$，$t=1/\ell$，$a=\alpha n/\ell^2$ 在固定且充分接近一、不含一的内闭区间。取闭约束或严格右迹 $\diamond$，写 $D_n^\diamond=\mathcal B_n(\ell)-F_n^\diamond(t)$。若 $D_n^\diamond=O(n)$，有

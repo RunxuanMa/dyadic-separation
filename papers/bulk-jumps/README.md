@@ -16,6 +16,12 @@
 * [统一急降](proofs/UniformWindows.md)与[排高表临界值](proofs/TableThreshold.md)研究更深的另一个窗口。在适当的固定带上，单个点数的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$，覆盖整带整数。这里 $1.2913021019141568998<E_*\le1.2958203125$。尚未分离该窗口的连续份额。当前没有由本目录证明的 $A(X)$ 新下界。
 * [一阶经验测度](proofs/BoundaryDerivative.md)与[跨点数交换](proofs/Marginal.md)证明，在同一固定正孔带、有界亏损的条件下，点数改变量 $u$ 趋于无穷且 $|u|=O(\sqrt n)$ 时，扣除体项和表面项的增量是 $o(\sqrt n |u|)$。可将单次足够大的真跳传给同一间距附近一整段整数。该推论需要一个起始真跳。
 
+## 固定正孔深窗的阅读入口
+
+* [桥接格](proofs/BridgeGrid.md)、[双表分界](proofs/SlitTables.md)、[多层阈值](proofs/SlitHierarchy.md) 与 [九个分离窗口](proofs/NineBands.md) 确定全局得分损失的位置和量级。解析价格与端值构造见 [SlitCapacity](proofs/SlitCapacity.md)、[FixedEnds](proofs/FixedEnds.md) 和 [CapOpening](proofs/CapOpening.md)。
+* [有限表宽](proofs/FiniteBridge.md)、[跨网格求和](proofs/WindowSum.md) 与 [孔尖弯曲功](proofs/TipWork.md) 分离了首窗一部分连续损失。仍未决定其余份额能否完全由连续变化承担。
+* [夹层传力](proofs/ChainTransport.md) 及 [改进求和](proofs/LayerSum.md) 给一般压力界。[例外圆盘](proofs/ThinDisks.md)、[外带压力](proofs/OuterTransport.md)、[边界平方](proofs/BoundarySquares.md)、[有限缺陷尾界](proofs/ClusterTails.md) 和 [局部包络](proofs/LocalEnvelope.md) 给局部估计。[竖力传播](proofs/VerticalCone.md) 之后分成两条结论，分别见 [自应力](proofs/FacePressure.md) 与 [有体力的实际平衡](proofs/PortPressure.md)。
+
 ## 相邻点数与负错配
 
 [三角形拼接](proofs/TileStrip.md) 和[过渡点数](proofs/StripCapacity.md) 给出只删 $O(k/\log k)$ 点就能同时跨越横竖宽度的构造。正错配取 $m-\sqrt3 k/2\asymp1/m$ 时，为了使 $m-1/T_{N-p}$ 达到 $k^{-\gamma}$（任取固定 $0<\gamma<2$），所需最少缺位数 $p_\gamma$ 大于每个固定 $k^{1-\epsilon}$ 而至多 $C_\gamma k/\log k$。负错配上允许以 $p$ 对数倍长度松开横排，得到 $N(\ell T_{n-p}-1)/B\gg\min(p^2\log^2 k,k^2)$。

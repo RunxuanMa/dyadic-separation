@@ -21,6 +21,15 @@ g++ -O2 -std=c++17 -D_GLIBCXX_ASSERTIONS -fsanitize=undefined -fno-sanitize-reco
 
 另可运行 `python3 papers/bulk-jumps/certificates/fold.py`。这是递推出现前的一个较小独立见证，宽 168、高 97，最低排能量严格超过 1.28886333878234。它的最后五排在宽 16 的小谷中先做两次高度折叠再插入一个满高峰。
 
+## 双表容量与九个窗口
+
+从仓库根目录运行以下程序，使用 Python 标准库。
+
+    python3 papers/bulk-jumps/certificates/slit_capacity.py
+    python3 papers/bulk-jumps/certificates/nine_bands.py
+
+第一项核对 [SlitCapacity](../proofs/SlitCapacity.md) 的离散价格、有限表及中带路径，第二项核对 [NineBands](../proofs/NineBands.md) 的有理数比较和有限见证。最左窗口还使用上一节的递推与价格证书。数值核对不单独证明有限点数的真跳。
+
 ## 负错配的一点空位
 
 从仓库根目录运行

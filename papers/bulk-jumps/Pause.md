@@ -1,5 +1,16 @@
 # 副分支暂停交接
 
+## 2026-12-28 UTC 暂停
+
+按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
+
+* **急降位置及幅度**　[SlitTables](proofs/SlitTables.md) 给出固定小正孔第一层分界 $\Theta(R_0)$，孔面积趋零时趋近 $E_*\in(1.29130,1.29600)$。[SlitHierarchy](proofs/SlitHierarchy.md) 与 [NineBands](proofs/NineBands.md) 给出同网格同批整数的九个不交急降窗。每窗只保证真跳或连续下折。[CapOpening](proofs/CapOpening.md) 给出在右侧严格增长条件下收缩窗口的总损失上界。
+* **累计损失**　[FiniteBridge](proofs/FiniteBridge.md) 及 [WindowSum](proofs/WindowSum.md) 使首窗宽度可跨网格求和。[TipWork](proofs/TipWork.md) 将开头无跳时的剩余压力限制到上墙反力增长或两孔尖的弯曲功集中。
+* **压力与适用对象**　按 [LayerSum](proofs/LayerSum.md)、[VerticalCone](proofs/VerticalCone.md)、[FacePressure](proofs/FacePressure.md)、[PortPressure](proofs/PortPressure.md) 的顺序读。$g\asymp1/m,\ \sigma\asymp1/m^2$ 且亏损有界时，非负自应力有 $B_x\le C m\log^{3/4}(2m) B_y$。得分平衡的局部估计在 PortPressure (1)，须保留体力。不能用自应力的空横弦直接推导连续损失上界。
+* **恢复位置**　[GrowingFace 暂存推导](drafts/GrowingFace.md) 记录未核完的嵌套截线思路。先核查有限侧块的竖力求和和例外列，再考虑有体力的起始截线。深窗内是否有全局真跳、能否全部连续承担以及 $A(X)$ 的新下界均未解决。计算核验命令见 [证书说明](certificates/README.md)。
+
+## 2026-12-27 的交接原文
+
 2026-12-27 UTC，按用户要求立即暂停。分支为 `research/bulk-jumps`。最后一个完整研究提交为 `e524664`。等待用户明确要求后再恢复。当前方向为固定正中央孔下的全局真跳和连续损失，暂缓相邻点数删点传递及 Lean 验证。
 
 ## 本轮已存档的解析证明稿

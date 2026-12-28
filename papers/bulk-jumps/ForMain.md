@@ -2,6 +2,12 @@
 
 本目录位于独立分支 **research/bulk-jumps**，外部几何输入以提交 bbeec0a 为准。结论均为解析研究稿，尚未端到端形式化。以下按主线最方便复用的顺序列出。
 
+## 新增的固定正孔结果
+
+正错配 $g=m-\alpha k\asymp1/m$，$\sigma=m-1/t\asymp m^{-2}$。最适合核对刚核的是 [FacePressure](proofs/FacePressure.md)。在有界亏损的全局最优者上，任一非负自应力满足 $B_x\le C m\log^{3/4}(2m) B_y$，两个孔尖固定邻域内的逐横截线竖力至多 $C B_x/m^2$。这里用正荷载图中心面的空横弦。含体力时应改看 [VerticalCone](proofs/VerticalCone.md) 和 [PortPressure](proofs/PortPressure.md)。
+
+固定小正孔下，第一层分界是 [SlitTables](proofs/SlitTables.md) 的双表容量。[NineBands](proofs/NineBands.md) 给出同批普通整数九个不交窗口，各有真跳或连续下折。[WindowSum](proofs/WindowSum.md) 与 [TipWork](proofs/TipWork.md) 给首窗无跳所需的压力集中条件。当前没有从九个窗口推出九次真跳，也没有建立本区的真跳密度。
+
 ## 一、真实可行端点
 
 记 $\alpha=\sqrt3/2,\ g=m-\alpha k$。若 $0<g\le m^{-\epsilon}$，令 $N=\lceil(2m+1)(k+1)/2\rceil$。[VacancyWindow 定理 1](proofs/VacancyWindow.md) 给出
