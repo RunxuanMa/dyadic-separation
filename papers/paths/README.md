@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[有序压力的有限网格构造](ImplementRows.md)证明，当不同链的共轭相位轨道互不重合时，可用这些位置的最低极限代价实现严格小于有序压力上界的每个正值。行与格点重合可通过重排消去。尚需控制不同轨道的重合，以及最优压力附近的次阶变化。附[横边和反射检查](../../scripts/peak_paths/implement_rows.py)。
+
+[Implementing the pressure table](ImplementRows.md) gives a converse to the signed test at the minimum price for separate conjugate orbits. At a positive excess the pressure must saturate or two of these orbits must coincide.
+
 [共轭相位的有序切割](OrderedPressure.md)给出有限行压力检验的精确最优值。沿相邻间隙的次序不可忽略。在 ExtraRows 的 $t(1)$，每个有界损失竞争者至少有 $q-2$ 个相邻中位标号的推进量等于 $T+O(1)$。附[整数检查](../../scripts/peak_paths/ordered_pressure.py)。这里检验的是上界，尚未计为新增真跳。
 
 [Ordered cuts](OrderedPressure.md) computes the optimum of a signed pressure test. The nonnegative version is a flow through consecutive slots with nondecreasing times. The bound controls actual median links as well as the limiting gaps.
