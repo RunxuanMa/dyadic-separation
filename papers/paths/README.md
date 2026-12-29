@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[跳过端槽的代价](EndCosts.md)把一个高度上省去首槽或末槽的代价传到一整段高度，允许负权及并列最优。若配对压力显著超过普通表，单靠另一端的事件碰巧很近无法解释，必须出现同端的定向费用差或端点接近。[核验](../../scripts/peak_paths/end_costs.py)遍历 809,016 次传递。
+
+[Transport of end costs](EndCosts.md) tests the paired pressure using an assignment at a single height. It rules out a nearby event of the opposite kind as the sole cause of a large difference, including ties and signed fees.
+
 [长链中被确定的整排](FixedBlocks.md)证明任意长度的链在每次首列严格上升后都有一排落入固定有限清单。四列的两道阶梯中，未定级的所有可动区间的长度之和严格小于一。相关链接全在低段时，原始四列的平均偏移总和有固定有限个长度严格小于三的覆盖区间，三列的长度上界为一。[整数检查](../../scripts/peak_paths/fixed_blocks.py)包括 1,942,897 组四列标记及 300 个替换不严格的例子。
 
 [Fixed rows on long chains](FixedBlocks.md) propagates earlier levels to a finite list of whole rows. On four columns the undetermined levels of two staircases share a single width budget. It also bounds the original first moments for three and four columns with all links low.
