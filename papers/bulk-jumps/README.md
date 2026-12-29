@@ -29,6 +29,7 @@
 * [移动孔边余量](proofs/MovingDisks.md) 与 [外侧端口求和](proofs/ExteriorMesh.md) 闭合了侧区的尺度依赖。[真实压力上界](proofs/PowerPressure.md) 在 $d,B_y$ 有界时给 $p=O_\epsilon(m^{4/3+\epsilon})$，也给出增长上墙力下的积分界。
 * [保留实际排块](proofs/RowIslands.md)、[同网格修补](proofs/RowRepair.md) 和 [幂次窄窗](proofs/PowerWindow.md) 给出 $c_0\le mg\le.51$ 时的开子窗。能量宽度 $\asymp m^{-1/10}$，窗内下降至少 $n(m^{1/1000}/2-C)$，压力不超过 $m^{11/10-\eta}$ 的全部连续下降只有 $O(nm^{-\eta})$。
 * [平移点数求和](proofs/ShiftWindow.md) 把整带平均能量窗宽降至 $O(m^{-\gamma})$，可取任意固定的 $\gamma<1/6$。比较的两个点数相差 $\asymp m^{2-\gamma}$，没有用到相邻删点或任何起始真跳。
+* [首单位连续损失](proofs/FirstUnit.md) 已排除低上墙力下的孔尖集中机制。对 $0<\eta<1/18$，除 $o(m^2)$ 个点数外，若所取首层开窗无跳，则首个固定单位归一化损失中 $1-o(1)$ 须在 $B_y>m^{1/18-\eta}$ 时发生。仍允许上墙力更大的连续下降。证明用[短横段竖力](proofs/SmallCuts.md)、[端排平方差](proofs/GapSquares.md)和[例外盘内的测试](proofs/BrokenPorts.md)。
 
 ## 相邻点数与负错配
 

@@ -246,3 +246,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [clamped.py](clamped.py) 用 5250 个精确算例检查 [ClampedCuts](../proofs/ClampedCuts.md) 中整边、部分边及截断高度的差分。[sliding.py](sliding.py) 穷举长七、取值在 $[-2,2]$ 的整数列及所有窗口宽度，共 546875 组，核对 [SlidingPorts (5)](../proofs/SlidingPorts.md) 的有符号增量，并以有理数检查 [ShellPressure](../proofs/ShellPressure.md) 的指数。上述程序不检验几何或最优性的假设。
 
 [shift_window.py](shift_window.py) 以有理数核对 [ShiftWindow](../proofs/ShiftWindow.md) 中两种余量的限制，另检验 1208 组端点算例及 35168 组不假定单调的门槛和。
+
+[first_unit.py](first_unit.py) 独立从横、竖尺度和两次 Cauchy 的系数计算 [FirstUnit](../proofs/FirstUnit.md) 各段幂次的最坏端点。另核对 21175 组转点选择、22801 组竖向分箱及 46656 条端排路径。执行命令为 `python3 -I papers/bulk-jumps/certificates/first_unit.py`。适用范围、实际平衡及格位的几何估计均在解析证明中给出。

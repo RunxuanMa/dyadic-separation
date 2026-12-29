@@ -18,6 +18,8 @@
 
 [ShiftWindow](proofs/ShiftWindow.md) 对整带平移 $r_m\asymp m^{2-\gamma}$ 个点数后相消，得到平均能量窗宽 $O(m^{-\gamma})$，任意固定 $\gamma<1/6$。无需相信门槛随点数单调。关键是空间余量 $\delta$ 与时间余量 $\delta^2$ 分开，末排在原孔边之外，但在目标孔上有充足空间启用中带。
 
+[FirstUnit](proofs/FirstUnit.md) 已闭合有界亏损、有界上墙力时的连续损失上界，并允许 $B_y\le m^{1/18-\eta}$。适用于 $c_0\le mg\le.51$ 的整带点数平均。关键是上墙力阈值仅在首单位的正则损失测度上需要，并允许密度零的例外。新工具为 SmallCuts 的偏心起始带、GapSquares 的三个端排差值及 BrokenPorts 中对所有盘同时选取排箱截线。低上墙力单独造成的孔尖集中已不够。下一步研究持续的大上墙力是否与最优性相容。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
