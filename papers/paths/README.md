@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[分数行的供给预算](PathSupply.md)证明对阶数充分大且 $4\mid h$ 的普通本原种子，最低价格位置的最大压力 $D_*<0.446$。利用下降区间的两种密度、网络流的整数性和反射路径的共同次序，同时限制大于一与小于一的行权重。[有理证书](../../scripts/peak_paths/path_supply.py)检查了 27 种轮廓的 774 个端点。此界仍允许连续下降。
+
+[Fractional row supply](PathSupply.md) gives the upper bound $0.446$ for the four-block pressure, including the positive-part relaxation on the shortened slots. The two row budgets also apply to arbitrary disjoint descent intervals.
+
 [最优面上的实际移动](FaceMotion.md)把各链共同平移的影响写成整数位移的线性函数，压力误差为 $O(1/N)$。在归一化损失 $[\eta/\log k,c/\log k]$ 中，去掉总长 $O(W^{-\xi}/\log k)$ 的区间后，有限表最高压力超过实际要求的部分至多为 $O(W^{1-\xi}/N)$，其中 $W=\sqrt{k/\log k}$ 且 $\xi>0$。给出了长区间上切割向量的有限选择及其价格精度。附[整数核验](../../scripts/peak_paths/face_motion.py)。
 
 [Motion along angular faces](FaceMotion.md) isolates the linear effect of free integer translations on the maximum table pressure and controls the one-sided pressure deficit using cheaper simultaneous rotations.
