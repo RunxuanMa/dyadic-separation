@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[最优角面内的同步取整](FaceRounding.md)对可移动中心引入实数多面体。任一点经过有界步取整，就能在压力损失 $O(1/N)$ 内给出严格竞争者。扣除总长度 $o(1/\log k)$ 的得分区间后，有限表最高压力超出门槛的量至多 $k^{o(1)}/N$。反向误差小时，得到分段二次最低价格、分段仿射中心及端面例外。[精确核验](../../scripts/peak_paths/face_rounding.py)含同时取整与投影。另已修正 [PellComparison §3](PellComparison.md) 统一选取截断半径时的量词，按有限套界分别分组。
+
+[Simultaneous rounding](FaceRounding.md) allows arbitrary real shifts in the signed space subject to break margins. Each rounded tuple gives a strict comparison. The opposite pressure error still matters in applying the quadratic prices to both traces.
+
 [墙上的切点](WallCuts.md)在全部槽位同时集中的情形也给出实际压力上界。限制切点后，只需改变两端的收费，因而相对原表的上界误差统一为 $O(1/k)$。若超过 $W/N$，发生影响的端点必须靠近另一不同高度事件。[整数检查](../../scripts/peak_paths/wall_cuts.py)对带负权和同时刻的表逐个验证最小割。
 
 [Wall cuts](WallCuts.md) bound the actual pressure by a restricted table up to $O((\log k)^2/N)$. Its difference from the ordinary table comes from at most two charges per height. This includes both optimal traces and allows concentration in all slots.
