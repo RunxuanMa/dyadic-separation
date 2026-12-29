@@ -40,6 +40,10 @@
 
 [FoldPrice](proofs/FoldPrice.md) 给窄带的整数费用，[FoldArray](proofs/FoldArray.md) 在固定次临界间距及外加净缩短要求下达到最低首项。关键技术为 [ConeRows](proofs/ConeRows.md) 的区间命中比较和两端归零的精确变差。窄带内部许多弯折对在最后一排后汇成平台，平台向内持续的费用不能略去。下一步研究中带两斜线的贴现和反向实现。
 
+[RayBudget](proofs/RayBudget.md)、[EndPaths](proofs/EndPaths.md) 与 [PriceLower](proofs/PriceLower.md) 不要求指定端点，先固定能量后给出越过第一分界的全局亏损幂次下界。斜转点在短排时的聚合错误由两列奇偶配对避免。近墙改用两个转点，费用由完整的长排预算支付。
+
+[MovableRays](proofs/MovableRays.md) 允许更换中段斜线。[TurnPrice](proofs/TurnPrice.md) 用同一奇偶族及峰值费用的次可加性，完全吸收窄带中转向时借用的水平费用。反向见 [PaidBridge](proofs/PaidBridge.md) 和 [EndOpening](proofs/EndOpening.md)。已读主线至 ebf7d94，其近满排程序把切点两端的实际配对误差压到一个网格步，并允许用非最低分配作补偿。固定正孔第一深窗的真跳仍未决定。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

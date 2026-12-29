@@ -12,6 +12,8 @@
 
 [ConeRows (1)](proofs/ConeRows.md) 把 Pólya 罐条件化到任一末端区间，仍能按距离倒数支付横移和投影误差。它给半格错排上不需要竖向测试的内锥比较。用于靠墙网格时，须另查全部随机路径留在范围内或满足相应的镜像条件。
 
+[RayBudget](proofs/RayBudget.md) 的截断后求和可用于不掌握异常线总费用的路径比较。[MovableRays §4](proofs/MovableRays.md) 在实际半格错排上保留隔行族，固定一端后，每条不合格的中央水平排只删去另一端一条线。[TurnPrice §3](proofs/TurnPrice.md) 的单排增量反函数次可加，故可在整数换支点同时抵扣误差。斜切点与水平切点的支撑差常数要求固定正孔，不宜随孔一起缩小。
+
 [ReversePaths (3)](proofs/ReversePaths.md) 的墙功对偶和 [ReverseHeights (7)](proofs/ReverseHeights.md) 的无向路径消元均不需要格标号。若用于其他密度，须另给从墙功到正则损失的尺度估计。
 
 最值得交叉核对的是 [WallThreshold](proofs/WallThreshold.md) 及其前身 [FirstUnit](proofs/FirstUnit.md)。在固定正孔、$c_0\le mg\le.51$ 时，包括充分大的正 Pell 网格，对整带除 $o(m^2)$ 个点数外的每个点数，若第一层所取开窗无跳，首单位归一化下降中 $1-o(1)$ 必须发生在 $B_y>m^{1/6-\eta}$ 时，$\eta>0$ 任意固定且小。可先核对 [ShiftWindow](proofs/ShiftWindow.md) 的固定偏移求和，再核对 [SmallCuts](proofs/SmallCuts.md)、[GapSquares](proofs/GapSquares.md) 和 [BrokenPorts](proofs/BrokenPorts.md)。前者提供接近 $7/6$ 的压力门槛，后三项使有界上墙力下的指数降至 $37/32$。尚不能推出有真跳的点数下界。

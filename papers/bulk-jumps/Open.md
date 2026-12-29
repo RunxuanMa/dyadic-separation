@@ -2,6 +2,10 @@
 
 ## 全局真跳
 
+[PriceLower](proofs/PriceLower.md) 的幂次下界已覆盖固定超额 $v>0$ 的全部构型。距 [WindowSum](proofs/WindowSum.md) 的收缩开窗还差定量余项和连续损失分离。尤其是接近速度锥边界时，端列区间可能很短。一个狭窄的冲突可以利用很多小峰，不能把单峰估计用于全部靠边界的冲突。
+
+[TurnPrice](proofs/TurnPrice.md) 已把一对实际端点的冲突换成窄带上的整数费用，并允许水平和斜向分担。[EndOpening](proofs/EndOpening.md) 在分界左侧的附加高度问题上给出首项实现。多个重叠冲突的费用不能直接相加，分界右侧的能量如何限制冲突数和位置尚未解决。
+
 [WallThreshold](proofs/WallThreshold.md) 加强了 [FirstUnit](proofs/FirstUnit.md)，已在 $c_0\le mg\le.51$ 的点数平均中排除首层开窗无跳时的低上墙力机制。当前缺口是 $B_y>m^{1/6-\eta}$ 时是否仍能连续支付第一个固定单位损失。还需研究这部分最优构型的实际竖力传递、得分覆盖及可能的连续开启。下文较早的压力指数差距仅描述各单项工具。
 
 [TangentCuts](proofs/TangentCuts.md) 排除了在 $m^{-1/4}$ 小块中与上墙力相比过大的法向截力。单纯把法向截力沿物理高度积分会多出约 $m^{3/4}$，无法据此排除掠过切点的受压链及跨排接力。
@@ -18,7 +22,7 @@
 
 [SlipCost](proofs/SlipCost.md) 是得分亏损下界。要判定真跳，仍需控制真实最优者的缩短分布怎样随 $E$ 变化。[SharpSlip](proofs/SharpSlip.md) 的净缩短只在切点附近指定。它允许两侧更远处作补偿，且可用的半径依赖表余量。如何直接规定由两张表输送来的差值，是否必须在新的一批排上同时付出正费用，均未解决。
 
-[FoldPrice](proofs/FoldPrice.md) 得到首个切向带上的整数费用公式。最低费用在换支时仍然连续。在真正的中带问题上，需要把上下表的端点差转成同一批窄带的连续约束，另须检查空间上可以并用的弯折。若只约束局部段的净缩短，[FoldArray](proofs/FoldArray.md) 已表明可以靠多重弯折同时达到最低首项。
+[FoldPrice](proofs/FoldPrice.md) 得到首个切向带上的整数费用公式。最低费用在换支时仍然连续。对中带的多个端点差，还需检查空间上可以并用的弯折。若只约束局部段的净缩短，[FoldArray](proofs/FoldArray.md) 已表明可以靠多重弯折同时达到最低首项。
 
 [FrontStress](proofs/FrontStress.md) 已将固定正孔第一段 $0\le E\le1$ 的累计跳幅压到 $o(n)$。是否存在趋近 $1/4$ 或 $1$ 的真跳仍未解决。[ChainTransport](proofs/ChainTransport.md) 及 [LayerSum](proofs/LayerSum.md) 已完成此前夹层草案的加强。[PortPressure (1)](proofs/PortPressure.md) 保留孔尖截力和体力。[GrowingFace](proofs/GrowingFace.md) 已控制增长亏损的自应力和有体力时的干净侧块。[StartingCuts](proofs/StartingCuts.md) 得到有体力的起始竖力界。[PowerPressure (1)](proofs/PowerPressure.md) 已将截线估计推到随网格收缩的尺度，处理可变余量及实际体力。要与 [WindowSum](proofs/WindowSum.md) 的开窗总损失分离，仍须控制上墙力的累计量，以及有界上墙力时孔尖弯曲功的贡献。
 

@@ -264,3 +264,7 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [explicit_hole.py](explicit_hole.py) 用有理数及对数级数的余项核对 [ExplicitHole](../proofs/ExplicitHole.md) 的角向估计、两段输运系数和右端表宽深度裕量。运行输出中的小数仅供查看，不参与判定。
 
 [deep_path.py](deep_path.py) 用独立的三点零空间计算检查 [RowSweep](../proofs/RowSweep.md) 中 117649 个正交条件组合及一条过渡中的 216000 个横差。又在圆孔局部格模型上检查 [CapMotion](../proofs/CapMotion.md) 的闭合、选边及 1248 组反向平方距离余量，含开度 $10^{-50}$，并用 88 个实际方向检验较小位移失效。这个局部模型只测试代数和格步，原孔形状及全局适用范围见 [ExplicitHole](../proofs/ExplicitHole.md)，完整候选运动及得分见 [DeepPath](../proofs/DeepPath.md)。
+
+[fold_price.py](fold_price.py) 核对 [ConeRows](../proofs/ConeRows.md) 的条件路径、短表变差、[FoldPrice](../proofs/FoldPrice.md) 的整数最小化和 [FoldArray](../proofs/FoldArray.md) 的平台合并。
+
+[paid_bridge.py](paid_bridge.py) 在整数格上检查 [MovableRays](../proofs/MovableRays.md) 的 166579 条四段路径及 32 种线号和移动类型、[EndPaths](../proofs/EndPaths.md) 的 80 个近墙转向方案，以及 [TurnPrice](../proofs/TurnPrice.md) 的平方根估计。另在 36 个小片图上核对 46293 个内部格位及 1452 个可达出口的最小过界数，见 [PaidBridge](../proofs/PaidBridge.md)。格图采用内矩形和局部截断障碍，不作真实孔边重建。
