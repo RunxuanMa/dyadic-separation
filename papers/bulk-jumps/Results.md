@@ -57,6 +57,7 @@ $$
 * [TangentCuts (1)](proofs/TangentCuts.md) 对所有六个晶向切点给出半径 $r$ 上的短段法向截力上界 $C(Mr^2+d L T_0/(m^2r^3))$，$(d/m)^{1/4}\le r\le m^{-\zeta}$，$d\le\ell^{\epsilon_*}$。在四个斜切点有 $T_0=Y$，无全域水平反力项。特别在 $d$ 有界、真实得分的 $B_y\to\infty$ 时，半径 $m^{-1/4}$ 处按 $Y$ 归一的法向截力为 $o(m^{-1/2})$。
 * [LevelWork (1)–(2)](proofs/LevelWork.md) 在每个斜切点外侧距支撑线 $[cr,Cr]$、切向坐标绝对值至多 $Cr$ 处，对有界亏损的全部真实平衡，去掉三组各 $o(mr)$ 条标号线，其余切向弯折功至多 $C m^{-1}(M+(m^{-1/16}+r^{1/3})Y)$。$m^{-1/4}\le r\le m^{-\zeta}$。取 $r=m^{-1/4}$，每组去掉比例至多 $O(m^{-1/14})$。用 FirstUnit 的上墙力必要条件，余下功在无跳时的首单位内几乎处处是 $o(gY)$，这里须同时允许点数和损失的渐近例外。
 * [WallThreshold (1)–(4)](proofs/WallThreshold.md) 用 [MarkedWork (1)](proofs/MarkedWork.md) 将有界亏损时的实际上界改进为 $B_x\le C_\epsilon m^\epsilon(m^{37/32}M+mY)$。当 $c_0\le mg\le.51$，$0<\eta<1/6$，取 $\gamma=1/6-\eta/100$ 的 ShiftWindow 子窗。其内 $d\le D_0$ 且存在 $B_y\le m^{1/6-\eta}$ 的真实平衡的正则连续损失，除以 $n$ 后的点数平均至多 $C m^{-\eta/50}$。除 $O(m^{2-\eta/100})$ 个点数外，无跳时前 $B$ 个固定单位损失至多 $O(m^{-\eta/100})$ 可以在这部分完成。
+* [TangentPaths (1)–(4)](proofs/TangentPaths.md) 在 $M/Y\le C m^{-1/6+1/200}$ 时适用。在斜切点的 $r=m^{-1/4}$ 外侧小块中，切向传力路径可去掉 $O(m^{-1/100}Y)$ 的流量，余下的或在同一例外排沿唯一的接触链横贯，或全程干净且斜步至多 $m^{1/10}$ 个。后者去掉 $O(m^{353/600})$ 个指定横步后，沿途其余横步的法向分量平方和至多 $m^{-1-1/100}$。这里删去的路径仍可带大功。
 * [WindowSum (3)](proofs/WindowSum.md) 的窄窗内，在有界亏损部分，若 $B_y\le L^{1/4}/\log L$，且两尖任意固定邻域外的最短链最小流弯曲功至少为 $2\eta\sigma p$，$p=-tF'_n/n^2,\ \eta>0$ 固定，则这些正则点的累计连续损失为 $o(n)$。见 [TipWork §5](proofs/TipWork.md)。
 
 ## 同一间距的点数增量
