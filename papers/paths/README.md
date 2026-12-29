@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[Pell 整数比较](PellComparison.md)把同一物理带内的整数位移缩短，同时放大各链的共轭角度差。在归一化损失 $[\eta/\log k,c/\log k]$ 内，去掉总长 $k^{-1/2+o(1)}$ 的得分损失区间后，剩余最优值和严格右迹只需总长 $k^{-8+o(1)}$ 的间距区间覆盖。第 5 节还给出了同组高分构型的相位限制。仍须控制保留区间内的快速连续下降。[整数核验](../../scripts/peak_paths/pell_comparison.py)包括 596 张网格。
+
+[Pell comparison](PellComparison.md) proves a joint cover in separation and score, and a bound on angular projections for all cheaper tuples in a group. The odd shifted exponents in §6 supply infinitely many distinct seeds for the comparison. A genuine jump on each of these orbits remains to be proved.
+
 [物理极小点集的零维定理](ZeroDimension.md)进一步证明上盒维数为 **零**。距最低值 $r^2$ 以内的点只需 $\exp(O(\sqrt{\log(1/r)}))$ 个边长 $r$ 的小方格覆盖。对任一固定普通本原偶数阶，全部列共同选择物理带的可能数为 $k^{o(1)}$。若每条链的共轭相位还限制在长 $O(\sqrt{\log k/k})$ 的区间，实际整数中心的组合也只有 $k^{o(1)}$ 种。附[四次多项式与地址逆序的精确检查](../../scripts/peak_paths/zero_dimension.py)。
 
 [Zero box dimension](ZeroDimension.md) gives a subpower count for all physical band choices jointly. Four separated near contacts of the rescaled potential determine a long suffix of the address of a small interval.
