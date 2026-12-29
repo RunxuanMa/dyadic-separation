@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[接触力与共同切割](LoadCuts.md)把真实闭最优者的受力平衡转成一个对所有行变化同时成立的有限检验。在真跳处，带符号质量阵列与核心的绝对差之和、配对压力与真实压力之差均为 $O(1/N)$。对数损失带中除总长度 $o(1/\log k)$ 外的连续取值，两项也都至多 $k^{-2+o(1)}$。[有理检查](../../scripts/peak_paths/load_cuts.py)核对线性化、做功与极小极大计算。
+
+[Contact loads and paired cuts](LoadCuts.md) gives one near-minimizing test for every first variation at the given centers. The comparison includes stressed optimizers at true jumps and almost all continuously attained prices in the logarithmic band.
+
 [从其他高度调配切点](ReserveCuts.md)只需在长 $C/k$ 的高度区间上有一个可用宽度为 $w$ 的内部切点。若这一分配比最小值多付 $\epsilon$，真实压力超出普通表的量至多为 $O(1/(Nw)+\epsilon/k)$。不同宽度的代价可以联合积分。临界宽度 $1/W$ 下的带符号整数差只剩有界种选择。[九张网格的整数检查](../../scripts/peak_paths/reserve_cuts.py)核对 89,046 个切点的实际配对。
 
 [Reserving cuts at other heights](ReserveCuts.md) allows near-minimizing assignments to supply conjugate partners. A single wide cut on a short height interval suffices. The comparison with the ordinary table has no logarithmic factors.
