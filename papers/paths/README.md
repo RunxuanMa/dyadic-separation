@@ -250,6 +250,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [The third row](WallPins.md) forces points strictly off the wall at depth $O(\epsilon)$ in every sufficiently long substrip of a rigid passage of depth at most $\sqrt3+\epsilon$ in units of the separation. This applies to arbitrary packings and allows unequal gaps in the wall row.
 
+[短通道长度界](ShortPassages.md)把两排通道的排除宽度降至 $13t$。在宽 $qt$ 的闭竖条中，$13\le q<1/t$ 为整数时，每个刚核至少有 $q-12$ 个点离两条水平墙都严格超过 $\sqrt3\,t$。横条同理。结合[支撑点计数](../square/J120-support-zh.md)和[整数核验](../../scripts/check_j120_layers.py)，得到 120 点在 $0<t\le 1/24$ 上没有真跳跃。
+
+[Short passages](ShortPassages.md) gives a width of 13 in separation units. For an integer width $q\ge13$ strictly below the side length, at least $q-12$ sites in each rigid core must go strictly deeper than $\sqrt3$ in each full-height strip. This excludes jumps for 120 sites through $t=1/24$.
+
 [两排支撑的排除](TwoRows.md)给出一个不需要晶格假设的无跳判据。若有宽度 $10^5t$ 的竖条，某个全局最优构型在其内的点全部距上下墙之一至多 $\sqrt3\,t$，则 $t$ 不是跳跃点。证明先用刚性所需的约束数迫使连续两条边都有等边三角形支撑，再由严格转弯得到矛盾。这个条件取决于真实构型。
 
 [Two rows](TwoRows.md) rules out rigid crossings of two passages of depth at most $\sqrt3$ at unit separation. It includes equality, with an absolute length bound and no assumption on the orientation or the size of a possible jump.
