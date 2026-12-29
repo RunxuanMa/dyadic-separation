@@ -52,6 +52,8 @@
 
 [InversePressure](proofs/InversePressure.md) 把真实压力二阶式按累计得分损失积分。[TransverseFlow](proofs/TransverseFlow.md) 把判据改写成不需速度的有符号向量流。无跳且下折不多时，占大部分损失的高压位置必须同时具有很小的受力转角和很高的最小横向费用。未获得费用或压力回升的无条件上界。
 
+[MovingSquares](proofs/MovingSquares.md)、[EvenRoutes](proofs/EvenRoutes.md)、[DeepRepair](proofs/DeepRepair.md) 完成增长亏损下的原网修补。关键是圆盘投影带重数筛选、先按模四相同的长排跨断口，再由固定列相消控制短排横移。平方费用不用对数项。deep_repair.py 和 row_repair.py 已通过。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

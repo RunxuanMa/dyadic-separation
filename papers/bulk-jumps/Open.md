@@ -10,7 +10,7 @@
 
 [MirrorAngles](proofs/MirrorAngles.md) 尚须排除大量同时涉及不同小角度的多边面或多边墙接头。[RhombusCone](proofs/RhombusCone.md) 给出两腰固定的严格正压力，故单用局部角隙和非负平衡不能排除菱形区。连续损失方面，[TwoPeriods](proofs/TwoPeriods.md) 的两个自由度不能用作 [AngleBudget](proofs/AngleBudget.md) 中的角数上界。一个方程块可以含任意多个角。
 
-[PriceLower](proofs/PriceLower.md) 的幂次下界已覆盖固定超额 $v>0$ 的全部构型。距 [WindowSum](proofs/WindowSum.md) 的收缩开窗还差定量余项和连续损失分离。尤其是接近速度锥边界时，端列区间可能很短。一个狭窄的冲突可以利用很多小峰，不能把单峰估计用于全部靠边界的冲突。
+[PriceLower](proofs/PriceLower.md) 的幂次下界已覆盖固定超额 $v>0$ 的全部构型。[DeepRepair](proofs/DeepRepair.md) 另从有限点数见证恢复有界亏损，适用于 $mg\le.51$ 的收缩尺度。若要在实际 $\Theta(R)$ 上给出有限余项，还需控制离散门槛与该值的距离。尤其是接近速度锥边界时，端列区间可能很短。一个狭窄的冲突可以利用很多小峰，不能把单峰估计用于全部靠边界的冲突。
 
 [TurnPrice](proofs/TurnPrice.md) 已把一对实际端点的冲突换成窄带上的整数费用，并允许水平和斜向分担。[EndOpening](proofs/EndOpening.md) 在分界左侧的附加高度问题上给出首项实现。多个重叠冲突的费用不能直接相加，分界右侧的能量如何限制冲突数和位置尚未解决。
 
