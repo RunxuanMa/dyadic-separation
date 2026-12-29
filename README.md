@@ -145,6 +145,8 @@ node scripts/test12.mjs
 
 [另两个 113 点刚核](papers/square/J120-diamond-zh.md)在各自邻域内都不能增距，其中一个被严格增距者超过 0.2154 分以上。[A displacement certificate](scripts/check_j120_diamond.py) covers all seven remaining sites without prescribing their locations. The higher-spacing candidate still needs a global upper bound on its strict competitors.
 
+[三角形上的平方和证书](papers/square/J120-moments-zh.md)把逐点匹配半径为 $2/5$ 个格距的整网类得分压到 $4057.172$ 以下，低于上述较右候选的 $4058.9408$。[An integer check](scripts/check_j120_moments.py) excludes full mesh matches. Competitors outside all these matches remain to be bounded.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
