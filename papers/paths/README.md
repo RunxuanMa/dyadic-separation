@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[稠密配对](DensePairs.md)在增长的配对表中同时保持先后、相等和撞墙。给定 $W\le U=o(k)$，若实际压力插值无法达到 $O(U/N)$，则子列上必须同时出现增长的短回返 $j$ 和中间间隔 $v$，且 $|j|v=O(N)$。闭值和严格右迹适用。[整数核验](../../scripts/peak_paths/dense_pairs.py)
+
+[Dense pairs](DensePairs.md) compares growing lists of pairs by bounded lists of differences. Failure of the $O(U/N)$ pressure comparison now requires both a sublinear return to within $O(N/U)$ and a shrinking gap on the reciprocal scale or smaller.
+
 [低区间上的旋转](LowRotation.md)把各行及其费用放在与位置无关的圆周上。常规压力在位置变量上分片仿射。所有有限代价位置都有共同的局部凸方向，在最低代价的两组位置处还可独立移动两组。文中给出远位编码移动的代价。[精确核验](../../scripts/peak_paths/low_rotation.py)
 
 [Rotation on the low intervals](LowRotation.md) makes the row table independent of the sites. The joint maximum has a vertex with doubled coordinates in $\mathbb Z[\sqrt3]$. Coded placements miss these vertices and admit explicit local motions of convexity.
