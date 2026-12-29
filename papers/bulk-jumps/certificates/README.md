@@ -260,3 +260,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [face_lines.py](face_lines.py) 核对 [FaceLines](../proofs/FaceLines.md) 中的 50388 条凹链、6400 组同号侧向反力及截力和路径指数。存在极限面、正荷载图的几何和局部匹配都用解析证明。
 
 [reverse_paths.py](reverse_paths.py) 分别以全路径和遍历点值核对 [ReversePaths](../proofs/ReversePaths.md) 的 36864 个有向测试和 [ReverseHeights](../proofs/ReverseHeights.md) 的 16384 个无向测试。另有 2536 个二值标号图，其中 2392 个通过的图用有理数直接复核每一条反向长度。只检查有限代数，不判断真实最优构型是否有这种标号。
+
+[explicit_hole.py](explicit_hole.py) 用有理数及对数级数的余项核对 [ExplicitHole](../proofs/ExplicitHole.md) 的角向估计、两段输运系数和右端表宽深度裕量。运行输出中的小数仅供查看，不参与判定。
