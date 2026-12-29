@@ -139,6 +139,8 @@ node scripts/test12.mjs
 
 [内部孤立构型](papers/square/J120-lock-zh.md)的 120 个点全部被锁住，但严格增距的竞争者仍能高出 23.8 分。[An exact certificate](scripts/check_j120_lock.py) separates the loss of this entire component from a global jump.
 
+[115 点定位与五个自由点](papers/square/J120-posts-zh.md)排除六个近端点候选的整族扰动，在全部可行间距上与严格增距竞争者相差超过 0.35 分。[The integer certificate](scripts/check_j120_posts.py) allows arbitrary relocation of the other five sites.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
