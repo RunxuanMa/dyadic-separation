@@ -137,6 +137,8 @@ node scripts/test12.mjs
 
 [Two projections](papers/square/J120-small-spacing-zh.md) exclude jumps up to $100/3987$ for 120 sites, with an [integer certificate](scripts/check_j120_projection.py) and an [independent check](scripts/check_j120_cross.cpp). [Strip counts for rigid cores](papers/square/J120-strips-zh.md) extend this to $1/29$ using [small triangles](scripts/check_j120_triangles.cpp) and a [potential comparison](scripts/check_j120_strips.py).
 
+[内部孤立构型](papers/square/J120-lock-zh.md)的 120 个点全部被锁住，但严格增距的竞争者仍能高出 23.8 分。[An exact certificate](scripts/check_j120_lock.py) separates the loss of this entire component from a global jump.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
