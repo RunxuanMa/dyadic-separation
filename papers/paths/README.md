@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[带正负号的跨列复制](SignedCopies.md)给出所有列共同的低损失位置清单。对于在共轭角开集上达到最高压力的支撑式，可以在同一网格中按任意允许顺序复制，得到对两条全局迹的严格比较。同向重复选取同一位置也限制了两排的接近程度。[核验](../../scripts/peak_paths/signed_copies.py)包括 1,744 张 Pell 网格。
+
+[Signed copies](SignedCopies.md) gives a common list of displacements for all the columns. It gives a pressure comparison for supports maximizing on open angle sets and separates the mark times of repeated copies in either trace.
+
 [跳过端槽的代价](EndCosts.md)把一个高度上省去首槽或末槽的代价传到一整段高度，允许负权及并列最优。若配对压力显著超过普通表，单靠另一端的事件碰巧很近无法解释，必须出现同端的定向费用差或端点接近。[核验](../../scripts/peak_paths/end_costs.py)遍历 809,016 次传递。
 
 [Transport of end costs](EndCosts.md) tests the paired pressure using an assignment at a single height. It rules out a nearby event of the opposite kind as the sole cause of a large difference, including ties and signed fees.
