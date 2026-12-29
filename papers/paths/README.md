@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[受力检验所计入的排](ChargedRows.md)给出不依赖最短高度的加权平方误差界。除总长 $o(1/\log k)$ 的连续取值外，权重有正下界的排都距一张固定有限清单 $O(k^{-1/2})$，在得分中可按 $O(1/k)$ 精度直接替换。[整数与有理检查](../../scripts/peak_paths/charged_rows.py)覆盖 867,532 次分配，含 89,924 次边界同位。
+
+[Concentration of charged rows](ChargedRows.md) gives a fixed finite list of row vectors with a weighted squared error. An assignment lemma handles the exact one-step staggering at tied mark times. Small coefficients and center translations remain to be controlled.
+
 [接触力与共同切割](LoadCuts.md)把真实闭最优者的受力平衡转成一个对所有行变化同时成立的有限检验。在真跳处，带符号质量阵列与核心的绝对差之和、配对压力与真实压力之差均为 $O(1/N)$。对数损失带中除总长度 $o(1/\log k)$ 外的连续取值，两项也都至多 $k^{-2+o(1)}$。[有理检查](../../scripts/peak_paths/load_cuts.py)核对线性化、做功与极小极大计算。
 
 [Contact loads and paired cuts](LoadCuts.md) gives one near-minimizing test for every first variation at the given centers. The comparison includes stressed optimizers at true jumps and almost all continuously attained prices in the logarithmic band.
