@@ -280,3 +280,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 papers/bulk-jumps/certificates/jet_bases.py`，需要 SymPy。[JetBases §6](../proofs/JetBases.md) 的 16 个十二点基逐个核验首阶、二阶约束、梯度矩阵、正乘子和 66 个点对合成的线性次项，另核对论文 II 深度 2 到 11 的例子的支撑面、末端梯度及有理数递推。
 
 [cyclic_cone.py](cyclic_cone.py) 用循环字串的全部起点直接累计每个格点的系数，在长一至六十四的 2144 个例子上检查 [CyclicCone (1)](../proofs/CyclicCone.md) 与 (4) 的位置。另以有理数核对 [SmoothedWork (11)](../proofs/SmoothedWork.md) 和路径截断的指数。
+
+[oblique_disks.py](oblique_disks.py) 展开 [ObliqueDisks (9)](../proofs/ObliqueDisks.md) 的附加费用，核对斜条面积和例外排的幂次。用 5148 份带平移的非减短表及调和和数值界，逐个检查换回分母和 (3) 的不等式。

@@ -4,6 +4,8 @@
 
 [SmoothedWork](proofs/SmoothedWork.md) 已消除完整矩形的承载排例外。若直接删掉遇盘的整排，会多付 $BAZ$。若只删斜线并保留排，式 (11) 中的外层 $K_j$ 却还含删去部分的弯折，因而不能直接迭代。需要在实际图上排除此处的集中，或把它换成新的必要条件。
 
+[ObliqueDisks (3)](proofs/ObliqueDisks.md) 已把截断后的余项限制到实际盘附近的短斜条。除以 $g+K_P$ 的步骤不能给出区外未截断平方功的小量。仅仅使斜条更细也可能留下全部需要的功。
+
 [CapacityIntegral (6)](proofs/CapacityIntegral.md) 中还需处理 $a_G$ 极接近当前能量的受力图。反向试验允许任意点重合，必须同时控制长度、墙标记和得分。[SupportGraphs](proofs/SupportGraphs.md) 的更早实现不能用于排除右斜率无限的开启。下一步专攻第一层的孔边传力和上述受力图。
 
 [JetRemainder](proofs/JetRemainder.md) 排除了主幂与两倍主幂之间的所有项。当前不知固定正孔深窗上能否控制其常数和有效邻域。平方根次项已有 [有限公式](proofs/SecondBases.md)。高阶情形若主约束没有严格方向，尚不能使用这个计算法。原始最优构型的解析延拓目前也需要 [SecondSelection §3](proofs/SecondSelection.md) 的全组条件。
