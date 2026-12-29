@@ -68,13 +68,13 @@ def add(out, m, x):
     out[m] = out.get(m, Z)+x
 
 
-def score():
+def score(max_move=lambda i, j: 2*R, diagonal=2*ONE):
     # Majorize the physical score S(P + R*z) by a local quadratic.
     out = {}
     kernel = [[Z for _ in range(2*N)] for _ in range(2*N)]
     for i in range(2*N):
-        kernel[i][i] = 2*ONE
-        add(out, (i, i), 2*R*R)
+        kernel[i][i] = diagonal
+        add(out, (i, i), diagonal*R*R)
     for i, j in combinations(range(N), 2):
         q = diff(P[i], P[j])
         d2 = dot(q, q)
@@ -84,10 +84,12 @@ def score():
             b = R*q[k]/d
             add(out, (2*i+k,), b)
             add(out, (2*j+k,), -b)
-        r0 = d-2*R
+        limit = max_move(i, j)
+        assert limit.r < d.l
+        r0 = d-limit
         lower = I(max(T, r0.l), max(T, r0.r))
         r = d+lower
-        weight = 2*d/(r*r-4*R*R)
+        weight = 2*d/(r*r-limit*limit)
         t = (-q[1], q[0])
         for k in range(2):
             for l in range(2):
@@ -159,7 +161,7 @@ def product(out, a, b, w=ONE):
             add(out, tuple(sorted(u+v)), c*d*w)
 
 
-def certificate(rows, out):
+def certificate(rows, out, table=constraints, expected_counts=(632, 1263)):
     patch = list(patches())
     assert len(patch) == 99
     for tri in patch:
@@ -169,7 +171,7 @@ def certificate(rows, out):
     pairs = []
     number = 0
     for tri in patch:
-        f = list(constraints(tri))
+        f = list(table(tri))
         for _, a in f:
             product(out, gram(next(rows), monomials(tri, 1)), a)
             number += 1
@@ -178,13 +180,25 @@ def certificate(rows, out):
             if key not in seen:
                 seen.add(key)
                 pairs.append((a, b))
-    assert number == 632
+    assert number == expected_counts[0]
     weights = next(rows)
-    assert len(pairs) == len(weights) == 1263 and min(weights) >= 0
+    assert len(pairs) == len(weights) == expected_counts[1] and min(weights) >= 0
     assert next(rows, None) is None
     for (a, b), v in zip(pairs, weights):
         product(out, a, b, fixed(v, DEN))
     print("positive Gram matrices", len(patch)+number, "products", len(pairs))
+
+
+def project(out):
+    # Average over simultaneous central inversion and label reversal.
+    sums = {}
+    for m, c in out.items():
+        f = tuple(sorted(2*(N-1-i//2)+i % 2 for i in m))
+        if f < m:
+            add(sums, f, -c if len(m) % 2 else c)
+        else:
+            add(sums, m, c)
+    return sums
 
 
 def main():
@@ -194,14 +208,7 @@ def main():
     rows = (list(map(int, line.split())) for line in path.read_text().splitlines())
     out = score()
     certificate(rows, out)
-    # Average over simultaneous central inversion and label reversal.
-    sums = {}
-    for m, c in out.items():
-        f = tuple(sorted(2*(N-1-i//2)+i % 2 for i in m))
-        if f < m:
-            add(sums, f, -c if len(m) % 2 else c)
-        else:
-            add(sums, m, c)
+    sums = project(out)
     h = sums.pop(())
     error = sum(c.size() for c in sums.values())
     upper = -((-(h.r+error)*10**6)//L.l)

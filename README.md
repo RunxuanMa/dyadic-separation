@@ -147,6 +147,8 @@ node scripts/test12.mjs
 
 [三角形上的平方和证书](papers/square/J120-moments-zh.md)把逐点匹配半径为 $2/5$ 个格距的整网类得分压到 $4057.172$ 以下，低于上述较右候选的 $4058.9408$。[An integer check](scripts/check_j120_moments.py) excludes full mesh matches. Competitors outside all these matches remain to be bounded.
 
+[相邻空盘](papers/square/J120-neighbors-zh.md)给出进一步的必要条件。在该间距上，得分达到 $4058.86$ 的每个构型，在模板的每种正方形对称像中都须留下两个相邻的半径 $0.28$ 的空盘。[An independent-set exclusion](scripts/check_j120_neighbors.py) allows 42 specified labels to be left completely free, provided the other 78 disks are occupied.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
