@@ -127,6 +127,8 @@
 
 [BendingLoss](proofs/BendingLoss.md) 与 [TallCuts](proofs/TallCuts.md) 已给出斜口单链的同排性和亏长定位。账面不能将例外段也当作 $o(g)$，原因是上界含有斜率平方乘坏段宽度。幂次和离散序列检验见 [bending_loss.py](certificates/bending_loss.py)。下面优先回到深窗的竖力路径，区分自应力和带体力的情形。
 
+[ChainRanges](proofs/ChainRanges.md) 与 [PairRelay](proofs/PairRelay.md) 已把端点高度界用于第一深窗的实际竖力分解。对 $4m^2-3k^2=1$ 证明删同排两步后的必要余量，核验了 99132 张离散高度表。对带体力的情形保留 RankVariation 的延拓例外。下一步要辨别同一链的更多增高步能否共同传力，及来自整链以外的墙反力项。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 
