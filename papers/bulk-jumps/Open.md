@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[MovingTest](proofs/MovingTest.md) 给出两个点数之间保留外部缺数的比较式。要用于连续开启，须以相同核的位移积分为代价，在较大孔上恢复有余距的实际外网，再将逐点数比较用于连续损失。
+
 [HexPins](proofs/HexPins.md) 的整数障碍可能是三色网络。[NoShortcut](proofs/NoShortcut.md) 排除全平面净缺一点时的两锚路径，[NoTripod](proofs/NoTripod.md) 又排除了任意单一符号的三臂叠加。还需处理两种相反分叉的相互抵消、贴墙缺陷和任意净缺口的无限尾。禁止把有限改动的净缺口上界直接用于无限尾。
 
 [ChainCut](proofs/ChainCut.md)、[HeavyChains](proofs/HeavyChains.md) 和 [ExcessChains](proofs/ExcessChains.md) 消除了单条剩余边远大于上墙力的可能。若要用常数二付全体横功，需要排除通向孔外重载偏转的有界多条链产生正量超额。特别要检验这些缺陷的无限格极限能否在重载边上偏转而仍符合全局最优性。即使消除此项，整链最小流与缺陷内的有符号功仍未付清。
