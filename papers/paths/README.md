@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[同一道阶梯的错位排列](ShiftChains.md)将有限清单推广到任意长度的此类链。任何三列链都能通过逐排不降的调整变成这种形式，原来中列每块至少一项落在清单上。[核验](../../scripts/peak_paths/shift_chains.py)包括 160,924 个两端替换检验和 14,112 个前段改动。
+
+[Translated staircases](ShiftChains.md) extends the positive prefix test to any length of a translated chain, and controls the original middle column of a triple. The end replacements need to be simultaneous.
+
 [给两列添加正贡献的前段](PairSteps.md)证明最高压力下，每个等坐标块中至多有一条单列链。两列链的阶梯只有有限多种，允许其他链任意长。两条迹在对数损失带上都适用。计入实际价格时，高段留下的连续修正总共至多相当于每对移动一列一格。[整数和有理检查](../../scripts/peak_paths/pair_steps.py)包括 24,302 组两列和 648,914 次带符号割检验。
 
 [Positive prefixes and two-column chains](PairSteps.md) uses an extra path before the original rows to force every strict step of the pair to occur in a minimizing assignment. The resulting finite list does not require a lower bound on contact loads.
