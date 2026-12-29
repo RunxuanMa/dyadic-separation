@@ -8,6 +8,8 @@
 
 [ReverseJets 定理 1](proofs/ReverseJets.md) 给反向凸问题本身的系数公式，不预设它来自正向最优支。用于右侧正支持时是 FrozenStress (4) 的第二个证明。
 
+[SecondSelection (3)](proofs/SecondSelection.md) 给平方根点的线性次项，允许多组甚至连续的首项赢家。需取下确界。[SecondBases (5)](proofs/SecondBases.md) 将这个下确界化成有限个凸问题和线性删除检验。新版 jet_bases.py 只从起点和取等行求出十二点所有 16 个得分次项，复现两个镜像赢家。
+
 [ReverseScore](proofs/ReverseScore.md) 和 [FrozenStress](proofs/FrozenStress.md) 不需要孔。给定右支任意实际正受力模式 $G$，其在起点的第二个可行实现足以强迫真跳，且有跳幅下界。用同一个 $G$ 在起点解分层平衡 (2)，末层是自应力，上层允许在下一层正受力杆上另加任意二维向量流。最少层数即论文 II 的 $k$，费用 (3) 的下确界即物理损失系数。这个公式在 $k=1$ 时可达。最短复核为 FrozenStress §§2–4，尤其是用闭多面体像处理发散项，再按层次顺序增大分母。若取论文 II 的单位间距系数 $a$，$k\ge1$ 时这里 $A=a\,t_0^{2\beta-1}/n^2$。需要区别保持的受力模式和起点全部约束，后者在 [ReleaseLayers](proofs/ReleaseLayers.md) 中至少丢掉 $k$ 条行。
 
 [DyadicWork](proofs/DyadicWork.md) 适用于论文 II 的任一固定点数真实右迹，扣除跳幅。若物理得分损失为 $A h^\beta+o(h^\beta)$，$\beta<1$，在当前点用同一支上 $zh$ 处的位置测试非负平衡，得到 $1-z^\beta-\beta(1-z)=\sum_p M_p(1-z^p)^2$。对角变化阶 $p=2^j\beta<1$，接触功比例 $M_p=2^{-j-1}$，曲率占比 $p/(1-\beta)$。两种推导分别见 §§2–4。(10) 还给出最高压力层的平方和归一。不能从该式直接推出大点数一致性。

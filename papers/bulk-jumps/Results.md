@@ -96,6 +96,7 @@ $$
 * [FrozenStress (4)–(5)](proofs/FrozenStress.md) 对固定 $n>4$，给定真实右支的正荷载模式，起点的分层线性系统第一次允许有限费用的层数恰为 $k$，二阶锥费用下确界恰为物理得分损失首项系数。式 (5) 适用于任意有限增距下的实现或带间隙的竞争者，不要求连续选择。
 * [JetBases (2)、(6)、(10)](proofs/JetBases.md) 只用论文 II 的原始输入，压缩后 $dn$ 维、每行一次，至多 $2\binom N{dn}$ 个二阶锥问题及有限代入即得局部系数。给出系数的代数次数界。$N$ 为接触和点墙关联总数，$k\le N-dn$。[ReverseJets (3)](proofs/ReverseJets.md) 独立得到反向凸问题本身的右迹幂次、费用下确界和对偶最大值。
 * [JetRemainder (2)–(3)](proofs/JetRemainder.md) 固定点数、任意深度，扣除跳幅后的非恒定真实右迹为 $a h^\beta+b h^{2\beta}+o(h^{2\beta})$，$b$ 有限。以 $\beta=1/2$ 为例，$-F'_n(s+h)-a/(2\sqrt h)$ 有有限右极限。
+* [SecondSelection (3)](proofs/SecondSelection.md) 和 [SecondBases (5)](proofs/SecondBases.md) 在所有平方根点给线性次项的有限凸计算。若只有有限个局部首项极小组，则在局部 $a\sqrt h+b h$ 后还有 $O(h^{3/2})$ 余项。更高层的次项计算有额外的严格方向条件。
 
 ## 同一间距的点数增量
 

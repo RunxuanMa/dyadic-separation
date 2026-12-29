@@ -57,6 +57,7 @@ def twelve():
     assert A.col_join(B).rank() == 24
     z = Rational(1, 16)
     winners = set()
+    linear = {}
     for bits in product(range(2), repeat=4):
         moving = {3*i+1+bits[i] for i in range(4)}
         v0 = zeros(2*n, 1)
@@ -95,8 +96,36 @@ def twelve():
         assert sum(weights[:12])*2*z == 1
         assert set(v0).issubset({-Rational(1, 4), 0, Rational(1, 4)})
         winners.add(keep)
+        # Restore the usual parameter t=1/3+r^2, replacing the
+        # normalization z=1/16 by z=1. All constant terms in the LP
+        # for the next coefficient vanish on the selected basis.
+        x, y = 4*v0, 16*v1
+        assert B*y == zeros(len(walls), 1)
+        stacked = lambda w, i: w[2*i:2*i+2, :]
+        for i, j in e:
+            delta = stacked(x, j)-stacked(x, i)
+            tilt = stacked(y, j)-stacked(y, i)
+            assert delta.dot(tilt) == 0
+        # Score gain, the negative of the second loss coefficient.
+        gain = sum(g[i].dot(stacked(y, i)) for i in range(n))
+        for i in range(n):
+            for j in range(i+1, n):
+                a = X[i]-X[j]
+                b = stacked(x, i)-stacked(x, j)
+                gain += (a.dot(a)*b.dot(b)-a.dot(b)**2)/(2*a.dot(a)**Rational(3, 2))
+        linear[bits] = expand(radsimp(gain))
     assert len(winners) == 16
     assert c/sqrt(z) == 4*c
+    base = linear[(0, 0, 0, 0)]
+    expected = (13 + 9*sqrt(2)/4 - 4*sqrt(5)/25
+                + 9*sqrt(10)/50 - 28*sqrt(13)/169)
+    assert expand(base-expected) == 0
+    for bits, gain in linear.items():
+        m = sum(bits[i] != bits[(i+1) % 4] for i in range(4))
+        q = sum(bits[i] != bits[i+2] for i in range(2))
+        predicted = m*(9/(8*sqrt(2))-6/(5*sqrt(5)))+q*3/(10*sqrt(10))
+        assert expand(radsimp(base-gain-predicted)) == 0
+    assert [b for b, gain in linear.items() if gain == base] == [(0,)*4, (1,)*4]
     # In each oriented basis x_i^2=z and sum x_i=1. All complex
     # solutions are real here. Simultaneous sign reversal is redundant.
     values = set()
@@ -149,4 +178,4 @@ if __name__ == "__main__":
     count = twelve()
     for k in range(2, 12):
         high_family(k)
-    print(f"{count} exact twelve-site bases and 10 polytope depths passed")
+    print(f"{count} exact twelve-site bases and second terms, 10 polytope depths passed")
