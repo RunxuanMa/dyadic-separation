@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[InnerArc](proofs/InnerArc.md) 和 [ArcTransfer](proofs/ArcTransfer.md) 在真实最优者上同时使用刚核的凸面边、有限翻转和实际压力。需要确定向内传递的弧能覆盖哪些大弯折。中断传递的缺边对两侧各要大力，仍可借助远处的接触传入。目前允许整片区域保持角度交错。
+
 [LoadedStrip](proofs/LoadedStrip.md) 排除了任意截段的逐路高度支付法，也说明该反例无法直接延长。[GapDescent](proofs/GapDescent.md) 尚容许下传到实际横接触或横移急变。对大荷载水平间隙不能自动假定沿竖力的取样具有平稳性。
 
 [OuterWork (8)](proofs/OuterWork.md) 在 $g B_x/B_y\to0$ 时强迫至少 $.40$ 的归一化有符号余功。要分清来自中部竖带、有限缺陷的收缩邻域、横力超过截断且不在最短贯穿链上的部分。还需研究 $gB_x/B_y$ 不小时最短链的曲率和得分支持。水平线测度上界本身不能用作开窗积分上界。

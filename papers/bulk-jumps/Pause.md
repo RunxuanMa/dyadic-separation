@@ -86,6 +86,8 @@
 
 [LoadedStrip](proofs/LoadedStrip.md) 给出长度与网宽同阶、压力有界的逐路支付反例，并用两个邻点的角度排除延长。[GapDescent](proofs/GapDescent.md) 证明了有限构型的斜接触选择及按列均匀取样的终止。前者用双圆求交、行列式独立求力，后者按有理数核对。
 
+[InnerArc](proofs/InnerArc.md) 与 [ArcTransfer](proofs/ArcTransfer.md) 从刚核面边向内追踪。取梯度与外法向成角严格小于三十度的一段，由对称和凸性总能选到。普通内排继承严格递减的角度且至多单次换向，遇一对朝外方向同时非接触则取两种垂直速度和有限翻转。已对有理圆参数和支撑字串独立检查。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

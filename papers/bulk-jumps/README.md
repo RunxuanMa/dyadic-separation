@@ -50,6 +50,7 @@
 * [两条斜臂的远端限制](proofs/ArmWork.md)在实际翼段上从正量弯曲功推出单点大荷载转向。有孔外余量时，一侧正比例的端排必须比直达所需距离长 $c g$。
 * [投影余量](proofs/ProjectedMass.md)和[外侧接触功](proofs/OuterWork.md)按水平线计弯曲。上墙力归一为一、体力趋零时，外侧常规部分付不到 $.60$ 的功。剩余功和墙力比满足 (8)。
 * [三排反例](proofs/LoadedStrip.md)在有界荷载下逐路高度差为零，弯曲功仍有正下界。任意加点也无法延长其端口的平衡。[横步下传](proofs/GapDescent.md)将这种障碍推广至实际最优者。
+* [刚核内侧支撑](proofs/InnerArc.md)与[逐排转角交错](proofs/ArcTransfer.md)给出真跳处的一个选择。凸面边的微小转角逐排传下去，或有一对接触同时承受大力，且翻转会撞上一条短间隙。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。

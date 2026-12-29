@@ -298,3 +298,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [loaded_strip.py](loaded_strip.py) 用双圆求交及实际方向的行列式组装 [LoadedStrip](../proofs/LoadedStrip.md)。取 $L=1/2$、50 至 3200 步，检查非邻点、方向排除、内点平衡和趋向 $2/3$ 的功，使用 56 位十进制数。该抽样不承担极限证明。
 
 [gap_descent.py](gap_descent.py) 在有理数上检查 [GapDescent](../proofs/GapDescent.md) 的 5041 对单位方向、85426 组下层投影约束和 28125 个平移不变短排。
+
+运行 `python3 papers/bulk-jumps/certificates/arc_transfer.py` 检查 [InnerArc](../proofs/InnerArc.md) 和 [ArcTransfer](../proofs/ArcTransfer.md)。在二次域坐标中逐项核对 2662 个翻转比较、两侧压力投影和斜边交换的等号。另枚举 64 个接触掩码和有限序角下的 1485 个严格递减三元转移，含支撑交叠。一般角度和全局得分方向见证明。
