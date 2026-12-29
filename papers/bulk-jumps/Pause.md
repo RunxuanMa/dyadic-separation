@@ -129,6 +129,8 @@
 
 [ChainRanges](proofs/ChainRanges.md) 与 [PairRelay](proofs/PairRelay.md) 已把端点高度界用于第一深窗的实际竖力分解。对 $4m^2-3k^2=1$ 证明删同排两步后的必要余量，核验了 99132 张离散高度表。对带体力的情形保留 RankVariation 的延拓例外。下一步要辨别同一链的更多增高步能否共同传力，及来自整链以外的墙反力项。
 
+[RunClocks](proofs/RunClocks.md) 与 [RowRelay](proofs/RowRelay.md) 处理任意长同排单调段。已用 [run_clocks.py](certificates/run_clocks.py) 检验两个费用系数，另用独立通分及逐项装满程序重核同一批 $751436$ 个盒。当前的跨排或集中二选一也覆盖带体力的高压平衡。仅在回答同排两个特定步的问题时仍需 PairRelay 的附加条件。尚无 $J(n)$ 新下界。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 
