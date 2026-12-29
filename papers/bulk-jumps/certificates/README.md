@@ -8,6 +8,8 @@
 
 运行 `python3 papers/bulk-jumps/certificates/forced_flow.py` 检查 [OpenRows](../proofs/OpenRows.md) 的转向路径和端口符号、[FlatCuts](../proofs/FlatCuts.md) 的指数多边形顶点及 [ForcedFlow](../proofs/ForcedFlow.md) 的求和。501500 组步数对、36864 组排流组合（含 8676 组正增量）通过，关键二阶费用相对目标的最大指数为 $-13/400$。这些有限检查不替代无穷尺度的证明。
 
+运行 `python3 papers/bulk-jumps/certificates/vertical_relay.py` 检验 [FlowTightness](../proofs/FlowTightness.md) 在竖墙截断后的二值投影包络，左右各 5751 组、整块 175808 组，另用有理数核对 [WallExcursion](../proofs/WallExcursion.md) 及 [VerticalRelay](../proofs/VerticalRelay.md) 的数值余量和不截大步时的反例列表。数组并不要求能实现为受力点集。
+
 [Valley.lean](../lean/Valley.lean) 是同一构造的有限整数核验。[Slit.lean](../lean/Slit.lean) 给出单边估计、同一截口的合计不等式和递推。在独立的 Lean 4.24.0 测试环境中，这两个文件已分别通过检查。它们不包含几何前提的推导、极限交换或全局最优值的完整论证。当前未改变仓库顶层构建目标。
 
 

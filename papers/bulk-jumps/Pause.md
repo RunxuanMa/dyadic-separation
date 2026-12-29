@@ -119,6 +119,8 @@
 
 [OpenRows](proofs/OpenRows.md)、[FlatCuts](proofs/FlatCuts.md)、[ForcedFlow](proofs/ForcedFlow.md) 将门槛降至 $.165<1/6$，正则点必需的大整链流条件已覆盖第一深窗起始固定量的损失（除 $o(1)$）。重点处理了短截力二阶导数的代价、转向排端点费用和局部平方差。不再需要假设逐边轻载的切向流不能集中。仍未分开有大整链流的正则点与真跳。
 
+[FlowTightness](proofs/FlowTightness.md)、[WallExcursion](proofs/WallExcursion.md)、[VerticalRelay](proofs/VerticalRelay.md) 把所需的大流量落实到正量实际竖力路径。水平余流用 $m/3$，两端底排变差用 SlitCapacity 的 $P$ 价格，按路径使用 MarkedWork 的两个修正投影。已检查竖墙补列、短底排两侧的符号、两临界水平线上的投影质量、路径总量与期望值的区别。下一步查斜切线的大弯折如何取得法向支撑，以及同一路径的多次弯折是否允许所有活动约束随间距变化。
+
 
 ## 2026-12-28 UTC 暂停
 
