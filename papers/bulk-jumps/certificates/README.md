@@ -304,3 +304,10 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 papers/bulk-jumps/certificates/chain_cut.py` 用有理圆参量核验 [ChainCut](../proofs/ChainCut.md) 的折线两侧符号和端点延长段。检验三步的全部所选偏转，按分离筛出 2272 个额外接触，其中 1040 个对着水平尾段。程序还用分数核对 [HeavyChains](../proofs/HeavyChains.md) 的孔尖幂次及余量。
 
 运行 `python3 papers/bulk-jumps/certificates/hex_pins.py` 检查 [HexPins](../proofs/HexPins.md) 的整数余量和锐性例子，以及 [NoShortcut](../proofs/NoShortcut.md) 的投影公式。逐一核对 2209 个向量及三种三角网格上的 19683 种面积权。实际 Delaunay 面变差的输入另由 `generic_phase.py` 检查。
+
+[star_perimeter.cpp](star_perimeter.cpp) 检查 [StarPerimeter (2)](../proofs/StarPerimeter.md) 的四变量整数区间。检验范围为边长最大值至少 $1.1$，其余由第 3 节解析处理。两个符号、长边阈值两侧均保留，原始尺度为 $10^8$。按长边数从零到三分别需要 2919893、162545、4551、153 个盒子。用以下命令可复算。
+
+```bash
+g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all papers/bulk-jumps/certificates/star_perimeter.cpp -o /tmp/bulk-star
+/tmp/bulk-star
+```

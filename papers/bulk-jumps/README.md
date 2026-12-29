@@ -53,6 +53,7 @@
 * [刚核内侧支撑](proofs/InnerArc.md)与[逐排转角交错](proofs/ArcTransfer.md)给出真跳处的一个选择。凸面边的微小转角逐排传下去，或有一对接触同时承受大力，且翻转会撞上一条短间隙。
 * [沿折线截力](proofs/ChainCut.md)控制任意近水平链上流量的总变差。[大力贯穿链](proofs/HeavyChains.md)和[超过截断值的横力](proofs/ExcessChains.md)将高压下的每条剩余边限制到 $O(Y)$，并将每个固定超额限制到通往孔外重载缺陷的有界多条链。
 * [六角范数延拓](proofs/HexPins.md)把重载偏转变成一个固定半径的整数证书障碍。[单方向捷径](proofs/NoShortcut.md)用面变差在全平面净缺一点的极限排除任意长度的两锚路径障碍。
+* [有向周长](proofs/StarPerimeter.md) 和 [三臂](proofs/NoTripod.md) 再排除所有同号分叉。可以增添任意一个自由锚而保持两两图距离限制。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。
