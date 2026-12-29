@@ -128,6 +128,7 @@ $$
 * [WeightedBars (1)](proofs/WeightedBars.md) 对固定大小的等长杆系给出 $\lambda_e|\Delta u_e|^2\le C(\lambda_e\delta^2+\rho)$，$\delta$ 是指定端口坐标的偏差，$\rho$ 是其他坐标的平衡残差。由 [StrongPatch](proofs/StrongPatch.md)，端口误差 $O(g)$、残差 $O(g^2)$ 及竖向分力有界时，净功与横向整步路径加权扣宽只差 $O(g^2)$。若有 $g$ 级贡献，必有 $1/g$ 级的实际水平流量。
 * [DyadicWork (3)–(4)](proofs/DyadicWork.md) 对固定点数、无限右斜率的右迹分支，设法向物理边长改变量为 $h$，主幂次为 $\beta=2^{-k}$。角变化阶 $p=2^j\beta$，$0\le j<k$ 的接触必须承担除以物理得分损失后的二次功 $2^{-j-1}+o(1)$，曲率份额为 $p/(1-\beta)+o(1)$。每个实际平衡均适用，包括真跳后的右迹。未作网格一致性的推断。
 * [ReleaseLayers 定理 1](proofs/ReleaseLayers.md) 给出至少 $k$ 条不同的脱开约束。非整数边长时，若出现四次根或更高阶开启，最大非负自应力图的等式速度空间中必须有一组同时静止且自行跨四墙传力的站点。
+* [NestedFaces 定理 1](proofs/NestedFaces.md) 与 [FaceDepth (1)–(2)](proofs/FaceDepth.md) 给出正方形上的平面深度界。任意物理边长 $\ell$ 时有限删除深度 $k=O((1+\ell)^{3/2})$，若全部接触至固定有限组方向的总角误差为 $O(\ell)$ 则 $k=O(1+\ell)$。后一界适用于深窗任一有界亏损的闭值、右迹全局最优者。见 [整数核验](certificates/face_depth.py)。
 * [ReverseScore (2)、(6)](proofs/ReverseScore.md) 把闭值和右迹分别写成一组凸最小值的最大值。固定右支受力行在起点的任一第二实现都强迫真跳。(7) 量化由此得到的跳幅。
 * [FrozenStress (4)–(5)](proofs/FrozenStress.md) 对固定 $n>4$，给定真实右支的正荷载模式，起点的分层线性系统第一次允许有限费用的层数恰为 $k$，二阶锥费用下确界恰为物理得分损失首项系数。式 (5) 适用于任意有限增距下的实现或带间隙的竞争者，不要求连续选择。
 * [JetBases (2)、(6)、(10)](proofs/JetBases.md) 只用论文 II 的原始输入，压缩后 $dn$ 维、每行一次，至多 $2\binom N{dn}$ 个二阶锥问题及有限代入即得局部系数。给出系数的代数次数界。$N$ 为接触和点墙关联总数，$k\le N-dn$。[ReverseJets (3)](proofs/ReverseJets.md) 独立得到反向凸问题本身的右迹幂次、费用下确界和对偶最大值。

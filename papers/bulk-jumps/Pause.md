@@ -133,6 +133,8 @@
 
 [HorizontalRemoval](proofs/HorizontalRemoval.md) 与 [ScoreScales](proofs/ScoreScales.md) 已把前述两类竖力放回连续损失积分。使用逆物理得分上的等间距比较、带体力的贯穿流及实际接触余投影。当前缺口为如何在一段正长度的得分上使 (11) 中的左端超过费用。见 [score_scales.py](certificates/score_scales.py) 的有限检验。
 
+[NestedFaces](proofs/NestedFaces.md) 和 [FaceDepth](proofs/FaceDepth.md) 在第一深窗得到有限深度 $O(m)$。关键是从下一层可动站点倒推同一凸面中的上一层可动站点，逐次只支付子面新增接触。含整数末层例外及单独选取一部分真实接触的情形。已核对 352216 个支撑函数等式和 11 个末层为直链的方格子系统。深度本身不控制压力积分。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 

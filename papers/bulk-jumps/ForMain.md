@@ -8,6 +8,8 @@
 
 **论文 II 可直接复核的进展。** [JetBases 定理 3](proofs/JetBases.md) 把原始系数问题压到 $dn$ 维、每条起点行只用一次，不要求给出右支。对每个 $dn$ 元基反向解两次凸问题再代回原约束。存在性证明在正向赢家中取最大范数，算法在反向最优面上取最小范数。第 5 节给 $a_X^{2^k}$ 的加权 Bézout 上界。[JetRemainder 定理 1](proofs/JetRemainder.md) 给全部深度的右迹二阶展开，不要求最优组非退化。最短复核是先看 JetBases (1)–(2)，再查 JetRemainder (4) 误差界及 (5)–(6) 的定量提升。实际正方形十二点的 16 个取等基和论文 II 高维例子见 jet_bases.py。所有结论都先固定起点和点数。
 
+正方形内，单位分离、边长 $\ell$ 的任意构型，有限删除深度 $k=O((1+\ell)^{3/2})$。若靠近固定有限个方向的总角误差为 $O(\ell)$，包括固定孔有界亏损深窗，则 $k=O(1+\ell)$。只需核对 [NestedFaces §2](proofs/NestedFaces.md) 同一面内的倒推及 [FaceDepth (4)–(6)](proofs/FaceDepth.md) 的子面边长计数。与 $k\le n-1$ 取小。未断言任何深度能在正方形的全局最优支上实现。
+
 [ReverseJets 定理 1](proofs/ReverseJets.md) 给反向凸问题本身的系数公式，不预设它来自正向最优支。用于右侧正支持时是 FrozenStress (4) 的第二个证明。
 
 [SecondSelection (3)](proofs/SecondSelection.md) 给平方根点的线性次项，允许多组甚至连续的首项赢家。需取下确界。[SecondBases (5)](proofs/SecondBases.md) 将这个下确界化成有限个凸问题和线性删除检验。新版 jet_bases.py 只从起点和取等行求出十二点所有 16 个得分次项，复现两个镜像赢家。
