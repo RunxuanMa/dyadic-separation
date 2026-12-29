@@ -4,6 +4,8 @@
 
 ## 新增的固定正孔结果
 
+[ForceArea](proofs/ForceArea.md) 和 [FourFlows](proofs/FourFlows.md) 可直接用于任意方形内的实际得分平衡。无体力时给出同一起点到四墙的单调路径耦合，完整保留各轴各接触的容量。带体力时假设 $n\asymp\ell^2$，归一流量只损失 $O(1/B_x+1/B_y)$。若有一向反力不大，误差可能没有用。孔外局部化另用 VerticalCone。
+
 [PressureChords](proofs/PressureChords.md) 与网格、中央孔无关。在连续下折的同一间距，所有全局最优者的实际非负平衡都能实现左右斜率之间的**整个**反力区间。相减得到有符号平衡，负部由压力比控制。用物理得分减去线性边长费用选取内部支撑点，还能取全部接触、活跃墙严格正的平衡。主线 [FixedBlocks](https://github.com/RunxuanMa/dyadic-separation/blob/bd810de/papers/paths/FixedBlocks.md) 若需使用该结论，仍须在有限接触图和极限受力排之间另作比较。
 
 [ThresholdMotion](proofs/ThresholdMotion.md) 和 [ManyGaps](proofs/ManyGaps.md) 使用一个随孔宽移动的真实分界，不能直接套在近满网。若有其他的变动中心和模估计，后者 §2 的第一次穿越计数不要求中心单调。主线至 dcd7653 的共同截口和饱和时受力排的有限性针对极限数据。要用 LocalPoles 还需要控制真实有限网格上偏离这些数据的运动。

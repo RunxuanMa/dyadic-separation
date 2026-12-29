@@ -87,6 +87,8 @@ $$
 * [DeepRepair (2)–(3)](proofs/DeepRepair.md) 在 $c_0\le mg\le.51$、$m^{-1/6}\le\epsilon\le\epsilon_0$ 时给出 $d_{\rm cl}(E)\le c\sqrt m\,\epsilon^{9/2}\Rightarrow D^+(E-5\cdot10^5\epsilon)\le C$。见证允许任意缺陷。若目标孔的斜向支撑值比源孔至少大 $12\epsilon$ 且两者足够近，源亏损可放宽到 $c\sqrt m\,\epsilon^3$。改变的是能量和容许的亏损，没有转移真跳。
 * [FiniteProfile (6)](proofs/FiniteProfile.md) 使用固定大 $L$ 的有限门槛 $e_n=\sup\{E:D_n(E)\le L\}$，能量限于 $[1.28,1.31]$。任给 $\eta>0$，至少 $(1-\eta)|N_m|$ 个点数同时在 $C_\eta m^{-1/6}\le x\le x_\eta$ 有 $D_n(e_n+x)\ge c_\eta\sqrt m\,x^3$。全部点数在 $C m^{-1/9}\le x\le x_*$ 有 $9/2$ 次幂下界。均要求 $c_0\le mg\le.51$。
 * [InversePopulations (1)](proofs/InversePopulations.md) 在固定正孔、容量取值有正长度的显式带上，另选至少 $c m^{17/9}$ 个点数有 $D_n^+(e_n+x)\le C\sqrt m\,x^2$。由 [PressureChords (3)](proofs/PressureChords.md) 和 [ResetBands (1)–(4)](proofs/ResetBands.md)，在 $C m^{-1/9}< E-e_n<\log^{-4}(2m)$ 若无真跳，则至少有 $(1/\log(7/2)-o(1))\log\log m$ 次连续下折。其全局最优者的墙力区间必须覆盖从 $C m^{3/2-1/9}$ 到 $c m^{3/2}\log^{-14}(2m)$ 的全部值。同一处的所有最优者都要能承担分给该处的压力。在抽象逐段凹的物理损失模型中，仅凭两幂次和曲率该计数首项不可提高。
+* [ForceArea (2)–(4)](proofs/ForceArea.md) 按每对点的得分梯度补充辅助线段，完整力多边形总面积 $B_x B_y$，不在站点端射线上的面积至多 $(B_x+B_y)/2$。[FourFlows](proofs/FourFlows.md) 使质量至少 $1-C(1/B_x+1/B_y)$ 的实际两轴贯穿流可在同一批站点相交，路上不走辅助线段。无体力时无损失。
+* [ExteriorArea (4)](proofs/ExteriorArea.md) 在充分小的固定正孔紧带、$d\le D_0$ 的正则部分 $G$，$|G|\le h$，给出 $\int_G D_n'\le C_\epsilon m^\epsilon(m^{5/32} h+\sqrt{(h/m)\int_G J_{\rm out}})$。$J_{\rm out}$ 只计固定孔邻域以外的站点上夹角正弦模至少 $1/2$ 的接触及墙反力乘积。允许任意实际非负平衡。因此在 $h=O(m^{-1/6})$ 的开窗中连续支付一个固定正量，必须有 $\int_G J_{\rm out}\gtrsim_\epsilon m^{7/6-2\epsilon}$。这里没有孔尖反力项，也未控制外部交会点上的强力。
 
 ## 同一间距的点数增量
 

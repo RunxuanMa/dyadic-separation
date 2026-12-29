@@ -43,6 +43,7 @@
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。
+* [力多边形](proofs/ForceArea.md)精确计入真实得分体力。[孔外面积](proofs/ExteriorArea.md)给出孔邻域外不同方向的反力乘积和对连续损失的上界。[四路分解](proofs/FourFlows.md)以同一批站点同时支撑横向和竖向贯穿路，允许两墙力之比无界。
 * [反向墙的路径对偶](proofs/ReversePaths.md)将正则段必需的大上墙力写成了实际接触图上的路径条件。[反向高度](proofs/ReverseHeights.md)给一个无需保格的有限凸优化。首单位中若能连续支付全部损失，则按损失计几乎处处，该图可多容纳的反向高度至多为 $O(gm^{-1/6+\eta})$。另给出有格标号时的二值路径判据。
 * [原孔的显式范围](proofs/ExplicitHole.md) 把带权表面界及第一层双表分界核对到 $\sqrt{b/\pi}<.0013$。在原孔即有 $1.2958203125<E_c<1.29600$ 的每一个临界值，并能取右侧严格增长的孔。
 * [连续穿过第一层的竞争路径](proofs/DeepPath.md) 在同一批标号上把最小间距严格增加，距离和严格下降，降幅与固定深窗的全局降幅同为 $\Theta(n\sqrt m)$。路径在临界值前就会落后于最优值，尚不能断言最优值连续。构造分为[逐排替换](proofs/RowSweep.md)、[两道桥](proofs/TwoBridges.md)和[四片开启](proofs/CapMotion.md)。

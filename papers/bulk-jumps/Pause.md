@@ -56,6 +56,8 @@
 
 [FiniteProfile](proofs/FiniteProfile.md) 使用固定大亏损门槛，区别于 ThresholdMotion。[InversePopulations](proofs/InversePopulations.md) 在显式非退化带选出兼具两侧幂次的点数，不能假定它们都属于三次幂下界的好集。[PressureChords](proofs/PressureChords.md)、[ResetBands](proofs/ResetBands.md) 证明一次孤立开启后没有再下折不能承担这些点数上的深窗下降，且给出必须覆盖的墙力。反例核查包括取反函数的两种迹以及无跳的抽象分段凹模型。真跳与多次下折尚未分开。
 
+[ForceArea](proofs/ForceArea.md) 在全部点对上补线并用凸函数的单方向切片估计局部面积。[ExteriorArea](proofs/ExteriorArea.md) 分开处理开菱形及四个斜切点，得到无需两墙力比有界的孔外必要条件。[FourFlows](proofs/FourFlows.md) 将面积分解为同点出发的四壁真实流。墙射线用完整多边形中点。force_area.py 以按距离独立的形式变量检验四网，末网有 7694 个开段横交对和 152 个过站。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
