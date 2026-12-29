@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[相邻排联合移动](JointRows.md)在原正方形内同时移动若干排，处理得分一阶抵消和微小导数。每个分数水平的接触分量都需要斜边间隙为 $o(B^2)$ 的区段，能选出独立的弦长方程。同排两处双向可动的位置之间必须有双向受阻的位置。两条迹均适用。[核验](../../scripts/peak_paths/joint_rows.py)
+
+[Joint row motions](JointRows.md) gives independent chord equations for the fractional components, including those with vanishing limiting pressure charge. The signed comparison forbids two free vertices on a row without a two-sided obstruction between them.
+
 [分数费用与实际接触](ContactRows.md)把单排的权重还原为各条斜边的荷载。对所选无穷族的大阶，在指定损失带内的受力平衡中，至少一条非整数费用排从头到尾全是承受正压力的接触。它还有一个分数位置在相邻排有间隙上界，自应力时必接触。[整数核验](../../scripts/peak_paths/contact_rows.py)包括 97,200 个反射步和 13,000 个法向位移。
 
 [Individual contact forces](ContactRows.md) identifies the row coefficients of a common minimizing test with loads on actual edges up to a small error. This gives a fully loaded row of noninteger fee and a bound for a transverse gap in the loss band on the thin family.
