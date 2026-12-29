@@ -262,3 +262,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [reverse_paths.py](reverse_paths.py) 分别以全路径和遍历点值核对 [ReversePaths](../proofs/ReversePaths.md) 的 36864 个有向测试和 [ReverseHeights](../proofs/ReverseHeights.md) 的 16384 个无向测试。另有 2536 个二值标号图，其中 2392 个通过的图用有理数直接复核每一条反向长度。只检查有限代数，不判断真实最优构型是否有这种标号。
 
 [explicit_hole.py](explicit_hole.py) 用有理数及对数级数的余项核对 [ExplicitHole](../proofs/ExplicitHole.md) 的角向估计、两段输运系数和右端表宽深度裕量。运行输出中的小数仅供查看，不参与判定。
+
+[deep_path.py](deep_path.py) 用独立的三点零空间计算检查 [RowSweep](../proofs/RowSweep.md) 中 117649 个正交条件组合及一条过渡中的 216000 个横差。又在圆孔局部格模型上检查 [CapMotion](../proofs/CapMotion.md) 的闭合、选边及 1248 组反向平方距离余量，含开度 $10^{-50}$，并用 88 个实际方向检验较小位移失效。这个局部模型只测试代数和格步，原孔形状及全局适用范围见 [ExplicitHole](../proofs/ExplicitHole.md)，完整候选运动及得分见 [DeepPath](../proofs/DeepPath.md)。

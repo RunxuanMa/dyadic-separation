@@ -4,6 +4,12 @@
 
 ## 新增的固定正孔结果
 
+[ExplicitHole §§2–3](proofs/ExplicitHole.md) 把 WeightedSurface 的流函数截断在中央小方块外，转用 $f_a$ 本身，使 $\sqrt{(1-a)/\pi}\le .0013$ 有严格系数余量。该范围让第零轮就能使用 $E_c\in(1.2958203125,1.29600)$ 的最右解。数值系数见 [explicit_hole.py](certificates/explicit_hole.py)。
+
+[RowSweep](proofs/RowSweep.md) 允许在两套有高度余量的有序实格排之间连续换排。临时波峰与两排相邻差同时正交，平移半个幅度处理非负性。[DeepPath](proofs/DeepPath.md) 再用四个小片作出同一批点跨越第一层的连续增距运动。该构造服从全部点距约束并有真实平方根损失，但只是候选路径。其提前失分说明仍需高分范围内的全局比较。
+
+[ReversePaths (3)](proofs/ReversePaths.md) 的墙功对偶和 [ReverseHeights (7)](proofs/ReverseHeights.md) 的无向路径消元均不需要格标号。若用于其他密度，须另给从墙功到正则损失的尺度估计。
+
 最值得交叉核对的是 [WallThreshold](proofs/WallThreshold.md) 及其前身 [FirstUnit](proofs/FirstUnit.md)。在固定正孔、$c_0\le mg\le.51$ 时，包括充分大的正 Pell 网格，对整带除 $o(m^2)$ 个点数外的每个点数，若第一层所取开窗无跳，首单位归一化下降中 $1-o(1)$ 必须发生在 $B_y>m^{1/6-\eta}$ 时，$\eta>0$ 任意固定且小。可先核对 [ShiftWindow](proofs/ShiftWindow.md) 的固定偏移求和，再核对 [SmallCuts](proofs/SmallCuts.md)、[GapSquares](proofs/GapSquares.md) 和 [BrokenPorts](proofs/BrokenPorts.md)。前者提供接近 $7/6$ 的压力门槛，后三项使有界上墙力下的指数降至 $37/32$。尚不能推出有真跳的点数下界。
 
 [TangentCuts](proofs/TangentCuts.md) 适合核对四个斜切点的受力。在距切点常数倍 $m^{-1/4}$ 内，有界亏损下的法向截力至多 $C(Mm^{-1/2}+Y m^{-5/4}\log(2m))$。以局部截力代替全域横向压力需用 $q<D$，此处不可令孔面积同时趋零。

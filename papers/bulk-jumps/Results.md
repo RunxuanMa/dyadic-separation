@@ -61,6 +61,7 @@ $$
 * [FaceLines (2)–(4)](proofs/FaceLines.md) 用的是非负自应力。对任一极限中央面的非墙边，在其内部紧子段上，实际每一接触步的法向分量模至多 $C/m^2$，整段横向亏长至多 $C/m^3$。四个斜切点处固定小方块有一致法向截力界 $C Y/m^2$，其中所有 $|d_{e,y}|\le1/2$ 的近切向接触合计平方功至多 $C m^{-3/2}\sqrt{\log(2m)}Y$，分量取在局部轴。这里 $d$ 有界，$Y=B_y$ 用方形原轴。
 * [ReversePaths (3)](proofs/ReversePaths.md) 将给定两墙改变量所需的最小平均反向位移，等同于逐点有界外力下的最大墙功。无需格标号。按 [ReverseHeights (1)–(6)](proofs/ReverseHeights.md)，有界亏损时全部实际点到参考格最近点的物理距离和为 $O(m)$。取原图的单位接触改成距离上界，四墙改为反向不等式，允许相对最近格点总误差 $C_*m$。在 WallThreshold (4) 的条件下，除同样的点数和损失量例外，垂直加高的上限为 $O(gm^{-1/6+\eta})$。所有合格的反向放置都受荷载加权的平方位移差限制。若能保格并以二值高度使每条规定路径至多一次换值，在 $1.28\le E\le1.31$ 即有 $B_y\le C M$。
 * [ExplicitHole](proofs/ExplicitHole.md) 证明 WeightedSurface 定理 1 在 $0\le\sqrt{b/\pi}\le .0013$ 一致成立。在正内点 $R=B/\alpha>2D$，第一层分界适用。四墙输运系数小于 $.59795617<.598$。每个 $1.2958203125<E_c<1.29600$ 都可取某个固定正孔，第一层 $\Theta(R)=E_c$ 且 $\Theta(R+\delta)>E_c$ 对任意充分小的正 $\delta$ 成立。
+* [DeepPath 定理 1](proofs/DeepPath.md) 在 $E_c<E_+<\Theta(R+\delta)$ 下给连续竞争路径，$E_-=E_c-C_0\sqrt\delta$，$z=(E-E_-)/(E_+-E_-)$。固定 $\delta,E_+$ 后，全部充分大网格上最小间距恰为 $t_m(E)$，候选得分严格递减，$S(0)-S(z)\asymp n\delta^2 m\sqrt{gz}$。对四个指定小片的平移问题，[CapMotion (5)–(6)](proofs/CapMotion.md) 给相对误差 $O_\delta(\sqrt g)$ 的可行幅度。判别全局真跳所需的是最优值的变化，这条路径在每个固定 $0<z\le3/4$ 已落后 $\asymp_{\delta,E_+,z}n\sqrt m$。
 * [WindowSum (3)](proofs/WindowSum.md) 的窄窗内，在有界亏损部分，若 $B_y\le L^{1/4}/\log L$，且两尖任意固定邻域外的最短链最小流弯曲功至少为 $2\eta\sigma p$，$p=-tF'_n/n^2,\ \eta>0$ 固定，则这些正则点的累计连续损失为 $o(n)$。见 [TipWork §5](proofs/TipWork.md)。
 
 ## 同一间距的点数增量

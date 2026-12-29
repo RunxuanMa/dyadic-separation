@@ -34,6 +34,8 @@
 
 [ExplicitHole](proofs/ExplicitHole.md) 给第一层直接使用表数值所需的显式正孔范围。此前 CapOpening 推论 2 只处理充分大的偶数轮次。
 
+[DeepPath](proofs/DeepPath.md) 已闭合竞争者的连续开启。先看 [RowSweep](proofs/RowSweep.md) 如何用一排临时高点支付整个接缝，再看 [TwoBridges](proofs/TwoBridges.md) 的偶数排延迟、[CapMotion](proofs/CapMotion.md) 的实际切向接触。候选路径的损失在固定窗里达到全局下降量级，但在分界以前已经严重落后。未拿它代替最优值。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

@@ -14,6 +14,8 @@
 
 [ReversePaths](proofs/ReversePaths.md) 和 [ReverseHeights](proofs/ReverseHeights.md) 的缺口在实际接触图。最近格点有总代价界，但不保证保接触。即使能保接触，逐排各一次换值也不能代替沿路径至多一次换值。需证明低反向高度的图只能覆盖不足的得分区间，或找出能跨过整个区间的图。
 
+[DeepPath](proofs/DeepPath.md) 表明单靠格标号、固定正孔、运动的连通性及端点亏损量级不能排除连续急降。此路径在换桥时提前失分，且未控制 [WindowSum](proofs/WindowSum.md) 指定收缩窗内的最优运动。能否将这次开启推迟到最优构型必须换桥时，或证明在有界亏损下根本不能保持最优，仍未解决。
+
 [FrontStress](proofs/FrontStress.md) 已将固定正孔第一段 $0\le E\le1$ 的累计跳幅压到 $o(n)$。是否存在趋近 $1/4$ 或 $1$ 的真跳仍未解决。[ChainTransport](proofs/ChainTransport.md) 及 [LayerSum](proofs/LayerSum.md) 已完成此前夹层草案的加强。[PortPressure (1)](proofs/PortPressure.md) 保留孔尖截力和体力。[GrowingFace](proofs/GrowingFace.md) 已控制增长亏损的自应力和有体力时的干净侧块。[StartingCuts](proofs/StartingCuts.md) 得到有体力的起始竖力界。[PowerPressure (1)](proofs/PowerPressure.md) 已将截线估计推到随网格收缩的尺度，处理可变余量及实际体力。要与 [WindowSum](proofs/WindowSum.md) 的开窗总损失分离，仍须控制上墙力的累计量，以及有界上墙力时孔尖弯曲功的贡献。
 
 [PowerWindow](proofs/PowerWindow.md) 已把 $mg\le.51$ 的必要压力门槛提至 $m^{11/10-\eta}$。由 [ShellPressure (9)](proofs/ShellPressure.md)，在有界上墙力下差距缩至 $m^{3/20+o(1)}$。尚须压低例外排和锥序误差的合计，或收窄首次损失的能量窗。整个恢复只保留了排块和中带所需的端点高度顺序，未保留原构型的接触图。
