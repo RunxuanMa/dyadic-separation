@@ -161,6 +161,8 @@ node scripts/test12.mjs
 
 [截短的 Voronoi 胞元与距离和](papers/square/J120-cells-zh.md)给出无需匹配假设的墙带条件。取 $L=9.643434$，在间距至少 $1/L$ 时，若到边界距离小于 $1/(2L)$ 的点至多 26 个，得分严格低于 $4058.2$。[The certificate](scripts/check_j120_cells.py) uses [123 weighted orbits](scripts/j120_wall_measure.txt). [墙上间隔与投影缩短](papers/square/J120-wall-gaps-zh.md)进一步给出，间距至少 $1/9.519696$ 时，到边界距离小于 $1/(2\cdot9.519696)$ 的点至少有 30 个。At the full staggered spacing this is sharp. [An exact check](scripts/check_j120_wall_gaps.py) accounts for the shortening of projected edges. The global jump comparison remains open.
 
+[短边与反射轴](papers/square/J120-short-edges-zh.md)在同一固定墙带记点数为 $b$，双浅点数为 $c$。若 $2b+c\le62$，则 $(b,c)=(30,2)$，两个角必须相对，全体点均有完整交错格标号。在 $t_0=\sqrt{482}/209$ 这给出该类唯一性，在 $t_0\sqrt{1-2\cdot10^{-7}}\le t<t_0$ 排除含该类最优者的真跳。[The interval check](scripts/check_j120_short.py) allows separation loss on projection. The case $2b+c\ge63$ remains open.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
