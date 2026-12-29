@@ -123,6 +123,8 @@
 
 [CriticalRows](proofs/CriticalRows.md)、[TangentApproach](proofs/TangentApproach.md)、[CornerRanks](proofs/CornerRanks.md) 已排除自应力中的大步机制。固定孔后不能再把 WallExcursion 的容差任意送到零。用整条斜格线的平方差投影原子，把非零偏移先化为可数种，再逐个检验。在角附近利用真实中央面排、首次编号增加和梯形内全部站点的平衡，首步也包括在内。真实高压正则点没有空面，不能照搬。
 
+[CompactPorts](proofs/CompactPorts.md) 在固定外部截线间用行内平均的纵向总变差作双向截断比较，不用法向压力的收敛速度。[RankVariation](proofs/RankVariation.md) 对实际得分体力沿平行格线取平均，横向总变差有界，故只需有限个编号；用最后一条可用横排代替中央面。有限网格上若没有路径多次增高，附加接触测试 (6)–(7) 对所有延拓有效。尚未排除六口负功，尤其需将承载链的切向亏长从 $o(1)$ 改到 $o(g)$。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 
