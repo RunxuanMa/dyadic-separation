@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[两个高度上的路径重叠](OppositeFlows.md)给出与阶数无关的分数费用下界。对所选无穷族的大阶，最优值两条迹的有限行法中，至少 $h/16$ 排有正的非整数费用，且分数质量必须分布在正比例的列上。[整数核验](../../scripts/peak_paths/opposite_flows.py)包括 54,096 组路径和 15,000 张带权无环图。
+
+[Opposite flows](OppositeFlows.md) uses acyclicity where the same capacities serve two intervals. For the thin family this removes the factor $1/h$ in the lower bound on total fractional charge. It also forces splitting in a positive proportion of the columns.
+
 [饱和时的割与分数费用](SaturatedCuts.md)在无穷多条候选轨道上证明，最低价位置的最高压力超过所有整数割费用所能承担的上限。实际配对系数也必须给非整数费用正权重。若配对误差超过单个网格步的固定倍数，还必须在有限表上出现所有最小分配的割都被重合时刻固定的情形，结论有明列的损失例外集。[整数核验](../../scripts/peak_paths/saturated_cuts.py)包括 196 个阶数和 1,479,824 步路径。
 
 [Saturated cuts and fractional charges](SaturatedCuts.md) forces noninteger fees and ties with different first variations on an infinite family. Outside a small loss cover, a discrepancy larger than a constant times one grid step requires a saturated law with zero available length for every internal cut in every minimizing assignment.
