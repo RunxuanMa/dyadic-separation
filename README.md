@@ -159,6 +159,8 @@ node scripts/test12.mjs
 
 [只看四条边界链](papers/square/J120-frame-zh.md)即可在完整交错格间距判定一类构型的唯一性，并在紧邻的较小间距排除含这些链的最优者发生真跳。选定的 40 点只限制法向深度及沿墙顺序，其余 80 点的位置全自由。[An exact check](scripts/check_j120_frame.py) supports the boundary criterion. The triangulation and row estimates force all 120 sites within $0.18$ lattice spacings of their labels. Competitors lacking the boundary chains are still open.
 
+[截短的 Voronoi 胞元与距离和](papers/square/J120-cells-zh.md)给出无需匹配假设的墙带条件。取 $L=9.643434$，在间距至少 $1/L$ 时，若到边界距离小于 $1/(2L)$ 的点至多 26 个，得分严格低于 $4058.2$。[The certificate](scripts/check_j120_cells.py) uses [123 weighted orbits](scripts/j120_wall_measure.txt). At the full staggered spacing, at least 29 sites must be within half that spacing of the boundary. The global jump comparison remains open.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
