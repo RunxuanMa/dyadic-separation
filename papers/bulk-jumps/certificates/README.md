@@ -294,3 +294,7 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [arm_work.py](arm_work.py) 对 [ArmWork](../proofs/ArmWork.md) 中 78320 条比较路线由两条斜线求交，核对步数、奇偶性、相异性和换向的投影恒等式，再用有理数核对 2197 组分离与镜射。
 
 [projected_mass.py](projected_mass.py) 以 117649 个整数三角形数据检查 [ProjectedMass (8)](../proofs/ProjectedMass.md)，用 264 张错列网格检查交叉项分部求和及两墙补项，以一千个有理参数核对 [OuterWork](../proofs/OuterWork.md) 的单步及总系数。
+
+[loaded_strip.py](loaded_strip.py) 用双圆求交及实际方向的行列式组装 [LoadedStrip](../proofs/LoadedStrip.md)。取 $L=1/2$、50 至 3200 步，检查非邻点、方向排除、内点平衡和趋向 $2/3$ 的功，使用 56 位十进制数。该抽样不承担极限证明。
+
+[gap_descent.py](gap_descent.py) 在有理数上检查 [GapDescent](../proofs/GapDescent.md) 的 5041 对单位方向、85426 组下层投影约束和 28125 个平移不变短排。

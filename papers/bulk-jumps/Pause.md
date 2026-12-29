@@ -84,6 +84,8 @@
 
 [ProjectedMass](proofs/ProjectedMass.md)、[OuterWork](proofs/OuterWork.md) 已用投影差给出外侧两带的接触功上界。独立检查了上下墙截断、射线遇例外、差分求和中的因子二，以及面积界从单排到所有集中排的用法。归一到上墙力一后，(8) 中的 $.40$ 仍需定位。
 
+[LoadedStrip](proofs/LoadedStrip.md) 给出长度与网宽同阶、压力有界的逐路支付反例，并用两个邻点的角度排除延长。[GapDescent](proofs/GapDescent.md) 证明了有限构型的斜接触选择及按列均匀取样的终止。前者用双圆求交、行列式独立求力，后者按有理数核对。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
