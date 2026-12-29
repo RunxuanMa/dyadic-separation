@@ -121,6 +121,10 @@
 
 [FlowTightness](proofs/FlowTightness.md)、[WallExcursion](proofs/WallExcursion.md)、[VerticalRelay](proofs/VerticalRelay.md) 把所需的大流量落实到正量实际竖力路径。水平余流用 $m/3$，两端底排变差用 SlitCapacity 的 $P$ 价格，按路径使用 MarkedWork 的两个修正投影。已检查竖墙补列、短底排两侧的符号、两临界水平线上的投影质量、路径总量与期望值的区别。下一步查斜切线的大弯折如何取得法向支撑，以及同一路径的多次弯折是否允许所有活动约束随间距变化。
 
+[CriticalRows](proofs/CriticalRows.md)、[TangentApproach](proofs/TangentApproach.md)、[CornerRanks](proofs/CornerRanks.md) 已排除自应力中的大步机制。固定孔后不能再把 WallExcursion 的容差任意送到零。用整条斜格线的平方差投影原子，把非零偏移先化为可数种，再逐个检验。在角附近利用真实中央面排、首次编号增加和梯形内全部站点的平衡，首步也包括在内。真实高压正则点没有空面，不能照搬。
+
+未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
+
 
 ## 2026-12-28 UTC 暂停
 

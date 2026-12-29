@@ -10,6 +10,8 @@
 
 运行 `python3 papers/bulk-jumps/certificates/vertical_relay.py` 检验 [FlowTightness](../proofs/FlowTightness.md) 在竖墙截断后的二值投影包络，左右各 5751 组、整块 175808 组，另用有理数核对 [WallExcursion](../proofs/WallExcursion.md) 及 [VerticalRelay](../proofs/VerticalRelay.md) 的数值余量和不截大步时的反例列表。数组并不要求能实现为受力点集。
 
+运行 `python3 papers/bulk-jumps/certificates/corner_ranks.py` 检查 [TangentApproach](../proofs/TangentApproach.md) 和 [CornerRanks](../proofs/CornerRanks.md) 的整数路径步骤。遍历 87381 个方向词，291527 个从指定底排离开后的首次编号增加，以及 102000 个离开梯形的边例，含 26864 个跨编号的边例。
+
 [Valley.lean](../lean/Valley.lean) 是同一构造的有限整数核验。[Slit.lean](../lean/Slit.lean) 给出单边估计、同一截口的合计不等式和递推。在独立的 Lean 4.24.0 测试环境中，这两个文件已分别通过检查。它们不包含几何前提的推导、极限交换或全局最优值的完整论证。当前未改变仓库顶层构建目标。
 
 
