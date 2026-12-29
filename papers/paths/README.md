@@ -278,6 +278,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Even returns](EvenReturns.md) and [the bound at high score](ThinPressure.md) give a common induced rotation and a path inequality at unbounded even orders. On an infinite family the loss is of order $1/k$ on an interval of width of order $k^{-7}$, for both the closed and the strict comparison at its right endpoint.
 
+[参数 2 的整数网格](TwoMesh.md)比较半整数满网格与孔区的整数网格。令 $b=1-\sqrt3 n/(2m^2),\ g=m-\sqrt3 r/2$。在 $b\to0^+$ 和 $g\to0$ 时，$bmg$ 的有限极限恰为 $(x^2-3y^2)/4$，其中 $x$ 为奇数。对任意固定 $H<1$ 及有界的 $E$，满足 $|mg|\le H$ 且 $1/(m-Eg^2/2)$ 有真跳的候选宽度每项至多一个，奇数指数只可能为负错配，偶数指数只可能为正错配。这不限制其它网格或一个窗口内的真跳次数。[整数核验](../../scripts/peak_paths/two_mesh.py)
+
+[Integer grids on the orbit of parameter two](TwoMesh.md) classifies bounded-cost grids of either sign and gives sharp norm bounds as the hole shrinks. It also gives explicit simultaneous choices for the fixed positive hole results of Paper VII.
+
 [方心受力](CentralRays.md)给出了参数 $2$ 数列在更宽范围内可能出现真跳的必要条件。若 $T_n-t=o(n^{-17/12})$ 处发生真跳，则任一最优构型的每个非负平衡应力至少有四分之一的归一化接触功集中到方心。方心的极限受力只沿六条射线传递，穿过方心的竖向力还会提高这个比例的下界。尚未排除这种受力。
 
 [Central forces](CentralRays.md) proves concentration of at least a quarter of the contact work and a six-ray restriction on the stress at the center for a possible jump at distance $o(n^{-17/12})$ below the endpoint on the parameter $2$ sequence.
