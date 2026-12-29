@@ -68,6 +68,8 @@
 
 [ScoreCapacity](proofs/ScoreCapacity.md) 与 [CapacityIntegral](proofs/CapacityIntegral.md) 已把第一层窗内无跳必需的绝大多数对数亏损定位到刚越过反向可行门槛的图。score_capacity.py 通过三个精确取等算例及 42,336 个积分检查。[SupportGraphs](proofs/SupportGraphs.md) 另给支撑点处的早实现判据。用户重申首要目标为 $J(n)$，下阶段直接检验 $E\approx1.29$ 第一层上的图与孔边，暂不继续拓展论文 II 的一般理论。
 
+已专门回到第一层 $E\approx1.29$ 的受力问题。[CyclicCone (1)](proofs/CyclicCone.md) 从两个转向的系数得到有符号的区间增量。(4) 利用横向分离恢复附近平均升幅，解决 [SmoothedWork](proofs/SmoothedWork.md) 的近距离误差。按两种流量收费，再吸收放大横段的平方功，已得到完整矩形中所有标记排的结论。下一步针对含盘情形。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

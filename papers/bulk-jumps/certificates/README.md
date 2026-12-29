@@ -278,3 +278,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 papers/bulk-jumps/certificates/frozen_stress.py`，需要 SymPy。按有理数核对 [ReverseScore (7)](../proofs/ReverseScore.md) 的矩阵估计，用论文 I 五点分支检查 [FrozenStress (5)](../proofs/FrozenStress.md) 有无间隙的情况，另检验 64 个标量链的配方费用与递推首项。
 
 运行 `python3 papers/bulk-jumps/certificates/jet_bases.py`，需要 SymPy。[JetBases §6](../proofs/JetBases.md) 的 16 个十二点基逐个核验首阶、二阶约束、梯度矩阵、正乘子和 66 个点对合成的线性次项，另核对论文 II 深度 2 到 11 的例子的支撑面、末端梯度及有理数递推。
+
+[cyclic_cone.py](cyclic_cone.py) 用循环字串的全部起点直接累计每个格点的系数，在长一至六十四的 2144 个例子上检查 [CyclicCone (1)](../proofs/CyclicCone.md) 与 (4) 的位置。另以有理数核对 [SmoothedWork (11)](../proofs/SmoothedWork.md) 和路径截断的指数。
