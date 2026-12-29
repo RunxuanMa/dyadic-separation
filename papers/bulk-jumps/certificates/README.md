@@ -238,3 +238,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 -I papers/bulk-jumps/certificates/collar.py`，直接从带力的线段及其端点分别计算两种截力与力矩，包括等高横边及反射。另核对 [CollarStress (7)](../proofs/CollarStress.md) 的方向常数和 [StartingCuts](../proofs/StartingCuts.md) 的两族斜投影平方恒等式及幂次。局部极限、全局最优性和切向链排除仍用解析证明。
 
 运行 `python3 -I papers/bulk-jumps/certificates/signed_ports.py`，对带两种横向符号、等横坐标边和缺步的有限数据分别计算 [SignedPorts](../proofs/SignedPorts.md) 用到的节点散度、竖截线差分、原函数平方积分和逐排分部求和。这一检验只涉及代数恒等式。
+
+[power_pressure.py](power_pressure.py) 用有理数检查 PowerPressure 中各幂的最坏端点、两项平衡及 ExteriorMesh 的截线求和系数。另检查 318474 个排号集合和整数区间，核对跨箱的端口数上界与触及例外排的层数上界。只复查有限代数与计数，几何部分见证明。

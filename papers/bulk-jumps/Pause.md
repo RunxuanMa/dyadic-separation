@@ -10,6 +10,8 @@
 
 [SignedPorts](proofs/SignedPorts.md) 完成坏夹层内侧端口的有符号求和。保留部分原来的 $\sqrt{YZ}$ 改由 $Z+H_*Y$ 和局部体力控制。还需合并可变半径的侧区、外侧端口及体力余项。
 
+[PowerPressure](proofs/PowerPressure.md) 已合并 [MovingDisks](proofs/MovingDisks.md)、[ExteriorMesh](proofs/ExteriorMesh.md) 和上述孔尖结果，得到实际得分梯度的幂次压力界。有限指数和箱计数核验通过。对上墙力有界的第一单位损失，仍需把 $m^{1/3+\epsilon}$ 的余量降到现有窗宽能支付的尺度。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
