@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[配对切割与有界替换](PairedCuts.md)给出[配对规划](PairedProgram.md)在有限网格上的精确对偶。每个切点分配的高度总量必须和它的物理配对相等。去掉变量上限后，最优值仍能由有固定上限的解逼近到 $O(1/N)$，从而严格构造只损失 $O(1/N)$ 的压力与 $O(1/k)$ 的得分精度。[核验](../../scripts/peak_paths/paired_cuts.py)在 9,796 个样本上检查两个次序与有理原对偶等式。
+
+[Paired cuts and bounded replacement](PairedCuts.md) give an exact dual with equal deficits on physical pairs. Uniformly bounded arrays suffice up to $O(1/N)$ in the unboxed program.
+
 [保留实际配对的压力规划](PairedProgram.md)把普通表的单点水平条件换为真实的成对约束。固定中心和行法后只需求解一个线性规划，闭最优与严格右迹的压力比较误差两边都为 $O((\log k)^2/N)$，允许全部槽位同时集中。每排只通过一个带符号权重进入规划。规划规模随网格增长。[有理核验](../../scripts/peak_paths/paired_program.py)包括反射、组内步长分配和原对偶证书。
 
 [The pressure program with physical pairs](PairedProgram.md) has a two-sided pressure error $O((\log k)^2/N)$ for every cut pattern. The upper bound uses arbitrary near optimizers and the lower bound constructs strictly feasible square packings. The number of supporting quadratics can depend on the grid.
