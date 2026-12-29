@@ -111,6 +111,8 @@
 
 [GrazingPorts](proofs/GrazingPorts.md)、[VirialRemainder](proofs/VirialRemainder.md) 在 FirstClean 取点上得到真跳自应力的必需整链最小流 $\sum r_P>.35mB_y$。斜切点的轻载原子是将此限制传到高压正则段时的余项。侧口有符号功、整数步、全局测试、半程费用常数及 ChainCut、TangentCuts、FaceLines 已核。仍需判定高压点上的轻载原子，以及有大整链最小流时正则运动与刚核的区别。
 
+[ReachArea](proofs/ReachArea.md) 与 [TiltedArea](proofs/TiltedArea.md) 已核对可达体力、经验势管宽和出口的量词。先对同一带权误差求和，按各层最后一次离开低处的行程选投影。在倾斜方向以 $x+y$ 支付净升高，省掉一个小角度。下一步用两向投影约束非格接触，检验更窄的法向截力与累积有符号功。
+
 
 ## 2026-12-28 UTC 暂停
 
