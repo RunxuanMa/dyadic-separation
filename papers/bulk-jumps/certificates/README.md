@@ -248,3 +248,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [shift_window.py](shift_window.py) 以有理数核对 [ShiftWindow](../proofs/ShiftWindow.md) 中两种余量的限制，另检验 1208 组端点算例及 35168 组不假定单调的门槛和。
 
 [first_unit.py](first_unit.py) 独立从横、竖尺度和两次 Cauchy 的系数计算 [FirstUnit](../proofs/FirstUnit.md) 各段幂次的最坏端点。另核对 21175 组转点选择、22801 组竖向分箱及 46656 条端排路径。执行命令为 `python3 -I papers/bulk-jumps/certificates/first_unit.py`。适用范围、实际平衡及格位的几何估计均在解析证明中给出。
+
+[tangent_cuts.py](tangent_cuts.py) 以有理数检查 [TangentCuts](../proofs/TangentCuts.md) 的双尺度求和及 6000 组传递不等式。另在允许重复经过同盘的离散行程模型中核对 7428 条净上升路径的覆盖计算。实际切点的几何、荷载和覆盖证明见正文。

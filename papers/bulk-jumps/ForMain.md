@@ -6,6 +6,8 @@
 
 最值得交叉核对的是 [FirstUnit](proofs/FirstUnit.md)。在固定正孔、$c_0\le mg\le.51$ 时，包括充分大的正 Pell 网格，对整带除 $o(m^2)$ 个点数外的每个点数，若第一层所取开窗无跳，首单位归一化下降中 $1-o(1)$ 必须发生在 $B_y>m^{1/18-\eta}$ 时，$\eta>0$ 任意固定且小。可先核对 [ShiftWindow](proofs/ShiftWindow.md) 的固定偏移求和，再核对 [SmallCuts](proofs/SmallCuts.md)、[GapSquares](proofs/GapSquares.md) 和 [BrokenPorts](proofs/BrokenPorts.md)。前者提供接近 $7/6$ 的压力门槛，后三项使有界上墙力下的指数降至 $37/32$。尚不能推出有真跳的点数下界。
 
+[TangentCuts](proofs/TangentCuts.md) 适合核对四个斜切点的受力。在距切点常数倍 $m^{-1/4}$ 内，有界亏损下的法向截力至多 $C(Mm^{-1/2}+Y m^{-5/4}\log(2m))$。以局部截力代替全域横向压力需用 $q<D$，此处不可令孔面积同时趋零。
+
 正错配 $g=m-\alpha k\asymp1/m$，$\sigma=m-1/t\asymp m^{-2}$。最适合核对刚核的是 [FacePressure](proofs/FacePressure.md)。在有界亏损的全局最优者上，任一非负自应力满足 $B_x\le C m\log^{3/4}(2m) B_y$，两个孔尖固定邻域内的逐横截线竖力至多 $C B_x/m^2$。这里用正荷载图中心面的空横弦。含体力时应改看 [VerticalCone](proofs/VerticalCone.md) 和 [PortPressure](proofs/PortPressure.md)。在 $d\le\ell^{\epsilon_*}$ 的整个范围内，[GrowingFace (10)](proofs/GrowingFace.md) 给每个非负自应力 $B_x\le C_\eta m^{1+\eta}d^3B_y$。同文 (1) 适用于一般平衡，需保留起始带平均竖力。
 
 更强的增长亏损版本见 [PowerPressure](proofs/PowerPressure.md)。非负自应力的 $d^3$ 可换为 $d^2$，在真实得分梯度下有 $p\le C_\epsilon m^\epsilon(m d^2(1+B_y)+m^{4/3}d(1+B_y)^{1/3})$。适用范围限于固定正孔且 $d\le\ell^{\epsilon_*}$，不涵盖论文 VII 的 $\sigma=0$ 奇点或负错配。

@@ -54,6 +54,7 @@ $$
 * [RowRepair (1)](proofs/RowRepair.md) 在 $c_0\le mg\le.51$，$1.28\le E\le1.31$ 时给 $d_{\rm cl}(E)\le m^{1/1000}\Rightarrow d_{\rm tr}(E-C_1m^{-1/10})\le C_2$。由 [PowerWindow (1)–(3)](proofs/PowerWindow.md)，在 WindowSum 的开窗内部有间距宽度 $\asymp m^{-4-1/10}$ 的开子窗，总损失 $\ge n(m^{1/1000}/2-C)$，正则压力 $p\le m^{11/10-\eta}$ 的连续损失至多 $Cnm^{-\eta}$。该推论对整带一致，包括正 Pell 网格，不假设表容量有定量收敛速度。
 * [ShiftWindow (1)–(3)](proofs/ShiftWindow.md) 在同一条件下给出整带平均能量窗宽 $O(m^{-\gamma})$，$1/10<\gamma<1/6$ 任意固定。每个开窗下降至少 $n(m^\beta/2-C)$，$0<\beta\le\min(.001,(1-6\gamma)/10)$。对任意固定 $\nu<\gamma$，正则压力 $p\le m^{1+\nu}$ 所承担的连续损失除以 $n$ 后在整带的平均至多为 $C m^{\nu-\gamma}$。
 * [FirstUnit (1)](proofs/FirstUnit.md) 在 $d$ 有界时给出实际压力估计 $B_x\le C_\epsilon m^\epsilon(m^{3/2-3\lambda}M + m^{1/2+11\lambda/2}Y)$，$3/32\le\lambda\le11/96$。取右端参数，有界体力和上墙力时指数为 $37/32<7/6$。对 $c_0\le mg\le.51$ 的整带，固定 $0<\eta<1/18$ 及 $D_0<\infty$，选合适的 ShiftWindow 子窗。只计 $d\le D_0,\ B_y\le m^{1/18-\eta}$ 的正则部分，连续损失除以 $n$ 后的点数平均至多 $C_{\eta,D_0} m^{-\eta/40}$。无跳时前 $B$ 个固定单位损失必须几乎全部由更大的上墙力承担，允许去掉 $O_{\eta,B}(m^{2-\eta/80})$ 个点数。
+* [TangentCuts (1)](proofs/TangentCuts.md) 对所有六个晶向切点给出半径 $r$ 上的短段法向截力上界 $C(Mr^2+d L T_0/(m^2r^3))$，$(d/m)^{1/4}\le r\le m^{-\zeta}$，$d\le\ell^{\epsilon_*}$。在四个斜切点有 $T_0=Y$，无全域水平反力项。特别在 $d$ 有界、真实得分的 $B_y\to\infty$ 时，半径 $m^{-1/4}$ 处按 $Y$ 归一的法向截力为 $o(m^{-1/2})$。
 * [WindowSum (3)](proofs/WindowSum.md) 的窄窗内，在有界亏损部分，若 $B_y\le L^{1/4}/\log L$，且两尖任意固定邻域外的最短链最小流弯曲功至少为 $2\eta\sigma p$，$p=-tF'_n/n^2,\ \eta>0$ 固定，则这些正则点的累计连续损失为 $o(n)$。见 [TipWork §5](proofs/TipWork.md)。
 
 ## 同一间距的点数增量
