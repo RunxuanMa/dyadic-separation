@@ -14,6 +14,8 @@
 
 [RowIslands](proofs/RowIslands.md) 与 [RowRepair](proofs/RowRepair.md) 避免在同一网格上重新放大表。以实际完整段为单位修补长短排和斜步，保留同一 $m,k,n$。由 [PowerWindow](proofs/PowerWindow.md)，$c_0\le mg\le.51$ 下可将首次 $m^{1/1000}$ 量级亏损的窗宽做到 $O(m^{-1/10})$。这里专门在原开窗内再取严格子窗，端跳不混入。下一目标是把孔尖压力降至此门槛，并分析上墙反力。
 
+[ClampedCuts](proofs/ClampedCuts.md)、[SlidingPorts](proofs/SlidingPorts.md) 和 [ShellPressure](proofs/ShellPressure.md) 已将有界上墙力下的正则压力指数从 $4/3$ 降至 $5/4$，仍允许承担幂次窄窗的连续损失。下一步关注例外圆盘涉及的配对、无例外处的转向费用及更窄的修补时间。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

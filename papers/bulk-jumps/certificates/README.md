@@ -242,3 +242,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [power_pressure.py](power_pressure.py) 用有理数检查 PowerPressure 中各幂的最坏端点、两项平衡及 ExteriorMesh 的截线求和系数。另检查 318474 个排号集合和整数区间，核对跨箱的端口数上界与触及例外排的层数上界。只复查有限代数与计数，几何部分见证明。
 
 [row_repair.py](row_repair.py) 以有理斜率的勾股步测试长排和短排修补，取比所需修正略大的有理数，直接核验平方距离和墙不等式。另检查四段路径、转向奇偶性、前缀波峰和误差幂次。覆盖 1080 组余量配置、27395 条四段行程及 32220 组前缀排相位。参见 [RowIslands](../proofs/RowIslands.md)、[RowRepair](../proofs/RowRepair.md)。
+
+[clamped.py](clamped.py) 用 5250 个精确算例检查 [ClampedCuts](../proofs/ClampedCuts.md) 中整边、部分边及截断高度的差分。[sliding.py](sliding.py) 穷举长七、取值在 $[-2,2]$ 的整数列及所有窗口宽度，共 546875 组，核对 [SlidingPorts (5)](../proofs/SlidingPorts.md) 的有符号增量，并以有理数检查 [ShellPressure](../proofs/ShellPressure.md) 的指数。上述程序不检验几何或最优性的假设。
