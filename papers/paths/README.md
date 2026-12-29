@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[一个网格步的双向恢复](StepRecovery.md)在 $[\eta/\log k,c/\log k]$ 内把真实闭最优与严格右迹的压力误差同时压至 $O(1/N)$，归一化得分误差压至 $O(1/k)$。用水平比较把超出固定截断的原函数尾部送到有计价的端点，保留一项严格压力损耗。在距所选行法的配对规划上限 $O(1/N)$ 内，整个有符号质量阵列与有限排的绝对差之和只有 $O(1/N)$。[整数检查](../../scripts/peak_paths/step_recovery.py)覆盖六张网格。
+
+[Recovery to one grid step](StepRecovery.md) removes the logarithmic factors on the upper side and retains a positive pressure cost for discarded tails. Both comparisons allow every cut to concentrate. The remaining uncertainty still matters for counting jumps.
+
 [配对切割与有界替换](PairedCuts.md)给出[配对规划](PairedProgram.md)在有限网格上的精确对偶。每个切点分配的高度总量必须和它的物理配对相等。去掉变量上限后，最优值仍能由有固定上限的解逼近到 $O(1/N)$，从而严格构造只损失 $O(1/N)$ 的压力与 $O(1/k)$ 的得分精度。[核验](../../scripts/peak_paths/paired_cuts.py)在 9,796 个样本上检查两个次序与有理原对偶等式。
 
 [Paired cuts and bounded replacement](PairedCuts.md) give an exact dual with equal deficits on physical pairs. Uniformly bounded arrays suffice up to $O(1/N)$ in the unboxed program.
