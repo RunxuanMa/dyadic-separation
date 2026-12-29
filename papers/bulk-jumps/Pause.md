@@ -76,6 +76,8 @@
 
 [SquareTail](proofs/SquareTail.md)、[StackLimit](proofs/StackLimit.md)、[WingPackets](proofs/WingPackets.md) 已把双侧横移变化时的横边功问题化到零比例列上的竖力传递。关键是同时按均匀列和实际竖力取样，不能把宏观分布无原子换成离散一致可积。下一步研究这些稀疏斜压力是否真正转向并供给横力。
 
+[AtomicGap](proofs/AtomicGap.md) 用纯斜路径上的两步交换和有限网格上指数加权的一、二次矩，把集中缩到单步。现在需要同时有大斜力和附近 $c g$ 级横间隙。下一步处理这种局部重排，不能把纯斜步骤之间的横移当成只依排号的量。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
