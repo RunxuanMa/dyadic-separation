@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[配对时间的整数次序](PacketCuts.md)给出一道算术二择。在配对修正至少为 $c/k$ 的区域，若中心及其共轭没有指定的中间距离和增长回归，每个元组只需有界个凸二次式就能将实际压力确定到 $O(1/\sqrt{k^3\log k})$。允许多个行时间相距 $O(1/k)$。对全部最优中心的算术排除仍有待解决。[整数核验](../../scripts/peak_paths/packet_cuts.py)
+
+[Conjugate pairs on short time intervals](PacketCuts.md) give a bounded list at finer resolution under two arithmetic separation tests. The order rule uses a single diagonal index across all slots and bounded time offsets.
+
 [压力一的坐标集中](WeightedSlots.md)用分段线性权和反射槽位比较，在所有有界损失竞争者中把至少 $(q-1)/2$ 个半列坐标压到 $.0974$ 以下，排除代价最低的左侧一位回归。归一化损失下界由 $.04h$ 提高到 $.311h$，两条最优迹都适用。连续下降的比例仍未知。[有理数核验](../../scripts/peak_paths/weighted_slots.py)
 
 [Weighted row costs](WeightedSlots.md) exclude a one-digit return on a fixed fraction of the sites at pressure one. The bound applies to general angles, coincident limiting rows and both optimal traces. It gives a lower bound on the full loss.
