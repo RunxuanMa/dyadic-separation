@@ -133,9 +133,9 @@ node scripts/test12.mjs
 
 ## 120 sites · 120 点
 
-[双轴投影](papers/square/J120-small-spacing-zh.md)和[刚核条带计数](papers/square/J120-strips-zh.md)证明在 $0<t\le1/29$ 时，120 点的每个最优者都能由严格增距构型逼近。$J(120)$ 是否为零仍未知。
+通过[双轴投影](papers/square/J120-small-spacing-zh.md)、[刚核条带计数](papers/square/J120-strips-zh.md)和[凸折线支撑点计数](papers/square/J120-support-zh.md)，已证明在 $0<t\le1/25$ 时，120 点的每个最优者都能由严格增距构型逼近。$J(120)$ 是否为零仍未知。
 
-[Two projections](papers/square/J120-small-spacing-zh.md) exclude jumps up to $100/3987$ for 120 sites, with an [integer certificate](scripts/check_j120_projection.py) and an [independent check](scripts/check_j120_cross.cpp). [Strip counts for rigid cores](papers/square/J120-strips-zh.md) extend this to $1/29$ using [small triangles](scripts/check_j120_triangles.cpp) and a [potential comparison](scripts/check_j120_strips.py).
+[Two projections](papers/square/J120-small-spacing-zh.md) exclude jumps up to $100/3987$ for 120 sites, with an [integer certificate](scripts/check_j120_projection.py) and an [independent check](scripts/check_j120_cross.cpp). [Strip counts for rigid cores](papers/square/J120-strips-zh.md) extend this to $1/29$ using [small triangles](scripts/check_j120_triangles.cpp) and a [potential comparison](scripts/check_j120_strips.py). [Counting supports of convex contact chains](papers/square/J120-support-zh.md) gives a [stronger exclusion through $1/25$](scripts/check_j120_support.py).
 
 [内部孤立构型](papers/square/J120-lock-zh.md)的 120 个点全部被锁住，但严格增距的竞争者仍能高出 23.8 分。[An exact certificate](scripts/check_j120_lock.py) separates the loss of this entire component from a global jump.
 
