@@ -240,3 +240,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 -I papers/bulk-jumps/certificates/signed_ports.py`，对带两种横向符号、等横坐标边和缺步的有限数据分别计算 [SignedPorts](../proofs/SignedPorts.md) 用到的节点散度、竖截线差分、原函数平方积分和逐排分部求和。这一检验只涉及代数恒等式。
 
 [power_pressure.py](power_pressure.py) 用有理数检查 PowerPressure 中各幂的最坏端点、两项平衡及 ExteriorMesh 的截线求和系数。另检查 318474 个排号集合和整数区间，核对跨箱的端口数上界与触及例外排的层数上界。只复查有限代数与计数，几何部分见证明。
+
+[row_repair.py](row_repair.py) 以有理斜率的勾股步测试长排和短排修补，取比所需修正略大的有理数，直接核验平方距离和墙不等式。另检查四段路径、转向奇偶性、前缀波峰和误差幂次。覆盖 1080 组余量配置、27395 条四段行程及 32220 组前缀排相位。参见 [RowIslands](../proofs/RowIslands.md)、[RowRepair](../proofs/RowRepair.md)。

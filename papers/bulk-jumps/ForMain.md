@@ -8,6 +8,8 @@
 
 更强的增长亏损版本见 [PowerPressure](proofs/PowerPressure.md)。非负自应力的 $d^3$ 可换为 $d^2$，在真实得分梯度下有 $p\le C_\epsilon m^\epsilon(m d^2(1+B_y)+m^{4/3}d(1+B_y)^{1/3})$。适用范围限于固定正孔且 $d\le\ell^{\epsilon_*}$，不涵盖论文 VII 的 $\sigma=0$ 奇点或负错配。
 
+第一层的同网格结果见 [RowRepair](proofs/RowRepair.md)、[PowerWindow](proofs/PowerWindow.md)。在 $c_0\le mg\le .51$ 时，能量 $E$ 可行且亏损不超过 $m^{1/1000}$，就能在 $E-C_1m^{-1/10}$ 处恢复有界亏损的严格可行网。左右翼保留实际整段，长短排的横向修补分别计费。得到覆盖整带点数的幂次窄窗，原点数不变，不能用作跨点数传递。
+
 固定小正孔下，第一层分界是 [SlitTables](proofs/SlitTables.md) 的双表容量。[NineBands](proofs/NineBands.md) 给出同批普通整数九个不交窗口，各有真跳或连续下折。[WindowSum](proofs/WindowSum.md) 与 [TipWork](proofs/TipWork.md) 给首窗无跳所需的压力集中条件。当前没有从九个窗口推出九次真跳，也没有建立本区的真跳密度。
 
 ## 一、真实可行端点
