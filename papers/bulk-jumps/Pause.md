@@ -38,6 +38,8 @@
 
 [ConeAverage](proofs/ConeAverage.md)、[SlipCost](proofs/SlipCost.md) 和 [SharpSlip](proofs/SharpSlip.md) 完成六个支撑方向上的局部费用比较。在左右均归零的切向排中，用 Pólya 罐平均误差后，同时取下一排增量和一段排的平均增量。由此下界是逐排缩短的平方根价格，两个弯折的连续构造达到最低首项。要接入深窗还需把局部缩短和整条路径的净端点要求相连。只读核对主线至 bfdc297，主线已做墙上切点与角面同步取整。
 
+[FoldPrice](proofs/FoldPrice.md) 给窄带的整数费用，[FoldArray](proofs/FoldArray.md) 在固定次临界间距及外加净缩短要求下达到最低首项。关键技术为 [ConeRows](proofs/ConeRows.md) 的区间命中比较和两端归零的精确变差。窄带内部许多弯折对在最后一排后汇成平台，平台向内持续的费用不能略去。下一步研究中带两斜线的贴现和反向实现。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

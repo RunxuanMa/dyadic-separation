@@ -39,6 +39,7 @@
 * [原孔的显式范围](proofs/ExplicitHole.md) 把带权表面界及第一层双表分界核对到 $\sqrt{b/\pi}<.0013$。在原孔即有 $1.2958203125<E_c<1.29600$ 的每一个临界值，并能取右侧严格增长的孔。
 * [连续穿过第一层的竞争路径](proofs/DeepPath.md) 在同一批标号上把最小间距严格增加，距离和严格下降，降幅与固定深窗的全局降幅同为 $\Theta(n\sqrt m)$。路径在临界值前就会落后于最优值，尚不能断言最优值连续。构造分为[逐排替换](proofs/RowSweep.md)、[两道桥](proofs/TwoBridges.md)和[四片开启](proofs/CapMotion.md)。
 * [切向缩短的费用](proofs/SlipCost.md) 把六个支撑方向的逐排缩短量开平方再加权，给出所有可行构型的归一化得分亏损下界。证明用[锥平均](proofs/ConeAverage.md)保住排增长系数。[连续双弯](proofs/SharpSlip.md) 在固定次临界间距、另行指定局部接触链两端净缩短的问题上达到最低首项。
+* [窄带整数费用](proofs/FoldPrice.md) 和[多重弯折](proofs/FoldArray.md) 确定规定局部格段净缩短时的最低首项。外距 $a$、厚 $w\ll a$ 的窄带需约 $a/(2w)$ 对弯折。先由[条件化锥平均](proofs/ConeRows.md) 恢复上升和下降各自的预算，再以整排归并达到费用下界。相邻整数的最低费用在换支时连续。
 
 ## 相邻点数与负错配
 

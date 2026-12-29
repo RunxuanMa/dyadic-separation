@@ -18,6 +18,8 @@
 
 [SlipCost](proofs/SlipCost.md) 是得分亏损下界。要判定真跳，仍需控制真实最优者的缩短分布怎样随 $E$ 变化。[SharpSlip](proofs/SharpSlip.md) 的净缩短只在切点附近指定。它允许两侧更远处作补偿，且可用的半径依赖表余量。如何直接规定由两张表输送来的差值，是否必须在新的一批排上同时付出正费用，均未解决。
 
+[FoldPrice](proofs/FoldPrice.md) 得到首个切向带上的整数费用公式。最低费用在换支时仍然连续。在真正的中带问题上，需要把上下表的端点差转成同一批窄带的连续约束，另须检查空间上可以并用的弯折。若只约束局部段的净缩短，[FoldArray](proofs/FoldArray.md) 已表明可以靠多重弯折同时达到最低首项。
+
 [FrontStress](proofs/FrontStress.md) 已将固定正孔第一段 $0\le E\le1$ 的累计跳幅压到 $o(n)$。是否存在趋近 $1/4$ 或 $1$ 的真跳仍未解决。[ChainTransport](proofs/ChainTransport.md) 及 [LayerSum](proofs/LayerSum.md) 已完成此前夹层草案的加强。[PortPressure (1)](proofs/PortPressure.md) 保留孔尖截力和体力。[GrowingFace](proofs/GrowingFace.md) 已控制增长亏损的自应力和有体力时的干净侧块。[StartingCuts](proofs/StartingCuts.md) 得到有体力的起始竖力界。[PowerPressure (1)](proofs/PowerPressure.md) 已将截线估计推到随网格收缩的尺度，处理可变余量及实际体力。要与 [WindowSum](proofs/WindowSum.md) 的开窗总损失分离，仍须控制上墙力的累计量，以及有界上墙力时孔尖弯曲功的贡献。
 
 [PowerWindow](proofs/PowerWindow.md) 已把 $mg\le.51$ 的必要压力门槛提至 $m^{11/10-\eta}$。由 [ShellPressure (9)](proofs/ShellPressure.md)，在有界上墙力下差距缩至 $m^{3/20+o(1)}$。尚须压低例外排和锥序误差的合计，或收窄首次损失的能量窗。整个恢复只保留了排块和中带所需的端点高度顺序，未保留原构型的接触图。
