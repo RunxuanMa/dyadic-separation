@@ -300,3 +300,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [gap_descent.py](gap_descent.py) 在有理数上检查 [GapDescent](../proofs/GapDescent.md) 的 5041 对单位方向、85426 组下层投影约束和 28125 个平移不变短排。
 
 运行 `python3 papers/bulk-jumps/certificates/arc_transfer.py` 检查 [InnerArc](../proofs/InnerArc.md) 和 [ArcTransfer](../proofs/ArcTransfer.md)。在二次域坐标中逐项核对 2662 个翻转比较、两侧压力投影和斜边交换的等号。另枚举 64 个接触掩码和有限序角下的 1485 个严格递减三元转移，含支撑交叠。一般角度和全局得分方向见证明。
+
+运行 `python3 papers/bulk-jumps/certificates/chain_cut.py` 用有理圆参量核验 [ChainCut](../proofs/ChainCut.md) 的折线两侧符号和端点延长段。检验三步的全部所选偏转，按分离筛出 2272 个额外接触，其中 1040 个对着水平尾段。程序还用分数核对 [HeavyChains](../proofs/HeavyChains.md) 的孔尖幂次及余量。

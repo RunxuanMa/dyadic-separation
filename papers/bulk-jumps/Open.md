@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[ChainCut](proofs/ChainCut.md)、[HeavyChains](proofs/HeavyChains.md) 和 [ExcessChains](proofs/ExcessChains.md) 消除了单条剩余边远大于上墙力的可能。若要用常数二付全体横功，需要排除通向孔外重载偏转的有界多条链产生正量超额。特别要检验这些缺陷的无限格极限能否在重载边上偏转而仍符合全局最优性。即使消除此项，整链最小流与缺陷内的有符号功仍未付清。
+
 [InnerArc](proofs/InnerArc.md) 和 [ArcTransfer](proofs/ArcTransfer.md) 在真实最优者上同时使用刚核的凸面边、有限翻转和实际压力。需要确定向内传递的弧能覆盖哪些大弯折。中断传递的缺边对两侧各要大力，仍可借助远处的接触传入。目前允许整片区域保持角度交错。
 
 [LoadedStrip](proofs/LoadedStrip.md) 排除了任意截段的逐路高度支付法，也说明该反例无法直接延长。[GapDescent](proofs/GapDescent.md) 尚容许下传到实际横接触或横移急变。对大荷载水平间隙不能自动假定沿竖力的取样具有平稳性。
