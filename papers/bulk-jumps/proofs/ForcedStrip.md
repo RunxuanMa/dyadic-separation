@@ -9,7 +9,7 @@ $$
  s=\sqrt3,\quad\alpha=s/2,\quad g=m-\alpha k,\quad
  0<c_0\le mg\le C_0,\qquad a_0\le\alpha n/m^2\le a_1<1 .
 $$
-$a_0$ 充分接近一。用物理边长 $\ell=m-\sigma$，间距 $t=1/\ell$。在每个闭约束全局最优者上选定晶向，按 [VerticalWork](VerticalWork.md) 记平衡，
+$a_0$ 充分接近一。用物理边长 $\ell=m-\sigma$，间距 $t=1/\ell$。在每个闭约束全局最优者上选定晶向，按 [平衡约定](Inputs.md) 记平衡，
 $$
          f_p+\sum_q l_{pq}(X_p-X_q)=\sum_\nu b_{p,\nu}\nu,\quad
              f_p=\nabla_p S(X/\ell)/n^2 .
@@ -47,7 +47,7 @@ $$
  \end{split}                                                       \tag{3}
 $$
 
-说明与 PinnedStrip 不同的地方。每条长排端点有 $u_{\rm left}\ge0,\ u_{\rm right}\le-\sigma$，故其 (3)–(7) 完全保留。在 $\Delta u\ge-|\Delta Z|^2/2$ 中沿一排相加，给本篇 $E_H$ 的下界。平方和的两个上界仅用分离和外部补零，后继计数也没有改变。
+说明与 PinnedStrip 不同的地方。每条长排端点有 $u_{\rm left}\ge0,\ u_{\rm right}\le-\sigma$，故其 (3)–(7) 完全保留，短底排仍按 (6a)–(6b) 处理。在 $\Delta u\ge-|\Delta Z|^2/2$ 中沿一排相加，给本篇 $E_H$ 的下界。平方和的两个上界仅用分离和外部补零，后继计数也没有改变。
 
 斜边荷载在每个排口的和一致有界。沿任一排的相邻水平传力项之差的绝对值和有界，因此扣除最小项后，各剩余项均有界。短排不可能接触两侧竖墙。在长排中 $r_j>0$ 时，整排两端贴墙，$m$ 个单位步的水平分量 $a_e$ 满足
 $$
@@ -99,4 +99,4 @@ $$
 
 若 $w<m^{-4}$，则 $m^2 M_{H_J}=m y_J=o(1)$。用 $E_{H_J}\le C M_{H_J}L_{H_J}$ 将 (3) 的第二行吸收，得到 $L_{H_J}\le C m^2\sigma R$，同时 $E_{H_J}\le C\sigma R$。直接用 (3) 的最后一行得 $z_h\le Ce=o(w)$，仍然矛盾。这一步允许 $w$ 远小于任意负幂。证毕。
 
-由坐标测试 $p_n=B_x+B_y-F_n/n^2$，见 [IntegerPaths 第 2 节](IntegerPaths.md)。在正则段取给导数的平衡得到压力下界。取 $\lambda$ 不大于 ContinuousTurns 的无跳常数，按 $dt/t=d\sigma/(m-\sigma)$ 积分，利用 $n\asymp m^2$ 得 (2)。
+由坐标测试 $p_n=B_x+B_y-F_n/n^2$，见 [平衡及导数](Inputs.md)。在正则段取给导数的平衡得到压力下界。取 $\lambda$ 不大于 ContinuousTurns 的无跳常数，按 $dt/t=d\sigma/(m-\sigma)$ 积分，利用 $n\asymp m^2$ 得 (2)。

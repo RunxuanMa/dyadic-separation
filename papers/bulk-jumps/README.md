@@ -4,7 +4,9 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
-[暂停交接与恢复位置](Pause.md) 区分了完整证明稿和未完成草案。
+[研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
+
+[论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果
 
