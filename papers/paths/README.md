@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[分数费用与实际接触](ContactRows.md)把单排的权重还原为各条斜边的荷载。对所选无穷族的大阶，在指定损失带内的受力平衡中，至少一条非整数费用排从头到尾全是承受正压力的接触。它还有一个分数位置在相邻排有间隙上界，自应力时必接触。[整数核验](../../scripts/peak_paths/contact_rows.py)包括 97,200 个反射步和 13,000 个法向位移。
+
+[Individual contact forces](ContactRows.md) identifies the row coefficients of a common minimizing test with loads on actual edges up to a small error. This gives a fully loaded row of noninteger fee and a bound for a transverse gap in the loss band on the thin family.
+
 [两个高度上的路径重叠](OppositeFlows.md)给出与阶数无关的分数费用下界。对所选无穷族的大阶，最优值两条迹的有限行法中，至少 $h/16$ 排有正的非整数费用，且分数质量必须分布在正比例的列上。[整数核验](../../scripts/peak_paths/opposite_flows.py)包括 54,096 组路径和 15,000 张带权无环图。
 
 [Opposite flows](OppositeFlows.md) uses acyclicity where the same capacities serve two intervals. For the thin family this removes the factor $1/h$ in the lower bound on total fractional charge. It also forces splitting in a positive proportion of the columns.
