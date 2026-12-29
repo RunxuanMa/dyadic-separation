@@ -244,3 +244,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [row_repair.py](row_repair.py) 以有理斜率的勾股步测试长排和短排修补，取比所需修正略大的有理数，直接核验平方距离和墙不等式。另检查四段路径、转向奇偶性、前缀波峰和误差幂次。覆盖 1080 组余量配置、27395 条四段行程及 32220 组前缀排相位。参见 [RowIslands](../proofs/RowIslands.md)、[RowRepair](../proofs/RowRepair.md)。
 
 [clamped.py](clamped.py) 用 5250 个精确算例检查 [ClampedCuts](../proofs/ClampedCuts.md) 中整边、部分边及截断高度的差分。[sliding.py](sliding.py) 穷举长七、取值在 $[-2,2]$ 的整数列及所有窗口宽度，共 546875 组，核对 [SlidingPorts (5)](../proofs/SlidingPorts.md) 的有符号增量，并以有理数检查 [ShellPressure](../proofs/ShellPressure.md) 的指数。上述程序不检验几何或最优性的假设。
+
+[shift_window.py](shift_window.py) 以有理数核对 [ShiftWindow](../proofs/ShiftWindow.md) 中两种余量的限制，另检验 1208 组端点算例及 35168 组不假定单调的门槛和。

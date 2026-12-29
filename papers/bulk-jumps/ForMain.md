@@ -10,6 +10,8 @@
 
 第一层的同网格结果见 [RowRepair](proofs/RowRepair.md)、[PowerWindow](proofs/PowerWindow.md)。在 $c_0\le mg\le .51$ 时，能量 $E$ 可行且亏损不超过 $m^{1/1000}$，就能在 $E-C_1m^{-1/10}$ 处恢复有界亏损的严格可行网。左右翼保留实际整段，长短排的横向修补分别计费。得到覆盖整带点数的幂次窄窗，原点数不变，不能用作跨点数传递。
 
+[ShiftWindow](proofs/ShiftWindow.md) 允许目标孔宽多出 $O(m^{-\gamma})$，只需补 $O(m^{1-2\gamma})$ 排，得到整带平均能量窗宽 $O(m^{-\gamma})$，$1/10<\gamma<1/6$。只比较固定点数偏移后的全局得分门槛，未转移真跳。[ShellPressure (9)](proofs/ShellPressure.md) 改进了真实连续损失的上界，但即使上墙力有界仍有指数差距。
+
 固定小正孔下，第一层分界是 [SlitTables](proofs/SlitTables.md) 的双表容量。[NineBands](proofs/NineBands.md) 给出同批普通整数九个不交窗口，各有真跳或连续下折。[WindowSum](proofs/WindowSum.md) 与 [TipWork](proofs/TipWork.md) 给首窗无跳所需的压力集中条件。当前没有从九个窗口推出九次真跳，也没有建立本区的真跳密度。
 
 ## 一、真实可行端点

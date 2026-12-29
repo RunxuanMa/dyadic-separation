@@ -28,6 +28,7 @@
 * [带符号的竖截流](proofs/SignedPorts.md) 在坏夹层内作逐排分部求和，控制孔尖端口的弯曲功。
 * [移动孔边余量](proofs/MovingDisks.md) 与 [外侧端口求和](proofs/ExteriorMesh.md) 闭合了侧区的尺度依赖。[真实压力上界](proofs/PowerPressure.md) 在 $d,B_y$ 有界时给 $p=O_\epsilon(m^{4/3+\epsilon})$，也给出增长上墙力下的积分界。
 * [保留实际排块](proofs/RowIslands.md)、[同网格修补](proofs/RowRepair.md) 和 [幂次窄窗](proofs/PowerWindow.md) 给出 $c_0\le mg\le.51$ 时的开子窗。能量宽度 $\asymp m^{-1/10}$，窗内下降至少 $n(m^{1/1000}/2-C)$，压力不超过 $m^{11/10-\eta}$ 的全部连续下降只有 $O(nm^{-\eta})$。
+* [平移点数求和](proofs/ShiftWindow.md) 把整带平均能量窗宽降至 $O(m^{-\gamma})$，可取任意固定的 $\gamma<1/6$。比较的两个点数相差 $\asymp m^{2-\gamma}$，没有用到相邻删点或任何起始真跳。
 
 ## 相邻点数与负错配
 

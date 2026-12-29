@@ -6,6 +6,8 @@
 
 [PowerWindow](proofs/PowerWindow.md) 已把 $mg\le.51$ 的必要压力门槛提至 $m^{11/10-\eta}$。由 [ShellPressure (9)](proofs/ShellPressure.md)，在有界上墙力下差距缩至 $m^{3/20+o(1)}$。尚须压低例外排和锥序误差的合计，或收窄首次损失的能量窗。整个恢复只保留了排块和中带所需的端点高度顺序，未保留原构型的接触图。
 
+[ShiftWindow](proofs/ShiftWindow.md) 在整带平均意义下进一步将指数差距降至接近 $1/12$。当前斜线和转点需要 $m^{4\gamma+3\beta}\log(2m)$ 条坏线的预算，可平移范围只有 $m^{1-2\gamma}$。若只依赖现有总平方误差与统一锯齿前缀，就不能把 $\gamma$ 推过 $1/6$。
+
 在整带固定正孔、远离最密端点的点数上，尚不知道 [TableThreshold](proofs/TableThreshold.md) 的急降窗口或 [HoleRounds](../paths/HoleRounds.md) 的更大窗口中能否保证一次有限点数真跳。没有从本分支推出 $A(X)/\log X$ 无界、幂次下界、正下密度、最终处处真跳或 $J(n)\to\infty$，也没有找到无穷无跳数列。
 
 [IntegerPaths (5)–(6)](proofs/IntegerPaths.md) 把一个充分条件写成竖力及最短贯穿链荷载的积分。已证的单链界仍允许足够大的压力以承担全部损失。等高力偶论证只在精确直排上使用，在弯排上会产生额外竖向功。

@@ -16,6 +16,8 @@
 
 [ClampedCuts](proofs/ClampedCuts.md)、[SlidingPorts](proofs/SlidingPorts.md) 和 [ShellPressure](proofs/ShellPressure.md) 已将有界上墙力下的正则压力指数从 $4/3$ 降至 $5/4$，仍允许承担幂次窄窗的连续损失。下一步关注例外圆盘涉及的配对、无例外处的转向费用及更窄的修补时间。
 
+[ShiftWindow](proofs/ShiftWindow.md) 对整带平移 $r_m\asymp m^{2-\gamma}$ 个点数后相消，得到平均能量窗宽 $O(m^{-\gamma})$，任意固定 $\gamma<1/6$。无需相信门槛随点数单调。关键是空间余量 $\delta$ 与时间余量 $\delta^2$ 分开，末排在原孔边之外，但在目标孔上有充足空间启用中带。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
