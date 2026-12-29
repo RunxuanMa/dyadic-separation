@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[给两列添加正贡献的前段](PairSteps.md)证明最高压力下，每个等坐标块中至多有一条单列链。两列链的阶梯只有有限多种，允许其他链任意长。两条迹在对数损失带上都适用。计入实际价格时，高段留下的连续修正总共至多相当于每对移动一列一格。[整数和有理检查](../../scripts/peak_paths/pair_steps.py)包括 24,302 组两列和 648,914 次带符号割检验。
+
+[Positive prefixes and two-column chains](PairSteps.md) uses an extra path before the original rows to force every strict step of the pair to occur in a minimizing assignment. The resulting finite list does not require a lower bound on contact loads.
+
 [受力检验所计入的排](ChargedRows.md)给出不依赖最短高度的加权平方误差界。除总长 $o(1/\log k)$ 的连续取值外，权重有正下界的排都距一张固定有限清单 $O(k^{-1/2})$，在得分中可按 $O(1/k)$ 精度直接替换。[整数与有理检查](../../scripts/peak_paths/charged_rows.py)覆盖 867,532 次分配，含 89,924 次边界同位。
 
 [Concentration of charged rows](ChargedRows.md) gives a fixed finite list of row vectors with a weighted squared error. An assignment lemma handles the exact one-step staggering at tied mark times. Small coefficients and center translations remain to be controlled.
