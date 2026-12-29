@@ -36,6 +36,8 @@
 
 [DeepPath](proofs/DeepPath.md) 已闭合竞争者的连续开启。先看 [RowSweep](proofs/RowSweep.md) 如何用一排临时高点支付整个接缝，再看 [TwoBridges](proofs/TwoBridges.md) 的偶数排延迟、[CapMotion](proofs/CapMotion.md) 的实际切向接触。候选路径的损失在固定窗里达到全局下降量级，但在分界以前已经严重落后。未拿它代替最优值。
 
+[ConeAverage](proofs/ConeAverage.md)、[SlipCost](proofs/SlipCost.md) 和 [SharpSlip](proofs/SharpSlip.md) 完成六个支撑方向上的局部费用比较。在左右均归零的切向排中，用 Pólya 罐平均误差后，同时取下一排增量和一段排的平均增量。由此下界是逐排缩短的平方根价格，两个弯折的连续构造达到最低首项。要接入深窗还需把局部缩短和整条路径的净端点要求相连。只读核对主线至 bfdc297，主线已做墙上切点与角面同步取整。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
