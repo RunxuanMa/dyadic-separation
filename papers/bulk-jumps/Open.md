@@ -6,6 +6,8 @@
 
 [TangentCuts](proofs/TangentCuts.md) 排除了在 $m^{-1/4}$ 小块中与上墙力相比过大的法向截力。单纯把法向截力沿物理高度积分会多出约 $m^{3/4}$，无法据此排除掠过切点的受压链及跨排接力。
 
+[LevelWork](proofs/LevelWork.md) 从法向截力推进到切向功，目前缺口为三个方向各 $o(mr)$ 条标号线的压力集中、更小半径和切向功与窗口导数的定量关系。式 (12) 允许直接在所有排使用扣除局部横移后的弯折。
+
 [FrontStress](proofs/FrontStress.md) 已将固定正孔第一段 $0\le E\le1$ 的累计跳幅压到 $o(n)$。是否存在趋近 $1/4$ 或 $1$ 的真跳仍未解决。[ChainTransport](proofs/ChainTransport.md) 及 [LayerSum](proofs/LayerSum.md) 已完成此前夹层草案的加强。[PortPressure (1)](proofs/PortPressure.md) 保留孔尖截力和体力。[GrowingFace](proofs/GrowingFace.md) 已控制增长亏损的自应力和有体力时的干净侧块。[StartingCuts](proofs/StartingCuts.md) 得到有体力的起始竖力界。[PowerPressure (1)](proofs/PowerPressure.md) 已将截线估计推到随网格收缩的尺度，处理可变余量及实际体力。要与 [WindowSum](proofs/WindowSum.md) 的开窗总损失分离，仍须控制上墙力的累计量，以及有界上墙力时孔尖弯曲功的贡献。
 
 [PowerWindow](proofs/PowerWindow.md) 已把 $mg\le.51$ 的必要压力门槛提至 $m^{11/10-\eta}$。由 [ShellPressure (9)](proofs/ShellPressure.md)，在有界上墙力下差距缩至 $m^{3/20+o(1)}$。尚须压低例外排和锥序误差的合计，或收窄首次损失的能量窗。整个恢复只保留了排块和中带所需的端点高度顺序，未保留原构型的接触图。

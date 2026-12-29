@@ -8,6 +8,8 @@
 
 [TangentCuts](proofs/TangentCuts.md) 适合核对四个斜切点的受力。在距切点常数倍 $m^{-1/4}$ 内，有界亏损下的法向截力至多 $C(Mm^{-1/2}+Y m^{-5/4}\log(2m))$。以局部截力代替全域横向压力需用 $q<D$，此处不可令孔面积同时趋零。
 
+[LevelWork §§2–4](proofs/LevelWork.md) 的排内高低值同时分离可以独立核对。对每个高度，向右、向左的两个投影表各取指定起点前的最小值和其后的最大值。测试的交并仍保留锥序，横差仍由原来两个投影的横差控制，不乘起点数。使用时须保证相反要求的格位在偏序下不冲突，并保留遇盘区域。
+
 正错配 $g=m-\alpha k\asymp1/m$，$\sigma=m-1/t\asymp m^{-2}$。最适合核对刚核的是 [FacePressure](proofs/FacePressure.md)。在有界亏损的全局最优者上，任一非负自应力满足 $B_x\le C m\log^{3/4}(2m) B_y$，两个孔尖固定邻域内的逐横截线竖力至多 $C B_x/m^2$。这里用正荷载图中心面的空横弦。含体力时应改看 [VerticalCone](proofs/VerticalCone.md) 和 [PortPressure](proofs/PortPressure.md)。在 $d\le\ell^{\epsilon_*}$ 的整个范围内，[GrowingFace (10)](proofs/GrowingFace.md) 给每个非负自应力 $B_x\le C_\eta m^{1+\eta}d^3B_y$。同文 (1) 适用于一般平衡，需保留起始带平均竖力。
 
 更强的增长亏损版本见 [PowerPressure](proofs/PowerPressure.md)。非负自应力的 $d^3$ 可换为 $d^2$，在真实得分梯度下有 $p\le C_\epsilon m^\epsilon(m d^2(1+B_y)+m^{4/3}d(1+B_y)^{1/3})$。适用范围限于固定正孔且 $d\le\ell^{\epsilon_*}$，不涵盖论文 VII 的 $\sigma=0$ 奇点或负错配。
