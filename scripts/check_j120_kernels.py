@@ -36,19 +36,19 @@ def lower(l, price):
     return min(totals)
 
 
-def cover(data, V):
+def cover(data, V, *, size=N, depths_milli=DEPTHS):
     a, b, p = data["l"], data["u"], data["p"]
     assert type(p) is int
     price = data["price"]
-    assert len(price) == N
-    assert all(len(row) == 4 and all(type(w) is int and w >= 0 for w in row)
+    assert len(price) == size
+    assert all(len(row) == len(depths_milli) and all(type(w) is int and w >= 0 for w in row)
                for row in price)
 
     # Physical coordinates are on the scale of the largest box b/100.
     h = 12*1000*(2*a)*2**20
     extent = h*b//100
-    cut = [extent*(a-100*j)//(2*a) for j in range(1, N+1)]
-    depths = [h*k//1000 for k in DEPTHS]
+    cut = [extent*(a-100*j)//(2*a) for j in range(1, size+1)]
+    depths = [h*k//1000 for k in depths_milli]
     knots = sorted(set(cut+depths+[extent//2]))
     assert knots[0] == 0 and knots[-1] == extent//2
     radius = 577*h//1000
