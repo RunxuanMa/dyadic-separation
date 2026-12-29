@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[配对割的稀疏化](SparsePairs.md)给每个固定中心组合保留实际配对，用 $k^{o(1)}$ 个凸二次式的下包络一致逼近压力，误差 $o(1/k)$。若配对影响显著，每个最小割的绝大部分质量都在显式列出的少数整数对上。[整数核验](../../scripts/peak_paths/sparse_pairs.py)包括 251 个指定计分位置。跨中心换支的总数仍需控制。
+
+[Sparse paired cuts](SparsePairs.md) gives a uniform approximation to the physically paired pressure with subpower complexity per tuple and error $o(1/k)$. It preserves the signed charges of a compressed test exactly and controls the order error by prefix sums. The resulting price comparison covers both traces.
+
 [相邻排联合移动](JointRows.md)在原正方形内同时移动若干排，处理得分一阶抵消和微小导数。每个分数水平的接触分量都需要斜边间隙为 $o(B^2)$ 的区段，能选出独立的弦长方程。同排两处双向可动的位置之间必须有双向受阻的位置。两条迹均适用。[核验](../../scripts/peak_paths/joint_rows.py)
 
 [Joint row motions](JointRows.md) gives independent chord equations for the fractional components, including those with vanishing limiting pressure charge. The signed comparison forbids two free vertices on a row without a two-sided obstruction between them.
