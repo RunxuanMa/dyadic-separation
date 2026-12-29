@@ -18,6 +18,8 @@
 
 运行 `python3 papers/bulk-jumps/certificates/run_clocks.py`（需要 g++ 和 C++17）。以 [RunClocks](../proofs/RunClocks.md) 的新价格在临时目录重用 clocks.cpp 的单排检验，覆盖 79707 条线段与 13989785 个内截点。另用整数下舍入检查 751436 个单调段参数盒，用有理数检查 [RowRelay](../proofs/RowRelay.md) 的两组截断余量。
 
+运行 `python3 papers/bulk-jumps/certificates/score_scales.py` 检查 [水平分流](../proofs/HorizontalRemoval.md) 的符号、截断、脱墙费用和一条等长斜步的投影反例。遍历 1458 组有理平衡数据及 6561 个非负逆斜率序列，包含得分空档。未把五点拱当作全局最优。
+
 [Valley.lean](../lean/Valley.lean) 是同一构造的有限整数核验。[Slit.lean](../lean/Slit.lean) 给出单边估计、同一截口的合计不等式和递推。在独立的 Lean 4.24.0 测试环境中，这两个文件已分别通过检查。它们不包含几何前提的推导、极限交换或全局最优值的完整论证。当前未改变仓库顶层构建目标。
 
 

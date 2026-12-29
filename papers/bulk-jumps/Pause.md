@@ -131,6 +131,8 @@
 
 [RunClocks](proofs/RunClocks.md) 与 [RowRelay](proofs/RowRelay.md) 处理任意长同排单调段。已用 [run_clocks.py](certificates/run_clocks.py) 检验两个费用系数，另用独立通分及逐项装满程序重核同一批 $751436$ 个盒。当前的跨排或集中二选一也覆盖带体力的高压平衡。仅在回答同排两个特定步的问题时仍需 PairRelay 的附加条件。尚无 $J(n)$ 新下界。
 
+[HorizontalRemoval](proofs/HorizontalRemoval.md) 与 [ScoreScales](proofs/ScoreScales.md) 已把前述两类竖力放回连续损失积分。使用逆物理得分上的等间距比较、带体力的贯穿流及实际接触余投影。当前缺口为如何在一段正长度的得分上使 (11) 中的左端超过费用。见 [score_scales.py](certificates/score_scales.py) 的有限检验。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 
