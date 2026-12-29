@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[压力门槛上的最低价格](PriceCurves.md)给出与角度和价格系数无关的有限条曲线，覆盖固定表的最优价格。连续部分满足统一的幂次估计。允许所有表相互竞争时，最小损失在相邻有效顶点压力之间仍为凹函数。结合严格构造，在原问题中将除总长 $o(1/\log k)$ 外的损失定位到这些压力的单侧邻域。尚未控制邻域内的连续下降。[有理检查](../../scripts/peak_paths/price_curves.py)含换支情形。
+
+[Price at a pressure threshold](PriceCurves.md) separates the continuous increase and the jumps of the finite model. A common envelope over competing tables is concave between active vertex levels. The comparison with both actual traces includes errors on each side of the pressure threshold.
+
 [原间距上的行比较](LocalRows.md)直接移动一段相邻顶点，平衡另一条斜向的边长变化。对闭最优值和严格右迹，小损失价格表可同时满足切割值条件和这组新不等式。单列链的均值在所需精度内可以取整数。多列链若仍有分数行，按价格方向取的最后一行必有正权重，且非整数项只组成长度一或二的等值凹口。[有限检查](../../scripts/peak_paths/local_rows.py)包括仍允许连续变化的两列例子。
 
 [Local row comparisons](LocalRows.md) balances the squared edge lengths along a diagonal run on the actual grid. The resulting restrictions on the mean-offset price can be imposed together with the finite cut-vector conclusion.
