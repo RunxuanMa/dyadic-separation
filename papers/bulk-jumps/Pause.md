@@ -60,6 +60,8 @@
 
 [WeightedBars](proofs/WeightedBars.md) 用位移尺度和有限维闭像逐层消元。[PatchWork](proofs/PatchWork.md) 的弧上证明由 [StrongPatch](proofs/StrongPatch.md) 加强到首阶功的精确扣宽公式。之后 [DyadicWork](proofs/DyadicWork.md) 用两时刻和单时刻两种测试给出论文 II 右迹的逐层接触功、曲率份额及荷载幂次。dyadic_work.py 已核对 64 个深度的系数、63 个高维递推及 100 个三杆样例。
 
+[ReleaseLayers](proofs/ReleaseLayers.md) 给出真实最优开启每层脱开一行及另一行在过渡阶保持紧的必要条件。[ReverseScore](proofs/ReverseScore.md) 用反向凸最小值分开闭值与右迹，得到第二实现强迫真跳的充分判据。[FrozenStress](proofs/FrozenStress.md) 得到分层线性检验、精确二阶锥系数和有限区间配方。frozen_stress.py 验证 32 组离散方差、12 个实际五点算例和 64 个标量链。下一步要控制模式间隙的累计费用，或用第二实现获得固定正孔中的真跳。仍未决定第一层深窗内的真跳问题。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

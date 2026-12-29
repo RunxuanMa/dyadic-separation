@@ -91,6 +91,9 @@ $$
 * [ExteriorArea (4)](proofs/ExteriorArea.md) 在充分小的固定正孔紧带、$d\le D_0$ 的正则部分 $G$，$|G|\le h$，给出 $\int_G D_n'\le C_\epsilon m^\epsilon(m^{5/32} h+\sqrt{(h/m)\int_G J_{\rm out}})$。$J_{\rm out}$ 只计固定孔邻域以外的站点上夹角正弦模至少 $1/2$ 的接触及墙反力乘积。允许任意实际非负平衡。因此在 $h=O(m^{-1/6})$ 的开窗中连续支付一个固定正量，必须有 $\int_G J_{\rm out}\gtrsim_\epsilon m^{7/6-2\epsilon}$。这里没有孔尖反力项，也未控制外部交会点上的强力。
 * [WeightedBars (1)](proofs/WeightedBars.md) 对固定大小的等长杆系给出 $\lambda_e|\Delta u_e|^2\le C(\lambda_e\delta^2+\rho)$，$\delta$ 是指定端口坐标的偏差，$\rho$ 是其他坐标的平衡残差。由 [StrongPatch](proofs/StrongPatch.md)，端口误差 $O(g)$、残差 $O(g^2)$ 及竖向分力有界时，净功与横向整步路径加权扣宽只差 $O(g^2)$。若有 $g$ 级贡献，必有 $1/g$ 级的实际水平流量。
 * [DyadicWork (3)–(4)](proofs/DyadicWork.md) 对固定点数、无限右斜率的右迹分支，设法向物理边长改变量为 $h$，主幂次为 $\beta=2^{-k}$。角变化阶 $p=2^j\beta$，$0\le j<k$ 的接触必须承担除以物理得分损失后的二次功 $2^{-j-1}+o(1)$，曲率份额为 $p/(1-\beta)+o(1)$。每个实际平衡均适用，包括真跳后的右迹。未作网格一致性的推断。
+* [ReleaseLayers 定理 1](proofs/ReleaseLayers.md) 给出至少 $k$ 条不同的脱开约束。非整数边长时，若出现四次根或更高阶开启，最大非负自应力图的等式速度空间中必须有一组同时静止且自行跨四墙传力的站点。
+* [ReverseScore (2)、(6)](proofs/ReverseScore.md) 把闭值和右迹分别写成一组凸最小值的最大值。固定右支受力行在起点的任一第二实现都强迫真跳。(7) 量化由此得到的跳幅。
+* [FrozenStress (4)–(5)](proofs/FrozenStress.md) 对固定 $n>4$，给定真实右支的正荷载模式，起点的分层线性系统第一次允许有限费用的层数恰为 $k$，二阶锥费用下确界恰为物理得分损失首项系数。式 (5) 适用于任意有限增距下的实现或带间隙的竞争者，不要求连续选择。
 
 ## 同一间距的点数增量
 

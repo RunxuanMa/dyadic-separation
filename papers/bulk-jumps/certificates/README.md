@@ -274,3 +274,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 papers/bulk-jumps/certificates/local_gaps.py`，对共边三角片链精确消元，恢复 2023 个点对的投影，另核验 15625 个开端点及截断算例和 784 个幂函数次数算例。它们只检验 [WeightedKorn](../proofs/WeightedKorn.md)、[GapIntegral](../proofs/GapIntegral.md) 与 [LocalPoles](../proofs/LocalPoles.md) 的有限步骤。
 
 运行 `python3 papers/bulk-jumps/certificates/threshold_motion.py`，用有理数检查 [ThresholdMotion](../proofs/ThresholdMotion.md) 的 1408 个无量纲前缀和接头算例，以及 [ManyGaps](../proofs/ManyGaps.md) 的 116865 次非单调数列首次穿越。仅作有限算术核对。
+
+运行 `python3 papers/bulk-jumps/certificates/frozen_stress.py`，需要 SymPy。按有理数核对 [ReverseScore (7)](../proofs/ReverseScore.md) 的矩阵估计，用论文 I 五点分支检查 [FrozenStress (5)](../proofs/FrozenStress.md) 有无间隙的情况，另检验 64 个标量链的配方费用与递推首项。

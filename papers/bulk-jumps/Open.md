@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[ReverseScore (6)](proofs/ReverseScore.md) 的第二实现若存在，必须在无右延拓的分量内且得分严格更高。尚未在第一层深窗找到这样的实现。[FrozenStress (5)](proofs/FrozenStress.md) 可以换支、容许正受力模式部分脱开，所需的是一组能同时实现的点和墙间隙费用。未知能否对一个固定单位损失给出一致上界。不能只求起点全部行的平衡而漏掉 [ReleaseLayers](proofs/ReleaseLayers.md) 中的脱开。
+
 [StrongPatch](proofs/StrongPatch.md) 的常数允许依赖块内顶点数。实际网格另有 $C\log m$ 物理半径的聚簇和孔边层，不能将其视为固定大小。[DyadicWork](proofs/DyadicWork.md) 有固定点数下的精确曲率份额，未知能否在收缩窗的正比例得分范围内使用。
 
 [ExteriorArea (4)](proofs/ExteriorArea.md) 已将真跳以外的高压力需求转到固定孔邻域外的站点。当前要检验 [FourFlows](proofs/FourFlows.md) 的公共交会点能否集中在外部微观缺陷、墙角或整排接力上。结论保证交会点的分布，不保证从交会点出发的整路都能避开孔边。
