@@ -82,6 +82,8 @@
 
 [ArmWork](proofs/ArmWork.md) 从加权测试选出大荷载转向点和横移差，再由成批平移射线与完整带比较。独立求交验算发现折返步数中纵标号须取反号，已改为 $l+(d_i\mp d_j)/2$，78320 条路线及 2197 个投影检查通过。尚需排除再转向与切孔，深窗 $H>0$ 仍未解决。
 
+[ProjectedMass](proofs/ProjectedMass.md)、[OuterWork](proofs/OuterWork.md) 已用投影差给出外侧两带的接触功上界。独立检查了上下墙截断、射线遇例外、差分求和中的因子二，以及面积界从单排到所有集中排的用法。归一到上墙力一后，(8) 中的 $.40$ 仍需定位。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

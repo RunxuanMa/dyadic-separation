@@ -292,3 +292,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [loaded_gap.py](loaded_gap.py) 对 [LoadedGap](../proofs/LoadedGap.md) 的三个角度使用 $\mathbb Q(\sqrt3)$ 坐标。各取 281 点，验全部 39340 个点对和带外相邻边、平衡及每点的受力方向。另由直射线及局部半平面正组合逐项传播速度界，三次均用 13 轮得到全部为零。
 
 [arm_work.py](arm_work.py) 对 [ArmWork](../proofs/ArmWork.md) 中 78320 条比较路线由两条斜线求交，核对步数、奇偶性、相异性和换向的投影恒等式，再用有理数核对 2197 组分离与镜射。
+
+[projected_mass.py](projected_mass.py) 以 117649 个整数三角形数据检查 [ProjectedMass (8)](../proofs/ProjectedMass.md)，用 264 张错列网格检查交叉项分部求和及两墙补项，以一千个有理参数核对 [OuterWork](../proofs/OuterWork.md) 的单步及总系数。
