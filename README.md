@@ -157,6 +157,8 @@ node scripts/test12.mjs
 
 [有限正方形的点数上界](papers/square/J120-capacity-zh.md)给出 $200/23\le L<400/39$ 时 $N(L)<2L^2/\sqrt3+(1+1/\sqrt3)L+1$，适用于任意单位分离集。[An integer interval certificate](scripts/check_j120_capacity.cpp) gives $T_{120}<0.1053559$ and $T_{121}<0.1048866$. At the full 120-site mesh spacing every packing covers the square within distance $0.1048866$.
 
+[只看四条边界链](papers/square/J120-frame-zh.md)即可在完整交错格间距判定一类构型的唯一性，并在紧邻的较小间距排除含这些链的最优者发生真跳。选定的 40 点只限制法向深度及沿墙顺序，其余 80 点的位置全自由。[An exact check](scripts/check_j120_frame.py) supports the boundary criterion. The triangulation and row estimates force all 120 sites within $0.18$ lattice spacings of their labels. Competitors lacking the boundary chains are still open.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
