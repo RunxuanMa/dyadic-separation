@@ -149,6 +149,8 @@ node scripts/test12.mjs
 
 [相邻空盘](papers/square/J120-neighbors-zh.md)给出进一步的必要条件。在该间距上，得分达到 $4058.86$ 的每个构型，在模板的每种正方形对称像中都须留下两个相邻的半径 $0.28$ 的空盘。[An independent-set exclusion](scripts/check_j120_neighbors.py) allows 42 specified labels to be left completely free, provided the other 78 disks are occupied.
 
+[两行联合估计](papers/square/J120-two-rows-zh.md)将短边限制加强到单一开矩形。放大 $9.643434$ 倍后，单位分离的 120 点若没有一对点同时满足横差小于 $.9935$ 且纵差小于 $.8037$，原得分至多为 $4058.35923$。[An integer calculation](scripts/check_j120_two_rows.cpp) bounds all pairs of neighboring rows, including continuous offsets within every box. Mixed orientations remain open.
+
 [短边的方向](papers/square/J120-directions-zh.md)给出不预设标号的限制。能追平菱形刚核 A 的构型在两种轴向中都必须有长度小于 $1.341$ 个格距且与三角格三方向的角距均大于 $6.5^\circ$ 的点对。[The path checks](scripts/check_j120_directions.py) recover the entire staggered labeling from two exclusions on coordinate differences.
 
 [方形环面上的有限刚性](papers/paths/SquareTorus.md)与[一次换边定理](papers/paths/OneFlip.md)给出参数 2、$k\ge11$ 的两族方形环面最密堆积及唯一性。对普通正方形内的 120 点，在完整交错格间距，墙带投影并反射后若满 418 点就只能是原格。反射后损失更多点的竞争者还有待排除。
