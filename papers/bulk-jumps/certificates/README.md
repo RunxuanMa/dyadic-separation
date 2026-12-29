@@ -230,3 +230,7 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 ### 三角形拼接的格坐标核对
 
 执行 `python3 papers/bulk-jumps/certificates/tiles.py`。[TileStrip](../proofs/TileStrip.md) 的构造使用八种颜色。程序对边长 $1,2,4,\ldots,128$ 的一个完整颜色周期逐条检查原单位边，涵盖两侧同时作用和一侧固定，共 283,364 项距离比较。所有比较按三角格基的整数二次型及公共分母进行，核验的是最小的递推裕量，强于正文取整后的 $2^{-53L}$。
+
+## 孔尖侧块
+
+运行 `python3 -I papers/bulk-jumps/certificates/face.py`，以有理数核对 [GrowingFace](../proofs/GrowingFace.md) 的几何缓冲、迭代尾项、式 (6) 的系数消去及增长幂次余量。截线选择、局部平衡及中心面的结论用解析证明。

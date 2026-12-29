@@ -46,6 +46,7 @@ $$
 
 * $d\le\ell^{\epsilon_*}$ 时，正则点取体力 $\nabla S/n^2$ 有 $B_x=o(m^{3/2}\sqrt{d L l}(1+B_y))$。局部量的完整界见 [PortPressure (1)](proofs/PortPressure.md)。
 * $d=O(1)$ 时，每个非负自应力有 $B_x\le C m L^{3/4}B_y$，且两个孔尖的一个固定邻域中每条横截线上的竖力至多 $C B_x/m^2$。见 [FacePressure](proofs/FacePressure.md)。
+* [GrowingFace (9)–(10)](proofs/GrowingFace.md) 将自应力估计扩至 $d\le\ell^{\epsilon_*}$。任意固定 $\eta>0$ 有 $B_x\le C_\eta m^{1+\eta}d^3B_y$。实际得分平衡的有限截线估计保留起始带平均截力及局部体力，允许例外圆盘总半径增加。
 * [WindowSum (3)](proofs/WindowSum.md) 的窄窗内，在有界亏损部分，若 $B_y\le L^{1/4}/\log L$，且两尖任意固定邻域外的最短链最小流弯曲功至少为 $2\eta\sigma p$，$p=-tF'_n/n^2,\ \eta>0$ 固定，则这些正则点的累计连续损失为 $o(n)$。见 [TipWork §5](proofs/TipWork.md)。
 
 ## 同一间距的点数增量

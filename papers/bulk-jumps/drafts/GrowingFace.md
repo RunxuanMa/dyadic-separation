@@ -1,6 +1,6 @@
 # 暂存推导，亏损增长时的侧区截力
 
-**未完成，不能引用为结论。** 2026-12-28 收到暂停指令时的思路。已完成的有界亏损自应力结论见 [FacePressure](../proofs/FacePressure.md)，一般平衡的已证估计见 [PortPressure](../proofs/PortPressure.md)。
+**历史草案。** 2026-12-29 的[完整版本](../proofs/GrowingFace.md)已将起始截力改用薄带平均。以下保留旧推导，不单独引用。 2026-12-28 收到暂停指令时的思路。已完成的有界亏损自应力结论见 [FacePressure](../proofs/FacePressure.md)，一般平衡的已证估计见 [PortPressure](../proofs/PortPressure.md)。
 
 设 $g\asymp m^{-1}$，$\sigma\asymp m^{-2}$，$d\le\ell^{\epsilon_*}$。沿用 FacePressure §3 的上孔尖和两侧区域。想把侧区的固定整块换成许多可避开例外列的小块。取 [ThinDisks](../proofs/ThinDisks.md) 的 $A=C d/m$，例外圆盘物理半径和 $B=C_\eta d m^\eta$。记 $P_*=(B_x+F)/m^2$。设 $I$ 是起始横弦区间的最大竖力，$F_{\rm loc}$ 为扩大区域中体力范数和。待检验的目标是
 $$

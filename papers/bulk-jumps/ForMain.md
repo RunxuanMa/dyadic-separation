@@ -4,7 +4,7 @@
 
 ## 新增的固定正孔结果
 
-正错配 $g=m-\alpha k\asymp1/m$，$\sigma=m-1/t\asymp m^{-2}$。最适合核对刚核的是 [FacePressure](proofs/FacePressure.md)。在有界亏损的全局最优者上，任一非负自应力满足 $B_x\le C m\log^{3/4}(2m) B_y$，两个孔尖固定邻域内的逐横截线竖力至多 $C B_x/m^2$。这里用正荷载图中心面的空横弦。含体力时应改看 [VerticalCone](proofs/VerticalCone.md) 和 [PortPressure](proofs/PortPressure.md)。
+正错配 $g=m-\alpha k\asymp1/m$，$\sigma=m-1/t\asymp m^{-2}$。最适合核对刚核的是 [FacePressure](proofs/FacePressure.md)。在有界亏损的全局最优者上，任一非负自应力满足 $B_x\le C m\log^{3/4}(2m) B_y$，两个孔尖固定邻域内的逐横截线竖力至多 $C B_x/m^2$。这里用正荷载图中心面的空横弦。含体力时应改看 [VerticalCone](proofs/VerticalCone.md) 和 [PortPressure](proofs/PortPressure.md)。在 $d\le\ell^{\epsilon_*}$ 的整个范围内，[GrowingFace (10)](proofs/GrowingFace.md) 给每个非负自应力 $B_x\le C_\eta m^{1+\eta}d^3B_y$。同文 (1) 适用于一般平衡，需保留起始带平均竖力。
 
 固定小正孔下，第一层分界是 [SlitTables](proofs/SlitTables.md) 的双表容量。[NineBands](proofs/NineBands.md) 给出同批普通整数九个不交窗口，各有真跳或连续下折。[WindowSum](proofs/WindowSum.md) 与 [TipWork](proofs/TipWork.md) 给首窗无跳所需的压力集中条件。当前没有从九个窗口推出九次真跳，也没有建立本区的真跳密度。
 

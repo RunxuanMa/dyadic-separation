@@ -4,6 +4,8 @@
 
 在 a72f171 上恢复深窗研究。已逐项核对主线论文 VII（4615e3d），同步 Inputs、PinnedStrip、ForcedStrip、RootTurns 和 FrontCost 五份证明。首长排的例外用两个不同前驱和前 N 层正部吸收，分位数保留等高层。重跑主线 audit.py 和本分支 opening.py 通过。下文暂停记录保留作历史参考。当前任务仅限固定正中央孔的第一层深窗，暂缓相邻点数和 Lean。
 
+[GrowingFace](proofs/GrowingFace.md) 已完成侧块嵌套和推论 (9)–(10)。关键改动是从薄带平均竖力选逐层起点，保留实际局部水平荷载并作有界重叠求和。旧草案仅作历史记录。下一缺口是实际得分平衡的起始项、体力和上墙反力。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
