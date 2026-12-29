@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[两级最优与受力](SecondPrice.md)在去掉总长 $o(1/\log k)$ 的损失区间后，对闭值和右迹做两次有限优化。长事件的加权割值固定到 $o(1/k)$，剩余压力系数属于物理极小点坐标生成域的实代数闭包。任一对角边受力至少为 $c/k$ 的排，在文中平衡条件下也只能有该零维域中的极限分配。更小的力仍然可能影响得分。[有理核验](../../scripts/peak_paths/second_price.py)
+
+[Two successive maxima](SecondPrice.md) give a second pressure coefficient for both traces. A signed perturbation using the acceleration of an algebraic motion restricts every row with a diagonal load of order at least $1/k$ under the stated equilibrium assumptions.
+
 [配对修正的全部极限](LimitProfiles.md)在每组中心上保留空档之间能实际配对的关系。沿子列把修正放大 $k$ 倍后，整个费用盒上都得到有限分段线性公式，其系数属于由物理极小点坐标和 $\sqrt3$ 生成的零维域。[整数核验](../../scripts/peak_paths/limit_profiles.py)
 
 [Limiting paired profiles](LimitProfiles.md) keep the incidences between short and long gaps in the pooled program. Every limiting correction has a finite formula with coefficients in a field of Hausdorff dimension zero. The number of pieces can depend on the extraction.
