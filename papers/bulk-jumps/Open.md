@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[CapacityIntegral (6)](proofs/CapacityIntegral.md) 中还需处理 $a_G$ 极接近当前能量的受力图。反向试验允许任意点重合，必须同时控制长度、墙标记和得分。[SupportGraphs](proofs/SupportGraphs.md) 的更早实现不能用于排除右斜率无限的开启。下一步专攻第一层的孔边传力和上述受力图。
+
 [JetRemainder](proofs/JetRemainder.md) 排除了主幂与两倍主幂之间的所有项。当前不知固定正孔深窗上能否控制其常数和有效邻域。平方根次项已有 [有限公式](proofs/SecondBases.md)。高阶情形若主约束没有严格方向，尚不能使用这个计算法。原始最优构型的解析延拓目前也需要 [SecondSelection §3](proofs/SecondSelection.md) 的全组条件。
 
 [ReverseScore (6)](proofs/ReverseScore.md) 的第二实现若存在，必须在无右延拓的分量内且得分严格更高。尚未在第一层深窗找到这样的实现。[FrozenStress (5)](proofs/FrozenStress.md) 可以换支、容许正受力模式部分脱开，所需的是一组能同时实现的点和墙间隙费用。未知能否对一个固定单位损失给出一致上界。不能只求起点全部行的平衡而漏掉 [ReleaseLayers](proofs/ReleaseLayers.md) 中的脱开。

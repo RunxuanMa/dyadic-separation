@@ -66,6 +66,8 @@
 
 [SecondSelection](proofs/SecondSelection.md) 算出全部平方根开启在局部线性次项上的选择，[SecondBases](proofs/SecondBases.md) 用相对仿射空间内的删除处理并列面边界。扩充 jet_bases.py 后已复现十二点各自精确次项。固定正孔深窗仍待分离，尤其缺少活跃图从一个压力带进入另一个压力带时的统一估计。
 
+[ScoreCapacity](proofs/ScoreCapacity.md) 与 [CapacityIntegral](proofs/CapacityIntegral.md) 已把第一层窗内无跳必需的绝大多数对数亏损定位到刚越过反向可行门槛的图。score_capacity.py 通过三个精确取等算例及 42,336 个积分检查。[SupportGraphs](proofs/SupportGraphs.md) 另给支撑点处的早实现判据。用户重申首要目标为 $J(n)$，下阶段直接检验 $E\approx1.29$ 第一层上的图与孔边，暂不继续拓展论文 II 的一般理论。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
