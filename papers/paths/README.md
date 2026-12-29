@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[从其他高度调配切点](ReserveCuts.md)只需在长 $C/k$ 的高度区间上有一个可用宽度为 $w$ 的内部切点。若这一分配比最小值多付 $\epsilon$，真实压力超出普通表的量至多为 $O(1/(Nw)+\epsilon/k)$。不同宽度的代价可以联合积分。临界宽度 $1/W$ 下的带符号整数差只剩有界种选择。[九张网格的整数检查](../../scripts/peak_paths/reserve_cuts.py)核对 89,046 个切点的实际配对。
+
+[Reserving cuts at other heights](ReserveCuts.md) allows near-minimizing assignments to supply conjugate partners. A single wide cut on a short height interval suffices. The comparison with the ordinary table has no logarithmic factors.
+
 [一个网格步的双向恢复](StepRecovery.md)在 $[\eta/\log k,c/\log k]$ 内把真实闭最优与严格右迹的压力误差同时压至 $O(1/N)$，归一化得分误差压至 $O(1/k)$。用水平比较把超出固定截断的原函数尾部送到有计价的端点，保留一项严格压力损耗。在距所选行法的配对规划上限 $O(1/N)$ 内，整个有符号质量阵列与有限排的绝对差之和只有 $O(1/N)$。[整数检查](../../scripts/peak_paths/step_recovery.py)覆盖六张网格。
 
 [Recovery to one grid step](StepRecovery.md) removes the logarithmic factors on the upper side and retains a positive pressure cost for discarded tails. Both comparisons allow every cut to concentrate. The remaining uncertainty still matters for counting jumps.
