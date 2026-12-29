@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[墙上的切点](WallCuts.md)在全部槽位同时集中的情形也给出实际压力上界。限制切点后，只需改变两端的收费，因而相对原表的上界误差统一为 $O(1/k)$。若超过 $W/N$，发生影响的端点必须靠近另一不同高度事件。[整数检查](../../scripts/peak_paths/wall_cuts.py)对带负权和同时刻的表逐个验证最小割。
+
+[Wall cuts](WallCuts.md) bound the actual pressure by a restricted table up to $O((\log k)^2/N)$. Its difference from the ordinary table comes from at most two charges per height. This includes both optimal traces and allows concentration in all slots.
+
 [压力门槛上的最低价格](PriceCurves.md)给出与角度和价格系数无关的有限条曲线，覆盖固定表的最优价格。连续部分满足统一的幂次估计。允许所有表相互竞争时，最小损失在相邻有效顶点压力之间仍为凹函数。结合严格构造，在原问题中将除总长 $o(1/\log k)$ 外的损失定位到这些压力的单侧邻域。尚未控制邻域内的连续下降。[有理检查](../../scripts/peak_paths/price_curves.py)含换支情形。
 
 [Price at a pressure threshold](PriceCurves.md) separates the continuous increase and the jumps of the finite model. A common envelope over competing tables is concave between active vertex levels. The comparison with both actual traces includes errors on each side of the pressure threshold.
