@@ -89,6 +89,8 @@ $$
 * [InversePopulations (1)](proofs/InversePopulations.md) 在固定正孔、容量取值有正长度的显式带上，另选至少 $c m^{17/9}$ 个点数有 $D_n^+(e_n+x)\le C\sqrt m\,x^2$。由 [PressureChords (3)](proofs/PressureChords.md) 和 [ResetBands (1)–(4)](proofs/ResetBands.md)，在 $C m^{-1/9}< E-e_n<\log^{-4}(2m)$ 若无真跳，则至少有 $(1/\log(7/2)-o(1))\log\log m$ 次连续下折。其全局最优者的墙力区间必须覆盖从 $C m^{3/2-1/9}$ 到 $c m^{3/2}\log^{-14}(2m)$ 的全部值。同一处的所有最优者都要能承担分给该处的压力。在抽象逐段凹的物理损失模型中，仅凭两幂次和曲率该计数首项不可提高。
 * [ForceArea (2)–(4)](proofs/ForceArea.md) 按每对点的得分梯度补充辅助线段，完整力多边形总面积 $B_x B_y$，不在站点端射线上的面积至多 $(B_x+B_y)/2$。[FourFlows](proofs/FourFlows.md) 使质量至少 $1-C(1/B_x+1/B_y)$ 的实际两轴贯穿流可在同一批站点相交，路上不走辅助线段。无体力时无损失。
 * [ExteriorArea (4)](proofs/ExteriorArea.md) 在充分小的固定正孔紧带、$d\le D_0$ 的正则部分 $G$，$|G|\le h$，给出 $\int_G D_n'\le C_\epsilon m^\epsilon(m^{5/32} h+\sqrt{(h/m)\int_G J_{\rm out}})$。$J_{\rm out}$ 只计固定孔邻域以外的站点上夹角正弦模至少 $1/2$ 的接触及墙反力乘积。允许任意实际非负平衡。因此在 $h=O(m^{-1/6})$ 的开窗中连续支付一个固定正量，必须有 $\int_G J_{\rm out}\gtrsim_\epsilon m^{7/6-2\epsilon}$。这里没有孔尖反力项，也未控制外部交会点上的强力。
+* [WeightedBars (1)](proofs/WeightedBars.md) 对固定大小的等长杆系给出 $\lambda_e|\Delta u_e|^2\le C(\lambda_e\delta^2+\rho)$，$\delta$ 是指定端口坐标的偏差，$\rho$ 是其他坐标的平衡残差。由 [StrongPatch](proofs/StrongPatch.md)，端口误差 $O(g)$、残差 $O(g^2)$ 及竖向分力有界时，净功与横向整步路径加权扣宽只差 $O(g^2)$。若有 $g$ 级贡献，必有 $1/g$ 级的实际水平流量。
+* [DyadicWork (3)–(4)](proofs/DyadicWork.md) 对固定点数、无限右斜率的右迹分支，设法向物理边长改变量为 $h$，主幂次为 $\beta=2^{-k}$。角变化阶 $p=2^j\beta$，$0\le j<k$ 的接触必须承担除以物理得分损失后的二次功 $2^{-j-1}+o(1)$，曲率份额为 $p/(1-\beta)+o(1)$。每个实际平衡均适用，包括真跳后的右迹。未作网格一致性的推断。
 
 ## 同一间距的点数增量
 

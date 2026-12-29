@@ -4,6 +4,10 @@
 
 ## 新增的固定正孔结果
 
+[DyadicWork](proofs/DyadicWork.md) 适用于论文 II 的任一固定点数真实右迹，扣除跳幅。若物理得分损失为 $A h^\beta+o(h^\beta)$，$\beta<1$，在当前点用同一支上 $zh$ 处的位置测试非负平衡，得到 $1-z^\beta-\beta(1-z)=\sum_p M_p(1-z^p)^2$。对角变化阶 $p=2^j\beta<1$，接触功比例 $M_p=2^{-j-1}$，曲率占比 $p/(1-\beta)$。两种推导分别见 §§2–4。(10) 还给出最高压力层的平方和归一。不能从该式直接推出大点数一致性。
+
+[WeightedBars](proofs/WeightedBars.md) 不要求内部可补格，适用于固定大小缺陷。若端口偏移为 $O(g)$，内体力经归一化后 $O(g^2)$，竖向分力有界，[StrongPatch](proofs/StrongPatch.md) 把净功换成横向整步扣宽，误差 $O(g^2)$。可以只指定墙法向坐标。图内杆数须有固定上限。
+
 [ForceArea](proofs/ForceArea.md) 和 [FourFlows](proofs/FourFlows.md) 可直接用于任意方形内的实际得分平衡。无体力时给出同一起点到四墙的单调路径耦合，完整保留各轴各接触的容量。带体力时假设 $n\asymp\ell^2$，归一流量只损失 $O(1/B_x+1/B_y)$。若有一向反力不大，误差可能没有用。孔外局部化另用 VerticalCone。
 
 [PressureChords](proofs/PressureChords.md) 与网格、中央孔无关。在连续下折的同一间距，所有全局最优者的实际非负平衡都能实现左右斜率之间的**整个**反力区间。相减得到有符号平衡，负部由压力比控制。用物理得分减去线性边长费用选取内部支撑点，还能取全部接触、活跃墙严格正的平衡。主线 [FixedBlocks](https://github.com/RunxuanMa/dyadic-separation/blob/bd810de/papers/paths/FixedBlocks.md) 若需使用该结论，仍须在有限接触图和极限受力排之间另作比较。
