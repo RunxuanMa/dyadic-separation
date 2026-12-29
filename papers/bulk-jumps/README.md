@@ -68,6 +68,7 @@
 * [实际竖力路径](proofs/VerticalRelay.md) 把上述条件加强到单条路径的增高。在正量从底墙到顶墙的竖力上，须在四段斜切线附近遇到大于 $1.01g$ 的整链弯折，或在去掉路径最大一次所计横向增高后仍有至少 $.002g$。用到了[墙边的表价格](proofs/WallExcursion.md)及[小质量路径的功](proofs/FlowTightness.md)。
 * [无体力的斜格线检验](proofs/CornerRanks.md) 用 [临界横排](proofs/CriticalRows.md) 的两翼位移、[首次跨线](proofs/TangentApproach.md) 的投影比较和中央面一侧的法向平衡，排除了自应力只靠一次大弯折传力。第一深窗起始段若真跳，每份自应力都要在正量路径上多次增高。
 * [有体力的斜格线检验](proofs/RankVariation.md) 用 [固定比例截口](proofs/CompactPorts.md) 和沿斜线的平均位移，把定量比较降到有限条截线。若高压真实平衡没有上述多次增高，任意满足总位置误差界和外部固定条件的延拓，都必须让原接触的加权投影超长至少达到常数倍 $g$。
+* [斜切口单链弯曲](proofs/BendingLoss.md) 用 [孔边起算的法向截力](proofs/TallCuts.md) 和沿链高度的截断，排除无格标号核心承担一条重载链的首阶亏长。尚未排除更外侧的短缺陷段。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。
