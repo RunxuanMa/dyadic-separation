@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[高度事件的算术筛选](HeightSieve.md)把时间窗口长按墙距取余，得到 $12k/D+O_D(1/k)$。用物理极小点的零维性筛去至多 $Y^{o(1)}$ 条参数不超过 $Y$ 的普通本原轨道后，两端事件在所有充分大项上相隔至少 $c_D/k$。普通表和墙表在共同的高度邻域内对每个固定分配律都是仿射的。[精确核验](../../scripts/peak_paths/height_sieve.py)
+
+[Height sieve](HeightSieve.md) uses the small set of rational points near physical coordinate sums to separate the two ends of the time window. A positive proportion of the seeds retain both this separation and the total loss of ExtraRows.
+
 [全配对压力比较](AllPairs.md)去掉下述全部回返与间隔假设。在小损失带，排除总长 $k^{-1/2+o(1)}$ 的损失后，两条迹所需的间距总长至多 $k^{-17/2+o(1)}$。另对实得分附近的所有候选表，排除总长 $o(1/\log k)$ 的损失后，最大压力至多高出 $k^{-2+o(1)}$。仍可能有更快的连续下降。[整数核验](../../scripts/peak_paths/all_pairs.py)
 
 [The full paired comparison](AllPairs.md) gives the $O(W/N)$ interpolation error without a return condition or a support bound on the two minimizing tests. It uses synchronized representatives for all the classes given by finite return closure. The exceptional pressure intervals have total length at most $k^{-3/2+o(1)}$.
