@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[最优面上的实际移动](FaceMotion.md)把各链共同平移的影响写成整数位移的线性函数，压力误差为 $O(1/N)$。在归一化损失 $[\eta/\log k,c/\log k]$ 中，去掉总长 $O(W^{-\xi}/\log k)$ 的区间后，有限表最高压力超过实际要求的部分至多为 $O(W^{1-\xi}/N)$，其中 $W=\sqrt{k/\log k}$ 且 $\xi>0$。给出了长区间上切割向量的有限选择及其价格精度。附[整数核验](../../scripts/peak_paths/face_motion.py)。
+
+[Motion along angular faces](FaceMotion.md) isolates the linear effect of free integer translations on the maximum table pressure and controls the one-sided pressure deficit using cheaper simultaneous rotations.
+
 [切割权重的有限性与稳定性](CutValues.md)证明固定有限表中，即使允许行质量自由变化，所有局部最大压力的切割权重向量也只取有限多种值，与各段的正长度无关。增加一道仿射价格约束后，这些向量至多落在有限条曲线与有限个点上。对全部行质量取最优后的压力仍是分段仿射函数。实际小损失最优者的角度距某个最优面至多 $O(\sqrt{\log k/k})$，仍须控制面内运动。附[有理例子](../../scripts/peak_paths/cut_values.py)。
 
 [Cut values and stability](CutValues.md) proves a finite list of cut vectors at all local pressure maxima, a linear error bound for the row laws and angular localization to maximizing faces for both global traces. The list works for all positive lengths on a given order region.
