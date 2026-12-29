@@ -258,3 +258,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [tangent_paths.py](tangent_paths.py) 核对 [TangentPaths](../proofs/TangentPaths.md) 的有理指数、59049 种有向格步字、25921 个分箱位置对和 59049 条有理方向链。最后一种只检验由小横向亏长恢复整数步数的步骤。
 
 [face_lines.py](face_lines.py) 核对 [FaceLines](../proofs/FaceLines.md) 中的 50388 条凹链、6400 组同号侧向反力及截力和路径指数。存在极限面、正荷载图的几何和局部匹配都用解析证明。
+
+[reverse_paths.py](reverse_paths.py) 分别以全路径和遍历点值核对 [ReversePaths](../proofs/ReversePaths.md) 的 36864 个有向测试和 [ReverseHeights](../proofs/ReverseHeights.md) 的 16384 个无向测试。另有 2536 个二值标号图，其中 2392 个通过的图用有理数直接复核每一条反向长度。只检查有限代数，不判断真实最优构型是否有这种标号。

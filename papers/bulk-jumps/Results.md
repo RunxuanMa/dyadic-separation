@@ -59,6 +59,7 @@ $$
 * [WallThreshold (1)–(4)](proofs/WallThreshold.md) 用 [MarkedWork (1)](proofs/MarkedWork.md) 将有界亏损时的实际上界改进为 $B_x\le C_\epsilon m^\epsilon(m^{37/32}M+mY)$。当 $c_0\le mg\le.51$，$0<\eta<1/6$，取 $\gamma=1/6-\eta/100$ 的 ShiftWindow 子窗。其内 $d\le D_0$ 且存在 $B_y\le m^{1/6-\eta}$ 的真实平衡的正则连续损失，除以 $n$ 后的点数平均至多 $C m^{-\eta/50}$。除 $O(m^{2-\eta/100})$ 个点数外，无跳时前 $B$ 个固定单位损失至多 $O(m^{-\eta/100})$ 可以在这部分完成。
 * [TangentPaths (1)–(4)](proofs/TangentPaths.md) 在 $M/Y\le C m^{-1/6+1/200}$ 时适用。在斜切点的 $r=m^{-1/4}$ 外侧小块中，切向传力路径可去掉 $O(m^{-1/100}Y)$ 的流量，余下的或在同一例外排沿唯一的接触链横贯，或全程干净且斜步至多 $m^{1/10}$ 个。后者去掉 $O(m^{353/600})$ 个指定横步后，沿途其余横步的法向分量平方和至多 $m^{-1-1/100}$。这里删去的路径仍可带大功。
 * [FaceLines (2)–(4)](proofs/FaceLines.md) 用的是非负自应力。对任一极限中央面的非墙边，在其内部紧子段上，实际每一接触步的法向分量模至多 $C/m^2$，整段横向亏长至多 $C/m^3$。四个斜切点处固定小方块有一致法向截力界 $C Y/m^2$，其中所有 $|d_{e,y}|\le1/2$ 的近切向接触合计平方功至多 $C m^{-3/2}\sqrt{\log(2m)}Y$，分量取在局部轴。这里 $d$ 有界，$Y=B_y$ 用方形原轴。
+* [ReversePaths (3)](proofs/ReversePaths.md) 将给定两墙改变量所需的最小平均反向位移，等同于逐点有界外力下的最大墙功。无需格标号。按 [ReverseHeights (1)–(6)](proofs/ReverseHeights.md)，有界亏损时全部实际点到参考格最近点的物理距离和为 $O(m)$。取原图的单位接触改成距离上界，四墙改为反向不等式，允许相对最近格点总误差 $C_*m$。在 WallThreshold (4) 的条件下，除同样的点数和损失量例外，垂直加高的上限为 $O(gm^{-1/6+\eta})$。所有合格的反向放置都受荷载加权的平方位移差限制。若能保格并以二值高度使每条规定路径至多一次换值，在 $1.28\le E\le1.31$ 即有 $B_y\le C M$。
 * [WindowSum (3)](proofs/WindowSum.md) 的窄窗内，在有界亏损部分，若 $B_y\le L^{1/4}/\log L$，且两尖任意固定邻域外的最短链最小流弯曲功至少为 $2\eta\sigma p$，$p=-tF'_n/n^2,\ \eta>0$ 固定，则这些正则点的累计连续损失为 $o(n)$。见 [TipWork §5](proofs/TipWork.md)。
 
 ## 同一间距的点数增量

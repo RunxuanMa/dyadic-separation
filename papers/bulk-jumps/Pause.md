@@ -30,6 +30,8 @@
 
 [FaceLines](proofs/FaceLines.md) 利用凸面两端的干净短段夹住中间全部斜率，并把固定空截线旋转到四个斜切点。这里只能用自应力，正则得分梯度下仍需另行分析。
 
+[ReversePaths](proofs/ReversePaths.md) 给反向墙与路径对偶。[ReverseHeights](proofs/ReverseHeights.md) 给有限凸优化和二值路径判据。原点到最近格点总误差为 $O(m)$，但不能据此假定全图可保格。主线只读核对到 bb103bc，关注近满网的排高表价格及有限模型连续部分。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
