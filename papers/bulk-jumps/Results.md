@@ -81,6 +81,9 @@ $$
 * [GapIntegral (1)](proofs/GapIntegral.md) 给开窗内实际跳幅的积分下界。若 WindowSum 的窗无跳，至亏损升至 $m^{1/2-\beta}$，点对距离不超过 100 的最大 $|s_{ij}'|/(s_{ij}+m^{-2})$ 对 $E$ 的积分至少为 $c_\beta\log m$。允许逐点选择此最大值最小的全局最优者。该条件可与大上墙力同时要求。
 * [LocalPoles (1)–(3)](proofs/LocalPoles.md) 对满足复多项式方程的局部间隙以次数及距复例外集的距离估计相对变化率。若多项式总次数为 $d_P$，区间内只需检查至多 $3d_P^2$ 个复例外值的邻域。例外值不是跳点的证据。
 
+* [ThresholdMotion (2)](proofs/ThresholdMotion.md) 在 $c_0\le mg\le.51$ 给门槛的有限比较 $|e_n-e_j|\le C(m^{-1/10}+\sqrt{|n-j|}/m)$，$e_n$ 用真实闭亏损不超过 $m^\beta/2$ 的能量上确界定义，$0<\beta\le.001$。它允许取一条固定正孔带，临界能量覆盖 $[1.29584,1.29597]$，原孔不趋零。
+* 在上述带上，给定任意共同的复多项式族，$1+\sum d_P^3\le L\le c m^{1/10}$，至少 $c'm^2/L$ 个不同点数的开窗内，实际跳幅除以 $n$ 加上未被控制的局部间隙的加权变化乘固定常数，至少为 $c''m^\beta$。见 [ManyGaps (1)](proofs/ManyGaps.md)。无条件下界针对两项之和。
+
 ## 同一间距的点数增量
 
 只要求 $|m-\ell|+|\alpha k-\ell|=O(1/\ell)$，$t=1/\ell$，$a=\alpha n/\ell^2$ 在固定且充分接近一、不含一的内闭区间。取闭约束或严格右迹 $\diamond$，写 $D_n^\diamond=\mathcal B_n(\ell)-F_n^\diamond(t)$。若 $D_n^\diamond=O(n)$，有

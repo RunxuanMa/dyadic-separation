@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[ManyGaps](proofs/ManyGaps.md) 中多项式系数允许依赖网格，但同一网格须用同一批。若能在全部无跳窗上把未覆盖的局部变化压到 $o(m^\beta)$，总次数立方和有界会给正下密度，允许增长为 $m^\gamma,\ 0<\gamma<1/10$ 时会给多项式下界。目前还不能排除在不同点数或各次换支时出现系数依赖于长路径的许多不同方程。
+
 [GapIntegral](proofs/GapIntegral.md) 已消去路径长度和上墙力。无跳必须有足够多的局部间隙超额变化。单个新脱离的间隙可使未经截断的对数积分无穷，故应使用加 $m^{-2}$ 的分母或 (3) 的加权总量。[LocalPoles](proofs/LocalPoles.md) 允许只对部分间隙给方程，但其余点对仍须付实际绝对变化。现缺真实最优图上的共同方程数或超额总量上界。
 
 [MirrorAngles](proofs/MirrorAngles.md) 尚须排除大量同时涉及不同小角度的多边面或多边墙接头。[RhombusCone](proofs/RhombusCone.md) 给出两腰固定的严格正压力，故单用局部角隙和非负平衡不能排除菱形区。连续损失方面，[TwoPeriods](proofs/TwoPeriods.md) 的两个自由度不能用作 [AngleBudget](proofs/AngleBudget.md) 中的角数上界。一个方程块可以含任意多个角。

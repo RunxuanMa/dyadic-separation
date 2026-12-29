@@ -48,6 +48,8 @@
 
 [WeightedKorn](proofs/WeightedKorn.md) 已去掉路径假设。用经验孔外覆盖和三点拟合构造速度场，以外法向选远端锚点，得孔边一次距离权的积分。刚体速度不改变任何得分项。截墙胞元的共边片路允许只看平方间隙相对变化。[GapIntegral](proofs/GapIntegral.md) 的积分因子只作用在实际正则集，[LocalPoles](proofs/LocalPoles.md) 用复对数像的覆盖圆控制任意一份隐式方程。下一步是跨点数计例外能量和处理不受低次方程控制的间隙。未判定真跳。
 
+[ThresholdMotion](proofs/ThresholdMotion.md) 已将两接头移到源孔和目标孔支撑值的较小者以内，得到真实门槛的双向模估计。[ManyGaps](proofs/ManyGaps.md) 在一段固定正孔上跨点数排除低次间隙方程族独力支付全部损失。只读核对主线至 dcd7653，主线通过真实接触乘子选共同截口，研究极限压力饱和时受力排和阶梯形的有限性。下一缺口是有限网实际可动方程的复杂度，以及局部间隙未被控制时的真实压力。不把极限有限性当作有限网公式。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

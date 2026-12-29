@@ -272,3 +272,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 papers/bulk-jumps/certificates/mirror_angles.py`，用有理数验证 [ArcSupport](../proofs/ArcSupport.md) 的长度至九的支撑字串 349524 个，保留 244 个。另查 [MirrorAngles](../proofs/MirrorAngles.md) 的反射和六次角恒等式 2412 组，以及 [RhombusCone](../proofs/RhombusCone.md) 的 50 个两腰固定例子，共 3175 条杆、45030 个平方距离。每个未固定节点重新从实际杆长及算出的压力检查平衡。这些局部例子不代表真实方形已提供了所需的边界反力。
 
 运行 `python3 papers/bulk-jumps/certificates/local_gaps.py`，对共边三角片链精确消元，恢复 2023 个点对的投影，另核验 15625 个开端点及截断算例和 784 个幂函数次数算例。它们只检验 [WeightedKorn](../proofs/WeightedKorn.md)、[GapIntegral](../proofs/GapIntegral.md) 与 [LocalPoles](../proofs/LocalPoles.md) 的有限步骤。
+
+运行 `python3 papers/bulk-jumps/certificates/threshold_motion.py`，用有理数检查 [ThresholdMotion](../proofs/ThresholdMotion.md) 的 1408 个无量纲前缀和接头算例，以及 [ManyGaps](../proofs/ManyGaps.md) 的 116865 次非单调数列首次穿越。仅作有限算术核对。
