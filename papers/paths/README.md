@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[原间距上的行比较](LocalRows.md)直接移动一段相邻顶点，平衡另一条斜向的边长变化。对闭最优值和严格右迹，小损失价格表可同时满足切割值条件和这组新不等式。单列链的均值在所需精度内可以取整数。多列链若仍有分数行，按价格方向取的最后一行必有正权重，且非整数项只组成长度一或二的等值凹口。[有限检查](../../scripts/peak_paths/local_rows.py)包括仍允许连续变化的两列例子。
+
+[Local row comparisons](LocalRows.md) balances the squared edge lengths along a diagonal run on the actual grid. The resulting restrictions on the mean-offset price can be imposed together with the finite cut-vector conclusion.
+
 [远端质量的得分与变高度检验](RemotePrices.md)处理归一化损失 $O(1/k)$ 时的全局竞争者。改变切割高度给出必须付出的分散质量代价，带符号的集中质量按实际共轭位置计分。固定有限行且共轭轨道互不重合并避开各站点时，第二个线性规划精确给出从下方逼近该行分布最大压力的最低损失，精度达到原距离和的 $k^{-2}$ 尺度。附[有理数核验](../../scripts/peak_paths/remote_prices.py)。逼近仍未解决有限网格上的真跳问题。
 
 [Remote mass prices](RemotePrices.md) gives an all-packing bound using shorter pressure tests. At the full pressure of a finite regular row list it also proves a matching limiting price via a linear program that records the two sides of every simultaneous transition.
