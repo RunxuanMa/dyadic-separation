@@ -153,6 +153,8 @@ node scripts/test12.mjs
 
 [Period and energy checks](scripts/peak_paths/square_torus.py) and [defect bounds](scripts/peak_paths/one_flip.py) apply to the square flat tori of populations $2Mk$ and $Mk$, starting with 418 and 209. The full endpoint comparison for 120 sites in the ordinary square remains open.
 
+[120 点交错格的隔离半径](papers/square/J120-reflections-zh.md)给出不要求反射后满格的局部唯一性和严格增距结论。逐点偏移可达四分之一格距，也可只检查指定的 78 个小盘。[The integer check](scripts/check_j120_reflections.py) uses all 209 diagonal edges along one reflected path. Packings with neighboring vacant disks can still escape this test.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
