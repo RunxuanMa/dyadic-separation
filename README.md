@@ -141,6 +141,8 @@ node scripts/test12.mjs
 
 [115 点定位与五个自由点](papers/square/J120-posts-zh.md)排除六个近端点候选的整族扰动，在全部可行间距上与严格增距竞争者相差超过 0.35 分。[The integer certificate](scripts/check_j120_posts.py) allows arbitrary relocation of the other five sites.
 
+[120 点的极短连续分支](papers/square/J120-arc-zh.md)在宽约 $3.2\cdot10^{-13}$ 的间距区间内给出限定 111 个位置时的精确最大值，右端出现 113 点刚核。[A checked arc](scripts/check_j120_arc.py) ends in a rigid core. The global comparison outside the specified neighborhoods remains open.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
