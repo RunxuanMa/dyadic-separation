@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[GapIntegral](proofs/GapIntegral.md) 已消去路径长度和上墙力。无跳必须有足够多的局部间隙超额变化。单个新脱离的间隙可使未经截断的对数积分无穷，故应使用加 $m^{-2}$ 的分母或 (3) 的加权总量。[LocalPoles](proofs/LocalPoles.md) 允许只对部分间隙给方程，但其余点对仍须付实际绝对变化。现缺真实最优图上的共同方程数或超额总量上界。
+
 [MirrorAngles](proofs/MirrorAngles.md) 尚须排除大量同时涉及不同小角度的多边面或多边墙接头。[RhombusCone](proofs/RhombusCone.md) 给出两腰固定的严格正压力，故单用局部角隙和非负平衡不能排除菱形区。连续损失方面，[TwoPeriods](proofs/TwoPeriods.md) 的两个自由度不能用作 [AngleBudget](proofs/AngleBudget.md) 中的角数上界。一个方程块可以含任意多个角。
 
 [PriceLower](proofs/PriceLower.md) 的幂次下界已覆盖固定超额 $v>0$ 的全部构型。距 [WindowSum](proofs/WindowSum.md) 的收缩开窗还差定量余项和连续损失分离。尤其是接近速度锥边界时，端列区间可能很短。一个狭窄的冲突可以利用很多小峰，不能把单峰估计用于全部靠边界的冲突。

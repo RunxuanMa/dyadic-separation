@@ -75,6 +75,12 @@ $$
 * [TwoPeriods (3)](proofs/TwoPeriods.md) 的局部闭合方程在加入墙距前，角度与间隔的微分核维数至多二。每个正则解析最优分支上至多两个方程块可动，给定有限性及贯穿路条件时两维均必需。
 * 用 [AngleBudget (6)](proofs/AngleBudget.md) 的方程数据集合 $\mathscr S$ 和路径条件 $T\le B$，任意能量段 $I$ 上通过检验的正则损失除以 $n$ 至多为 $C(|I|/m+B\log(2m)\sum_{\mathcal D}q2^q)$。固定方程大小且远离有限代数例外集时可改成 $C(m^{-1}+B)|I|$，见 [RegularAngles](proofs/RegularAngles.md)。没有对全体真实分支假设数据界。
 
+### 局部非接触间隙
+
+* [WeightedKorn (4),(10)](proofs/WeightedKorn.md) 对所有 $d\le\sqrt m$ 的全局最优者给出离散加权 Korn 估计。物理半径 100 内的点对中可取一组，平方间隙 $s_{ij}=|X_i-X_j|^2-1$ 按到经验孔的距离加一求和至多 $Cmd$，任意速度扣掉共同的刚体速度后，其模之和由这些间隙的加权绝对导数和控制。
+* [GapIntegral (1)](proofs/GapIntegral.md) 给开窗内实际跳幅的积分下界。若 WindowSum 的窗无跳，至亏损升至 $m^{1/2-\beta}$，点对距离不超过 100 的最大 $|s_{ij}'|/(s_{ij}+m^{-2})$ 对 $E$ 的积分至少为 $c_\beta\log m$。允许逐点选择此最大值最小的全局最优者。该条件可与大上墙力同时要求。
+* [LocalPoles (1)–(3)](proofs/LocalPoles.md) 对满足复多项式方程的局部间隙以次数及距复例外集的距离估计相对变化率。若多项式总次数为 $d_P$，区间内只需检查至多 $3d_P^2$ 个复例外值的邻域。例外值不是跳点的证据。
+
 ## 同一间距的点数增量
 
 只要求 $|m-\ell|+|\alpha k-\ell|=O(1/\ell)$，$t=1/\ell$，$a=\alpha n/\ell^2$ 在固定且充分接近一、不含一的内闭区间。取闭约束或严格右迹 $\diamond$，写 $D_n^\diamond=\mathcal B_n(\ell)-F_n^\diamond(t)$。若 $D_n^\diamond=O(n)$，有

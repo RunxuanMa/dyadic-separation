@@ -4,6 +4,8 @@
 
 ## 新增的固定正孔结果
 
+[WeightedKorn §§3–4](proofs/WeightedKorn.md) 的离散速度估计只用空凸小孔之外的固定半径覆盖，也可去掉孔并直接用整个方形和固定的外权 $m$。在用于近满网前，要核对覆盖及 (10) 的点对总误差界。[LocalPoles §1](proofs/LocalPoles.md) 的复对数导数估计完全独立于这些几何条件。它限制低次局部模型在无例外区间可支付的连续损失，允许更换代数根或最优图。
+
 [MirrorAngles](proofs/MirrorAngles.md) 的角度匹配及 [TwoPeriods](proofs/TwoPeriods.md) 的两墙距消元与孔及错配符号无关。两个接触连接同墙两点时，反射角速度互为相反数，故这一种墙面不支付独立方程。全局正则最优图的角度方程先去掉两条周期，仍至多只有两块可动。可直接用于检查有限图的实际转角。一个方程块内角数可能很大，不可直接把 [AngleBudget](proofs/AngleBudget.md) 中的 $q$ 取成二。
 
 [ExplicitHole §§2–3](proofs/ExplicitHole.md) 把 WeightedSurface 的流函数截断在中央小方块外，转用 $f_a$ 本身，使 $\sqrt{(1-a)/\pi}\le .0013$ 有严格系数余量。该范围让第零轮就能使用 $E_c\in(1.2958203125,1.29600)$ 的最右解。数值系数见 [explicit_hole.py](certificates/explicit_hole.py)。

@@ -270,3 +270,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [paid_bridge.py](paid_bridge.py) 在整数格上检查 [MovableRays](../proofs/MovableRays.md) 的 166579 条四段路径及 32 种线号和移动类型、[EndPaths](../proofs/EndPaths.md) 的 80 个近墙转向方案，以及 [TurnPrice](../proofs/TurnPrice.md) 的平方根估计。另在 36 个小片图上核对 46293 个内部格位及 1452 个可达出口的最小过界数，见 [PaidBridge](../proofs/PaidBridge.md)。格图采用内矩形和局部截断障碍，不作真实孔边重建。
 
 运行 `python3 papers/bulk-jumps/certificates/mirror_angles.py`，用有理数验证 [ArcSupport](../proofs/ArcSupport.md) 的长度至九的支撑字串 349524 个，保留 244 个。另查 [MirrorAngles](../proofs/MirrorAngles.md) 的反射和六次角恒等式 2412 组，以及 [RhombusCone](../proofs/RhombusCone.md) 的 50 个两腰固定例子，共 3175 条杆、45030 个平方距离。每个未固定节点重新从实际杆长及算出的压力检查平衡。这些局部例子不代表真实方形已提供了所需的边界反力。
+
+运行 `python3 papers/bulk-jumps/certificates/local_gaps.py`，对共边三角片链精确消元，恢复 2023 个点对的投影，另核验 15625 个开端点及截断算例和 784 个幂函数次数算例。它们只检验 [WeightedKorn](../proofs/WeightedKorn.md)、[GapIntegral](../proofs/GapIntegral.md) 与 [LocalPoles](../proofs/LocalPoles.md) 的有限步骤。

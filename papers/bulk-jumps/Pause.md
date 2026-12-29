@@ -46,6 +46,8 @@
 
 [MirrorAngles](proofs/MirrorAngles.md)、[ArcSupport](proofs/ArcSupport.md)、[RhombusCone](proofs/RhombusCone.md) 给出刚核的墙面限制及一个两腰固定的严格正压力例子。[TwoPeriods](proofs/TwoPeriods.md)、[AngleBudget](proofs/AngleBudget.md) 及 [RegularAngles](proofs/RegularAngles.md) 把两墙距消元用于正则最优分支。横穿只按同一角度数据的隐式根计费，切换很多次不另收费。仍缺不依赖长图路径的局部速度界和真实方程大小的控制。
 
+[WeightedKorn](proofs/WeightedKorn.md) 已去掉路径假设。用经验孔外覆盖和三点拟合构造速度场，以外法向选远端锚点，得孔边一次距离权的积分。刚体速度不改变任何得分项。截墙胞元的共边片路允许只看平方间隙相对变化。[GapIntegral](proofs/GapIntegral.md) 的积分因子只作用在实际正则集，[LocalPoles](proofs/LocalPoles.md) 用复对数像的覆盖圆控制任意一份隐式方程。下一步是跨点数计例外能量和处理不受低次方程控制的间隙。未判定真跳。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

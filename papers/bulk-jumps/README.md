@@ -37,6 +37,7 @@
 * [中央面上的整条格线](proofs/FaceLines.md)在自应力下恢复宏观边内部的每个格标号。任一刚核的相应长边上，至少 $cm$ 个不同接触方向集中在 $O(m^{-2})$ 的角区。斜切点固定方块的近切向功至多 $C Y m^{-3/2}\sqrt{\log(2m)}$，包括缺陷区。
 * [反射转角](proofs/MirrorAngles.md)把相反转角配对，排除只靠三角形、菱形和两边墙接头锁定中央长边的情形。局部有[第一排支撑分类](proofs/ArcSupport.md)及[两腰固定的严格正压力例子](proofs/RhombusCone.md)。
 * [两个墙距](proofs/TwoPeriods.md)把正则全图的角度方程分成至多两个可动块。[角度横穿计数](proofs/AngleBudget.md)在整段累计真实连续损失，不按实际换支次数计费。[固定方程的例外能量](proofs/RegularAngles.md)只含有限个代数数。以上均需另查方程复杂度或路径条件。
+* [局部长度和孔边权](proofs/WeightedKorn.md)把真实最优导数分给固定半径内的非接触间隙，无需同一格标号、短接触路径或低上墙力。[间隙积分](proofs/GapIntegral.md)给出整个收缩开窗无跳时必须累积的对数变化下界。[复代数例外值](proofs/LocalPoles.md)把局部变化率和多项式次数联系起来。
 * [反向墙的路径对偶](proofs/ReversePaths.md)将正则段必需的大上墙力写成了实际接触图上的路径条件。[反向高度](proofs/ReverseHeights.md)给一个无需保格的有限凸优化。首单位中若能连续支付全部损失，则按损失计几乎处处，该图可多容纳的反向高度至多为 $O(gm^{-1/6+\eta})$。另给出有格标号时的二值路径判据。
 * [原孔的显式范围](proofs/ExplicitHole.md) 把带权表面界及第一层双表分界核对到 $\sqrt{b/\pi}<.0013$。在原孔即有 $1.2958203125<E_c<1.29600$ 的每一个临界值，并能取右侧严格增长的孔。
 * [连续穿过第一层的竞争路径](proofs/DeepPath.md) 在同一批标号上把最小间距严格增加，距离和严格下降，降幅与固定深窗的全局降幅同为 $\Theta(n\sqrt m)$。路径在临界值前就会落后于最优值，尚不能断言最优值连续。构造分为[逐排替换](proofs/RowSweep.md)、[两道桥](proofs/TwoBridges.md)和[四片开启](proofs/CapMotion.md)。
