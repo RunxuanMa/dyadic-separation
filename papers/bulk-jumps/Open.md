@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-[MovingTest](proofs/MovingTest.md) 给出两个点数之间保留外部缺数的比较式。要用于连续开启，须以相同核的位移积分为代价，在较大孔上恢复有余距的实际外网，再将逐点数比较用于连续损失。
+[MovingTest](proofs/MovingTest.md) 给出两个点数之间保留外部缺数的比较式。[WedgeTransfer](proofs/WedgeTransfer.md) 已在较大孔上恢复有余距的实际外网。还需将逐点数比较用于连续损失。
 
 [HexPins](proofs/HexPins.md) 的整数障碍可能是三色网络。[NoShortcut](proofs/NoShortcut.md) 排除全平面净缺一点时的两锚路径，[NoTripod](proofs/NoTripod.md) 又排除了任意单一符号的三臂叠加。还需处理两种相反分叉的相互抵消、贴墙缺陷和任意净缺口的无限尾。禁止把有限改动的净缺口上界直接用于无限尾。
 

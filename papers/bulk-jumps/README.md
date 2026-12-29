@@ -55,6 +55,7 @@
 * [六角范数延拓](proofs/HexPins.md)把重载偏转变成一个固定半径的整数证书障碍。[单方向捷径](proofs/NoShortcut.md)用面变差在全平面净缺一点的极限排除任意长度的两锚路径障碍。
 * [有向周长](proofs/StarPerimeter.md) 和 [三臂](proofs/NoTripod.md) 再排除所有同号分叉。可以增添任意一个自由锚而保持两两图距离限制。
 * [移动势比较](proofs/MovingTest.md) 用同一平滑核测量两个点数的真实归一化损失，在源端保留每个固定外部缺数组的正费用。
+* [中带平滑](proofs/SmoothStrip.md)、[楔内保幅](proofs/WedgeRows.md) 和 [保留得分的修补](proofs/WedgeTransfer.md) 将该比较落实到较大孔的真实右迹，允许两套网的奇偶性不同。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。

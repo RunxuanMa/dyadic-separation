@@ -97,6 +97,9 @@
 [MovingTest](proofs/MovingTest.md) 以目标势的平滑正部测量源端，避免孔边可能有的归一化位移集中。未额外假定贴墙缺陷可补。在目标端先拼到两半贴墙网，再保留同一批标号换网，得分成本直接按逐点位移计。
 
 
+[WedgeTransfer](proofs/WedgeTransfer.md) 已在较大孔的目标网实现保留位移积分的修补。二倍长排网避免使用短排跨镜横步，楔形内保持原竖向振幅，额外高度只沿楔形扩张，穿越孔边的集中项由 MovingTest 配对。复核新旧三个有限程序通过。下一步是把它用于连续损失起始处。
+
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

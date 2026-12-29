@@ -311,3 +311,7 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all papers/bulk-jumps/certificates/star_perimeter.cpp -o /tmp/bulk-star
 /tmp/bulk-star
 ```
+
+## 外部得分修补
+
+在仓库根目录运行 `python3 papers/bulk-jumps/certificates/wedge_transfer.py`。用有理数核查 [SmoothStrip](../proofs/SmoothStrip.md) 和 [WedgeRows](../proofs/WedgeRows.md) 的幂次、双倍网镜面、原竖差与新增高度异号时的扣宽，再检查 [WedgeTransfer](../proofs/WedgeTransfer.md) 中矩形换式处的局部步。涵盖 1200 条子网边、220160 个楔形邻步和 3034 个有符号竖差算例。程序不验证自由边拼接、极限估计或全局最优性。
