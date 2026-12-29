@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[长链中被确定的整排](FixedBlocks.md)证明任意长度的链在每次首列严格上升后都有一排落入固定有限清单。四列的两道阶梯中，未定级的所有可动区间的长度之和严格小于一。相关链接全在低段时，原始四列的平均偏移总和有固定有限个长度严格小于三的覆盖区间，三列的长度上界为一。[整数检查](../../scripts/peak_paths/fixed_blocks.py)包括 1,942,897 组四列标记及 300 个替换不严格的例子。
+
+[Fixed rows on long chains](FixedBlocks.md) propagates earlier levels to a finite list of whole rows. On four columns the undetermined levels of two staircases share a single width budget. It also bounds the original first moments for three and four columns with all links low.
+
 [同一道阶梯的错位排列](ShiftChains.md)将有限清单推广到任意长度的此类链。任何三列链都能通过逐排不降的调整变成这种形式，原来中列每块至少一项落在清单上。[核验](../../scripts/peak_paths/shift_chains.py)包括 160,924 个两端替换检验和 14,112 个前段改动。
 
 [Translated staircases](ShiftChains.md) extends the positive prefix test to any length of a translated chain, and controls the original middle column of a triple. The end replacements need to be simultaneous.
