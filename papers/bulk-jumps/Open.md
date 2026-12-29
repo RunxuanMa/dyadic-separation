@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[HexPins](proofs/HexPins.md) 的整数障碍可能是三色网络。[NoShortcut](proofs/NoShortcut.md) 排除全平面净缺一点时的两锚路径，还需处理三臂、多个分叉的相互抵消、贴墙缺陷和任意净缺口的无限尾。禁止把有限改动的净缺口上界直接用于无限尾。
+
 [ChainCut](proofs/ChainCut.md)、[HeavyChains](proofs/HeavyChains.md) 和 [ExcessChains](proofs/ExcessChains.md) 消除了单条剩余边远大于上墙力的可能。若要用常数二付全体横功，需要排除通向孔外重载偏转的有界多条链产生正量超额。特别要检验这些缺陷的无限格极限能否在重载边上偏转而仍符合全局最优性。即使消除此项，整链最小流与缺陷内的有符号功仍未付清。
 
 [InnerArc](proofs/InnerArc.md) 和 [ArcTransfer](proofs/ArcTransfer.md) 在真实最优者上同时使用刚核的凸面边、有限翻转和实际压力。需要确定向内传递的弧能覆盖哪些大弯折。中断传递的缺边对两侧各要大力，仍可借助远处的接触传入。目前允许整片区域保持角度交错。

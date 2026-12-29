@@ -90,6 +90,8 @@
 
 [ChainCut](proofs/ChainCut.md) 沿向右单调的链截上下竖力，不需要整段处在相同高度。结合 [HeavyChains](proofs/HeavyChains.md) 的固定方块和两级缩小截线，高力链的步数恰为 $m$，绕多一步不可能。[ExcessChains](proofs/ExcessChains.md) 又把截断外剩余功追到距孔有正余量的有界多个偏转点。已核对 2272 个侧向接触和端点算例及全部幂次。下一步检验这些偏转点的无限格受力极限。
 
+[HexPins](proofs/HexPins.md) 和 [NoShortcut](proofs/NoShortcut.md) 用最短链固定点和外二格环带作锚。先定极限再定环带，任意长度单方向捷径在全平面净缺一点时均不可能。重跑 generic_phase.py 及 19683 组变差截面算例通过。后续需检验三向分叉。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

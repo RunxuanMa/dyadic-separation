@@ -302,3 +302,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 papers/bulk-jumps/certificates/arc_transfer.py` 检查 [InnerArc](../proofs/InnerArc.md) 和 [ArcTransfer](../proofs/ArcTransfer.md)。在二次域坐标中逐项核对 2662 个翻转比较、两侧压力投影和斜边交换的等号。另枚举 64 个接触掩码和有限序角下的 1485 个严格递减三元转移，含支撑交叠。一般角度和全局得分方向见证明。
 
 运行 `python3 papers/bulk-jumps/certificates/chain_cut.py` 用有理圆参量核验 [ChainCut](../proofs/ChainCut.md) 的折线两侧符号和端点延长段。检验三步的全部所选偏转，按分离筛出 2272 个额外接触，其中 1040 个对着水平尾段。程序还用分数核对 [HeavyChains](../proofs/HeavyChains.md) 的孔尖幂次及余量。
+
+运行 `python3 papers/bulk-jumps/certificates/hex_pins.py` 检查 [HexPins](../proofs/HexPins.md) 的整数余量和锐性例子，以及 [NoShortcut](../proofs/NoShortcut.md) 的投影公式。逐一核对 2209 个向量及三种三角网格上的 19683 种面积权。实际 Delaunay 面变差的输入另由 `generic_phase.py` 检查。
