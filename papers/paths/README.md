@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[单独补足内部切口](InteriorCuts.md)把配对压力修正对排费用的连续性从对数估计提高到一致的 $1/2$ 次 Hölder 估计。闭值和右迹在同一批例外损失之外，长度至少为 $t$ 的事件的加权割值误差降到 $O(k^{-2+o(1)}+1/(k^2t))$。仍需控制同一割值下的得分变化。[整数检查](../../scripts/peak_paths/interior_cuts.py)
+
+[Isolating individual interior cuts](InteriorCuts.md) gives a uniform square-root bound on the change of the normalized pairing correction on the whole signed fee box. It also gives a rate of approach to a fixed finite list on long events, for both optimal traces.
+
 [自由分配与链尾定位](FreeEntries.md)把两级最优律写成有限个坐标平面内开集的闭包之并。自由项可以同时独立改变，降低这些排的费用后仍能控制压力。每条约化链的末三列开始出现正数后，最多两块内就必须有一块被最小割使用，反向也成立。[精确检查](../../scripts/peak_paths/free_entries.py)
 
 [Independent entries at both maxima](FreeEntries.md) give simultaneous fee perturbations and a finite set of critical values per price direction. At ordinary saturation one mixture of assignments marks a block within two positions at each specified end of every reduced chain.
