@@ -143,6 +143,8 @@ node scripts/test12.mjs
 
 [120 点的极短连续分支](papers/square/J120-arc-zh.md)在宽约 $3.2\cdot10^{-13}$ 的间距区间内给出限定 111 个位置时的精确最大值，右端出现 113 点刚核。[A checked arc](scripts/check_j120_arc.py) ends in a rigid core. The global comparison outside the specified neighborhoods remains open.
 
+[另两个 113 点刚核](papers/square/J120-diamond-zh.md)在各自邻域内都不能增距，其中一个被严格增距者超过 0.2154 分以上。[A displacement certificate](scripts/check_j120_diamond.py) covers all seven remaining sites without prescribing their locations. The higher-spacing candidate still needs a global upper bound on its strict competitors.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
