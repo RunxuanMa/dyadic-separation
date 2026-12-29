@@ -24,6 +24,7 @@
 * [有限表宽](proofs/FiniteBridge.md)、[跨网格求和](proofs/WindowSum.md) 与 [孔尖弯曲功](proofs/TipWork.md) 分离了首窗一部分连续损失。仍未决定其余份额能否完全由连续变化承担。
 * [夹层传力](proofs/ChainTransport.md) 及 [改进求和](proofs/LayerSum.md) 给一般压力界。[例外圆盘](proofs/ThinDisks.md)、[外带压力](proofs/OuterTransport.md)、[边界平方](proofs/BoundarySquares.md)、[有限缺陷尾界](proofs/ClusterTails.md) 和 [局部包络](proofs/LocalEnvelope.md) 给局部估计。[竖力传播](proofs/VerticalCone.md) 之后分成两条结论，分别见 [自应力](proofs/FacePressure.md) 与 [有体力的实际平衡](proofs/PortPressure.md)。[增长亏损下的截力界](proofs/GrowingFace.md) 给出有限侧块的求和，以及对非负自应力的推论。
 * [孔边中段的传力](proofs/CollarStress.md) 与 [孔尖下方的斜截线](proofs/StartingCuts.md) 处理含得分体力的起始项。在 $d=O(1)$，$a=m^{-1/7}, h\asymp a^2$ 时，起始带平均竖力为 $O_N(Mm^{-3/7}+m^{-N}Y)$。
+* [带符号的竖截流](proofs/SignedPorts.md) 在坏夹层内作逐排分部求和，控制孔尖端口的弯曲功。
 
 ## 相邻点数与负错配
 
