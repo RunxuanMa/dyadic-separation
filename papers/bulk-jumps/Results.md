@@ -68,6 +68,13 @@ $$
 * [MovableRays (6)](proofs/MovableRays.md) 保留同一奇偶类中的逐线比较。[TurnPrice (4)](proofs/TurnPrice.md) 对同侧端点 $X=d,2D<Y<2R+d$ 的实测高度和超额 $s$，给出至少 $\sqrt{\alpha s}\,P_-(a,d)$ 的费用，$a=\max(0,Y-2R)$，$P_-$ 包括整数最小化。横移可借用的水平费用只抵扣水平预算的 $O_b(d^{3/2})$。[PaidBridge (4)](proofs/PaidBridge.md) 给出有限表的反向构造。[EndOpening](proofs/EndOpening.md) 在 $E<D_1((1/2-5R)/(T-R))$ 时达到这个端点问题的最低首项，此时去掉端点条件的全局价格为零。
 * [WindowSum (3)](proofs/WindowSum.md) 的窄窗内，在有界亏损部分，若 $B_y\le L^{1/4}/\log L$，且两尖任意固定邻域外的最短链最小流弯曲功至少为 $2\eta\sigma p$，$p=-tF'_n/n^2,\ \eta>0$ 固定，则这些正则点的累计连续损失为 $o(n)$。见 [TipWork §5](proofs/TipWork.md)。
 
+### 转角、刚核与连续损失
+
+* 在固定正孔且 $d=O(1)$ 的第一层，若有刚核，则其中至少 $c m$ 个不同的面须能分别约束中央长边的不同偏角，偏角严格正且不超过 $C/m^2$。纯接触三角形、菱形及只有两条接触的单间隔墙三角面均不计。见 [MirrorAngles 推论 2](proofs/MirrorAngles.md)。
+* [ArcSupport](proofs/ArcSupport.md) 约束外排的支撑次序。[RhombusCone](proofs/RhombusCone.md) 中两腰固定的局部三角域有严格正压力。真实方形内能否实现这些固定条件尚无结论。
+* [TwoPeriods (3)](proofs/TwoPeriods.md) 的局部闭合方程在加入墙距前，角度与间隔的微分核维数至多二。每个正则解析最优分支上至多两个方程块可动，给定有限性及贯穿路条件时两维均必需。
+* 用 [AngleBudget (6)](proofs/AngleBudget.md) 的方程数据集合 $\mathscr S$ 和路径条件 $T\le B$，任意能量段 $I$ 上通过检验的正则损失除以 $n$ 至多为 $C(|I|/m+B\log(2m)\sum_{\mathcal D}q2^q)$。固定方程大小且远离有限代数例外集时可改成 $C(m^{-1}+B)|I|$，见 [RegularAngles](proofs/RegularAngles.md)。没有对全体真实分支假设数据界。
+
 ## 同一间距的点数增量
 
 只要求 $|m-\ell|+|\alpha k-\ell|=O(1/\ell)$，$t=1/\ell$，$a=\alpha n/\ell^2$ 在固定且充分接近一、不含一的内闭区间。取闭约束或严格右迹 $\diamond$，写 $D_n^\diamond=\mathcal B_n(\ell)-F_n^\diamond(t)$。若 $D_n^\diamond=O(n)$，有

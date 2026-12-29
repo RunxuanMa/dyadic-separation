@@ -4,6 +4,8 @@
 
 ## 新增的固定正孔结果
 
+[MirrorAngles](proofs/MirrorAngles.md) 的角度匹配及 [TwoPeriods](proofs/TwoPeriods.md) 的两墙距消元与孔及错配符号无关。两个接触连接同墙两点时，反射角速度互为相反数，故这一种墙面不支付独立方程。全局正则最优图的角度方程先去掉两条周期，仍至多只有两块可动。可直接用于检查有限图的实际转角。一个方程块内角数可能很大，不可直接把 [AngleBudget](proofs/AngleBudget.md) 中的 $q$ 取成二。
+
 [ExplicitHole §§2–3](proofs/ExplicitHole.md) 把 WeightedSurface 的流函数截断在中央小方块外，转用 $f_a$ 本身，使 $\sqrt{(1-a)/\pi}\le .0013$ 有严格系数余量。该范围让第零轮就能使用 $E_c\in(1.2958203125,1.29600)$ 的最右解。数值系数见 [explicit_hole.py](certificates/explicit_hole.py)。
 
 [RowSweep](proofs/RowSweep.md) 允许在两套有高度余量的有序实格排之间连续换排。临时波峰与两排相邻差同时正交，平移半个幅度处理非负性。[DeepPath](proofs/DeepPath.md) 再用四个小片作出同一批点跨越第一层的连续增距运动。该构造服从全部点距约束并有真实平方根损失，但只是候选路径。其提前失分说明仍需高分范围内的全局比较。

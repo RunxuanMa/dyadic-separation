@@ -44,6 +44,8 @@
 
 [MovableRays](proofs/MovableRays.md) 允许更换中段斜线。[TurnPrice](proofs/TurnPrice.md) 用同一奇偶族及峰值费用的次可加性，完全吸收窄带中转向时借用的水平费用。反向见 [PaidBridge](proofs/PaidBridge.md) 和 [EndOpening](proofs/EndOpening.md)。已读主线至 ebf7d94，其近满排程序把切点两端的实际配对误差压到一个网格步，并允许用非最低分配作补偿。固定正孔第一深窗的真跳仍未决定。
 
+[MirrorAngles](proofs/MirrorAngles.md)、[ArcSupport](proofs/ArcSupport.md)、[RhombusCone](proofs/RhombusCone.md) 给出刚核的墙面限制及一个两腰固定的严格正压力例子。[TwoPeriods](proofs/TwoPeriods.md)、[AngleBudget](proofs/AngleBudget.md) 及 [RegularAngles](proofs/RegularAngles.md) 把两墙距消元用于正则最优分支。横穿只按同一角度数据的隐式根计费，切换很多次不另收费。仍缺不依赖长图路径的局部速度界和真实方程大小的控制。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
