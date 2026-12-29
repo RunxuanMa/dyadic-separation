@@ -149,6 +149,8 @@ node scripts/test12.mjs
 
 [相邻空盘](papers/square/J120-neighbors-zh.md)给出进一步的必要条件。在该间距上，得分达到 $4058.86$ 的每个构型，在模板的每种正方形对称像中都须留下两个相邻的半径 $0.28$ 的空盘。[An independent-set exclusion](scripts/check_j120_neighbors.py) allows 42 specified labels to be left completely free, provided the other 78 disks are occupied.
 
+[方形环面上的有限刚性](papers/paths/SquareTorus.md)适用于参数 2、$k\ge11$。在 120 点的完整交错格间距，墙带投影并反射后若满 418 点且有全六度的 Delaunay 三角剖分，就只能是原格。其余满额情形的度数缺陷至多用三条边配对。[Exact checks](scripts/peak_paths/square_torus.py) include the first case $M=19,k=11$. The full endpoint comparison remains open.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
