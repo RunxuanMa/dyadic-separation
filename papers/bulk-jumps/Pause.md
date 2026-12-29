@@ -107,6 +107,8 @@
 
 [TipBalance](proofs/TipBalance.md) 在 FirstClean 的固定起始损失段排除两个孔尖的最短贯穿链功集中，$B_x\le CmY$。关键在 (9)–(12) 的逐排常平移，有缺步从缺步算力，满接触用两翼已有的局部功。$5/32<\nu<1/6$ 的幂次、截断符号及逐边测试已核。下一步对固定外部全排用位移测试，研究自由边传给上下完整排的实际功，区分近自应力和自应力。
 
+[AllExterior](proofs/AllExterior.md) 先取局部极限再耗尽孔外，扣最短链后全体剩余格功至多 $2\beta+CD$。使用 StressRatio §2 三角形与旋转后的 MarkedWork 消去通过两条穿孔晶线的全部位置，另用两次射线传播将 WingBudget 提升为离孔距离 $\gtrsim D$ 时的点态界。ProjectedMass 和 WingBudget 核验通过。待核算孔边六处有符号功。
+
 
 ## 2026-12-28 UTC 暂停
 
