@@ -133,9 +133,9 @@ node scripts/test12.mjs
 
 ## 120 sites · 120 点
 
-[双轴投影与小间距无跳跃](papers/square/J120-small-spacing-zh.md)证明在 $0<t\le100/3987$ 时，120 点的每个最优者都能由严格增距构型逼近。$J(120)$ 是否为零仍未知。
+[双轴投影](papers/square/J120-small-spacing-zh.md)和[刚核条带计数](papers/square/J120-strips-zh.md)证明在 $0<t\le1/29$ 时，120 点的每个最优者都能由严格增距构型逼近。$J(120)$ 是否为零仍未知。
 
-[Two projections](papers/square/J120-small-spacing-zh.md) exclude jumps up to $100/3987$ for 120 sites. The [integer certificate](scripts/check_j120_projection.py) and [independent check](scripts/check_j120_cross.cpp) use different distance sums.
+[Two projections](papers/square/J120-small-spacing-zh.md) exclude jumps up to $100/3987$ for 120 sites, with an [integer certificate](scripts/check_j120_projection.py) and an [independent check](scripts/check_j120_cross.cpp). [Strip counts for rigid cores](papers/square/J120-strips-zh.md) extend this to $1/29$ using [small triangles](scripts/check_j120_triangles.cpp) and a [potential comparison](scripts/check_j120_strips.py).
 
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
