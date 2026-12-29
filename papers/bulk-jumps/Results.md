@@ -85,6 +85,8 @@ $$
 * 在上述带上，给定任意共同的复多项式族，$1+\sum d_P^3\le L\le c m^{1/10}$，至少 $c'm^2/L$ 个不同点数的开窗内，实际跳幅除以 $n$ 加上未被控制的局部间隙的加权变化乘固定常数，至少为 $c''m^\beta$。见 [ManyGaps (1)](proofs/ManyGaps.md)。无条件下界针对两项之和。
 * [InversePressure (6)](proofs/InversePressure.md) 给出开窗内 $T\ge a$ 部分的连续损失除以 $n$ 至多 $(1+O(m^{-3}))\sqrt{2(1+J_I+K_I)h/a}$。$T$ 是以物理得分损失为坐标的反压力导数，含全部实际受力转角的平方和。也可按截断后的压力回升量计费。[TransverseFlow (3)](proofs/TransverseFlow.md) 以静态向量流给出 $T$ 的精确倒数公式。未控制 $T$ 很小的部分。
 * [DeepRepair (2)–(3)](proofs/DeepRepair.md) 在 $c_0\le mg\le.51$、$m^{-1/6}\le\epsilon\le\epsilon_0$ 时给出 $d_{\rm cl}(E)\le c\sqrt m\,\epsilon^{9/2}\Rightarrow D^+(E-5\cdot10^5\epsilon)\le C$。见证允许任意缺陷。若目标孔的斜向支撑值比源孔至少大 $12\epsilon$ 且两者足够近，源亏损可放宽到 $c\sqrt m\,\epsilon^3$。改变的是能量和容许的亏损，没有转移真跳。
+* [FiniteProfile (6)](proofs/FiniteProfile.md) 使用固定大 $L$ 的有限门槛 $e_n=\sup\{E:D_n(E)\le L\}$，能量限于 $[1.28,1.31]$。任给 $\eta>0$，至少 $(1-\eta)|N_m|$ 个点数同时在 $C_\eta m^{-1/6}\le x\le x_\eta$ 有 $D_n(e_n+x)\ge c_\eta\sqrt m\,x^3$。全部点数在 $C m^{-1/9}\le x\le x_*$ 有 $9/2$ 次幂下界。均要求 $c_0\le mg\le.51$。
+* [InversePopulations (1)](proofs/InversePopulations.md) 在固定正孔、容量取值有正长度的显式带上，另选至少 $c m^{17/9}$ 个点数有 $D_n^+(e_n+x)\le C\sqrt m\,x^2$。由 [PressureChords (3)](proofs/PressureChords.md) 和 [ResetBands (1)–(4)](proofs/ResetBands.md)，在 $C m^{-1/9}< E-e_n<\log^{-4}(2m)$ 若无真跳，则至少有 $(1/\log(7/2)-o(1))\log\log m$ 次连续下折。其全局最优者的墙力区间必须覆盖从 $C m^{3/2-1/9}$ 到 $c m^{3/2}\log^{-14}(2m)$ 的全部值。同一处的所有最优者都要能承担分给该处的压力。在抽象逐段凹的物理损失模型中，仅凭两幂次和曲率该计数首项不可提高。
 
 ## 同一间距的点数增量
 

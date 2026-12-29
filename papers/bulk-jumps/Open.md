@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[ResetBands (5)](proofs/ResetBands.md) 使无跳机制必须支付多次实际压力回升。若总次数为 $o(\log m)$ 就需要几乎非负的有符号平衡，若有连续竖直折点则有真正非负自应力。需要控制 [PressureChords (4)](proofs/PressureChords.md) 中负力的空间分布，或者直接约束可被同一段外力支撑的实际构型。仅靠逐段曲率和得分双边界仍允许无跳，见 ResetBands §5。
+
 [InversePressure](proofs/InversePressure.md) 的上界允许在每一正则点选择任一真实最优者。要证明首单位有真跳，可设无跳并同时检验压力回升与 [TransverseFlow](proofs/TransverseFlow.md) 的横向费用。即使最短链传力占比不趋零，用整条水平常向量也只得 $O(g^2 B^2)$。待检验斜接触能否在各横链弯折间消除大部分横向费用，及高压下连续下折会否过多。
 
 [ManyGaps](proofs/ManyGaps.md) 中多项式系数允许依赖网格，但同一网格须用同一批。若能在全部无跳窗上把未覆盖的局部变化压到 $o(m^\beta)$，总次数立方和有界会给正下密度，允许增长为 $m^\gamma,\ 0<\gamma<1/10$ 时会给多项式下界。目前还不能排除在不同点数或各次换支时出现系数依赖于长路径的许多不同方程。

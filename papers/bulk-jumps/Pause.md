@@ -54,6 +54,8 @@
 
 [MovingSquares](proofs/MovingSquares.md)、[EvenRoutes](proofs/EvenRoutes.md)、[DeepRepair](proofs/DeepRepair.md) 完成增长亏损下的原网修补。关键是圆盘投影带重数筛选、先按模四相同的长排跨断口，再由固定列相消控制短排横移。平方费用不用对数项。deep_repair.py 和 row_repair.py 已通过。
 
+[FiniteProfile](proofs/FiniteProfile.md) 使用固定大亏损门槛，区别于 ThresholdMotion。[InversePopulations](proofs/InversePopulations.md) 在显式非退化带选出兼具两侧幂次的点数，不能假定它们都属于三次幂下界的好集。[PressureChords](proofs/PressureChords.md)、[ResetBands](proofs/ResetBands.md) 证明一次孤立开启后没有再下折不能承担这些点数上的深窗下降，且给出必须覆盖的墙力。反例核查包括取反函数的两种迹以及无跳的抽象分段凹模型。真跳与多次下折尚未分开。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

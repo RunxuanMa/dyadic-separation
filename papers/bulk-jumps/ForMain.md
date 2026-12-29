@@ -4,6 +4,8 @@
 
 ## 新增的固定正孔结果
 
+[PressureChords](proofs/PressureChords.md) 与网格、中央孔无关。在连续下折的同一间距，所有全局最优者的实际非负平衡都能实现左右斜率之间的**整个**反力区间。相减得到有符号平衡，负部由压力比控制。用物理得分减去线性边长费用选取内部支撑点，还能取全部接触、活跃墙严格正的平衡。主线 [FixedBlocks](https://github.com/RunxuanMa/dyadic-separation/blob/bd810de/papers/paths/FixedBlocks.md) 若需使用该结论，仍须在有限接触图和极限受力排之间另作比较。
+
 [ThresholdMotion](proofs/ThresholdMotion.md) 和 [ManyGaps](proofs/ManyGaps.md) 使用一个随孔宽移动的真实分界，不能直接套在近满网。若有其他的变动中心和模估计，后者 §2 的第一次穿越计数不要求中心单调。主线至 dcd7653 的共同截口和饱和时受力排的有限性针对极限数据。要用 LocalPoles 还需要控制真实有限网格上偏离这些数据的运动。
 
 [WeightedKorn §§3–4](proofs/WeightedKorn.md) 的离散速度估计只用空凸小孔之外的固定半径覆盖，也可去掉孔并直接用整个方形和固定的外权 $m$。在用于近满网前，要核对覆盖及 (10) 的点对总误差界。[LocalPoles §1](proofs/LocalPoles.md) 的复对数导数估计完全独立于这些几何条件。它限制低次局部模型在无例外区间可支付的连续损失，允许更换代数根或最优图。
