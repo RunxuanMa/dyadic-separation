@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-[AllExterior](proofs/AllExterior.md) 已付清自应力或高压点上全部固定孔外区域的剩余格功。还要给出孔边有符号功的上界，局部极限的总质量界不能直接支付这一项。
+[AllExterior](proofs/AllExterior.md) 已付清自应力或高压点上全部固定孔外区域的剩余格功。[GrazingPorts](proofs/GrazingPorts.md) 与 [VirialRemainder](proofs/VirialRemainder.md) 用实际切口消去两处水平孔尖以及自应力的四个斜切点。在有体力时还需处理斜切线上逐边趋零的荷载形成的原子。即使完全排除，仍需区分大整链荷载的正则点与精确自应力。
 
 [TipBalance](proofs/TipBalance.md) 已排除 FirstClean 起始段的最短链在两尖承担 $Y/m$ 同阶功。剩下的 $B_y$ 可以很大，$B_x=O(mY)$ 与无跳也相容。还需约束孔尖外整链最小流及其余接触在自由边上的功。若用 (12) 继续向两翼测试，必须保留斜截口力，不能只取竖分量。
 

@@ -319,3 +319,5 @@ g++ -O2 -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all 
 另运行 `python3 papers/bulk-jumps/certificates/wing_budget.py`，检查 [WingBudget §2](../proofs/WingBudget.md) 四类路线的时间、位置和付费转点的取值区间。共 13823 组有理端点。
 
 运行 `python3 papers/bulk-jumps/certificates/tip_balance.py`，检查 [TipBalance (3)–(12)](../proofs/TipBalance.md) 的仿射幂次、两端平均后逐排截断的符号及有理单位步上的功恒等式。共 155920 个带缺步和 330 个满接触的横移样本，不检验全局最优性。
+
+运行 `python3 papers/bulk-jumps/certificates/grazing_ports.py`，核验 [GrazingPorts](../proofs/GrazingPorts.md) 的 6900 组带符号切口、1331 条有理单位步短链及 [VirialRemainder](../proofs/VirialRemainder.md) 的 64 个内外点划分和常数余量。

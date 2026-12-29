@@ -109,6 +109,8 @@
 
 [AllExterior](proofs/AllExterior.md) 先取局部极限再耗尽孔外，扣最短链后全体剩余格功至多 $2\beta+CD$。使用 StressRatio §2 三角形与旋转后的 MarkedWork 消去通过两条穿孔晶线的全部位置，另用两次射线传播将 WingBudget 提升为离孔距离 $\gtrsim D$ 时的点态界。ProjectedMass 和 WingBudget 核验通过。待核算孔边六处有符号功。
 
+[GrazingPorts](proofs/GrazingPorts.md)、[VirialRemainder](proofs/VirialRemainder.md) 在 FirstClean 取点上得到真跳自应力的必需整链最小流 $\sum r_P>.35mB_y$。斜切点的轻载原子是将此限制传到高压正则段时的余项。侧口有符号功、整数步、全局测试、半程费用常数及 ChainCut、TangentCuts、FaceLines 已核。仍需判定高压点上的轻载原子，以及有大整链最小流时正则运动与刚核的区别。
+
 
 ## 2026-12-28 UTC 暂停
 

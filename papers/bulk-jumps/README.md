@@ -60,6 +60,7 @@
 * [两翼位移预算](proofs/WingBudget.md) 进一步限制这批最优者的横移。靠近同一竖墙时可有的两端高度冲突至多 $O(D^2)$。
 * [固定孔尖邻域的实际弯曲功](proofs/TipBalance.md) 在起始段将两尖处全部最短贯穿链的功压到 $o(Y/m)$，并将 $B_x$ 压到 $O(mY)$。仍须区分大上墙力与精确自应力。
 * [全部固定外部的功上界](proofs/AllExterior.md) 从两翼伸到整个开孔外部。两种晶向都穿孔处，剩下晶向的接触功也不给出正的极限。
+* [六个切口](proofs/GrazingPorts.md) 和 [整链最小流下界](proofs/VirialRemainder.md) 在 FirstClean 起始损失 $o(1)$ 后的真跳处给出 $\sum r_P>.35mB_y$（充分小的固定正孔）。高压点若不满足，则必须有斜切线集中，且单条受力边的荷载可趋零。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。
