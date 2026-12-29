@@ -155,6 +155,8 @@ node scripts/test12.mjs
 
 [120 点交错格的隔离半径](papers/square/J120-reflections-zh.md)给出不要求反射后满格的局部唯一性和严格增距结论。逐点偏移可达四分之一格距，也可只检查指定的 78 个小盘。[The integer check](scripts/check_j120_reflections.py) uses all 209 diagonal edges along one reflected path. Packings with neighboring vacant disks can still escape this test.
 
+[有限正方形的点数上界](papers/square/J120-capacity-zh.md)给出 $200/23\le L<400/39$ 时 $N(L)<2L^2/\sqrt3+(1+1/\sqrt3)L+1$，适用于任意单位分离集。[An integer interval certificate](scripts/check_j120_capacity.cpp) gives $T_{120}<0.1053559$ and $T_{121}<0.1048866$. At the full 120-site mesh spacing every packing covers the square within distance $0.1048866$.
+
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 
 [Paper V (English)](papers/jumps/paperV.pdf) · [论文 V（中文）](papers/jumps/paperV-zh.pdf) · [English research note](papers/square/SquareJumps.pdf) · [Chinese research note (PDF)](papers/square/SquareJumps-zh.pdf) · [XeLaTeX](papers/square/SquareJumps-zh.tex) · [Finite proof in Chinese](papers/square/FiniteProof.md) · [Proof scope](VERIFICATION.md#square-jumps)
