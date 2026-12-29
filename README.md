@@ -149,7 +149,9 @@ node scripts/test12.mjs
 
 [相邻空盘](papers/square/J120-neighbors-zh.md)给出进一步的必要条件。在该间距上，得分达到 $4058.86$ 的每个构型，在模板的每种正方形对称像中都须留下两个相邻的半径 $0.28$ 的空盘。[An independent-set exclusion](scripts/check_j120_neighbors.py) allows 42 specified labels to be left completely free, provided the other 78 disks are occupied.
 
-[方形环面上的有限刚性](papers/paths/SquareTorus.md)适用于参数 2、$k\ge11$。在 120 点的完整交错格间距，墙带投影并反射后若满 418 点且有全六度的 Delaunay 三角剖分，就只能是原格。其余满额情形的度数缺陷至多用三条边配对。[Exact checks](scripts/peak_paths/square_torus.py) include the first case $M=19,k=11$. The full endpoint comparison remains open.
+[方形环面上的有限刚性](papers/paths/SquareTorus.md)与[一次换边定理](papers/paths/OneFlip.md)给出参数 2、$k\ge11$ 的两族方形环面最密堆积及唯一性。对普通正方形内的 120 点，在完整交错格间距，墙带投影并反射后若满 418 点就只能是原格。反射后损失更多点的竞争者还有待排除。
+
+[Period and energy checks](scripts/peak_paths/square_torus.py) and [defect bounds](scripts/peak_paths/one_flip.py) apply to the square flat tori of populations $2Mk$ and $Mk$, starting with 418 and 209. The full endpoint comparison for 120 sites in the ordinary square remains open.
 
 ## Jumps for large populations · 大点数下的跳跃与向下折点
 

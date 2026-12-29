@@ -19,7 +19,7 @@ In particular $(M,k)=(19,11)$ gives $N=418$ on the torus and $n=120$ in the orig
    taken modulo $P$. In particular $v^2+h^2=1$.
 2. The total positive degree defect $\sum_z(6-\deg z)_+$ is two or three. The positive and negative defects, counted with multiplicity, admit a pairing by paths of **total** length at most three edges.
 
-The first assertion about equality requires no reflection symmetry, prescribed lattice periods, or initial proximity estimate. The second alternative is kept open. Section 6 gives a necessary condition on competitors in the square and explains the remaining issue for $J(120)$. Compare the asymptotic [reflected capacity theorem](../square/ReflectedCapacity.md).
+The first assertion about equality requires no reflection symmetry, prescribed lattice periods, or initial proximity estimate. The subsequent [one-flip theorem](OneFlip.md) eliminates the second alternative by analyzing the *original* faces at a defect. Section 6 gives a necessary condition on competitors in the square and explains the remaining issue for $J(120)$. Compare the asymptotic [reflected capacity theorem](../square/ReflectedCapacity.md).
 
 ## 1. Two Delaunay estimates
 
