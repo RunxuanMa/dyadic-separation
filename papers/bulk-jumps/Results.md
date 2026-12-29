@@ -94,6 +94,8 @@ $$
 * [ReleaseLayers 定理 1](proofs/ReleaseLayers.md) 给出至少 $k$ 条不同的脱开约束。非整数边长时，若出现四次根或更高阶开启，最大非负自应力图的等式速度空间中必须有一组同时静止且自行跨四墙传力的站点。
 * [ReverseScore (2)、(6)](proofs/ReverseScore.md) 把闭值和右迹分别写成一组凸最小值的最大值。固定右支受力行在起点的任一第二实现都强迫真跳。(7) 量化由此得到的跳幅。
 * [FrozenStress (4)–(5)](proofs/FrozenStress.md) 对固定 $n>4$，给定真实右支的正荷载模式，起点的分层线性系统第一次允许有限费用的层数恰为 $k$，二阶锥费用下确界恰为物理得分损失首项系数。式 (5) 适用于任意有限增距下的实现或带间隙的竞争者，不要求连续选择。
+* [JetBases (2)、(6)、(10)](proofs/JetBases.md) 只用论文 II 的原始输入，压缩后 $dn$ 维、每行一次，至多 $2\binom N{dn}$ 个二阶锥问题及有限代入即得局部系数。给出系数的代数次数界。$N$ 为接触和点墙关联总数，$k\le N-dn$。[ReverseJets (3)](proofs/ReverseJets.md) 独立得到反向凸问题本身的右迹幂次、费用下确界和对偶最大值。
+* [JetRemainder (2)–(3)](proofs/JetRemainder.md) 固定点数、任意深度，扣除跳幅后的非恒定真实右迹为 $a h^\beta+b h^{2\beta}+o(h^{2\beta})$，$b$ 有限。以 $\beta=1/2$ 为例，$-F'_n(s+h)-a/(2\sqrt h)$ 有有限右极限。
 
 ## 同一间距的点数增量
 

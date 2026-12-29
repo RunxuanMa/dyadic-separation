@@ -62,6 +62,8 @@
 
 [ReleaseLayers](proofs/ReleaseLayers.md) 给出真实最优开启每层脱开一行及另一行在过渡阶保持紧的必要条件。[ReverseScore](proofs/ReverseScore.md) 用反向凸最小值分开闭值与右迹，得到第二实现强迫真跳的充分判据。[FrozenStress](proofs/FrozenStress.md) 得到分层线性检验、精确二阶锥系数和有限区间配方。frozen_stress.py 验证 32 组离散方差、12 个实际五点算例和 64 个标量链。下一步要控制模式间隙的累计费用，或用第二实现获得固定正孔中的真跳。仍未决定第一层深窗内的真跳问题。
 
+[ReverseJets](proofs/ReverseJets.md) 通过反向凸问题给出第二份分层荷载费用证明。[JetBases](proofs/JetBases.md) 去掉事先给定右支的要求，证明原系数可用有限凸问题计算，给代数次数界。[JetRemainder](proofs/JetRemainder.md) 在论文 II 上增加 $O(h^{2\beta})$ 误差界及二阶系数的存在性。jet_bases.py 对 16 个十二点基和 10 个高维例子通过精确核验。下一步核对次项选择及取等基的解析延拓，避免把固定网格余项用于跨网格积分。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

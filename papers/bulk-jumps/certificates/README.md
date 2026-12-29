@@ -276,3 +276,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 运行 `python3 papers/bulk-jumps/certificates/threshold_motion.py`，用有理数检查 [ThresholdMotion](../proofs/ThresholdMotion.md) 的 1408 个无量纲前缀和接头算例，以及 [ManyGaps](../proofs/ManyGaps.md) 的 116865 次非单调数列首次穿越。仅作有限算术核对。
 
 运行 `python3 papers/bulk-jumps/certificates/frozen_stress.py`，需要 SymPy。按有理数核对 [ReverseScore (7)](../proofs/ReverseScore.md) 的矩阵估计，用论文 I 五点分支检查 [FrozenStress (5)](../proofs/FrozenStress.md) 有无间隙的情况，另检验 64 个标量链的配方费用与递推首项。
+
+运行 `python3 papers/bulk-jumps/certificates/jet_bases.py`，需要 SymPy。[JetBases §6](../proofs/JetBases.md) 的 16 个十二点基逐个核验首阶、二阶约束、梯度矩阵和正乘子，另核对论文 II 深度 2 到 11 的例子的支撑面、末端梯度及有理数递推。

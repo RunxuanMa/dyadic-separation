@@ -4,6 +4,10 @@
 
 ## 新增的固定正孔结果
 
+**论文 II 可直接复核的进展。** [JetBases 定理 3](proofs/JetBases.md) 把原始系数问题压到 $dn$ 维、每条起点行只用一次，不要求给出右支。对每个 $dn$ 元基反向解两次凸问题再代回原约束。存在性证明在正向赢家中取最大范数，算法在反向最优面上取最小范数。第 5 节给 $a_X^{2^k}$ 的加权 Bézout 上界。[JetRemainder 定理 1](proofs/JetRemainder.md) 给全部深度的右迹二阶展开，不要求最优组非退化。最短复核是先看 JetBases (1)–(2)，再查 JetRemainder (4) 误差界及 (5)–(6) 的定量提升。实际正方形十二点的 16 个取等基和论文 II 高维例子见 jet_bases.py。所有结论都先固定起点和点数。
+
+[ReverseJets 定理 1](proofs/ReverseJets.md) 给反向凸问题本身的系数公式，不预设它来自正向最优支。用于右侧正支持时是 FrozenStress (4) 的第二个证明。
+
 [ReverseScore](proofs/ReverseScore.md) 和 [FrozenStress](proofs/FrozenStress.md) 不需要孔。给定右支任意实际正受力模式 $G$，其在起点的第二个可行实现足以强迫真跳，且有跳幅下界。用同一个 $G$ 在起点解分层平衡 (2)，末层是自应力，上层允许在下一层正受力杆上另加任意二维向量流。最少层数即论文 II 的 $k$，费用 (3) 的下确界即物理损失系数。这个公式在 $k=1$ 时可达。最短复核为 FrozenStress §§2–4，尤其是用闭多面体像处理发散项，再按层次顺序增大分母。若取论文 II 的单位间距系数 $a$，$k\ge1$ 时这里 $A=a\,t_0^{2\beta-1}/n^2$。需要区别保持的受力模式和起点全部约束，后者在 [ReleaseLayers](proofs/ReleaseLayers.md) 中至少丢掉 $k$ 条行。
 
 [DyadicWork](proofs/DyadicWork.md) 适用于论文 II 的任一固定点数真实右迹，扣除跳幅。若物理得分损失为 $A h^\beta+o(h^\beta)$，$\beta<1$，在当前点用同一支上 $zh$ 处的位置测试非负平衡，得到 $1-z^\beta-\beta(1-z)=\sum_p M_p(1-z^p)^2$。对角变化阶 $p=2^j\beta<1$，接触功比例 $M_p=2^{-j-1}$，曲率占比 $p/(1-\beta)$。两种推导分别见 §§2–4。(10) 还给出最高压力层的平方和归一。不能从该式直接推出大点数一致性。

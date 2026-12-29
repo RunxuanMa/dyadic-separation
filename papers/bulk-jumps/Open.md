@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[JetRemainder](proofs/JetRemainder.md) 排除了主幂与两倍主幂之间的所有项。当前不知固定正孔深窗上能否控制其常数和有效邻域。还需研究次项系数的计算，以及 [JetBases](proofs/JetBases.md) 的取等基在实际右支上的保持条件。
+
 [ReverseScore (6)](proofs/ReverseScore.md) 的第二实现若存在，必须在无右延拓的分量内且得分严格更高。尚未在第一层深窗找到这样的实现。[FrozenStress (5)](proofs/FrozenStress.md) 可以换支、容许正受力模式部分脱开，所需的是一组能同时实现的点和墙间隙费用。未知能否对一个固定单位损失给出一致上界。不能只求起点全部行的平衡而漏掉 [ReleaseLayers](proofs/ReleaseLayers.md) 中的脱开。
 
 [StrongPatch](proofs/StrongPatch.md) 的常数允许依赖块内顶点数。实际网格另有 $C\log m$ 物理半径的聚簇和孔边层，不能将其视为固定大小。[DyadicWork](proofs/DyadicWork.md) 有固定点数下的精确曲率份额，未知能否在收缩窗的正比例得分范围内使用。
