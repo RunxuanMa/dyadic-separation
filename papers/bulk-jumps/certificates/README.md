@@ -6,6 +6,8 @@
 
 运行 `python3 papers/bulk-jumps/certificates/oblique_work.py` 可复核 [ClippedPorts](../proofs/ClippedPorts.md) 的两次分部求和及 [OffsetCuts](../proofs/OffsetCuts.md)、[ObliqueWork](../proofs/ObliqueWork.md) 的幂次。50625 组抽象排流中有 68 组即使两侧各排流量相等，截断也使负总功变成正值。另有 990 个有理单位接触区间检验边界功方向。这些小算例不检验全局最优性。
 
+运行 `python3 papers/bulk-jumps/certificates/forced_flow.py` 检查 [OpenRows](../proofs/OpenRows.md) 的转向路径和端口符号、[FlatCuts](../proofs/FlatCuts.md) 的指数多边形顶点及 [ForcedFlow](../proofs/ForcedFlow.md) 的求和。501500 组步数对、36864 组排流组合（含 8676 组正增量）通过，关键二阶费用相对目标的最大指数为 $-13/400$。这些有限检查不替代无穷尺度的证明。
+
 [Valley.lean](../lean/Valley.lean) 是同一构造的有限整数核验。[Slit.lean](../lean/Slit.lean) 给出单边估计、同一截口的合计不等式和递推。在独立的 Lean 4.24.0 测试环境中，这两个文件已分别通过检查。它们不包含几何前提的推导、极限交换或全局最优值的完整论证。当前未改变仓库顶层构建目标。
 
 

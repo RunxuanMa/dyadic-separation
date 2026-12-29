@@ -2,6 +2,10 @@
 
 ## 全局真跳
 
+[ForcedFlow](proofs/ForcedFlow.md) 已使整链流的必要下界适用于第一深窗起始固定正量中除 $o(1)$ 外的全部连续损失。还要区分大整链流的真实平衡和精确自应力。特别要查有无可能随间距频繁交换承压排，使每个正则点都有大最小流而没有一条链必须连续承担整个下降。若使用能量表中的高度范围作测试，要证明它在**实际接触**上也可用。
+
+### 斜切点压力路线的历史缺口（已由 ForcedFlow 在上述起始段闭合）
+
 [ObliqueWork](proofs/ObliqueWork.md) 已把斜切点正功排除到 $B_y\ge m^\nu,\ \nu>2/7$。第一项代价为核心的 $m^{1-\nu-5z/2}$，第二项为临近外层的 $m^{z-\nu+o(1)}$，其中核心高度 $r=m^{-z}$。在现有 $1/6$ 的压力门槛上仍差 $5/42$ 次幂。可尝试只在完整排上的小力部分付截断价格，减少 $ZQ/g$ 和 $ZBA/g$。另需研究有大整链流时能否处于真实正则段。
 
 [ThinCore](proofs/ThinCore.md) 消除了斜切点最内层在定幅截断下的正功。还需处理长短截口之间的换排，特别是横距约为图高平方根的切线两侧。对每个短段重复使用整块的位移总变差会损失段数。即便 [NarrowStress](proofs/NarrowStress.md) 的体力已按短段计入，也要扣去这一重复。
@@ -9,6 +13,8 @@
 [ReachArea](proofs/ReachArea.md) 和 [TiltedArea](proofs/TiltedArea.md) 降低了真实体力的起始费用。还需从倾斜截线传递到接触可换排的地方，特别是孔边以外、有实际体力的弱切向流。即使起始管厚只有一个格距，也不可用该界直接替代整个切点侧口的传力。
 
 [AllExterior](proofs/AllExterior.md) 已付清自应力或高压点上全部固定孔外区域的剩余格功。[GrazingPorts](proofs/GrazingPorts.md) 与 [VirialRemainder](proofs/VirialRemainder.md) 用实际切口消去两处水平孔尖以及自应力的四个斜切点。在有体力时还需处理斜切线上逐边趋零的荷载形成的原子。即使完全排除，仍需区分大整链荷载的正则点与精确自应力。
+
+### 其余压力问题
 
 [TipBalance](proofs/TipBalance.md) 已排除 FirstClean 起始段的最短链在两尖承担 $Y/m$ 同阶功。剩下的 $B_y$ 可以很大，$B_x=O(mY)$ 与无跳也相容。还需约束孔尖外整链最小流及其余接触在自由边上的功。若用 (12) 继续向两翼测试，必须保留斜截口力，不能只取竖分量。
 

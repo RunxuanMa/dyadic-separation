@@ -117,6 +117,8 @@
 
 [ClippedPorts](proofs/ClippedPorts.md) 对全部干净带用两次排流量分部求和，缺口处用负部的单独界。非完整带只付投影并长和整数步数的费用。[OffsetCuts](proofs/OffsetCuts.md) 将法向力局部化到横距 $O(\sqrt r)$ 范围内每一段 $O(r)$ 的短截线。[ObliqueWork](proofs/ObliqueWork.md) 从固定宽度传到高度 $m^{-2/7}$ 的矩形，在 $B_y\ge m^{2/7+\epsilon}$ 的起始正则点去掉 VirialRemainder 的轻载项。指数端点、50625 个排流算例和 990 个有理接触区间已核。仍需降低门槛并区别大整链力正则点和真正自应力。
 
+[OpenRows](proofs/OpenRows.md)、[FlatCuts](proofs/FlatCuts.md)、[ForcedFlow](proofs/ForcedFlow.md) 将门槛降至 $.165<1/6$，正则点必需的大整链流条件已覆盖第一深窗起始固定量的损失（除 $o(1)$）。重点处理了短截力二阶导数的代价、转向排端点费用和局部平方差。不再需要假设逐边轻载的切向流不能集中。仍未分开有大整链流的正则点与真跳。
+
 
 ## 2026-12-28 UTC 暂停
 
