@@ -113,6 +113,8 @@
 
 [ReachArea](proofs/ReachArea.md) 与 [TiltedArea](proofs/TiltedArea.md) 已核对可达体力、经验势管宽和出口的量词。先对同一带权误差求和，按各层最后一次离开低处的行程选投影。在倾斜方向以 $x+y$ 支付净升高，省掉一个小角度。下一步用两向投影约束非格接触，检验更窄的法向截力与累积有符号功。
 
+[NarrowStress](proofs/NarrowStress.md) 的低区同时按两斜轴和法向轴的坏边投影并长计费，Cauchy 后可用 $m^\zeta a^2$ 宽的偏心截段。[ThinCore](proofs/ThinCore.md) 通过 $ma^2 Z=o(Y)$ 配对斜切点内层的几乎全部流量。指数与端点整数符号见 [核验](certificates/thin_core.py)。高压正则点尚余从内层到固定侧口的传递，应把非减截断在两个方向的侧口保持一致。
+
 
 ## 2026-12-28 UTC 暂停
 

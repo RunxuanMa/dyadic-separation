@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[ThinCore](proofs/ThinCore.md) 消除了斜切点最内层在定幅截断下的正功。还需处理长短截口之间的换排，特别是横距约为图高平方根的切线两侧。对每个短段重复使用整块的位移总变差会损失段数。即便 [NarrowStress](proofs/NarrowStress.md) 的体力已按短段计入，也要扣去这一重复。
+
 [ReachArea](proofs/ReachArea.md) 和 [TiltedArea](proofs/TiltedArea.md) 降低了真实体力的起始费用。还需从倾斜截线传递到接触可换排的地方，特别是孔边以外、有实际体力的弱切向流。即使起始管厚只有一个格距，也不可用该界直接替代整个切点侧口的传力。
 
 [AllExterior](proofs/AllExterior.md) 已付清自应力或高压点上全部固定孔外区域的剩余格功。[GrazingPorts](proofs/GrazingPorts.md) 与 [VirialRemainder](proofs/VirialRemainder.md) 用实际切口消去两处水平孔尖以及自应力的四个斜切点。在有体力时还需处理斜切线上逐边趋零的荷载形成的原子。即使完全排除，仍需区分大整链荷载的正则点与精确自应力。

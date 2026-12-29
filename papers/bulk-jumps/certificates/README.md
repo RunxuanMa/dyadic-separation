@@ -2,6 +2,8 @@
 
 在仓库根目录运行 `python3 papers/bulk-jumps/certificates/table.py`。只需 Python 标准库。程序逐格验证高度范围、相邻排锥序、每排平方能量和宽高比，用整数或有理数计算。它检验的是 [TableThreshold 命题 2](../proofs/TableThreshold.md) 的严格下界。
 
+运行 `python3 papers/bulk-jumps/certificates/thin_core.py` 可用有理数重放 [NarrowStress](../proofs/NarrowStress.md) 和 [ThinCore](../proofs/ThinCore.md) 的指数端点，检查两斜向合成及深度计费，并在有理单位步中核对 3044 个可取整的路径端点区间。程序不检验自由边局部极限和全部构型的受力性质。
+
 [Valley.lean](../lean/Valley.lean) 是同一构造的有限整数核验。[Slit.lean](../lean/Slit.lean) 给出单边估计、同一截口的合计不等式和递推。在独立的 Lean 4.24.0 测试环境中，这两个文件已分别通过检查。它们不包含几何前提的推导、极限交换或全局最优值的完整论证。当前未改变仓库顶层构建目标。
 
 
