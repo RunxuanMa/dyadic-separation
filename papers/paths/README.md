@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[远端质量的得分与变高度检验](RemotePrices.md)处理归一化损失 $O(1/k)$ 时的全局竞争者。改变切割高度给出必须付出的分散质量代价，带符号的集中质量按实际共轭位置计分。固定有限行且共轭轨道互不重合并避开各站点时，第二个线性规划精确给出从下方逼近该行分布最大压力的最低损失，精度达到原距离和的 $k^{-2}$ 尺度。附[有理数核验](../../scripts/peak_paths/remote_prices.py)。逼近仍未解决有限网格上的真跳问题。
+
+[Remote mass prices](RemotePrices.md) gives an all-packing bound using shorter pressure tests. At the full pressure of a finite regular row list it also proves a matching limiting price via a linear program that records the two sides of every simultaneous transition.
+
 [逐列取整与精细价格](BandMinima.md)证明在每条物理带中独立选择最低价格的整数位置后，连续两列的步长只能是 $T$ 或 $T+1$，其他列之间至少留出 $ck$ 步的余量。这些取整同时给出参考间距上的可行构型。归一化损失为 $O(1/k)$ 时，真实中位标号只差有界步数，全部列的联合选择数为 $k^{o(1)}$。[整数检查](../../scripts/peak_paths/band_minima.py)包括价格并列的情形。
 
 [Independent diagonal minima](BandMinima.md) proves a fine-scale price bound, including second moments of local offsets, and a two-step rounding rule valid at ties.
