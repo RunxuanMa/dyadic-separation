@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[WingBudget](proofs/WingBudget.md) 给出了位移积分界及近墙冲突上界。横移的积分小不能直接代替按荷载取样的估计，尤其不能排除单个水平排的集中。尚不能删除近墙折返的修正项。
+
 [MovingTest](proofs/MovingTest.md) 给出两个点数之间保留外部缺数的比较式。[WedgeTransfer](proofs/WedgeTransfer.md) 已在较大孔上恢复有余距的实际外网。[FirstClean](proofs/FirstClean.md) 用共同偏移和截断总和排除了每个网格上除 $o(m^2)$ 个外的点数在起始高压点出现任意固定外部缺陷。此结论也适用于起始真跳点的自应力。需要在这两类平衡的共同限制之外找到区分条件。
 
 [HexPins](proofs/HexPins.md) 的整数障碍可能是三色网络。[NoShortcut](proofs/NoShortcut.md) 排除全平面净缺一点时的两锚路径，[NoTripod](proofs/NoTripod.md) 又排除了任意单一符号的三臂叠加。还需处理两种相反分叉的相互抵消、贴墙缺陷和任意净缺口的无限尾。禁止把有限改动的净缺口上界直接用于无限尾。
