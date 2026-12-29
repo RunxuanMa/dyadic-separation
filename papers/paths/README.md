@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[配对压力修正](CorrectionProfiles.md)把所有中心上归一化的配对修正，统一逼近为同一张有限函数表中的成员。当修正有固定正下界时，除总长 $o(1/\log k)$ 的损失外，最优者的所有长于 $C/k$ 的高度事件都能按固定有限表计价，压力误差 $k^{o(1)}/N$。还给出任意换支下的严格竞争比较。[有理数核验](../../scripts/peak_paths/correction_profiles.py)
+
+[The price of pairing](CorrectionProfiles.md) gives a uniform modulus for the normalized correction and an exact partial-test formula where it is bounded away from zero. It also freezes the ordinary costs of the longer events on both optimal traces outside a small loss cover.
+
 [配对割的稀疏化](SparsePairs.md)给每个固定中心组合保留实际配对，用 $k^{o(1)}$ 个凸二次式的下包络一致逼近压力，误差 $o(1/k)$。若配对影响显著，每个最小割的绝大部分质量都在显式列出的少数整数对上。[整数核验](../../scripts/peak_paths/sparse_pairs.py)包括 251 个指定计分位置。跨中心换支的总数仍需控制。
 
 [Sparse paired cuts](SparsePairs.md) gives a uniform approximation to the physically paired pressure with subpower complexity per tuple and error $o(1/k)$. It preserves the signed charges of a compressed test exactly and controls the order error by prefix sums. The resulting price comparison covers both traces.
