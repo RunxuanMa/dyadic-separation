@@ -284,3 +284,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [oblique_disks.py](oblique_disks.py) 展开 [ObliqueDisks (9)](../proofs/ObliqueDisks.md) 的附加费用，核对斜条面积和例外排的幂次。用 5148 份带平移的非减短表及调和和数值界，逐个检查换回分母和 (3) 的不等式。
 
 [ordered_disks.py](ordered_disks.py) 比较 [OrderedDisks](../proofs/OrderedDisks.md) 中补偿递推与直接枚举的 3125 组事件，检查截断后恢复的 9360 个端点不等式和 (14) 的幂次。
+
+[square_tail.py](square_tail.py) 用原始的入、出斜向差逐排核对 [SquareTail (5)](../proofs/SquareTail.md)。共 6295336 个离散路径，其中 501172 个一次矩导数为负，2404 个二次矩导数小于 $-e$，均满足两条带费用的不等式。程序只验路径代数和指数门槛，取样极限用解析证明。

@@ -74,6 +74,8 @@
 
 [OrderedDisks](proofs/OrderedDisks.md) 用有序坏段的距离递推建立横向小斜率的高度补偿。在选排上先截断真实位移，再把被截部分加回，这样穿盘也不丢功。核过非格接触的最近排、两表端点和幂次。仍需去除 (1) 的条件，并把这个结论用回上墙压力。
 
+[SquareTail](proofs/SquareTail.md)、[StackLimit](proofs/StackLimit.md)、[WingPackets](proofs/WingPackets.md) 已把双侧横移变化时的横边功问题化到零比例列上的竖力传递。关键是同时按均匀列和实际竖力取样，不能把宏观分布无原子换成离散一致可积。下一步研究这些稀疏斜压力是否真正转向并供给横力。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
