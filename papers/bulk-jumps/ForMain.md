@@ -10,6 +10,8 @@
 
 正方形内，单位分离、边长 $\ell$ 的任意构型，有限删除深度 $k=O((1+\ell)^{3/2})$。若靠近固定有限个方向的总角误差为 $O(\ell)$，包括固定孔有界亏损深窗，则 $k=O(1+\ell)$。只需核对 [NestedFaces §2](proofs/NestedFaces.md) 同一面内的倒推及 [FaceDepth (4)–(6)](proofs/FaceDepth.md) 的子面边长计数。与 $k\le n-1$ 取小。未断言任何深度能在正方形的全局最优支上实现。
 
+针对固定正孔的第一深窗，[SupportBand (2)–(5)](proofs/SupportBand.md) 在一个点数集上同时选择所有 $m^{r_0}\le q\le m^{r_1}$ 的全局支撑点，$.165<r_0<r_1<1/6$。[PrescribedLoad](proofs/PrescribedLoad.md) 此时有指定压力的严格正真实平衡，$B_y\asymp q$，$B_{\rm path}\asymp mq$。支撑位置可相同，选点既可是真跳也可是连续下折。尚未分离两者。
+
 [ReverseJets 定理 1](proofs/ReverseJets.md) 给反向凸问题本身的系数公式，不预设它来自正向最优支。用于右侧正支持时是 FrozenStress (4) 的第二个证明。
 
 [SecondSelection (3)](proofs/SecondSelection.md) 给平方根点的线性次项，允许多组甚至连续的首项赢家。需取下确界。[SecondBases (5)](proofs/SecondBases.md) 将这个下确界化成有限个凸问题和线性删除检验。新版 jet_bases.py 只从起点和取等行求出十二点所有 16 个得分次项，复现两个镜像赢家。

@@ -73,6 +73,7 @@
 * [跨排竖力或贯穿链荷载集中](proofs/RowRelay.md) 用 [单调段与排时钟](proofs/RunClocks.md) 允许每一路扣去整排增高。若仍有增高的底顶路径不足固定比例，最小流超过 $5B_y$（指定网格上 $128 B_y$）的贯穿链必须有大量超额荷载。真实高压平衡无需孔边延拓条件。
 * [按得分尺度计连续损失](proofs/ScoreScales.md) 把两侧全局最优者同时代入中间的真实平衡。[扣去水平贯穿流](proofs/HorizontalRemoval.md) 后，一次达到校正增高判据的正则得分长度至多 $g h/(2\tau)$，允许任意多次连续折点和换支。
 * [开启深度](proofs/FaceDepth.md) 把[论文 II 的逐层删除](proofs/NestedFaces.md)定位到嵌套凸面。第一深窗有界亏损的有限深度至多 $O(m)$，无需预设全部接触落在参考格上。
+* [预先指定压力](proofs/SupportBand.md) 在同一批点数上同时恢复整段斜率的支撑构型。对[支撑处的实际平衡](proofs/PrescribedLoad.md)，上墙力与预定斜率同阶，最短贯穿链流再乘一个 $m$。在固定外部区，连续三次由支撑边通往背面的缺口点路只有 $O(q^2)$ 条（按点数计长度）。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。
