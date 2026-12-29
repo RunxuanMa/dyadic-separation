@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[配对修正的全部极限](LimitProfiles.md)在每组中心上保留空档之间能实际配对的关系。沿子列把修正放大 $k$ 倍后，整个费用盒上都得到有限分段线性公式，其系数属于由物理极小点坐标和 $\sqrt3$ 生成的零维域。[整数核验](../../scripts/peak_paths/limit_profiles.py)
+
+[Limiting paired profiles](LimitProfiles.md) keep the incidences between short and long gaps in the pooled program. Every limiting correction has a finite formula with coefficients in a field of Hausdorff dimension zero. The number of pieces can depend on the extraction.
+
 [高度事件的算术筛选](HeightSieve.md)把时间窗口长按墙距取余，得到 $12k/D+O_D(1/k)$。用物理极小点的零维性筛去至多 $Y^{o(1)}$ 条参数不超过 $Y$ 的普通本原轨道后，两端事件在所有充分大项上相隔至少 $c_D/k$。普通表和墙表在共同的高度邻域内对每个固定分配律都是仿射的。[精确核验](../../scripts/peak_paths/height_sieve.py)
 
 [Height sieve](HeightSieve.md) uses the small set of rational points near physical coordinate sums to separate the two ends of the time window. A positive proportion of the seeds retain both this separation and the total loss of ExtraRows.
