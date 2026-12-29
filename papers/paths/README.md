@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[全配对压力比较](AllPairs.md)去掉下述全部回返与间隔假设。在小损失带，排除总长 $k^{-1/2+o(1)}$ 的损失后，两条迹所需的间距总长至多 $k^{-17/2+o(1)}$。另对实得分附近的所有候选表，排除总长 $o(1/\log k)$ 的损失后，最大压力至多高出 $k^{-2+o(1)}$。仍可能有更快的连续下降。[整数核验](../../scripts/peak_paths/all_pairs.py)
+
+[The full paired comparison](AllPairs.md) gives the $O(W/N)$ interpolation error without a return condition or a support bound on the two minimizing tests. It uses synchronized representatives for all the classes given by finite return closure. The exceptional pressure intervals have total length at most $k^{-3/2+o(1)}$.
+
 [互逆尺度回返的有限闭包](ReturnClosure.md)证明，反复补入整数间隔和角度间隔同时容许的中间位置，只需有限多类。每次分割尺度，两边各自都减少初始位置的等价类数。在分界上用两个坐标消除 Pell 回返的歧义。[整数核验](../../scripts/peak_paths/return_closure.py)
 
 [Finite return closure](ReturnClosure.md) bounds an iteration of reciprocal interval tests after extraction. It allows new positions to create further gaps and does not assume a uniform bound on the implied constants through the iteration.
