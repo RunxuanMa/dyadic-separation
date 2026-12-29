@@ -2,11 +2,11 @@
 
 ## 全局真跳
 
-[MovingTest](proofs/MovingTest.md) 给出两个点数之间保留外部缺数的比较式。[WedgeTransfer](proofs/WedgeTransfer.md) 已在较大孔上恢复有余距的实际外网。还需将逐点数比较用于连续损失。
+[MovingTest](proofs/MovingTest.md) 给出两个点数之间保留外部缺数的比较式。[WedgeTransfer](proofs/WedgeTransfer.md) 已在较大孔上恢复有余距的实际外网。[FirstClean](proofs/FirstClean.md) 用共同偏移和截断总和排除了每个网格上除 $o(m^2)$ 个外的点数在起始高压点出现任意固定外部缺陷。此结论也适用于起始真跳点的自应力。需要在这两类平衡的共同限制之外找到区分条件。
 
 [HexPins](proofs/HexPins.md) 的整数障碍可能是三色网络。[NoShortcut](proofs/NoShortcut.md) 排除全平面净缺一点时的两锚路径，[NoTripod](proofs/NoTripod.md) 又排除了任意单一符号的三臂叠加。还需处理两种相反分叉的相互抵消、贴墙缺陷和任意净缺口的无限尾。禁止把有限改动的净缺口上界直接用于无限尾。
 
-[ChainCut](proofs/ChainCut.md)、[HeavyChains](proofs/HeavyChains.md) 和 [ExcessChains](proofs/ExcessChains.md) 消除了单条剩余边远大于上墙力的可能。若要用常数二付全体横功，需要排除通向孔外重载偏转的有界多条链产生正量超额。特别要检验这些缺陷的无限格极限能否在重载边上偏转而仍符合全局最优性。即使消除此项，整链最小流与缺陷内的有符号功仍未付清。
+[ChainCut](proofs/ChainCut.md)、[HeavyChains](proofs/HeavyChains.md) 和 [ExcessChains](proofs/ExcessChains.md) 消除了单条剩余边远大于上墙力的可能。FirstClean 推论 2 的取点已经排除通向孔外重载偏转的超额。一般能量和一般点数下仍需检验这些缺陷。整链最小流与自由边内的有符号功仍未付清。
 
 [InnerArc](proofs/InnerArc.md) 和 [ArcTransfer](proofs/ArcTransfer.md) 在真实最优者上同时使用刚核的凸面边、有限翻转和实际压力。需要确定向内传递的弧能覆盖哪些大弯折。中断传递的缺边对两侧各要大力，仍可借助远处的接触传入。目前允许整片区域保持角度交错。
 
