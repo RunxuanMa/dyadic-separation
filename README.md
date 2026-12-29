@@ -149,6 +149,8 @@ node scripts/test12.mjs
 
 [相邻空盘](papers/square/J120-neighbors-zh.md)给出进一步的必要条件。在该间距上，得分达到 $4058.86$ 的每个构型，在模板的每种正方形对称像中都须留下两个相邻的半径 $0.28$ 的空盘。[An independent-set exclusion](scripts/check_j120_neighbors.py) allows 42 specified labels to be left completely free, provided the other 78 disks are occupied.
 
+[五度内点与覆盖半径间隙](papers/square/J120-cones-zh.md)证明在 $t\ge(\sqrt{482}/209)\sqrt{1-2\cdot10^{-7}}$ 时，把正方形放大到边长 $9.519696$，覆盖半径在 $[.578,.60]$ 的构型不存在。更小覆盖半径给出完整交错格的定量匹配。[The cone and boundary tests](scripts/check_j120_cones.py) and [the energy certificate](scripts/check_j120_chart.py) with [integer data](scripts/j120_chart.b85) exclude a jump caused by these packings just below the grid spacing. Larger holes remain open.
+
 [空圆、墙上转向和三角网](papers/square/J120-disk-zh.md)证明放大 $9.643434$ 倍后，单位分离且原得分至少 $4055.922$ 的 120 点必须有覆盖半径大于 $.5955$，并给出靠墙与内部的分项限制。[Boundary words](scripts/check_j120_wall_words.py) recover a triangular disk under small covering radii. An [integer certificate](scripts/check_j120_disk.py) with [Gram data](scripts/j120_disk.b85) bounds its score without assuming proximity to ideal sites.
 
 [四条墙链的精确开口代价](papers/square/J120-pinwheel-zh.md)给出 $L=8+\sqrt3$ 处的一个局部最优者。倒间距减少 $\epsilon$ 时，邻域最优得分损失为 $K\sqrt\epsilon+O(\epsilon)$，$169.16367970<K<169.16367972$。[An integer certificate](scripts/check_j120_pinwheel.py) with [position and dual data](scripts/j120_pinwheel.json) verifies the unique leading motion and a strict path through $\epsilon=.00022$. Global optimality at this spacing is open.
