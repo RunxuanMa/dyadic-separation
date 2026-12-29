@@ -282,3 +282,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [cyclic_cone.py](cyclic_cone.py) 用循环字串的全部起点直接累计每个格点的系数，在长一至六十四的 2144 个例子上检查 [CyclicCone (1)](../proofs/CyclicCone.md) 与 (4) 的位置。另以有理数核对 [SmoothedWork (11)](../proofs/SmoothedWork.md) 和路径截断的指数。
 
 [oblique_disks.py](oblique_disks.py) 展开 [ObliqueDisks (9)](../proofs/ObliqueDisks.md) 的附加费用，核对斜条面积和例外排的幂次。用 5148 份带平移的非减短表及调和和数值界，逐个检查换回分母和 (3) 的不等式。
+
+[ordered_disks.py](ordered_disks.py) 比较 [OrderedDisks](../proofs/OrderedDisks.md) 中补偿递推与直接枚举的 3125 组事件，检查截断后恢复的 9360 个端点不等式和 (14) 的幂次。

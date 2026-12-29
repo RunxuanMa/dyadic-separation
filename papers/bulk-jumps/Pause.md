@@ -72,6 +72,8 @@
 
 已处理任意例外盘的归一版本，见 [ObliqueDisks](proofs/ObliqueDisks.md)。关键是用所有选排子族的 (9) 依整链实际弯折分组，按共同截口积分才把分母恢复到同一段。待解决局部缺陷集中、孔边更小尺度及与损失的连接。
 
+[OrderedDisks](proofs/OrderedDisks.md) 用有序坏段的距离递推建立横向小斜率的高度补偿。在选排上先截断真实位移，再把被截部分加回，这样穿盘也不丢功。核过非格接触的最近排、两表端点和幂次。仍需去除 (1) 的条件，并把这个结论用回上墙压力。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

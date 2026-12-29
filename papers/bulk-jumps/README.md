@@ -43,6 +43,7 @@
 * [得分上限下的反向最大方形](proofs/ScoreCapacity.md)只用接触和墙图。[深窗积分](proofs/CapacityIntegral.md)将第一层几乎全部对数损失归到真跳和新出现的图。[支撑图](proofs/SupportGraphs.md)给出一次更早实现强迫真跳的判据。
 * [循环移位的锥比较](proofs/CyclicCone.md)把转向误差化到局部横移增量。[斜切点的平均高度测试](proofs/SmoothedWork.md)在完整工作矩形中消去全部高压例外排，控制每条路径按 $g$ 截断后的总功。
 * [缺陷附近的弯折](proofs/ObliqueDisks.md)容许全体高分最优者的例外盘。路径若在临界尺度用到大量弯折，弯折必须集中到盘附近两组短斜条。
+* [按顺序检查缺陷](proofs/OrderedDisks.md)给出一个能控制盘内弯折的判据。例外盘若不能在法向排成足够长的链，则全部切向路径按 $g$ 截断后的平方功之和为低阶。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。
