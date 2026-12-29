@@ -288,3 +288,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [square_tail.py](square_tail.py) 用原始的入、出斜向差逐排核对 [SquareTail (5)](../proofs/SquareTail.md)。共 6295336 个离散路径，其中 501172 个一次矩导数为负，2404 个二次矩导数小于 $-e$，均满足两条带费用的不等式。程序只验路径代数和指数门槛，取样极限用解析证明。
 
 [atomic_gap.py](atomic_gap.py) 按固定上行步数的最小代价检查 [AtomicGap (3)](../proofs/AtomicGap.md) 的 23118 个全平面和 4096 个半平面短路径，另以有理数直接检查 (4) 的 8550 条接触。
+
+[loaded_gap.py](loaded_gap.py) 对 [LoadedGap](../proofs/LoadedGap.md) 的三个角度使用 $\mathbb Q(\sqrt3)$ 坐标。各取 281 点，验全部 39340 个点对和带外相邻边、平衡及每点的受力方向。另由直射线及局部半平面正组合逐项传播速度界，三次均用 13 轮得到全部为零。
