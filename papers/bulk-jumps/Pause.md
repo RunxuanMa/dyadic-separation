@@ -50,6 +50,8 @@
 
 [ThresholdMotion](proofs/ThresholdMotion.md) 已将两接头移到源孔和目标孔支撑值的较小者以内，得到真实门槛的双向模估计。[ManyGaps](proofs/ManyGaps.md) 在一段固定正孔上跨点数排除低次间隙方程族独力支付全部损失。只读核对主线至 dcd7653，主线通过真实接触乘子选共同截口，研究极限压力饱和时受力排和阶梯形的有限性。下一缺口是有限网实际可动方程的复杂度，以及局部间隙未被控制时的真实压力。不把极限有限性当作有限网公式。
 
+[InversePressure](proofs/InversePressure.md) 把真实压力二阶式按累计得分损失积分。[TransverseFlow](proofs/TransverseFlow.md) 把判据改写成不需速度的有符号向量流。无跳且下折不多时，占大部分损失的高压位置必须同时具有很小的受力转角和很高的最小横向费用。未获得费用或压力回升的无条件上界。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

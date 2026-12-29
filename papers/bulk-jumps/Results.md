@@ -83,6 +83,7 @@ $$
 
 * [ThresholdMotion (2)](proofs/ThresholdMotion.md) 在 $c_0\le mg\le.51$ 给门槛的有限比较 $|e_n-e_j|\le C(m^{-1/10}+\sqrt{|n-j|}/m)$，$e_n$ 用真实闭亏损不超过 $m^\beta/2$ 的能量上确界定义，$0<\beta\le.001$。它允许取一条固定正孔带，临界能量覆盖 $[1.29584,1.29597]$，原孔不趋零。
 * 在上述带上，给定任意共同的复多项式族，$1+\sum d_P^3\le L\le c m^{1/10}$，至少 $c'm^2/L$ 个不同点数的开窗内，实际跳幅除以 $n$ 加上未被控制的局部间隙的加权变化乘固定常数，至少为 $c''m^\beta$。见 [ManyGaps (1)](proofs/ManyGaps.md)。无条件下界针对两项之和。
+* [InversePressure (6)](proofs/InversePressure.md) 给出开窗内 $T\ge a$ 部分的连续损失除以 $n$ 至多 $(1+O(m^{-3}))\sqrt{2(1+J_I+K_I)h/a}$。$T$ 是以物理得分损失为坐标的反压力导数，含全部实际受力转角的平方和。也可按截断后的压力回升量计费。[TransverseFlow (3)](proofs/TransverseFlow.md) 以静态向量流给出 $T$ 的精确倒数公式。未控制 $T$ 很小的部分。
 
 ## 同一间距的点数增量
 
