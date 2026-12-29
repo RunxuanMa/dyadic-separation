@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[ObliqueWork](proofs/ObliqueWork.md) 已把斜切点正功排除到 $B_y\ge m^\nu,\ \nu>2/7$。第一项代价为核心的 $m^{1-\nu-5z/2}$，第二项为临近外层的 $m^{z-\nu+o(1)}$，其中核心高度 $r=m^{-z}$。在现有 $1/6$ 的压力门槛上仍差 $5/42$ 次幂。可尝试只在完整排上的小力部分付截断价格，减少 $ZQ/g$ 和 $ZBA/g$。另需研究有大整链流时能否处于真实正则段。
+
 [ThinCore](proofs/ThinCore.md) 消除了斜切点最内层在定幅截断下的正功。还需处理长短截口之间的换排，特别是横距约为图高平方根的切线两侧。对每个短段重复使用整块的位移总变差会损失段数。即便 [NarrowStress](proofs/NarrowStress.md) 的体力已按短段计入，也要扣去这一重复。
 
 [ReachArea](proofs/ReachArea.md) 和 [TiltedArea](proofs/TiltedArea.md) 降低了真实体力的起始费用。还需从倾斜截线传递到接触可换排的地方，特别是孔边以外、有实际体力的弱切向流。即使起始管厚只有一个格距，也不可用该界直接替代整个切点侧口的传力。

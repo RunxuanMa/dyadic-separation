@@ -115,6 +115,8 @@
 
 [NarrowStress](proofs/NarrowStress.md) 的低区同时按两斜轴和法向轴的坏边投影并长计费，Cauchy 后可用 $m^\zeta a^2$ 宽的偏心截段。[ThinCore](proofs/ThinCore.md) 通过 $ma^2 Z=o(Y)$ 配对斜切点内层的几乎全部流量。指数与端点整数符号见 [核验](certificates/thin_core.py)。高压正则点尚余从内层到固定侧口的传递，应把非减截断在两个方向的侧口保持一致。
 
+[ClippedPorts](proofs/ClippedPorts.md) 对全部干净带用两次排流量分部求和，缺口处用负部的单独界。非完整带只付投影并长和整数步数的费用。[OffsetCuts](proofs/OffsetCuts.md) 将法向力局部化到横距 $O(\sqrt r)$ 范围内每一段 $O(r)$ 的短截线。[ObliqueWork](proofs/ObliqueWork.md) 从固定宽度传到高度 $m^{-2/7}$ 的矩形，在 $B_y\ge m^{2/7+\epsilon}$ 的起始正则点去掉 VirialRemainder 的轻载项。指数端点、50625 个排流算例和 990 个有理接触区间已核。仍需降低门槛并区别大整链力正则点和真正自应力。
+
 
 ## 2026-12-28 UTC 暂停
 

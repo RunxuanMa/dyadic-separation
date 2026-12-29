@@ -63,6 +63,7 @@
 * [六个切口](proofs/GrazingPorts.md) 和 [整链最小流下界](proofs/VirialRemainder.md) 在 FirstClean 起始损失 $o(1)$ 后的真跳处给出 $\sum r_P>.35mB_y$（充分小的固定正孔）。高压点若不满足，则必须有斜切线集中，且单条受力边的荷载可趋零。
 * [自由边可达面积](proofs/ReachArea.md) 把测力弧上带体力的管厚估计推进到一个格距。[两方向截力](proofs/TiltedArea.md) 给六个切点的起始横截线，体力费用降到 $O(M(a^3+d/(ma)))$。
 * [短截线压力](proofs/NarrowStress.md) 与 [薄矩形配对](proofs/ThinCore.md) 对斜切点上真实得分平衡的全部切向流量成立。横半径 $m^{-9/50}$、纵半径与其平方同阶的内层，除去总量 $o(Y)$ 的流后，各路径的切向位移右端都不超过左端。
+* [换排与截断](proofs/ClippedPorts.md)、[各横位置的法向力](proofs/OffsetCuts.md)、[斜切点的功](proofs/ObliqueWork.md) 在上墙力至少 $m^{2/7+\epsilon}$ 的起始高压正则点排除了四个斜切点的正功。即使许多逐渐减小的荷载在极限形成原子，也有 $\sum r_P>.35mB_y$。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。
