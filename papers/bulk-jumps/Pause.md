@@ -24,6 +24,8 @@
 
 [RecordWork](proofs/RecordWork.md) 与 [LevelWork](proofs/LevelWork.md) 已给出四个斜切点处除少数标号线外的切向功界。在两类斜线坐标上对每个高度用指定起点的前后极值，再把两套测试取交并。这个办法避免被排内其他峰遮住。余下三类例外为两向遇盘斜条、排横移最大函数过大的高度及更小尺度的区域。少量标号线不能直接作为小荷载处理。
 
+[MarkedWork](proofs/MarkedWork.md) 在完整接触排同时改写两投影，给出保留每个标号的精确延拓和其余接触的水平测试功非负性。[WallThreshold](proofs/WallThreshold.md) 将实际压力中 $Y$ 的系数降到 $m^{1+\epsilon}$，无跳时首单位的上墙力门槛升至 $m^{1/6-\eta}$。主线只读核对至 8b832ff，仍在做近满网的价格和极限压力。继续研究例外线，尤其是许多中途断开的排能否汇集足量反力。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。

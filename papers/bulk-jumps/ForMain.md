@@ -4,11 +4,13 @@
 
 ## 新增的固定正孔结果
 
-最值得交叉核对的是 [FirstUnit](proofs/FirstUnit.md)。在固定正孔、$c_0\le mg\le.51$ 时，包括充分大的正 Pell 网格，对整带除 $o(m^2)$ 个点数外的每个点数，若第一层所取开窗无跳，首单位归一化下降中 $1-o(1)$ 必须发生在 $B_y>m^{1/18-\eta}$ 时，$\eta>0$ 任意固定且小。可先核对 [ShiftWindow](proofs/ShiftWindow.md) 的固定偏移求和，再核对 [SmallCuts](proofs/SmallCuts.md)、[GapSquares](proofs/GapSquares.md) 和 [BrokenPorts](proofs/BrokenPorts.md)。前者提供接近 $7/6$ 的压力门槛，后三项使有界上墙力下的指数降至 $37/32$。尚不能推出有真跳的点数下界。
+最值得交叉核对的是 [WallThreshold](proofs/WallThreshold.md) 及其前身 [FirstUnit](proofs/FirstUnit.md)。在固定正孔、$c_0\le mg\le.51$ 时，包括充分大的正 Pell 网格，对整带除 $o(m^2)$ 个点数外的每个点数，若第一层所取开窗无跳，首单位归一化下降中 $1-o(1)$ 必须发生在 $B_y>m^{1/6-\eta}$ 时，$\eta>0$ 任意固定且小。可先核对 [ShiftWindow](proofs/ShiftWindow.md) 的固定偏移求和，再核对 [SmallCuts](proofs/SmallCuts.md)、[GapSquares](proofs/GapSquares.md) 和 [BrokenPorts](proofs/BrokenPorts.md)。前者提供接近 $7/6$ 的压力门槛，后三项使有界上墙力下的指数降至 $37/32$。尚不能推出有真跳的点数下界。
 
 [TangentCuts](proofs/TangentCuts.md) 适合核对四个斜切点的受力。在距切点常数倍 $m^{-1/4}$ 内，有界亏损下的法向截力至多 $C(Mm^{-1/2}+Y m^{-5/4}\log(2m))$。以局部截力代替全域横向压力需用 $q<D$，此处不可令孔面积同时趋零。
 
 [LevelWork §§2–4](proofs/LevelWork.md) 的排内高低值同时分离可以独立核对。对每个高度，向右、向左的两个投影表各取指定起点前的最小值和其后的最大值。测试的交并仍保留锥序，横差仍由原来两个投影的横差控制，不乘起点数。使用时须保证相反要求的格位在偏序下不冲突，并保留遇盘区域。
+
+[MarkedWork §§2–3](proofs/MarkedWork.md) 提供了一个局部用法。只对横向接触完整的排把两投影换成同一高度，费用受横移平均值的总变差和格邻平方差控制。式 (6) 用一次有限最大最小运算就能在所有这些排精确恢复原高度，在其余排保留接触功符号。这样 [BrokenPorts (2)](proofs/BrokenPorts.md) 中的 $(UA)^{1/2}$ 可以删去，给出 $m^{1+\epsilon}$ 的上墙力系数。
 
 正错配 $g=m-\alpha k\asymp1/m$，$\sigma=m-1/t\asymp m^{-2}$。最适合核对刚核的是 [FacePressure](proofs/FacePressure.md)。在有界亏损的全局最优者上，任一非负自应力满足 $B_x\le C m\log^{3/4}(2m) B_y$，两个孔尖固定邻域内的逐横截线竖力至多 $C B_x/m^2$。这里用正荷载图中心面的空横弦。含体力时应改看 [VerticalCone](proofs/VerticalCone.md) 和 [PortPressure](proofs/PortPressure.md)。在 $d\le\ell^{\epsilon_*}$ 的整个范围内，[GrowingFace (10)](proofs/GrowingFace.md) 给每个非负自应力 $B_x\le C_\eta m^{1+\eta}d^3B_y$。同文 (1) 适用于一般平衡，需保留起始带平均竖力。
 

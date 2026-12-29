@@ -252,3 +252,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [tangent_cuts.py](tangent_cuts.py) 以有理数检查 [TangentCuts](../proofs/TangentCuts.md) 的双尺度求和及 6000 组传递不等式。另在允许重复经过同盘的离散行程模型中核对 7428 条净上升路径的覆盖计算。实际切点的几何、荷载和覆盖证明见正文。
 
 [level_work.py](level_work.py) 穷举七格三值序列和三阶三角区的独立二值投影表、起点子集，分别作 91854 项行内检查和 29982 组交并检查。还核对 [RecordWork](../proofs/RecordWork.md) 的 15876 组过渡权不等式、13122 组差分恒等式及 [LevelWork](../proofs/LevelWork.md) 的幂次。程序不对连续几何假设或全局最优性作判定。
+
+[marked_work.py](marked_work.py) 在 10315 组二值投影与标记组合、9000 组含负值和并列的整数表上核对 [MarkedWork (6)–(8)](../proofs/MarkedWork.md) 的精确延拓。另核对 5001 个有理接触方向和 [WallThreshold](../proofs/WallThreshold.md) 的有理指数。执行命令为 `python3 -I papers/bulk-jumps/certificates/marked_work.py`。
