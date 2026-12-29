@@ -59,7 +59,11 @@ $$
 $$
 If $A\le\pi/4$ the numerator is at least $\cos A$, so $|T|\ge1/2$. Otherwise $\sin B\sin C\ge\sin A\sin(2A)$ by minimizing with $B+C$ fixed and $A\le B\le C$. The chord bound on $[\pi/2,2\pi/3]$ for $\sin(2A)$ even gives twice the required slope.
 
-Finally let $C=\pi/2+u$, $0<u\le\pi/6$. Then $B\le\pi/4$ and $y\le2$ by the circumradius condition. Also
+Finally let $C=\pi/2+u$, $0<u\le\pi/6$. Here $A<\pi/4$, so $x<2$. If $y\ge2$, the circumradius bound forces $B\ge\pi/4$ and hence $C\le7\pi/12$. Then $H_T=\tau(y)-\tau(z)\le0$ and
+$$
+ D_T\ge\tfrac{\sqrt2}2\sin(7\pi/12)-\alpha/2=1/4.
+$$
+This suffices for both inequalities since $3\kappa<1/4$ and $\beta_T\le1$. In the remaining case $y<2$ we have
 $$
  z=x+y+2\sqrt{xy}\sin u\ge2+2\sin u,\quad H_T\le-2\sin u,\quad
  |T|=\tfrac12\sqrt{xy}\cos u.

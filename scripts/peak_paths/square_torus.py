@@ -30,6 +30,7 @@ def check():
             assert n >= 16*(F(1, 2)+2*cmax*tt)**2
         count += 1
     assert amin**2 > 32*cmax**2
+    assert 3*cmax < F(1, 4)  # Obtuse triangle with two long sides
     assert 1/(4*cmin) < F('3.74')
     assert (3*F('3.74'))**2 < 418
     print("angle and edge inequalities at", count, "ordered triples")
