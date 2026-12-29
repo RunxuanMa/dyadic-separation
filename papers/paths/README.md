@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[低区间上的旋转](LowRotation.md)把各行及其费用放在与位置无关的圆周上。常规压力在位置变量上分片仿射。所有有限代价位置都有共同的局部凸方向，在最低代价的两组位置处还可独立移动两组。文中给出远位编码移动的代价。[精确核验](../../scripts/peak_paths/low_rotation.py)
+
+[Rotation on the low intervals](LowRotation.md) makes the row table independent of the sites. The joint maximum has a vertex with doubled coordinates in $\mathbb Z[\sqrt3]$. Coded placements miss these vertices and admit explicit local motions of convexity.
+
 [移动配对](MovingPairs.md)用互为倒数尺度的两段整数位置同时列举配对，去掉下述两项算术限制。对支撑有界、外围量为 $O(1/k)$ 的测试，实际压力插值误差为 $O(W/N)$ 加上次序误差。对所有有限分布，允许按精度细分时，每个压力区间长 $o(1/k)$，闭值和严格右迹都适用。尚不能排除连续损失。[整数核验](../../scripts/peak_paths/moving_pairs.py)
 
 [Moving pairs](MovingPairs.md) removes both return restrictions at accuracy $\epsilon/k$ for every fixed $\epsilon>0$. The argument keeps $O(W/N)$ accuracy for bounded sparse tests with small exterior mass. The three lists are identified even at narrow intervals by transporting one representative and all its relevant lattice differences.
