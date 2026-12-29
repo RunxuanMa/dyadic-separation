@@ -234,3 +234,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 ## 孔尖侧块
 
 运行 `python3 -I papers/bulk-jumps/certificates/face.py`，以有理数核对 [GrowingFace](../proofs/GrowingFace.md) 的几何缓冲、迭代尾项、式 (6) 的系数消去及增长幂次余量。截线选择、局部平衡及中心面的结论用解析证明。
+
+运行 `python3 -I papers/bulk-jumps/certificates/collar.py`，直接从带力的线段及其端点分别计算两种截力与力矩，包括等高横边及反射。另核对 [CollarStress (7)](../proofs/CollarStress.md) 的方向常数和 [StartingCuts](../proofs/StartingCuts.md) 的两族斜投影平方恒等式及幂次。局部极限、全局最优性和切向链排除仍用解析证明。

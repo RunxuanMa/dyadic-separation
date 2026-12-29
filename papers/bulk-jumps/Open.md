@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-[FrontStress](proofs/FrontStress.md) 已将固定正孔第一段 $0\le E\le1$ 的累计跳幅压到 $o(n)$。是否存在趋近 $1/4$ 或 $1$ 的真跳仍未解决。[ChainTransport](proofs/ChainTransport.md) 及 [LayerSum](proofs/LayerSum.md) 已完成此前夹层草案的加强。[PortPressure (1)](proofs/PortPressure.md) 保留孔尖截力和体力。[GrowingFace](proofs/GrowingFace.md) 已控制增长亏损的自应力和有体力时的干净侧块。能否估计有得分体力时的起始竖力、将 [VerticalCone (3)](proofs/VerticalCone.md) 推到随网格收缩的尺度，并在 [WindowSum](proofs/WindowSum.md) 的急降窗口上积分，仍是主要缺口。尤其要处理起始带平均截力和 PortPressure 中未局部化的体力项。
+[FrontStress](proofs/FrontStress.md) 已将固定正孔第一段 $0\le E\le1$ 的累计跳幅压到 $o(n)$。是否存在趋近 $1/4$ 或 $1$ 的真跳仍未解决。[ChainTransport](proofs/ChainTransport.md) 及 [LayerSum](proofs/LayerSum.md) 已完成此前夹层草案的加强。[PortPressure (1)](proofs/PortPressure.md) 保留孔尖截力和体力。[GrowingFace](proofs/GrowingFace.md) 已控制增长亏损的自应力和有体力时的干净侧块。[StartingCuts](proofs/StartingCuts.md) 得到有体力的起始竖力界。能否将 [VerticalCone (3)](proofs/VerticalCone.md) 推到随网格收缩的尺度，并在 [WindowSum](proofs/WindowSum.md) 的急降窗口上积分，仍是主要缺口。尤其要处理可变半径下的侧区标号和 PortPressure 中未局部化的体力项。
 
 在整带固定正孔、远离最密端点的点数上，尚不知道 [TableThreshold](proofs/TableThreshold.md) 的急降窗口或 [HoleRounds](../paths/HoleRounds.md) 的更大窗口中能否保证一次有限点数真跳。没有从本分支推出 $A(X)/\log X$ 无界、幂次下界、正下密度、最终处处真跳或 $J(n)\to\infty$，也没有找到无穷无跳数列。
 

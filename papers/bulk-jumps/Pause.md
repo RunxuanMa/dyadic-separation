@@ -6,6 +6,8 @@
 
 [GrowingFace](proofs/GrowingFace.md) 已完成侧块嵌套和推论 (9)–(10)。关键改动是从薄带平均竖力选逐层起点，保留实际局部水平荷载并作有界重叠求和。旧草案仅作历史记录。下一缺口是实际得分平衡的起始项、体力和上墙反力。
 
+[CollarStress](proofs/CollarStress.md) 以薄带内力矩控制重新归一化的局部传力。[StartingCuts](proofs/StartingCuts.md) 用两族斜截线付清 GrowingFace 的起始项。两者均允许实际体力，控制对象分别是法向接近晶向的管内应力迹及孔顶以下薄带的平均竖力。
+
 ## 2026-12-28 UTC 暂停
 
 按用户要求收尾暂停。副分支 research/bulk-jumps，最后一份完整研究稿为 6d745d5。本轮只做固定正中央孔及正错配，未改主分支，未恢复相邻删点研究或 Lean 验证。此前 [ChainTransport 暂存稿](drafts/ChainTransport.md) 已由 [完整证明](proofs/ChainTransport.md) 取代。以下历史记录中的“未证”指上一次暂停时的状态。
