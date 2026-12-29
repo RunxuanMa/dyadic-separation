@@ -12,6 +12,8 @@
 
 针对固定正孔的第一深窗，[SupportBand (2)–(5)](proofs/SupportBand.md) 在一个点数集上同时选择所有 $m^{r_0}\le q\le m^{r_1}$ 的全局支撑点，$.165<r_0<r_1<1/6$。[PrescribedLoad](proofs/PrescribedLoad.md) 此时有指定压力的严格正真实平衡，$B_y\asymp q$，$B_{\rm path}\asymp mq$。支撑位置可相同，选点既可是真跳也可是连续下折。尚未分离两者。
 
+[CrossedFaces (4)](proofs/CrossedFaces.md) 是对论文 II 速度公式的新应用。正向原始系数问题用凸上水平集的短射线得到非负乘子，再与右侧真实压力的层次叠图。两者在每个小面上分到的平方功一致，各活动面都须定阶脱开。这一版用非整数物理边长的正方形。第一深窗里，[DeepFaces](proofs/DeepFaces.md) 把连续支撑点的必要接触链升级为右支继续保持的整链。尚未得到新真跳。
+
 [ReverseJets 定理 1](proofs/ReverseJets.md) 给反向凸问题本身的系数公式，不预设它来自正向最优支。用于右侧正支持时是 FrozenStress (4) 的第二个证明。
 
 [SecondSelection (3)](proofs/SecondSelection.md) 给平方根点的线性次项，允许多组甚至连续的首项赢家。需取下确界。[SecondBases (5)](proofs/SecondBases.md) 将这个下确界化成有限个凸问题和线性删除检验。新版 jet_bases.py 只从起点和取等行求出十二点所有 16 个得分次项，复现两个镜像赢家。

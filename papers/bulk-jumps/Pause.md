@@ -139,6 +139,8 @@
 
 [TransverseCuts (3)](proofs/TransverseCuts.md) 在三角域内用折线截断，逐排减去最小切向力，对余项分部求和后以非平行接触支付。两个零值端必须都包含在最小值内。原斜向取过三角域下尖的原水平公截线，得到立方界。另核对了半整数层和侧面、末步。只读查看主线至 f9ed169，仍在处理 120 点问题。
 
+[RightTiers](proofs/RightTiers.md) 至 [CrossedFaces](proofs/CrossedFaces.md) 已核对真实压力层上界、旧点的锚定、未列入右图的起点接触及所有贴墙行。正向乘子在未投影的全部系数空间上取，局部缩放独立核对负行存在性。[DeepFaces](proofs/DeepFaces.md) 在同一批压力支撑点上兼顾两种连续下折和正的保留整链流。新增结果仍是必要条件，未排除无跳。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 
