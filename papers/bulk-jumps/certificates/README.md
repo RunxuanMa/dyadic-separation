@@ -256,3 +256,5 @@ python3 -B papers/bulk-jumps/certificates/open_grid.py
 [marked_work.py](marked_work.py) 在 10315 组二值投影与标记组合、9000 组含负值和并列的整数表上核对 [MarkedWork (6)–(8)](../proofs/MarkedWork.md) 的精确延拓。另核对 5001 个有理接触方向和 [WallThreshold](../proofs/WallThreshold.md) 的有理指数。执行命令为 `python3 -I papers/bulk-jumps/certificates/marked_work.py`。
 
 [tangent_paths.py](tangent_paths.py) 核对 [TangentPaths](../proofs/TangentPaths.md) 的有理指数、59049 种有向格步字、25921 个分箱位置对和 59049 条有理方向链。最后一种只检验由小横向亏长恢复整数步数的步骤。
+
+[face_lines.py](face_lines.py) 核对 [FaceLines](../proofs/FaceLines.md) 中的 50388 条凹链、6400 组同号侧向反力及截力和路径指数。存在极限面、正荷载图的几何和局部匹配都用解析证明。

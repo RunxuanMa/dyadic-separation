@@ -12,6 +12,8 @@
 
 [MarkedWork §§2–3](proofs/MarkedWork.md) 提供了一个局部用法。只对横向接触完整的排把两投影换成同一高度，费用受横移平均值的总变差和格邻平方差控制。式 (6) 用一次有限最大最小运算就能在所有这些排精确恢复原高度，在其余排保留接触功符号。这样 [BrokenPorts (2)](proofs/BrokenPorts.md) 中的 $(UA)^{1/2}$ 可以删去，给出 $m^{1+\epsilon}$ 的上墙力系数。
 
+[FaceLines](proofs/FaceLines.md) 对主线 GrowingStress §4 的极限多边形补充了有界亏损版本的有限约束。中央面的宏观非墙边内部每一步都恢复为同一参考格排的相继格步，即使中段碰自由边。对任一刚核，长度正比于 $m$ 的一段有这么多个互异接触方向全部进入宽 $O(m^{-2})$ 的角区。若用正荷载图而不假设刚性，仍有同一上界，但这时允许共线。
+
 正错配 $g=m-\alpha k\asymp1/m$，$\sigma=m-1/t\asymp m^{-2}$。最适合核对刚核的是 [FacePressure](proofs/FacePressure.md)。在有界亏损的全局最优者上，任一非负自应力满足 $B_x\le C m\log^{3/4}(2m) B_y$，两个孔尖固定邻域内的逐横截线竖力至多 $C B_x/m^2$。这里用正荷载图中心面的空横弦。含体力时应改看 [VerticalCone](proofs/VerticalCone.md) 和 [PortPressure](proofs/PortPressure.md)。在 $d\le\ell^{\epsilon_*}$ 的整个范围内，[GrowingFace (10)](proofs/GrowingFace.md) 给每个非负自应力 $B_x\le C_\eta m^{1+\eta}d^3B_y$。同文 (1) 适用于一般平衡，需保留起始带平均竖力。
 
 更强的增长亏损版本见 [PowerPressure](proofs/PowerPressure.md)。非负自应力的 $d^3$ 可换为 $d^2$，在真实得分梯度下有 $p\le C_\epsilon m^\epsilon(m d^2(1+B_y)+m^{4/3}d(1+B_y)^{1/3})$。适用范围限于固定正孔且 $d\le\ell^{\epsilon_*}$，不涵盖论文 VII 的 $\sigma=0$ 奇点或负错配。
