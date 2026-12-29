@@ -10,6 +10,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [九条有跳数列](NineOrbits.md)给出分布下界。充分大的每个 $(X,1.63722X)$ 内都有一个整数 $n$ 使 $J(n)\ge1$。每个充分大的 $(X,2.32802X)$ 内都有一个整数 $n$，其跳幅超过 $c/\sqrt n$ 的真跳点至少有 $c\sqrt n$ 个。到 $X$ 为止有跳的点数至少有 $9\log X/\log(7+4\sqrt3)-O(1)$ 个。仍未知有跳点数的自然密度和无跳点数是否无限。
 
+[跨中心的配对比较](PacketComparison.md)把短时间配对表用于 Pell 插值。满足文中两项算术条件且配对修正至少为 $c_*/k$ 时，闭值和严格右迹除总长 $k^{-1/2+o(1)}$ 的损失外，只需总长 $k^{-3/2+o(1)}$ 的压力区间。两个比较构型不需要有同量级修正。此处取 $U=\sqrt{k/\log k}$。[整数与二次域核验](../../scripts/peak_paths/packet_comparison.py)
+
+[Comparing paired pressures](PacketComparison.md) transfers the finite program between different center tuples. The comparison includes exact wall exclusions and the signed charges of the same law at all three tuples.
+
 [配对时间的整数次序](PacketCuts.md)给出一道算术二择。在配对修正至少为 $c/k$ 的区域，若中心及其共轭没有指定的中间距离和增长回归，每个元组只需有界个凸二次式就能将实际压力确定到 $O(1/\sqrt{k^3\log k})$。允许多个行时间相距 $O(1/k)$。对全部最优中心的算术排除仍有待解决。[整数核验](../../scripts/peak_paths/packet_cuts.py)
 
 [Conjugate pairs on short time intervals](PacketCuts.md) give a bounded list at finer resolution under two arithmetic separation tests. The order rule uses a single diagonal index across all slots and bounded time offsets.
