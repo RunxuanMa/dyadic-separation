@@ -85,6 +85,7 @@
 * [传入切点的功](proofs/WorkRoutes.md) 在同一张受力图上从 $O(g)$ 离格误差走到 $1/3$ 以外。另有各门槛同时嵌套的净功检验和[有理核验](certificates/work_routes.py)。
 * [分量的边界二次型](proofs/TerminalEnergy.md) 用真实荷载计算两两格锚的压短量。给出不看角度的分叉费用和[消元核验](certificates/terminal_energy.py)。
 * [三排格锚](proofs/StripAnchors.md) 对三排内的任意多锚给边长接回的充要条件，最小删边费用恰等于跨排紧路与连接边的装载量。[小图与受力例核验](certificates/strip_anchors.py) 包含锚对检验会漏掉的严格正功。
+* [越出排带的接触](proofs/StripRank.md) 结合满秩和真实距离和的三点变分，排除任意分叉的窄三排障碍。[计数核验](certificates/strip_rank.py)
 * [两次荷载检验](proofs/WallMemory.md) 用第一份荷载计位移，第二份计得分，不要求两点间的最优支相同。[例子核验](certificates/wall_memory.py)给出一次平方根开启的系数。
 * [压力的变化](proofs/PressureDrift.md) 用中心处荷载的一次导数比较跨支的两个得分，保留旧接触在后构型上的松开量，给出单尺度和多尺度的连续损失上界。[精确核验](certificates/pressure_drift.py)包括改变标号的后构型。
 * [有限得分尺度的凸检验](proofs/CappedCapacity.md) 对每个接触分别设上限。单行上限一精确，追踪多行可用截线。按得分积分抵消一次项，得 $h d^2/2$ 型余项。[有理核验](certificates/capped_capacity.py)。
