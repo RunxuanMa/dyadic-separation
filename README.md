@@ -151,6 +151,8 @@ node scripts/test12.mjs
 
 [相邻空盘](papers/square/J120-neighbors-zh.md)给出进一步的必要条件。在该间距上，得分达到 $4058.86$ 的每个构型，在模板的每种正方形对称像中都须留下两个相邻的半径 $0.28$ 的空盘。[An independent-set exclusion](scripts/check_j120_neighbors.py) allows 42 specified labels to be left completely free, provided the other 78 disks are occupied.
 
+[近墙受力](papers/square/J120-outward-zh.md)和[墙链与整盘恢复](papers/square/J120-nets-zh.md)证明，在 $t\ge1/9.643434$ 时，若 120 点逐点局部最优且覆盖半径小于 $t(\sqrt5-1)/2$，则三角网为标准交错网，得分严格低于 $4055.922$。故若候选 A 的右迹不低于该候选，右侧足够近的每个最优者都要有更大的空圆。[Force estimates](scripts/check_j120_outward.py) and [integer LP checks](scripts/check_j120_nets.py) with [support directions](scripts/j120_nets.json) use no assumed orientation, matching or tighter wall band. The large-hole case remains open.
+
 [五度内点与覆盖半径间隙](papers/square/J120-cones-zh.md)证明在 $t\ge(\sqrt{482}/209)\sqrt{1-2\cdot10^{-7}}$ 时，把正方形放大到边长 $9.519696$，覆盖半径在 $[.578,.60]$ 的构型不存在。更小覆盖半径给出完整交错格的定量匹配。[The cone and boundary tests](scripts/check_j120_cones.py) and [the energy certificate](scripts/check_j120_chart.py) with [integer data](scripts/j120_chart.b85) exclude a jump caused by these packings just below the grid spacing. Larger holes remain open.
 
 [空圆、墙上转向和三角网](papers/square/J120-disk-zh.md)证明放大 $9.643434$ 倍后，单位分离且原得分至少 $4055.922$ 的 120 点必须有覆盖半径大于 $.5955$，并给出靠墙与内部的分项限制。[Boundary words](scripts/check_j120_wall_words.py) recover a triangular disk under small covering radii. An [integer certificate](scripts/check_j120_disk.py) with [Gram data](scripts/j120_disk.b85) bounds its score without assuming proximity to ideal sites.
