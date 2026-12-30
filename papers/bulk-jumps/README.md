@@ -78,6 +78,7 @@
 * [按保留行定位发散荷载](proofs/RightTiers.md)、[逐面首项功](proofs/FaceWork.md) 与[正反两图配对](proofs/CrossedFaces.md) 给出每个活动面必须脱开的行和幂次。[第一深窗](proofs/DeepFaces.md) 的连续支撑点必须在右侧真正保留至少一条完整最短贯穿链。
 * 反方向的[任意深度连续开启](proofs/PinnedZigzag.md)、[深窗布点](proofs/PinField.md)、[两排全局换点](proofs/TwoRowTrap.md)和[固定部分站点的全局值](proofs/WindowPins.md)。自由点可占固定正比例，真实得分在能量宽 $\exp(-\Theta(2^d))$ 内连续损失 $\Theta(n)$，深度 $d$ 可达 $c\sqrt n$。固定点没有原问题要求的平衡。附[精确核对](certificates/pinned_zigzag.py)。
 * [首项功的逐点路径](proofs/MotionPaths.md)、[近切向通行障碍](proofs/TangentStops.md)、[分块平移](proofs/CapBlocks.md)和[真正的外部可增距判据](proofs/ExteriorOpening.md)。检验每个闭值最优者时可删去中央六边形内缩区，并控制首项位移及实际平衡。附[整数和有理检查](certificates/cap_blocks.py)。
+* [有界排余量的外部检验](proofs/FixedRows.md) 用截线角变差控制行程，中央六边形内缩量改为 $C_*d/m$。有界亏损时内部只留固定物理厚度。附[投影重数核验](certificates/fixed_rows.py)。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。

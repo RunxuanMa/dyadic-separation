@@ -145,6 +145,8 @@
 
 [MotionPaths](proofs/MotionPaths.md) 给逐点路径。[TangentStops](proofs/TangentStops.md) 至 [ExteriorOpening](proofs/ExteriorOpening.md) 将原问题严格化到六边形外部。分成至多 24 个可平移块，对所有近接触有正投影。关键是按法线积分角误差计非晶向短边的总条数，取简单行程后才能允许反向容差。已用 cap_blocks.py 核对符号、尺度求和及三角格圆孔上的分块。主线只读核对到 173b70c。下一步追踪切点或外部实际堵塞，未改 $J(n)$ 的下界。
 
+[FixedRows](proofs/FixedRows.md) 已用固定孔外截线上的总角误差和一个倾角与支撑线余量同阶的方向，将可删区推进到固定物理厚度。已核对投影重数与留边。不能在高度随网格下降时直接使用固定外区的角误差常数。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 

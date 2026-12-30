@@ -18,6 +18,8 @@
 
 [ExteriorOpening (3)](proofs/ExteriorOpening.md) 可用于正错配深窗的原问题。检验真跳时，对每一个闭值最优者，可先删去中央六边形距边至少 $m^{-2/5+\epsilon}$ 的站点（有界亏损），只判断剩余站点能否从原位置继续增距。增距路径的最小最大位移幂次不变。更强的有限几何结论是原最优者上存在至多 24 个可整块平移的部分，能把剩余部分的小位移直接延拓。对固定角度避开六切点的孔边带，厚 $O(1/m)$ 时实际单边力和截线力均 $O(1/m)$，不含总墙力尾项。依赖原全局最优者的自由边局部律，不能直接用于任意高分构型。
 
+进一步由 [FixedRows (2)](proofs/FixedRows.md)，内缩量可取 $C_*d/m$。$d=O(1)$ 时只在六边形内侧留固定物理厚度即可，延拓位移的常数允许到 $O(m^2)$。
+
 [ReverseJets 定理 1](proofs/ReverseJets.md) 给反向凸问题本身的系数公式，不预设它来自正向最优支。用于右侧正支持时是 FrozenStress (4) 的第二个证明。
 
 [SecondSelection (3)](proofs/SecondSelection.md) 给平方根点的线性次项，允许多组甚至连续的首项赢家。需取下确界。[SecondBases (5)](proofs/SecondBases.md) 将这个下确界化成有限个凸问题和线性删除检验。新版 jet_bases.py 只从起点和取等行求出十二点所有 16 个得分次项，复现两个镜像赢家。
