@@ -14,6 +14,8 @@
 
 [CrossedFaces (4)](proofs/CrossedFaces.md) 是对论文 II 速度公式的新应用。正向原始系数问题用凸上水平集的短射线得到非负乘子，再与右侧真实压力的层次叠图。两者在每个小面上分到的平方功一致，各活动面都须定阶脱开。这一版用非整数物理边长的正方形。第一深窗里，[DeepFaces](proofs/DeepFaces.md) 把连续支撑点的必要接触链升级为右支继续保持的整链。尚未得到新真跳。
 
+[WindowPins](proofs/WindowPins.md) 说明论文 II 的多层幂在带固定站点的平面欧氏距离和问题中可以做到 $2^{-\Theta(\sqrt n)}$。选定固定点后，自由点可占固定正比例，并容许在整个正方形任意重选。原第一深窗中可定位一段双指数窄的纯连续 $\Theta(n)$ 损失。不能据此断言无固定点时也能实现，因为固定点可以缺少平衡。
+
 [ReverseJets 定理 1](proofs/ReverseJets.md) 给反向凸问题本身的系数公式，不预设它来自正向最优支。用于右侧正支持时是 FrozenStress (4) 的第二个证明。
 
 [SecondSelection (3)](proofs/SecondSelection.md) 给平方根点的线性次项，允许多组甚至连续的首项赢家。需取下确界。[SecondBases (5)](proofs/SecondBases.md) 将这个下确界化成有限个凸问题和线性删除检验。新版 jet_bases.py 只从起点和取等行求出十二点所有 16 个得分次项，复现两个镜像赢家。

@@ -141,6 +141,8 @@
 
 [RightTiers](proofs/RightTiers.md) 至 [CrossedFaces](proofs/CrossedFaces.md) 已核对真实压力层上界、旧点的锚定、未列入右图的起点接触及所有贴墙行。正向乘子在未投影的全部系数空间上取，局部缩放独立核对负行存在性。[DeepFaces](proofs/DeepFaces.md) 在同一批压力支撑点上兼顾两种连续下折和正的保留整链流。新增结果仍是必要条件，未排除无跳。
 
+2026-12-30 UTC　[WindowPins](proofs/WindowPins.md) 和前置三篇证明固定部分站点时，原深窗内可有深度达 $c\sqrt n$、总损失 $\Theta(n)$ 的纯连续过程。已用 pinned_zigzag.py 核对参考格、正参数区间距离与局部消元。该例没有真实外部平衡，核心问题仍是解除固定后的 $J(n)$。主线只读核对至 f185774（120 点）。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 
