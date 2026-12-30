@@ -143,6 +143,8 @@
 
 2026-12-30 UTC　[WindowPins](proofs/WindowPins.md) 和前置三篇证明固定部分站点时，原深窗内可有深度达 $c\sqrt n$、总损失 $\Theta(n)$ 的纯连续过程。已用 pinned_zigzag.py 核对参考格、正参数区间距离与局部消元。该例没有真实外部平衡，核心问题仍是解除固定后的 $J(n)$。主线只读核对至 f185774（120 点）。
 
+[MotionPaths](proofs/MotionPaths.md) 给逐点路径。[TangentStops](proofs/TangentStops.md) 至 [ExteriorOpening](proofs/ExteriorOpening.md) 将原问题严格化到六边形外部。分成至多 24 个可平移块，对所有近接触有正投影。关键是按法线积分角误差计非晶向短边的总条数，取简单行程后才能允许反向容差。已用 cap_blocks.py 核对符号、尺度求和及三角格圆孔上的分块。主线只读核对到 173b70c。下一步追踪切点或外部实际堵塞，未改 $J(n)$ 的下界。
+
 未采用的方案是把 WedgeTransfer 中带一直标量化至斜支撑内侧，期望用得分代价减少横移。当接头放在 $|w|=D+\omega$ 时，靠竖墙两端横坐标接近，ShiftWindow §3 的中间直斜段长 $b_1>2D$，所需 $b_1\le D+\omega$ 失败。WingBudget (11) 只有 $O(D^2)$ 的相容误差，固定孔下不能用趋零的接头余量支付。
 
 
