@@ -155,6 +155,8 @@ node scripts/test12.mjs
 
 [逐层反射](papers/square/J120-ribbons-zh.md)允许十二排间的十一层各自选错位方向。在边长 $9.643434$ 中，若各面半径至多 $.72$，墙链深度与等距半径至多 $.63$，则全部 $2048$ 种连接都有 $S<4056.528$。这里还要求面保向、墙链投影递增。[One integer certificate](scripts/j120_ribbons.b85) and [its checker](scripts/check_j120_ribbons.py) use reflection-invariant polynomials on shared rows.
 
+[边界带与七片内点](papers/square/J120-collar-zh.md)在 $t\ge1/9.643434$ 的逐点局部最优者中给出更具体的限制。按 $1/t$ 放大，若宽 $2r_0$ 的边界带覆盖半径小于 $r_0=(\sqrt5-1)/2$，则内点的 $\sum(6-k)\le0$，其中 $k$ 是相邻面数。若得分达到 $4056.528$，则全盘覆盖半径超过 $1/(2\sin 50.75^\circ)$。[The integer check](scripts/check_j120_collar.py) with [interior directions](scripts/j120_collar.json) forces a vertex of degree at least seven when the covering radius is also at most $1/\sqrt2$.
+
 [五度内点与覆盖半径间隙](papers/square/J120-cones-zh.md)证明在 $t\ge(\sqrt{482}/209)\sqrt{1-2\cdot10^{-7}}$ 时，把正方形放大到边长 $9.519696$，覆盖半径在 $[.578,.60]$ 的构型不存在。更小覆盖半径给出完整交错格的定量匹配。[The cone and boundary tests](scripts/check_j120_cones.py) and [the energy certificate](scripts/check_j120_chart.py) with [integer data](scripts/j120_chart.b85) exclude a jump caused by these packings just below the grid spacing. Larger holes remain open.
 
 [空圆、墙上转向和三角网](papers/square/J120-disk-zh.md)证明放大 $9.643434$ 倍后，单位分离且原得分至少 $4055.922$ 的 120 点必须有覆盖半径大于 $.5955$，并给出靠墙与内部的分项限制。[Boundary words](scripts/check_j120_wall_words.py) recover a triangular disk under small covering radii. An [integer certificate](scripts/check_j120_disk.py) with [Gram data](scripts/j120_disk.b85) bounds its score without assuming proximity to ideal sites.
