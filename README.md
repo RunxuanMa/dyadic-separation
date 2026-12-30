@@ -145,6 +145,8 @@ node scripts/test12.mjs
 
 [另两个 113 点刚核](papers/square/J120-diamond-zh.md)在各自邻域内都不能增距，其中一个被严格增距者超过 0.2154 分以上。[A displacement certificate](scripts/check_j120_diamond.py) covers all seven remaining sites without prescribing their locations. The higher-spacing candidate still needs a global upper bound on its strict competitors.
 
+[补全时不可省略的三个位置](papers/square/J120-completion-zh.md)把 A 的 113 点匹配半径从 $10^{-5}$ 扩大到 $.00147$，另外七点仍可任意重排。单独删去三个指定位置中的任意一个，都有邻近的 119 点严格增距例子，均不能在方形内补点。[An integer replay](scripts/check_j120_completion.py) rules out every strict 120-site competitor in this larger neighborhood. The global comparison remains open.
+
 [三角形上的平方和证书](papers/square/J120-moments-zh.md)把逐点匹配半径为 $2/5$ 个格距的整网类得分压到 $4057.172$ 以下，低于上述较右候选的 $4058.9408$。[An integer check](scripts/check_j120_moments.py) excludes full mesh matches. Competitors outside all these matches remain to be bounded.
 
 [相邻空盘](papers/square/J120-neighbors-zh.md)给出进一步的必要条件。在该间距上，得分达到 $4058.86$ 的每个构型，在模板的每种正方形对称像中都须留下两个相邻的半径 $0.28$ 的空盘。[An independent-set exclusion](scripts/check_j120_neighbors.py) allows 42 specified labels to be left completely free, provided the other 78 disks are occupied.
