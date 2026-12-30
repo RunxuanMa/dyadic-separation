@@ -25,7 +25,7 @@
 [WorkRoutes](proofs/WorkRoutes.md) 需要同一批受力路径横穿所有离格尺度，嵌套分量还要有正的净传入功。能否把两种选择耦合起来，使路径末段在有正净功的每一层分量内部？另需用满秩接触行检验传入路径上的分叉。
 
 [TerminalEnergy](proofs/TerminalEnergy.md) 把有符号检验写成只看锚点对的二次型。尚须判断真实跨排传力能否同时产生足够的压短量和分叉费用。无附加边的调和延拓不保持物理接触长度。
-[StripRank](proofs/StripRank.md) 已排除狭窄三排例。余下至少 $c/h$ 个带外点，但传力可能很小。能否用有限移动、邻近接触或接触的持久性克服这一差别？还需处理四排以上。
+[StripRank](proofs/StripRank.md) 用满秩排除狭窄三排例。[RisingBlockers (7)](proofs/RisingBlockers.md) 在合并近邻后排除切点分量的任意厚度三排延拓障碍。仍要控制深处体力和四排以上外锚，或直接把这些近邻间隙放进不同得分位置的比较。
 
 [WallMemory](proofs/WallMemory.md) 第二份荷载需以小的墙力及残差费用承担得分项。能否直接用沿真实正则段的受力变化构造它，或由未通过 (4) 反推哪些承力行必须松开？
 

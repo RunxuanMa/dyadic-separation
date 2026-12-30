@@ -219,3 +219,4 @@
 [ProjectedPaths](proofs/ProjectedPaths.md) 和 [DeepProjection](proofs/DeepProjection.md) 已完成，核验 16 套非整数列表及整数深度二的子列表。三类墙端路径即可算全深度，也能测量非零得分力的误差。注意删路径不删边。下一步用三类最短路的标量差处理 $E\simeq1.29$ 时上墙抵消。
 [StripAnchors](proofs/StripAnchors.md) 有三排精确判据及最大流等式，独立枚举 11440 张带锚图和 96 个带权删边问题通过。两路单边例 $Q=4s h$ 说明只查锚对会漏项。用于真实平衡时须保留 (6) 末项。要查上外排附近最大值原理与满秩条件能否阻止连接边，留意连接边可有一个零步端。
 [StripRank](proofs/StripRank.md) 解决任意增添分叉后的窄三排问题。计数核验通过。不要将三角形外分运动的得分改进逐个远点下界为正，单点可能是负的，必须加总。(6) 是截线上的力而非越带边数。
+[RisingBlockers](proofs/RisingBlockers.md) 对闭值全局最优者用有限上移及高点分隔。通过有理常数核验。要先在未裁切的原图上合并非锚点，外锚仍只计实际单位接触。未控制 (7) 的深处不利体力和多排障碍。
