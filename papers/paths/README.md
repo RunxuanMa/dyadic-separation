@@ -254,6 +254,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Short passages](ShortPassages.md) gives a width of 13 in separation units. For an integer width $q\ge13$ strictly below the side length, at least $q-12$ sites in each rigid core must go strictly deeper than $\sqrt3$ in each full-height strip. This excludes jumps for 120 sites through $t=1/24$.
 
+[Wall contacts and corners](WallRoots.md) applies to all global optimizers for $n\ge120$ at every positive feasible spacing. Each site within one spacing of a wall has a contact path of strictly decreasing depth to that wall. In an open unit quarter disk a missing corner forces two unit neighbors, one on each incident wall.
+
+[墙边接触与角点](WallRoots.md)给出全间距的定量向外力和角点二择。结果从 120 点起适用，包含参数二数列从 120 点开始的每一项。[有理数程序](../../scripts/peak_paths/wall_roots.py)核验稀疏区的得分比较和稠密区的梯度界。
+
 [两排支撑的排除](TwoRows.md)给出一个不需要晶格假设的无跳判据。若有宽度 $10^5t$ 的竖条，某个全局最优构型在其内的点全部距上下墙之一至多 $\sqrt3\,t$，则 $t$ 不是跳跃点。证明先用刚性所需的约束数迫使连续两条边都有等边三角形支撑，再由严格转弯得到矛盾。这个条件取决于真实构型。
 
 [Two rows](TwoRows.md) rules out rigid crossings of two passages of depth at most $\sqrt3$ at unit separation. It includes equality, with an absolute length bound and no assumption on the orientation or the size of a possible jump.
