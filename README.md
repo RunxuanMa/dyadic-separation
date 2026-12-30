@@ -161,6 +161,8 @@ node scripts/test12.mjs
 
 [近端部的四墙切换数](papers/square/J120-switches-zh.md)证明在 $9.49\le L\le9.519696$、边界带覆盖半径小于 $r_0$ 时，逐点局部最优者在四墙上的最近站点共切换 40 或 41 次，每墙 9 至 11 次。这里不限制内点度数。[Interval verification](scripts/check_j120_switches.cpp) uses a separate bound for triangles away from the walls. This counts nearest-site changes along the boundary, independently of jumps in the optimum value.
 
+[单墙面积下界](papers/square/J120-forty-zh.md)在相同条件下排除 41，因而总数恰为 40。各墙步数排序后只剩 $(9,9,11,11)$、$(9,10,10,11)$ 和 $(10,10,10,10)$。[The integer check](scripts/check_j120_forty.py) splits the cost of both faces incident to a shared corner diagonal. The covering condition remains a hypothesis.
+
 [可插入位置与换点得分](papers/square/J120-exchange-zh.md)证明对 $t\ge1/9.643434$，按 $1/t$ 放大后，若离方心 $r\ge2.32$ 处还能加一点，则换点能使单位正方形得分提高超过 $.05+3.35(r-2.32)$。因此距全局最优至多 $.05$ 的构型在距墙 $2.42$ 的带内覆盖半径严格小于一。[Rational checks](scripts/check_j120_exchange.py) verify the constants. An insertable point at equality in a right-trace limit requires a separate comparison, which is included.
 
 [五度内点与覆盖半径间隙](papers/square/J120-cones-zh.md)证明在 $t\ge(\sqrt{482}/209)\sqrt{1-2\cdot10^{-7}}$ 时，把正方形放大到边长 $9.519696$，覆盖半径在 $[.578,.60]$ 的构型不存在。更小覆盖半径给出完整交错格的定量匹配。[The cone and boundary tests](scripts/check_j120_cones.py) and [the energy certificate](scripts/check_j120_chart.py) with [integer data](scripts/j120_chart.b85) exclude a jump caused by these packings just below the grid spacing. Larger holes remain open.
