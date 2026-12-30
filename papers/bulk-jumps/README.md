@@ -87,6 +87,7 @@
 * [两次荷载检验](proofs/WallMemory.md) 用第一份荷载计位移，第二份计得分，不要求两点间的最优支相同。[例子核验](certificates/wall_memory.py)给出一次平方根开启的系数。
 * [压力的变化](proofs/PressureDrift.md) 用中心处荷载的一次导数比较跨支的两个得分，保留旧接触在后构型上的松开量，给出单尺度和多尺度的连续损失上界。[精确核验](certificates/pressure_drift.py)包括改变标号的后构型。
 * [有限得分尺度的凸检验](proofs/CappedCapacity.md) 对每个接触分别设上限。单行上限一精确，追踪多行可用截线。按得分积分抵消一次项，得 $h d^2/2$ 型余项。[有理核验](certificates/capped_capacity.py)。
+* [转向与开启深度](proofs/ProjectedPaths.md) 每点用一个变量逐轮检验刚核。[深窗三类路径](proofs/DeepProjection.md) 证明可删去第四种端点组合，并给出带得分力时的近似平衡误差积分。[有理数核验](certificates/projected_paths.py)。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。

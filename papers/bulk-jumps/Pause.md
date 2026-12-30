@@ -216,3 +216,4 @@
 [WallMemory](proofs/WallMemory.md) 已把力的对偶范数用于不要求换支连续的得分比较。记住 $G$ 以先后两点的间隙差定义，第一份荷载取先点的真实平衡时会多出 $-\rho d$，不能丢掉它再讨论等号。wall_memory.py 通过。
 [PressureDrift](proofs/PressureDrift.md) 已完成，pressure_drift.py 以拱高独立求导，验证保留和改变接触行时的 (4)。若不按全部行的最大比率估计，(5) 还可以用 Hessian 吸收。下一步要下界 $T$ 并分离保留和松开的行。
 [CappedCapacity](proofs/CappedCapacity.md) 给有限得分尺度的凸检验和带符号积分，capped_capacity.py 通过。对新得分应取新的反向最优流，不能再把中心平衡当作 (11) 的取等证书。未得到开窗内真跳。
+[ProjectedPaths](proofs/ProjectedPaths.md) 和 [DeepProjection](proofs/DeepProjection.md) 已完成，核验 16 套非整数列表及整数深度二的子列表。三类墙端路径即可算全深度，也能测量非零得分力的误差。注意删路径不删边。下一步用三类最短路的标量差处理 $E\simeq1.29$ 时上墙抵消。
