@@ -212,3 +212,4 @@
 
 [ChainAnchors](proofs/ChainAnchors.md) 已将反向子图降到每组分叉点四个实变量。对共线锚，用截断垂距和图距离给出一般延拓，须限制锚误差乘直径。长直线反例中此积趋于 $1/4$。chain_anchors.py 通过。
 [WorkRoutes](proofs/WorkRoutes.md) 采用有符号边和做两种检验。逐层的 $Q(C)$ 要把关联到外部的边也算在内，扣掉 $\sum_C |b_i|R_i$ 后能一直向下一层分配。$R_i=\min(1,m^{.09}e_i)$，ArcWork 还剩 $.005$。实际有向路和嵌套选择尚未耦合。work_routes.py 以有理数核对 90 和 330 步、零及非零体力。不用这些链作为最优者。
+[TerminalEnergy](proofs/TerminalEnergy.md) 在每个嵌套分量上作实际荷载的调和消元。(2) 无直径限制。(5) 中改取不截顶半径，代价是允许另删的边权须相应减小。对无界直径有 (7) 的精确配方。terminal_energy.py 已通过。下一步把边界矩阵用于真实压力的转动费用，区别实际平衡与零体力。
