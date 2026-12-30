@@ -20,6 +20,8 @@
 
 进一步由 [FixedRows (2)](proofs/FixedRows.md)，内缩量可取 $C_*d/m$。$d=O(1)$ 时只在六边形内侧留固定物理厚度即可，延拓位移的常数允许到 $O(m^2)$。
 
+[JoinExterior](proofs/JoinExterior.md) 在 $d=O(1)$ 时将上述最大位移的放大从 $O(m^2)$ 降至 $O(m)$，内缩量仍可取有界个物理格距。允许在过渡区重置所给位移。若内缩量放宽为 $m^{-2/3}$，则过渡区给出的 $O(1/m)$ 位移有常数倍的平均费用，在实际得分压力中，[DoubleChords (7)](proofs/DoubleChords.md) 还将此内部的截力统一限制到 $O(1)$，全局墙力可任意大。两者使用同一平均截线，不要求内侧标号完整。
+
 [ReverseJets 定理 1](proofs/ReverseJets.md) 给反向凸问题本身的系数公式，不预设它来自正向最优支。用于右侧正支持时是 FrozenStress (4) 的第二个证明。
 
 [SecondSelection (3)](proofs/SecondSelection.md) 给平方根点的线性次项，允许多组甚至连续的首项赢家。需取下确界。[SecondBases (5)](proofs/SecondBases.md) 将这个下确界化成有限个凸问题和线性删除检验。新版 jet_bases.py 只从起点和取等行求出十二点所有 16 个得分次项，复现两个镜像赢家。
