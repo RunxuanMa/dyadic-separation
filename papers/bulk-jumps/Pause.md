@@ -215,3 +215,4 @@
 [TerminalEnergy](proofs/TerminalEnergy.md) 在每个嵌套分量上作实际荷载的调和消元。(2) 无直径限制。(5) 中改取不截顶半径，代价是允许另删的边权须相应减小。对无界直径有 (7) 的精确配方。terminal_energy.py 已通过。下一步把边界矩阵用于真实压力的转动费用，区别实际平衡与零体力。
 [WallMemory](proofs/WallMemory.md) 已把力的对偶范数用于不要求换支连续的得分比较。记住 $G$ 以先后两点的间隙差定义，第一份荷载取先点的真实平衡时会多出 $-\rho d$，不能丢掉它再讨论等号。wall_memory.py 通过。
 [PressureDrift](proofs/PressureDrift.md) 已完成，pressure_drift.py 以拱高独立求导，验证保留和改变接触行时的 (4)。若不按全部行的最大比率估计，(5) 还可以用 Hessian 吸收。下一步要下界 $T$ 并分离保留和松开的行。
+[CappedCapacity](proofs/CappedCapacity.md) 给有限得分尺度的凸检验和带符号积分，capped_capacity.py 通过。对新得分应取新的反向最优流，不能再把中心平衡当作 (11) 的取等证书。未得到开窗内真跳。
