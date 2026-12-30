@@ -1,5 +1,20 @@
 # 副分支研究交接
 
+## 2026-12-30 UTC 暂停
+
+按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。
+
+**结论边界**　固定正孔、$E\approx1.29$ 第一深窗的有限点数全局真跳仍未解决。未证明该窗无跳，未提高 $J(n)$ 下界。保留 [WindowSum](proofs/WindowSum.md) 的严格开窗端点和 [ForcedFlow (3)](proofs/ForcedFlow.md) 的截断。不得把剔除某一种负功机制当成排除所有连续下降。继续暂缓相邻点数和 Lean。
+
+**先读的三个证明**
+
+1. [StripAnchors](proofs/StripAnchors.md) 给三排外锚的精确边长延拓判据、最小割和正功反例。只查锚点对会漏掉两条紧路之间的连接边。
+2. [StripRank](proofs/StripRank.md) 用接触行满秩和三点得分变分排除窄带例。带外至少 $c/h$ 个点，不能由此下界荷载。
+3. [RisingBlockers](proofs/RisingBlockers.md) 在切点邻域对全局最优者作有限单点移动。先在未裁切的图上用 $1+10^3h^{2/3}$ 邻接合并非锚点，外锚仅由实际接触定义。三排外锚时不论分量多厚均能接回。仍需处理 (7) 的不利体力和多排情形。辅助邻接不进入实际平衡。
+
+**后续入口**　[DeepProjection (11)](proofs/DeepProjection.md) 留下很小但严格正的投影误差区间。[GraphCurvature 草案](drafts/GraphCurvature.md) 暂存用电导下界转角的计算，未独立复核。可与 [CappedCapacity](proofs/CappedCapacity.md)、[PressureDrift](proofs/PressureDrift.md) 作有限得分比较。若返回斜切口，先看 [TallCuts](proofs/TallCuts.md) 与 [BendingLoss §4](proofs/BendingLoss.md)，内段已控制，远处短缺陷段的斜率平方乘盘宽仍未降到 $o(g)$。另有 [RowRelay](proofs/RowRelay.md) 的跨排传力或荷载集中选项。
+
+
 ## 2026-12-29 UTC 恢复
 
 在 a72f171 上恢复深窗研究。已逐项核对主线论文 VII（4615e3d），同步 Inputs、PinnedStrip、ForcedStrip、RootTurns 和 FrontCost 五份证明。首长排的例外用两个不同前驱和前 N 层正部吸收，分位数保留等高层。重跑主线 audit.py 和本分支 opening.py 通过。下文暂停记录保留作历史参考。当前任务仅限固定正中央孔的第一层深窗，暂缓相邻点数和 Lean。
