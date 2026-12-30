@@ -209,3 +209,5 @@
 这些草案即使成立也只涉及端点与总损失。真实内部跳跃仍须严格比较同一有限间距的闭值和右迹。
 
 [TipClusters](proofs/TipClusters.md) 把六口负功定位到任意固定小切点邻域中的大分量。只用实际正荷载接触，允许删总荷载 $<cg/10$ 的一批。关键是 [ArcWork (2)](proofs/ArcWork.md) 对整条截线取带权上确界，再和同一位置的薄层应力迹选线相交。[SmallClusters](proofs/SmallClusters.md) 的整数多项式下界用驻点的乘法矩阵，不要求图刚性。tip_clusters.py 复核了消元、格距和幂次。暂未排除有多次增高或存在越来越大的缺陷，主问题继续。
+
+[ChainAnchors](proofs/ChainAnchors.md) 已将反向子图降到每组分叉点四个实变量。对共线锚，用截断垂距和图距离给出一般延拓，须限制锚误差乘直径。长直线反例中此积趋于 $1/4$。chain_anchors.py 通过。
