@@ -84,6 +84,7 @@
 * [长链与分叉点](proofs/ChainAnchors.md) 对反向位置检验给出共线锚的充分条件和有界张旋转格覆盖分叉点时的直径障碍。附[分数核验](certificates/chain_anchors.py)和两个锚的尺度反例。
 * [传入切点的功](proofs/WorkRoutes.md) 在同一张受力图上从 $O(g)$ 离格误差走到 $1/3$ 以外。另有各门槛同时嵌套的净功检验和[有理核验](certificates/work_routes.py)。
 * [分量的边界二次型](proofs/TerminalEnergy.md) 用真实荷载计算两两格锚的压短量。给出不看角度的分叉费用和[消元核验](certificates/terminal_energy.py)。
+* [两次荷载检验](proofs/WallMemory.md) 用第一份荷载计位移，第二份计得分，不要求两点间的最优支相同。[例子核验](certificates/wall_memory.py)给出一次平方根开启的系数。
 * [随动平方费用](proofs/MovingSquares.md)和[偶步转向](proofs/EvenRoutes.md)使[实排修补](proofs/DeepRepair.md)可用于接近根号级的亏损。保留长短排并按断口间的排区间收取费用，同一点数得到 $9/2$ 次幂，允许稍大的目标孔时为三次幂。
 * [有限门槛](proofs/FiniteProfile.md)给出同一批点数上随能量超额同时收缩的三次幂亏损下界。[逆向选点](proofs/InversePopulations.md)另选至少 $c m^{17/9}$ 个点数，在一个深窗内同时给出二次幂上界和 $9/2$ 次幂下界。
 * [支撑压力](proofs/PressureChords.md)把连续下折处的压力回升限制到**每个**最优者的实际墙力区间中。[深窗内的多次回升](proofs/ResetBands.md)说明上述所选点数若无跳，单个第一层收缩窗内必须出现趋于无穷次的连续下折，且总共覆盖一整段高压力。
