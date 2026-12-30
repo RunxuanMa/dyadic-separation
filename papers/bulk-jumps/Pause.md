@@ -211,3 +211,4 @@
 [TipClusters](proofs/TipClusters.md) 把六口负功定位到任意固定小切点邻域中的大分量。只用实际正荷载接触，允许删总荷载 $<cg/10$ 的一批。关键是 [ArcWork (2)](proofs/ArcWork.md) 对整条截线取带权上确界，再和同一位置的薄层应力迹选线相交。[SmallClusters](proofs/SmallClusters.md) 的整数多项式下界用驻点的乘法矩阵，不要求图刚性。tip_clusters.py 复核了消元、格距和幂次。暂未排除有多次增高或存在越来越大的缺陷，主问题继续。
 
 [ChainAnchors](proofs/ChainAnchors.md) 已将反向子图降到每组分叉点四个实变量。对共线锚，用截断垂距和图距离给出一般延拓，须限制锚误差乘直径。长直线反例中此积趋于 $1/4$。chain_anchors.py 通过。
+[WorkRoutes](proofs/WorkRoutes.md) 采用有符号边和做两种检验。逐层的 $Q(C)$ 要把关联到外部的边也算在内，扣掉 $\sum_C |b_i|R_i$ 后能一直向下一层分配。$R_i=\min(1,m^{.09}e_i)$，ArcWork 还剩 $.005$。实际有向路和嵌套选择尚未耦合。work_routes.py 以有理数核对 90 和 330 步、零及非零体力。不用这些链作为最优者。
