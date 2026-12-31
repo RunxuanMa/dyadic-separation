@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[RayWings](proofs/RayWings.md)、[RecordRows](proofs/RecordRows.md)、[SlantRecords](proofs/SlantRecords.md) 将过高入射下的上墙反力上界降到 $C m^{2/3}$。核验 python3 -B certificates/slant_records.py。临界两项的对数用高度、厚度双分组消去。下步按法向厚度对孔边可达集重新核算。对无转步无超额的路径仍需另作全局比较。
+
 [RayWidth](proofs/RayWidth.md) 不要求体力幂次衰减，[RaySwitches](proofs/RaySwitches.md) 对 $M=O(m^{-\nu})$ 任意 $0<\nu\le3/8$ 给移动截排比较，在 $3/8$ 取得中段半整数为零。核验 python3 -B certificates/ray_switches.py。[RayLabels](proofs/RayLabels.md) 已解决中段同排。下一步先对正曲率留出净距的两翼和偏高的链计功。遇盘的排可按排号单独排除其两端的转步。再查坏夹层侧移是否真要用整段截力。$1.29$ 不代入第七宽度的出射高度。
 
 [WingTraces](proofs/WingTraces.md) 在每条中央断排翼上比较了全部路径与真实口力，得到 (1)–(3)。核验 python3 -B certificates/wing_traces.py。$\Lambda_s$ 上的原子无需固定排差的横移连续性。后续检查真实最优者在两侧投影都穿通完整带的范围能否有横移，保留切点处可能的传力。
