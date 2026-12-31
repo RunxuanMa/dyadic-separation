@@ -2,6 +2,10 @@
 
 以下均为本分支的解析研究结论，证明依赖原仓库列出的几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 同点数的整数关系
+
+[NineGrids 定理 1](proofs/NineGrids.md) 在每个充分大的 $n$ 上构造同范数、模任意固定整数相同的一列网格。任意三个编号均可用正有理数权重同时消去两排数。只用两种分类时五窗足以保证同类三元组，等距版本用九窗。见[核验](certificates/nine_grids.py)。
+
 ## 同点数的外部完整性
 
 [SameTransfer (1)](proofs/SameTransfer.md) 比较同一个 $n$ 的源端实际得分和 $E-m^{-\kappa}$ 处的全局右迹，保留任意固定外部正缺数的势费用，$0<\kappa<1/9$。核心是 [CapTrace](proofs/CapTrace.md) 中两侧分别向近墙缩放及孔尖逆推，和 [CollarScale (3)–(4)](proofs/CollarScale.md) 的选层与横带估计。

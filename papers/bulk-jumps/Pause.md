@@ -26,6 +26,8 @@
 
 [EmptyColumns (7)](proofs/EmptyColumns.md) 限制大上墙力时中央截线的力支撑，适用于任意固定 $mg$ 正紧带。用 [整格核对](certificates/empty_columns.py)。已收到用户九窗口方案，开始核对同范数组与孔尖见证。
 
+[NineGrids](proofs/NineGrids.md) 复核了用户的同点数九窗构造，并推广到同范数、同余类的任意固定长度及任意三个编号。注意 $\lambda,\mu$ 一般不相等。正在用实际贯穿链比较红色三窗。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。
