@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[RampPacking](proofs/RampPacking.md) 已完成整锚排任意层上界及边长余项。复核命令在 §7。下一步把精确加权堆积用于实际三窗自由边，处理侧边、锚的不齐、实际势和点数。没有由此断定真跳。
+
 [TwoSlantReset](proofs/TwoSlantReset.md) 完成同一边长的斜向接回得分判据。新路线 [MedianCut](proofs/MedianCut.md) 的末排和三角形中点计数已证，尝试覆盖任意层及非晶格。仍在分别研究 $1.29$ 三窗和第七宽度的压力。
 
 [FrontLevels (2)、(6)](proofs/FrontLevels.md) 处理第七宽度双前沿的逐高度流量及孤立重压，保留多个重排接力和单排大量往返的问题。继续以真实三窗为主，另查完整排的制约。
