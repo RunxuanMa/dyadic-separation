@@ -10,6 +10,8 @@
 
 [AllWings](proofs/AllWings.md) 将两翼预算推至同点数比较的全部起始序列。大上墙力和自应力的整链流检验也可逐个点数用，后者仍要求 $mg\le.51$。
 
+[共同空列](proofs/EmptyColumns.md) 不限小错配。当上墙力支配体力且 $B_x=o(m B_y)$，中央截线上的竖力在极限中只能落入一组总宽受排高表容量限制的区间。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果
