@@ -10,6 +10,8 @@
 
 [弦的水平平衡](proofs/ChordBalance.md) 与 [无原子截力](proofs/DiffuseWings.md) 去掉移动开口限制。任意固定错配下，一条中央断排翼有正横功就要求该线的法向力有原子。含奇异连续部分时也适用。见 [符号及选排检验](certificates/chord_balance.py)。
 
+[按荷载选排](proofs/LoadQuantiles.md) 以 $O(N^{-1/2})$ 的积分误差逼近所有真实横移标记。[三晶向的局部传播](proofs/LocalChords.md) 把超过两侧迹的部分归到入口和法向力原子，允许原子稠密。见[有限核验](certificates/load_quantiles.py)。
+
 [三窗孔尖独立对齐](proofs/BentPatches.md) 及 [有限替换与点数恢复](proofs/FiniteRepairs.md) 给出同一距离下真实拼接的分差下界，允许两侧窗口的点数误差抵消。
 
 [按受方剪裁接触](proofs/WindowClipping.md) 给出可行的三窗操作与断缝时真实得分的双边界。

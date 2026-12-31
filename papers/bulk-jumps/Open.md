@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[LocalChords (9)](proofs/LocalChords.md) 在原子处仍读实际进出力路。能否把 (11) 改为沿另外两晶向传来的异常投影？[LoadedGap](proofs/LoadedGap.md) 表明单点不能无条件删项。需要同时考虑相交的平行束以及每条线的远端。
+
 [ChordBalance (15)](proofs/ChordBalance.md) 已完成无原子的部分。若法向力有原子，选排横移的左右值和实际力路读数可能三者不同。能否直接在原子两侧比较 [DiffuseWings (4)](proofs/DiffuseWings.md) 的矩？另查斜向线段和两条水平孔尖线。
 
 [UnequalCuts (5)–(6)](proofs/UnequalCuts.md) 能否进一步利用截力的单侧符号，在原子正中横移空间跳点时消去循环移位的误差？

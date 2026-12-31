@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[LoadQuantiles (3)](proofs/LoadQuantiles.md) 用 $O(N)$ 张追加的分位排和极限排间荷载控制真实标记的加权绝对误差，空间积分至多 $C/\sqrt N$。不要求法向截力无原子。[LocalChords (2)–(4)](proofs/LocalChords.md) 对任一晶向的内段，令 $\Phi=\beta^{-1}\int(z-\max(U^-,U^+))_+\,d\nu_x$，则 $D\Phi+p_{>}\,dx\le 4B\beta\Phi\,dx+6B\Lambda_a$。在无原子的整翼上所有标记都等于两侧横移迹。
+
 [ChordBalance (15)–(16)](proofs/ChordBalance.md) 用实际水平平衡支付弦的剩余，保留所有未抽取排的合计横荷载。[DiffuseWings (1)–(2)](proofs/DiffuseWings.md) 对任意固定 $G>0$ 排除了无原子法向截力下的整条中央翼横功。在 $q>0$ 的每个区间，两侧宏观横移迹相同且为常数。无需排除移动开口。
 
 [ChordSigns (2)–(4)](proofs/ChordSigns.md) 在纯斜路的任意有限排表间只保留全段的正负号数。对任意非减 $1$-Lipschitz 截断，可将被截部分的斜号取共同平均，按经过横步的排计端值，每排至多计两次。草稿 (c) 中若剩余已扣去横步增高，就不可再扣一次。

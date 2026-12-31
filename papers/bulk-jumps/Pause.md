@@ -2,6 +2,8 @@
 
 ## 2026-12-31 UTC 再次恢复
 
+[LoadQuantiles](proofs/LoadQuantiles.md)、[LocalChords](proofs/LocalChords.md) 已给任意三晶向的局部不等式，核验 python3 -B certificates/load_quantiles.py。下一步研究原子传力。以前的 [LoadedGap](proofs/LoadedGap.md) 水平反射即为真实局部原子的例子，勿再搜同一菱形。
+
 [ChordBalance](proofs/ChordBalance.md)、[DiffuseWings](proofs/DiffuseWings.md) 完成草稿最后的功估计，核验 python3 -B certificates/chord_balance.py。现在无需无移动开口，法向力无原子即可；下一步研究空间原子两侧的水平荷载与投影比较。只在 $|t|<D$ 的一翼，未证明真跳。
 
 从 7de3fb9 继续。[ChordSigns](proofs/ChordSigns.md) 核验弦内延拓，修正 (c)，核验 python3 -B certificates/chord_signs.py。下步完成横向功的插值比较。
