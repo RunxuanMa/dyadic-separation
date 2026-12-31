@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-[TwoSlantReset](proofs/TwoSlantReset.md) 仍须在实际高压斜切点处理父步缺失、同排横距和自由边重排。[RampPacking](proofs/RampPacking.md) 已完成整锚排任意深度的证书。接下来须在有限孔边控制斜接缝、非直锚、非恒定经验势及点数。三十度旋转的格排仍排除单道双侧三角权的一般结论。
+[TwoSlantReset](proofs/TwoSlantReset.md) 仍须在实际高压斜切点处理父步缺失、同排横距和自由边重排。[RampPacking](proofs/RampPacking.md) 已完成整锚排任意深度的证书。[FreeRamp](proofs/FreeRamp.md) 甚至不需要锚。接下来须在有限孔边控制斜接缝、非恒定经验势及点数。三十度旋转的格排仍排除单道双侧三角权的一般结论。
 
 [FrontLevels](proofs/FrontLevels.md) 中的中间高度若由多条不同重排接力，能否追踪真实通路？单排存在无界多次往返时，有限个倒数之和的无理性判别不再直接适用。
 

@@ -291,6 +291,35 @@ struct Aux : Count {
         split([this](Box const& part){run(part);},Q,axis);
     }
 };
+
+// Unanchored half-plane, see FreeRamp.md.
+struct Boundary : Count {
+    int j;
+    Boundary(int jj):j(jj) {}
+    void run(Box const& box) {
+        step();
+        if(box[0].l==one && (box[1].r==0 || box[1].l==one)) return;
+        A z(box[0],0),t(box[1],1);
+        A r=2-sq(z);
+        A c=(z*root(1-250_m*sq(z))).cut(0,alpha);
+        A y=(t*c*inv(alpha)).cut(0,1),p=r*y;
+        A x=F(y),u=r*x;
+        A deficit=(r-1)+p*pos(1-p);
+        A g;
+        if(j==0) {
+            g=2*u-1-pos(1-p)*(u+L(p,r));
+        } else {
+            A b=core(x,y,y*(1-sq(y)))+(r-1)*u*
+                 (147_m*ab(p-1)+158_m-425_m*(r-1)+252_m*(r-1)*y-84_m*y);
+            g=u*(1+p)-1-b-penalty(r,c);
+        }
+        g=g-100_m*deficit;
+        if(g.low(box)>=0) return;
+        Cuts f(box,g,true);
+        if(f.changed) run(f.b);
+        else split([this](Box const& b){run(b);},box,f.axis);
+    }
+};
 } // namespace ramp
 
 int main(int argc,char** argv) {
@@ -309,4 +338,6 @@ int main(int argc,char** argv) {
     for(int j=0;j<=9;j++) {Aux v(j);test("aux",j,0,v);}
     for(int j:{2,3}) for(int k=0;k<2;k++) {Short v(k,j);test("short",j,k,v);}
     for(int j:{1,4}) for(int k=0;k<3;k++) {Global v(k,j);test("all",j,k,v);}
+    Q[2]=Q[3]=I(0);
+    for(int j:{0,1}) {Boundary v(j);test("boundary",j,0,v);}
 }

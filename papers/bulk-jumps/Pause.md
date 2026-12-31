@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[FreeRamp](proofs/FreeRamp.md) 已去掉锚的假设，还有底排稳定性。代码与 RampPacking 共用，全部 22 项通过。按任意方向切开真实最优者后，可以比较半条带的分数。放回候选点时仍须控制分离。
+
 [RampPacking](proofs/RampPacking.md) 已完成整锚排任意层上界及边长余项。复核命令在 §7。下一步把精确加权堆积用于实际三窗自由边，处理侧边、锚的不齐、实际势和点数。没有由此断定真跳。
 
 [TwoSlantReset](proofs/TwoSlantReset.md) 完成同一边长的斜向接回得分判据。新路线 [MedianCut](proofs/MedianCut.md) 的末排和三角形中点计数已证，尝试覆盖任意层及非晶格。仍在分别研究 $1.29$ 三窗和第七宽度的压力。
