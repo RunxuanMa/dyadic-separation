@@ -24,6 +24,8 @@
 
 [PowerLayers](proofs/PowerLayers.md) 对同一点数、任意固定正错配带内的全部合格网格求和。逐点无跳窗在几乎全部共同相对损失层必须有 $p>m^{1+\nu}$，$\nu<1/9$。在同一个自然密度一集上可取 $5/32<\nu<1/6$，并同时要求 $B_y>m^\nu$，在一段固定正长度的初段还可要求孔外完整及 $p\le Cm B_y$。
 
+[EighthCut](proofs/EighthCut.md) 把实际压力的体力项从 $m^{37/32+\epsilon}$ 降到 $m^{9/8+\epsilon}$，上墙力项仍为 $m^{1+\epsilon}Y$。高压时的整链功和两尖局部功可在 $1/8<\nu<1/6$ 使用。[幂次核对](certificates/eighth_cut.py) 逐项检查尺度切分。
+
 ## 固定点数的共同得分层
 
 [CommonLayers](proofs/CommonLayers.md) 证明首单位的对数及截断压力计数。若 $J(n)$ 在无穷子列上有界，则在更细的同一子列、同一个满测度的相对得分层集合上，除有限个参数外，所有固定网格参数都要求 $p/m\to\infty$。这些参数在每个开孔带、指定同余类中均有无穷多个。[有限核对](certificates/common_layers.py) 仅检验算术和开窗截断。

@@ -8,6 +8,8 @@
 
 上述前段比较和多窗求和已在 [PowerLayers](proofs/PowerLayers.md) 完成。区分 (1) 的每个点数和 (2) 的密度一。后者的孔外完整可接 [TipBalance](proofs/TipBalance.md)，不把 ForcedFlow 的小错配数值常数直接照搬。接下来检查局部功界和上墙压力。
 
+[EighthCut](proofs/EighthCut.md) 给出新压力界。使用 (8) 的高压结论时，局部费用合计按 $m^{-1-\eta}Y$ 计。逐点窗宽与体力项尚差 $1/72$。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。
