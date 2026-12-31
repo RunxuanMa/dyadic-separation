@@ -28,6 +28,8 @@
 
 [真实孔边的总离格量](proofs/ArcOrder.md) 在六个切点的小弧上，推到距孔边任意固定厚度，得到 $o(m)$。[单侧接回](proofs/ArcLift.md) 按各排作平移，使用 [实际短边费用](proofs/SeamTerms.md)。
 
+[整段切点弧的幂次估计](proofs/ArcPower.md) 和 [台阶接缝](proofs/StepSeams.md) 将这条界加强到 $O(m^{1-\delta})$，厚度 $m^{1/10}$，含六个切点，并控制外侧原三角形带权缺陷。
+
 [二维折块](proofs/SlantFan.md) 可在真实得分梯度下向两个尖端接触集中压力，固定支点时严格局部最优。[法向功估计](proofs/NormalWork.md) 对真实外部的传力作进一步限制。
 
 [双前沿分层](proofs/FrontLevels.md) 逐高度约束例外排上的压力。在第七宽度的极限排除孤立重排以有限往返改变左右份额。
