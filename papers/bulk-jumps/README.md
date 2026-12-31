@@ -22,6 +22,8 @@
 
 [接头分侧](proofs/SeamSplit.md) 和 [远处侧墙](proofs/OuterShare.md) 进一步在精确孔宽两侧得到 $B_{\rm far}/m$ 与 $B_y$ 的双向估计，误差为体力常数倍。
 
+[等号的两条界线](proofs/TwoFronts.md) 给出任意逼近 $R_7$ 精确容量的表对在末 $7/8$ 各排的强制形状。
+
 [按高度分配横流](proofs/OrderedPower.md) 在小上墙力与高压并存时，将几乎全部最小横流配给孔尖附近的嵌套障碍，所有前缀都控制误差。
 
 [三窗链比较](proofs/ChainComparison.md) 给实际受力排的错位下界及一族具有准确接触链和外载的局部模型。模型没有实现夹层接触平衡。

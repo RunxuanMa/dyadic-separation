@@ -20,6 +20,8 @@
 
 [SeamSplit (2)、(6)](proofs/SeamSplit.md) 对逼近精确点的任意两表证明末端分侧，把高值传回真实切排。[OuterShare (1)](proofs/OuterShare.md) 用左右分流与带内功证明 $B_y\le C(c_f+B_{\rm far}/m)$、$B_{\rm far}\le Cm(B_y+c_f)$，$B_{\rm far}$ 只计 $|w|\ge .002$ 的一面竖墙。可在 $R_7$ 两侧的一个固定邻域使用。见[价格核验](certificates/seam_split.py)。
 
+[TwoFronts (1)、(4)–(5)](proofs/TwoFronts.md) 给出 $R\to R_7$ 时任意表对上两种排的极限计数、顺序和末段两处分界的唯一位置。实际网格也有离分界的常值区。见[顺序核验](certificates/two_fronts.py)。
+
 ## 同点数的外部完整性
 
 [SameTransfer (1)](proofs/SameTransfer.md) 比较同一个 $n$ 的源端实际得分和 $E-m^{-\kappa}$ 处的全局右迹，保留任意固定外部正缺数的势费用，$0<\kappa<1/9$。核心是 [CapTrace](proofs/CapTrace.md) 中两侧分别向近墙缩放及孔尖逆推，和 [CollarScale (3)–(4)](proofs/CollarScale.md) 的选层与横带估计。
