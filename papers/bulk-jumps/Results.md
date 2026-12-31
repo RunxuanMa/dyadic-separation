@@ -40,6 +40,8 @@ $$
 
 [ScalarBridges (1)](proofs/ScalarBridges.md) 保持指定的有限个闭值和全部指定开窗两端所用的迹，能把各窗内所有真跳同时抹成连续下折，所改间距总长可任意小。它只反驳由所列标量输入推出真跳的论证。
 
+[SinglePort (1)](proofs/SinglePort.md) 对任一最短贯穿链给出两口绝对竖功和 $\sigma r_P$ 的上界 $C_\epsilon m^\epsilon(m^{-53/57}M+m^{-1}Y+m^{-7/171}P_*)$，$P_*=(B_x+F)/m^2$。[SeparatedBands 推论 2](proofs/SeparatedBands.md) 将之用在每个充分大点数的多窗首单位。除总量为负幂阶的正则连续损失外，若有平衡 $B_y\le m^\omega$，则同一全局最优者须有 $\ge m^\lambda$ 个两两分开的闭带，各有一族嵌套的实际接触延拓障碍。可取 $0<\lambda<7/171$，$0<\omega<1/9-\lambda$，不限制 $mg\le.51$。
+
 ## 同一点数的多个第一深窗
 
 [CommonLayers (2)–(9)](proofs/CommonLayers.md) 对每个固定 $r$ 和全部充分大 $n$ 选出 $r$ 个物理闭包不交的深窗，能量宽 $h_j=o_r(1)$，$m_jg_j\asymp_I r$。若 $J(n)\le B$，至少 $r-B$ 个固定窗口在除至多 $\sum h_jT_j$ 测度外的共同首单位相对得分层满足 $D'_j\ge T_j$。定理 3 给出假设反例子列的算术分布，不能把 $mg\le.51$ 的跨点数平均套在这些窗口上。
