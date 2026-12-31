@@ -6,6 +6,8 @@
 
 [NineGrids 定理 1](proofs/NineGrids.md) 在每个充分大的 $n$ 上构造同范数、模任意固定整数相同的一列网格。任意三个编号均可用正有理数权重同时消去两排数。只用两种分类时五窗足以保证同类三元组，等距版本用九窗。见[核验](certificates/nine_grids.py)。
 
+[OrderedPower (1)–(3)](proofs/OrderedPower.md) 将 InnerGate 的固定比例加强为渐近全量。任意连续一段链的横流，乘 $2\sigma$ 后至多等于段内有障碍层的容量加 $O(m^{-1/10000}P_*)$。可同时控制全部前缀。使用允许共用端链的相邻带。
+
 ## 同点数的外部完整性
 
 [SameTransfer (1)](proofs/SameTransfer.md) 比较同一个 $n$ 的源端实际得分和 $E-m^{-\kappa}$ 处的全局右迹，保留任意固定外部正缺数的势费用，$0<\kappa<1/9$。核心是 [CapTrace](proofs/CapTrace.md) 中两侧分别向近墙缩放及孔尖逆推，和 [CollarScale (3)–(4)](proofs/CollarScale.md) 的选层与横带估计。
