@@ -34,6 +34,8 @@
 
 [打开水平缝](proofs/FallingCut.md) 用首次跨越斜格线的次序控制向下平移传播的面积，允许没有干净标号的自由边。
 
+[孔尖重铺](proofs/TipRefill.md) 和 [排除低层供功](proofs/LowPower.md) 利用全局得分比较将低层几何费用降为小量。红色见证还须在物理高度 $m^{.525}$ 到 $O(m^{.700})$ 间供功。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果
