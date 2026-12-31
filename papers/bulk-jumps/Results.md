@@ -12,6 +12,8 @@
 
 [InsideCuts (1)](proofs/InsideCuts.md) 的截力下界超过最内矩形内得分梯度总量的阶。[SideSag (1)–(3)](proofs/SideSag.md) 从截下的各链曲率测得两侧向孔内偏移，继而在有厚度的外部矩形取得带符号的回格一阶增益，至少 $c m^{-7/375}(\log m\log\log m)^{-7/6}$。用的是 InnerGate 小上墙力假设。回格未证明可行。见[有理指数核对](certificates/inside_cuts.py)。
 
+[ShallowPower (1)–(2)](proofs/ShallowPower.md) 在 $Y\lesssim m^{.890}P_*$ 时独立压缩高度。保留横宽 $O(m^{.864})$ 的两尖矩形，供功高度改为 $O(m^{.700})$，截力下界不变，区域体力降到 $O(m^{.453}P_*)$。见[有理检验](certificates/shallow_power.py)。
+
 [SlantSwap (2)、(9)](proofs/SlantSwap.md) 在普通高度完整翼段去掉 StackLimit 的格位一致可积条件。若 $e^{\beta L}<5/4$ 且一排有正量功，极限截力必有墙原子或与横移跳点重合的内原子。任意固定 $\beta$ 有二尾差控制。见[换序核验](certificates/slant_swap.py)。
 
 [RowLevels 定理 1](proofs/RowLevels.md) 把普通高度的同位原子判据推广到任意固定 $0<\lim mg<\infty$，不需要端高度限制。无异常原子时每个受力排在 $q_j\,dx$ 几乎处处等于两个尾横移。见[水平集核对](certificates/row_levels.py)。

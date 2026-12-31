@@ -30,6 +30,8 @@
 
 [更内的截力](proofs/InsideCuts.md) 和 [侧面下陷](proofs/SideSag.md) 排除由孔尖中央的局部折起独自提供横压。真实平衡还必须在两翼出现有定量下界的向孔位移。
 
+[独立压缩高度](proofs/ShallowPower.md) 用九窗中较小的红色反力门槛，将供功和截力移到 $O(m^{.700})$ 物理高度以内。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果

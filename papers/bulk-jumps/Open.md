@@ -20,6 +20,8 @@
 
 [TwoFronts](proofs/TwoFronts.md) 中早期七步位置可变，两条界线在其后的微观传力未知。还需要把非饱和价格下的共同零列限制移到 $1.29$ 的实际平衡。
 
+[ShallowPower](proofs/ShallowPower.md) 在第一深窗排除了更高的供功层。仍需处理低于 $O(m^{.700})$ 的薄带和大上墙力。缩窄横向时要重新检查 $H_*^2\lesssim U\sigma$。
+
 [AllClean](proofs/AllClean.md) 的每个点数版本已解除起始段固定孔外完整性的点数例外。固定正 $h$ 时只保证 $z_h$，且不控制 $h\to0$ 的误差常数。要用完整性与幂次开窗直接排除首段连续高压，仍需力学上的独立输入。
 
 [AllWings](proofs/AllWings.md) 的支撑点上，若 $mg\le.51$，给定斜率的真实平衡有 $B_y<m^{.165}$。这一指数高过目前逐点数的选窗尺度，需要更低体力门槛或直接控制这类支撑点。
