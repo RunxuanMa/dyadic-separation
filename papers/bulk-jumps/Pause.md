@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+先查 [SlantFan](proofs/SlantFan.md) 和 [NormalWork](proofs/NormalWork.md)。实际 $n$ 点数据上的内部力可以很大，单向内移的折块若接到整体却不能供给过量的斜切功。研究反向供力、错排中继以及远墙比接近一时的传力。
+
 [WindowClipping](proofs/WindowClipping.md) 给出两供方同时移植的构造及严格断开接缝时的上下界。可逼近但不是最优，不能传递原荷载。
 
 新查 [FiniteRepairs](proofs/FiniteRepairs.md) 和 [BentPatches](proofs/BentPatches.md)。完成三网分别对齐后的曲率费用，直接搬整块在实际得分上有负项。尚不能用以排除三窗同时连续。继续查只搬局部接触与密侧重新剪裁。

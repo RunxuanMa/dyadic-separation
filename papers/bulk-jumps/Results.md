@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[SlantFan](proofs/SlantFan.md) 在同一点数的三窗放入二维弯折块，取得 $o(n)$ 分差、真实体力下的内部严格局部最优和任意大的尖端荷载。放开支点后可严格改进。用 [slant_fan.py](certificates/slant_fan.py) 精确核验 117 组。[NormalWork (2)–(8)](proofs/NormalWork.md) 对任意真实外部平衡证明，满足单向条件的内移折块及分层组合只有 $O(c_f/m)$ 的平方功，不能承担 RayLoss 的过量墙力。
+
 [FiniteRepairs (1)、(5)](proofs/FiniteRepairs.md) 对任一实际可行构型和任意局部改点，在相同间距、相同点数下控制真正的分差。孔内过深点和孔外可插空位可以相加。[BentPatches (1)–(3)](proofs/BentPatches.md) 应用于同范数三窗。即便分别平移孔尖、作小角度旋转和分 $P$ 段，若保留两侧窗的局部占据与空缺图案，宽 $L$ 的拼接与受方全局最优值仍有至少 $cn L^5/(P^4m^3)$ 的分差，$C_*\sqrt m\le L/P$ 且 $L=o(m)$。其余位置允许任意调整。改变足够多点、弯曲重定位及单独搬移受力链不受这个结论限制。
 
 [WindowClipping (5)–(6)](proofs/WindowClipping.md) 从左右窗复制真实接触，按受方的连续孔边剪裁，严格断开新旧接缝。$C_*\sqrt m\le L\le c m^{2/3}$ 时所得同点数可行者有精确量级 $\Theta(nL^3/m^2)$ 的分差。下界由一次有限平移和真实得分凸性给出。
