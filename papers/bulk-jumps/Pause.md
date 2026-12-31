@@ -1,6 +1,8 @@
 # 副分支研究交接
 
 ## 2026-12-31 UTC 再次恢复
+[TrackSwitch](proofs/TrackSwitch.md) 已证有限两轴重接，核验 python3 -B certificates/track_switch.py。下一步要保证把实际截臂沿原直线延到统一读数口时代价可忽略，再在缩放后的真实交叉区上用 (6)。三轴外臂未处理。
+
 
 [SideChords](proofs/SideChords.md) 和 [AxisFlux](proofs/AxisFlux.md) 已把内区的功差接成可数直线上的通量。核验 python3 -B certificates/side_chords.py。下一步研究各线超出量的有向传播能否形成循环，特别看支撑的极端点与两轴和式。尚未排除中央开带中的全部正功或真实全局无跳。
 

@@ -20,6 +20,9 @@
 
 [长平弦](proofs/SideChords.md) 把截断阈值扩到两迹之间任一非减曲线。[功通量分解](proofs/AxisFlux.md) 证明宏观功与真实功之差恰为可数条线上投影矩变化的负和，局部全变差可求和。见[有限核验](certificates/side_chords.py)。
 
+[抽离任意名次组](proofs/TrackSwitch.md) 给有两种外臂轴向的三角格力网重接定理，内部可同时用三种方向。见[整数核验](certificates/track_switch.py)。
+
+
 
 
 
