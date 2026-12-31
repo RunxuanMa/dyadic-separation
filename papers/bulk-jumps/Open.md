@@ -2,6 +2,9 @@
 
 ## 全局真跳
 
+[StarBudget (3)](proofs/StarBudget.md) 已能合计内区三向全部原子来源。能否从同一构型的真实功 $\mathcal P$ 减去 $\mathcal M$ 的非原子部分之后，控制剩余的 $\mathcal M_{\rm atom}$？还需核对壁上原子、两端完整带的通量和孔切点。不要把 $\mathcal P$ 无原子用成 $\mathcal M$ 无原子。
+
+
 [StarMarks (3)](proofs/StarMarks.md) 的一阶矩允许某条上行臂的高投影同另一条上行臂的低投影抵消。能否保留真实标记，用平移比较把上行两组的正超出量之和控制在下行两组的对应量以内？
 
 

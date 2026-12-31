@@ -16,6 +16,9 @@
 
 [截力原子与六条直线](proofs/StarTrace.md) 识别了任意内点放大后的全部臂力。小球内六线以外的总力为 $o(r)$。[真实投影标记](proofs/StarMarks.md) 在各臂有单侧分布，交叉点守恒一阶矩。见[有限核验](certificates/star_trace.py)。
 
+[沿晶向平移](proofs/StarShift.md) 与 [三向交叉点总预算](proofs/StarBudget.md) 在同一实际应力上同时处理三族直线。各线新产生的正负超出量合计不超过宏观功原子总量的两倍。见[有限核验](certificates/star_budget.py)。
+
+
 
 [三窗孔尖独立对齐](proofs/BentPatches.md) 及 [有限替换与点数恢复](proofs/FiniteRepairs.md) 给出同一距离下真实拼接的分差下界，允许两侧窗口的点数误差抵消。
 

@@ -2,6 +2,9 @@
 
 ## 2026-12-31 UTC 再次恢复
 
+[StarShift](proofs/StarShift.md)、[StarBudget](proofs/StarBudget.md) 得到同一平衡内三向正负超出量的原子总预算。核验 OPENBLAS_NUM_THREADS=1 STAR_TESTS=700 python3 -B certificates/star_budget.py，2100 个一阶有限网，634 个有正项。下一步将 (3) 接入 LocalChords 和 StrainPower 的连续部分，或检查上行两组能否得到更强的单向传递。先看是否可以通过标记和角向投影排除原子费用。这里的原子指宏观功，实际接触功无点质量。
+
+
 [StarTrace](proofs/StarTrace.md) 及 [StarMarks](proofs/StarMarks.md) 已把内点交叉区接回原线，六条线外的质量是 $o(r)$。投影分布有单侧极限，守恒一阶矩。核验 python3 -B certificates/star_trace.py。下一步用各晶向平移作交叉点比较，尝试改善一阶矩的符号。
 
 
