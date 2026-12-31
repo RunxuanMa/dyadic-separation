@@ -14,6 +14,8 @@
 
 [SlantSwap (2)、(9)](proofs/SlantSwap.md) 在普通高度完整翼段去掉 StackLimit 的格位一致可积条件。若 $e^{\beta L}<5/4$ 且一排有正量功，极限截力必有墙原子或与横移跳点重合的内原子。任意固定 $\beta$ 有二尾差控制。见[换序核验](certificates/slant_swap.py)。
 
+[RowLevels 定理 1](proofs/RowLevels.md) 把普通高度的同位原子判据推广到任意固定 $0<\lim mg<\infty$，不需要端高度限制。无异常原子时每个受力排在 $q_j\,dx$ 几乎处处等于两个尾横移。见[水平集核对](certificates/row_levels.py)。
+
 ## 同点数的外部完整性
 
 [SameTransfer (1)](proofs/SameTransfer.md) 比较同一个 $n$ 的源端实际得分和 $E-m^{-\kappa}$ 处的全局右迹，保留任意固定外部正缺数的势费用，$0<\kappa<1/9$。核心是 [CapTrace](proofs/CapTrace.md) 中两侧分别向近墙缩放及孔尖逆推，和 [CollarScale (3)–(4)](proofs/CollarScale.md) 的选层与横带估计。
