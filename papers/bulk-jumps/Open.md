@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-[DepthError](proofs/DepthError.md) 中任意亏损的远配还要付一次直径。能否对等斜度的整条孔边直接求有序格位和，支持与晶向偏离固定小角的读数？
+[TiltTransport](proofs/TiltTransport.md) 已去掉角度乘直径。接下来的费用在接回未动点时产生，能否只按实际短缺的格边付费？能否通过从孔边截断向纵深方向传播的位移，避免把同一接缝误差付给整片？
 
 [ReachReset](proofs/ReachReset.md) 的长路如何与 [WorkRoutes](proofs/WorkRoutes.md) 的传力路径合并？一个阻挡点可能只阻挡候选补位，在原构型中的荷载为零。能否对离格的真实总位移而非点数收取接缝代价？
 

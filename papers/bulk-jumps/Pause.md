@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[TiltTransport](proofs/TiltTransport.md) 已去掉角度乘直径的限制，绝对配距和可由纵深收益控制。证明链 [LocalFlux](proofs/LocalFlux.md) → [FreeLayers](proofs/FreeLayers.md) → [ConeDepth](proofs/ConeDepth.md)。核验 python3 -B certificates/tilt_transport.py。接下来着重于接回的费用和把阻挡与受力相连。没有新增真跳下界。
+
 [DepthError](proofs/DepthError.md) 已完成任意亏损的双向配对。[ReachScale](proofs/ReachScale.md) 改进阻挡扩张尺度。继续研究能否去掉力方向偏角乘直径的限制，及离格量如何约束真实传力。
 
 [BlockedDepth](proofs/BlockedDepth.md) 和 [ReachReset](proofs/ReachReset.md) 去掉三边匹配，取得幂次必要扩张。尝试将只阻挡补位的点与必须传力的实际接触相连，及把小亏损稳定性扩为任意亏损的加权位移界。已知逐个原点就近重心分配不可行。
