@@ -26,6 +26,8 @@
 
 [EighthCut](proofs/EighthCut.md) 把实际压力的体力项从 $m^{37/32+\epsilon}$ 降到 $m^{9/8+\epsilon}$，上墙力项仍为 $m^{1+\epsilon}Y$。高压时的整链功和两尖局部功可在 $1/8<\nu<1/6$ 使用。[幂次核对](certificates/eighth_cut.py) 逐项检查尺度切分。
 
+[FrontTrades](proofs/FrontTrades.md) 证明强前沿分量数、反向平台和交换率恒等式。[有理核对](certificates/front_trades.py) 检查截断及原子。[OpenPatch](proofs/OpenPatch.md) 在孔外小圆内同时给正比例的点增加相对间距 $\lambda$，精确全局得分代价为 $\asymp n^2\lambda$。每个首单位所漏得分在相应最大间距上都有维数至少 $cn$ 的等得分族。
+
 ## 固定点数的共同得分层
 
 [CommonLayers](proofs/CommonLayers.md) 证明首单位的对数及截断压力计数。若 $J(n)$ 在无穷子列上有界，则在更细的同一子列、同一个满测度的相对得分层集合上，除有限个参数外，所有固定网格参数都要求 $p/m\to\infty$。这些参数在每个开孔带、指定同余类中均有无穷多个。[有限核对](certificates/common_layers.py) 仅检验算术和开窗截断。
