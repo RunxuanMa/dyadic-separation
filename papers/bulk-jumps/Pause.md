@@ -12,6 +12,8 @@
 
 反向平台及用户提出的单向交换率见 [FrontTrades](proofs/FrontTrades.md)。[OpenPatch](proofs/OpenPatch.md) 的孔外圆可在紧孔子带内整批固定，两个可能轴序均可使用。关键是先按 CapBlocks 平移，再给每个非零块小膨胀。高分竞争者的上界用圆内光滑试移。没有证明平台一定存在。
 
+[ScalarBridges](proofs/ScalarBridges.md) 回答压力标量反例部分。模型严格保留窗端所用的迹和宽度，但没有构型实现，不是无跳证据。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。

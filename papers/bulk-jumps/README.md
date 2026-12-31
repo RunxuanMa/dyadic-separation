@@ -28,6 +28,8 @@
 
 [FrontTrades](proofs/FrontTrades.md) 证明强前沿分量数、反向平台和交换率恒等式。[有理核对](certificates/front_trades.py) 检查截断及原子。[OpenPatch](proofs/OpenPatch.md) 在孔外小圆内同时给正比例的点增加相对间距 $\lambda$，精确全局得分代价为 $\asymp n^2\lambda$。每个首单位所漏得分在相应最大间距上都有维数至少 $cn$ 的等得分族。
 
+[ScalarBridges](proofs/ScalarBridges.md) 可同时在所有选定开窗内用连续严格凸的小弧替去原跳幅，保持任意有限个闭值观测和开窗首尾读数，且不增加低压损失。这是标量模型，没有真实构型。
+
 ## 固定点数的共同得分层
 
 [CommonLayers](proofs/CommonLayers.md) 证明首单位的对数及截断压力计数。若 $J(n)$ 在无穷子列上有界，则在更细的同一子列、同一个满测度的相对得分层集合上，除有限个参数外，所有固定网格参数都要求 $p/m\to\infty$。这些参数在每个开孔带、指定同余类中均有无穷多个。[有限核对](certificates/common_layers.py) 仅检验算术和开窗截断。

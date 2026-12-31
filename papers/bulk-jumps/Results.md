@@ -38,6 +38,8 @@ $$
 
 [FrontTrades (1)–(5)](proofs/FrontTrades.md) 对 $n\ge5$ 给出强目标像恰有 $J(n)+1$ 个分量、$hR_n(s+h)\to F_n(s)-F_n(s+)$ 及任意阈值的带原子交换率尾部恒等式。[OpenPatch (1)–(8)](proofs/OpenPatch.md) 的共同相对余量在指定得分 $y$ 下为 $\asymp(F_n(t)-y)/n^2$，允许的得分差至 $c n^2/m$，要求 $d_{\rm cl}(t)$ 有界。取 $t=G(y)$ 使余量正的等价条件成为一个无接触内点的存在性。首单位上 $n$ 倍余量的积分与各截断跳幅平方和同阶。
 
+[ScalarBridges (1)](proofs/ScalarBridges.md) 保持指定的有限个闭值和全部指定开窗两端所用的迹，能把各窗内所有真跳同时抹成连续下折，所改间距总长可任意小。它只反驳由所列标量输入推出真跳的论证。
+
 ## 同一点数的多个第一深窗
 
 [CommonLayers (2)–(9)](proofs/CommonLayers.md) 对每个固定 $r$ 和全部充分大 $n$ 选出 $r$ 个物理闭包不交的深窗，能量宽 $h_j=o_r(1)$，$m_jg_j\asymp_I r$。若 $J(n)\le B$，至少 $r-B$ 个固定窗口在除至多 $\sum h_jT_j$ 测度外的共同首单位相对得分层满足 $D'_j\ge T_j$。定理 3 给出假设反例子列的算术分布，不能把 $mg\le.51$ 的跨点数平均套在这些窗口上。
