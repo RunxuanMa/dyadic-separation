@@ -38,6 +38,8 @@
 
 **该中间层现已排除。** [MiddlePower 定理 1](proofs/MiddlePower.md) 将第一深窗中小上墙反力的高压候选全部排除，适用于每个充分大的合格网格。[分段重铺](proofs/TieredRefill.md) 管低层，[分带筛盘](proofs/AnchoredDisks.md) 和 [斜向总变差](proofs/AnchoredGaps.md) 管中间层。尚未解决大上墙反力。
 
+[全点数压力界](proofs/AllPressure.md) 与 [孔尖功及上墙积分](proofs/AllTips.md) 进一步给出 $X\le C(m^{1.1109}M+mY)$（固定孔外完整时）。九个无跳窗的起始连续损失在共同得分层上都要有 $B_y\gtrsim p/m$，两尖贯穿链弯曲功均为 $o(B_y/m)$。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果

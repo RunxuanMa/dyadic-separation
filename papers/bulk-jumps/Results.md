@@ -20,6 +20,8 @@
 
 [MiddlePower (1)–(2)](proofs/MiddlePower.md) 给 $B_x\le C(m^{1.111}M+m^{1.110}Y)$。这是无需去除例外点数的估计，尤其 $1.111<1+1/9$。对 $.111<\nu<1/9$ 的正则高压层，任一真实得分平衡都有 $B_y>m^{\nu-.110}$。[TieredRefill](proofs/TieredRefill.md) 先把低层上端推到 $m^{.556}$。[AnchoredDisks](proofs/AnchoredDisks.md) 分带筛盘到端链高度，跨全部相邻带仍保住总半径。[AnchoredGaps (1)](proofs/AnchoredGaps.md) 跨带连算斜投影，用盘边界付辅助表费用。见[有理检验](certificates/middle_power.py)。
 
+[AllPressure (1)–(2)](proofs/AllPressure.md) 以 $\max(X/m^2,M/m^{.889},Y/m)$ 作总量，孔尖局部功有 $m^{-.0001}$ 的节省。全域 $X\le C_\epsilon(m^{1.1109}M+m^{1+\epsilon}Y)$。见[有理指数检查](certificates/all_pressure.py)。[AllTips (1)–(5)](proofs/AllTips.md) 在每个点数起始段将 $m^{1+\epsilon}Y$ 改为 $mY$，一次控制全部合格网格的连续损失。高压层的所有真实平衡满足 $B_y\ge c_*p/m$，两尖贯穿链的弯曲功至多 $C m^{-1-.0001}B_y$，例外连续损失合计 $O(n^{-(\xi-\nu)/2})$。
+
 [SlantSwap (2)、(9)](proofs/SlantSwap.md) 在普通高度完整翼段去掉 StackLimit 的格位一致可积条件。若 $e^{\beta L}<5/4$ 且一排有正量功，极限截力必有墙原子或与横移跳点重合的内原子。任意固定 $\beta$ 有二尾差控制。见[换序核验](certificates/slant_swap.py)。
 
 [RowLevels 定理 1](proofs/RowLevels.md) 把普通高度的同位原子判据推广到任意固定 $0<\lim mg<\infty$，不需要端高度限制。无异常原子时每个受力排在 $q_j\,dx$ 几乎处处等于两个尾横移。见[水平集核对](certificates/row_levels.py)。

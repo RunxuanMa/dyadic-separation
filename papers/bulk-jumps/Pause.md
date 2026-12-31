@@ -52,6 +52,8 @@
 
 [MiddlePower](proofs/MiddlePower.md) 已在 $Y\le C m^{.890}P_*$ 的假设下消掉全部孔尖供功。关键为按每带高度停止拟合，不能在均方根误差大时直接作相交区的角度比较。中间带不用 $B^2\le R$，而保留 $B^2 Z'$。下一步放宽至 $Y\le m^{1-\beta}P_*$ 任意固定 $\beta>0$，优先在 InnerGate (9) 的第一根号项替换功界。
 
+[AllPressure](proofs/AllPressure.md) 和 [AllTips](proofs/AllTips.md) 又完成了上项，适用于每个点数的首段。可在所有九窗同时要求 (4)，并取趋零的共同相对得分层。接下来应在 $B_y=1$ 归一化下处理 $M=O(m^{-\nu})$, $X=O(m)$ 的蓝色情形。读 AllWings、EmptyColumns、RowLevels 及 TwoFronts。区分上墙流穿过固定孔外完整带和进入内端的形态。仍未证明真跳。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。

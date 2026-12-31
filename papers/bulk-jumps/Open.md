@@ -28,6 +28,8 @@
 
 上述间隔已由 [MiddlePower](proofs/MiddlePower.md) 补上。剩余的全整数高压层需要 $B_y>m^{\nu-.110}$。争取先将 $m^{1.110}Y$ 改为 $m^{1+\epsilon}Y$，再把 TipBalance、AllWings、EmptyColumns 接入每个整数的首段，研究大上墙力在固定 $n$ 下的同时出现。
 
+[AllTips](proofs/AllTips.md) 已完成上述指数和逐点多窗积分。现在需排除所有选中窗同时有 $B_y\gtrsim p/m$，其中 $B_x/(mB_y)$ 可趋零或有正极限。起始得分取 $o(1)$ 时再用 AllWings。不要在固定 $z_h$ 内直接使用每个孔外紧集完整。
+
 [AllClean](proofs/AllClean.md) 的每个点数版本已解除起始段固定孔外完整性的点数例外。固定正 $h$ 时只保证 $z_h$，且不控制 $h\to0$ 的误差常数。要用完整性与幂次开窗直接排除首段连续高压，仍需力学上的独立输入。
 
 [AllWings](proofs/AllWings.md) 的支撑点上，若 $mg\le.51$，给定斜率的真实平衡有 $B_y<m^{.165}$。这一指数高过目前逐点数的选窗尺度，需要更低体力门槛或直接控制这类支撑点。
