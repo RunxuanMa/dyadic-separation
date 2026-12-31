@@ -22,6 +22,9 @@
 
 [抽离任意名次组](proofs/TrackSwitch.md) 给有两种外臂轴向的三角格力网重接定理，内部可同时用三种方向。见[整数核验](certificates/track_switch.py)。
 
+[受力外臂的延长](proofs/ArmExtension.md) 保留实际截线上的全部荷载标记。[缺一轴的交叉点](proofs/TwoAxis.md) 按两口分位比较，去掉这些点上的全部正增长费用。见[独立核验](certificates/two_axis.py)。
+
+
 
 
 
