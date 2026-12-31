@@ -2,6 +2,14 @@
 
 以下均为本分支的解析研究结论，证明依赖原仓库列出的几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 完整排带的压力功
+
+[DelayedWaves (2)](proofs/DelayedWaves.md) 在亏损与小退让右迹相差 $o(1)$ 时排除外部完整带上正测度列的同时跃升，含墙端，并给出水平达到时间的斜率下界。使用 [PairedRows (7)](proofs/PairedRows.md) 处理有限排距的换序，[ForwardWork (1)–(2)](proofs/ForwardWork.md) 给出任一完整排段传出的竖力增高功 $A\le EgB+o(1)$。两项都适用于 $1.29$ 和 $R_7$ 附近的第一深窗。有限替换检查见 [delayed_waves.py](certificates/delayed_waves.py)。
+
+[StrictTables (1)–(2)](proofs/StrictTables.md) 用分组放大波证明全过程整表容量严格增加。低水平反力 $B_x=o(mB_y)$ 时，两张表的共同零区和中央截力支撑的指定加宽都至多 $2\sqrt3R$。核验见 [strict_tables.py](certificates/strict_tables.py)。
+
+[StableRoof (2)](proofs/StableRoof.md) 在先固定 $G=\lim mg$ 取临界极限、再使 $R\to R_7$ 时给出两侧尖区的加权强收敛，邻域可先于算术常数选择。[NormWork (1)、(5)–(7)](proofs/NormWork.md) 得到同范数的多窗积分界及两条斜切线处的力条件。上墙反力积分可以按共同范数的倒数缩小，连续损失换算仍可恰好消去该因子。
+
 ## 第七个精确宽度的全局最优值
 
 [CentralRoof (2)](proofs/CentralRoof.md) 只用可行性与有界亏损。接表至中央孔尖的完整带中，截在 $1+c$ 后的竖移用尽三角区的全部高度，其中 $c>0$ 解 $(1+c)^2+c^2=E_7$。跨过孔尖后给出单位面积上的得分损失下界。[SevenRecovery (1)–(3)](proofs/SevenRecovery.md) 给出达到下界的有限网，同时解决早段七个小步在最优极限中的位置。其构造只要求 $M\to\infty,\ M^2=o(m),\ M|R(b_{mn})-R_7|\to0$ 及能量在指定低侧。见 [独立核查](certificates/seven_recovery.py)。

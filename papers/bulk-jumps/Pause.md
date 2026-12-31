@@ -4,6 +4,10 @@
 
 ### 最近进展
 
+先查 [NormWork](proofs/NormWork.md) 的同范数多窗积分及斜切力原子，固定 $n$、先定孔带再选算术网格，系数不依赖 $G$。证明使用 [StableRoof](proofs/StableRoof.md)、[DelayedWaves](proofs/DelayedWaves.md)、[PairedRows](proofs/PairedRows.md) 和 [ForwardWork](proofs/ForwardWork.md)。后面三篇也适用于 $1.29$。该处另有 [StrictTables (2)](proofs/StrictTables.md) 缩小了中央截力支撑。继续考察切点和缺陷如何承担实际高压，尚无新增的真跳下界。
+
+### 上一阶段
+
 先查 [AllTips](proofs/AllTips.md) 和 [NineGrids](proofs/NineGrids.md)。每组无跳窗的上墙大反力在共同的绝大部分相对层上已同时强迫。然后读 [MovingRows](proofs/MovingRows.md)、[FrontBalance](proofs/FrontBalance.md)、[CentralRoof](proofs/CentralRoof.md)、[PowerTables](proofs/PowerTables.md)、[SevenRecovery](proofs/SevenRecovery.md)。第七精确半宽 $R_7$ 能量约 $1.32006$，和零孔极限有别。下一步尝试把接表后的最优高度用于固定邻域的真实力，并检查如何排除临界构型之外的连续失分。没有证明 $J(n)$ 的新下界。
 
 ### 早先进度（按研究顺序）

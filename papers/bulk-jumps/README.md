@@ -6,6 +6,10 @@
 
 [研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
 
+[九窗反力积分](proofs/NormWork.md) 在 $R_7$ 的固定邻域得到比值下界 $EgB_{\rm far}/B_y\ge1-\epsilon$。共同整数范数 $N$ 可取得很大，首段的上墙反力积分除以段长至多为 $O(1/N)$。由 [孔尖高度的稳定性](proofs/StableRoof.md) 和 [完整排带的功界](proofs/ForwardWork.md) 推出，仍有从反力到真实得分的换算系数。
+
+[局部高段替换](proofs/DelayedWaves.md) 和 [相邻重载排](proofs/PairedRows.md) 也用于 $1.29$ 深窗。[整表容量的严格增长](proofs/StrictTables.md) 把一个反力分支的中央支撑宽度上界改成 $2\sqrt3R$。
+
 [精确正孔的首阶得分](proofs/SevenRecovery.md) 给出 $R_7$ 下侧的三段形状。先有七个步挤在一起，再走两条界线，接表后按 [CentralRoof](proofs/CentralRoof.md) 在两孔尖前各加高度 $0.14033717\ldots$。门槛上界另见 [PowerTables](proofs/PowerTables.md)，直接用宽 $m$ 的表。
 
 [全部长短排](proofs/MovingRows.md) 和 [逐带守恒](proofs/FrontBalance.md) 处理其中第二段的实际隔排接触和上墙大反力。任意竖力分解的斜段净变化绝对值之和在积分中趋零。
