@@ -22,6 +22,8 @@
 
 [SameTransfer](proofs/SameTransfer.md) 已闭合同点数的保分换网，[AllClean](proofs/AllClean.md) 已给每个整数的外部完整性。注意第 4 节的 $N$ 补偿以及 [CollarScale](proofs/CollarScale.md) 中 $\log^3$ 倍的层。有限核对见 [cap_trace.py](certificates/cap_trace.py)。下一步在相同 $n$ 下继续攻 $1/9$ 与 $1/8$ 的间隔及大反力。
 
+[AllWings](proofs/AllWings.md) 已将两翼积分预算移到所有点数，推论 2 只移植 ForcedFlow 的力和路径部分。继续检验整链最小流以外的余力在大 $mg$ 下能否支付正量的功。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。
