@@ -4,6 +4,8 @@
 
 ## 完整排带的压力功
 
+[RayTransfer 定理 1](proofs/RayTransfer.md) 和 [RayLoss (2)–(3)](proofs/RayLoss.md) 跟踪斜切线上的受力位移。入射投影超过出射上界的固定正流量必须在任一固定切点邻域支付 $\gtrsim g$ 的法向平方功。在 $R_7$ 附近，[RayLoss (6)–(7)](proofs/RayLoss.md) 把非零自应力的远墙比上限压到 $2+\epsilon$，真实平衡超过此比值则 $B_y=O(m^{3/2}\sqrt{\log m})$。已更正 [GrazingPorts §2](proofs/GrazingPorts.md) 固定横宽时起始截线的适用性。
+
 [DelayedWaves (2)](proofs/DelayedWaves.md) 在亏损与小退让右迹相差 $o(1)$ 时排除外部完整带上正测度列的同时跃升，含墙端，并给出水平达到时间的斜率下界。使用 [PairedRows (7)](proofs/PairedRows.md) 处理有限排距的换序，[ForwardWork (1)–(2)](proofs/ForwardWork.md) 给出任一完整排段传出的竖力增高功 $A\le EgB+o(1)$。两项都适用于 $1.29$ 和 $R_7$ 附近的第一深窗。有限替换检查见 [delayed_waves.py](certificates/delayed_waves.py)。
 
 [StrictTables (1)–(2)](proofs/StrictTables.md) 用分组放大波证明全过程整表容量严格增加。低水平反力 $B_x=o(mB_y)$ 时，两张表的共同零区和中央截力支撑的指定加宽都至多 $2\sqrt3R$。核验见 [strict_tables.py](certificates/strict_tables.py)。

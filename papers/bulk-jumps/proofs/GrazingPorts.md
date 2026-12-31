@@ -50,7 +50,12 @@ $$
 $$
 同时在同一区域各竖切线上 $\sum q_e\le C T_0$，水平两尖取 $T_0=X+1$，斜切点取 $T_0=1$，见 [TangentCuts §1](TangentCuts.md)。
 
-核对 (5)。取固定充分小的 $r>0$，$a'=r^{2/3}$，$h'=\lambda (a')^2$。用 TangentCuts §2 的起始项 (3)。那里的起始线证明对这个固定 $r$ 仍给 $O(Mr^2+m^{-4})$。具体说，行程的深度 $r^2$ 满足 $m r^2\gg1+\sqrt d$，坏盘总半径 $O(1/(m r^2 a'))=o((a')^2)$。投影并的长度 $O(a')$ 小于两端测力弧可用长度的一半，先取 $r$ 小即可。其余使用 CollarStress 的半径条件 $r^2\ge\sqrt{d/m}$，体力上界保持。这里没有将 TangentCuts (1) 的整个传递估计外推到固定半径。将起始项代入 [GrowingFace (1)](GrowingFace.md)，用侧块 $A=C/m,\ B=1$，$\Lambda=O(1)$，得
+核对 (5)。这里半宽固定，不能直接在 [CollarStress (1)](CollarStress.md) 中取固定厚度。取固定充分小的 $a'>0$，$h'=\lambda(a')^2$，在旋转坐标中按 $w=y/\sqrt3$ 用 [StartingCuts §§2–4](StartingCuts.md)。得到起始项
+$$
+                 I\le C\big(M((a')^3+\tau)+m^{-4}Y\big),
+                     \qquad \tau=\sqrt{d/(ma')}.
+$$
+详述旋转的适用性。把每一翼各自朝外定为正 $x$，从支撑点到外法向转过 $\pi/6$ 的弧及其稍外一段用 $y=b(x)$。严格正曲率给 $cx\le-b'(x)\le Cx,\ |b'|<.7$。末端法向恰为一条晶向，可用所需固定测力弧。两翼不必镜像。对 $p=y+\kappa x$，$\kappa=\epsilon h'/a'$ 或两倍，起始横带 $-5h'/2\le w\le-2h'$ 中各边两端均为该文的种子。可达点 $x\ge c_1a'$。在 $y-b(x)>\tau$ 区，除角误差 $\epsilon_1a'$ 的例外盘外，$p$ 不增的许可步只有近左横步与近向下斜步，故仍有该文 (5)。因 $d=O(1)$，例外盘总半径在单位坐标为 $O(d/(m\tau a'))=O(\tau)$。按该文首末遇盘证明，从未进入薄层的段若从种子出发只能到 $x\le14a'$，末端测力弧处的离开边遂全在 $C\tau$ 薄层内。$C\tau\le m^{-1/3}$ 对充分大 $m$ 成立，此时才用 CollarStress (1) 和两种斜截线的平方比较。常数允许依赖固定的 $a'$，先取足够小再增大 $m$。将此起始项代入 [GrowingFace (1)](GrowingFace.md)，用侧块 $A=C/m,\ B=1$，$\Lambda=O(1)$，得
 $$
                          Z\le C(M+m^{-4}+T_0/m^2).
 $$
