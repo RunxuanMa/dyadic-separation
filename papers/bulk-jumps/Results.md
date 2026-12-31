@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[RowFilters (1)–(6)](proofs/RowFilters.md) 给两个斜投影的同排极值测试、第三向负变差收缩及同向加权振幅界。[FanTransfer (2)](proofs/FanTransfer.md) 给实际截口的上行正尖峰量，代价为 $C(gR+(h+1)/L+M)$，故可越过有多次传力的 $o(m)$ 格步交叉区。这里 $R$ 是测试区大小，$h$ 是横向检验步数，$M$ 是体力总模；这三者在该文另定。
+
 [LoadQuantiles (3)](proofs/LoadQuantiles.md) 用 $O(N)$ 张追加的分位排和极限排间荷载控制真实标记的加权绝对误差，空间积分至多 $C/\sqrt N$。不要求法向截力无原子。[LocalChords (2)–(4)](proofs/LocalChords.md) 对任一晶向的内段，令 $\Phi=\beta^{-1}\int(z-\max(U^-,U^+))_+\,d\nu_x$，则 $D\Phi+p_{>}\,dx\le 4B\beta\Phi\,dx+6B\Lambda_a$。在无原子的整翼上所有标记都等于两侧横移迹。
 
 [ChordBalance (15)–(16)](proofs/ChordBalance.md) 用实际水平平衡支付弦的剩余，保留所有未抽取排的合计横荷载。[DiffuseWings (1)–(2)](proofs/DiffuseWings.md) 对任意固定 $G>0$ 排除了无原子法向截力下的整条中央翼横功。在 $q>0$ 的每个区间，两侧宏观横移迹相同且为常数。无需排除移动开口。

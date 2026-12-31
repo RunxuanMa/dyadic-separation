@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+能否将 [FanTransfer (2)](proofs/FanTransfer.md) 的正尖峰从交叉区一路推至完整排？只逐次相加仍有 $O(gm)$ 的误差。滑动极值可以读到个别未加载格线上的低谷，不可直接用 [LocalChords](proofs/LocalChords.md) 的两侧宏观值替代。
+
 [LocalChords (9)](proofs/LocalChords.md) 在原子处仍读实际进出力路。能否把 (11) 改为沿另外两晶向传来的异常投影？[LoadedGap](proofs/LoadedGap.md) 表明单点不能无条件删项。需要同时考虑相交的平行束以及每条线的远端。
 
 [ChordBalance (15)](proofs/ChordBalance.md) 已完成无原子的部分。若法向力有原子，选排横移的左右值和实际力路读数可能三者不同。能否直接在原子两侧比较 [DiffuseWings (4)](proofs/DiffuseWings.md) 的矩？另查斜向线段和两条水平孔尖线。
