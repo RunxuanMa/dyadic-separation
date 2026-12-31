@@ -18,6 +18,8 @@
 
 [总纵深的线性稳定性](proofs/DepthStability.md) 允许任意多排，常数不随长宽变。[孔尖梯形重填](proofs/CapReset.md) 在同一物理间距下检查任意内部缺陷，只对外圈给格位假设。
 
+[经验势的分层比较](proofs/CapPotential.md) 允许用到宽度 $c\sqrt m$、层数有界的受方孔边，并给第一次替换的分差。
+
 [二维折块](proofs/SlantFan.md) 可在真实得分梯度下向两个尖端接触集中压力，固定支点时严格局部最优。[法向功估计](proofs/NormalWork.md) 对真实外部的传力作进一步限制。
 
 [双前沿分层](proofs/FrontLevels.md) 逐高度约束例外排上的压力。在第七宽度的极限排除孤立重排以有限往返改变左右份额。
