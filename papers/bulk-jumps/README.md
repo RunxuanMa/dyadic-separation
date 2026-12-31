@@ -36,6 +36,8 @@
 
 [孔尖重铺](proofs/TipRefill.md) 和 [排除低层供功](proofs/LowPower.md) 利用全局得分比较将低层几何费用降为小量。红色见证还须在物理高度 $m^{.525}$ 到 $O(m^{.700})$ 间供功。
 
+**该中间层现已排除。** [MiddlePower 定理 1](proofs/MiddlePower.md) 将第一深窗中小上墙反力的高压候选全部排除，适用于每个充分大的合格网格。[分段重铺](proofs/TieredRefill.md) 管低层，[分带筛盘](proofs/AnchoredDisks.md) 和 [斜向总变差](proofs/AnchoredGaps.md) 管中间层。尚未解决大上墙反力。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果

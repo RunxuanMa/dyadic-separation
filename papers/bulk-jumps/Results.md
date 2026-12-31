@@ -18,6 +18,8 @@
 
 [TipRefill (1)](proofs/TipRefill.md) 在贯穿链以下重铺到自由边，允许斜向侧界缺格。距尖高度 $O(m^{.545})$ 内的链下，横宽 $O(m^{.7725})$ 上带权几何费用至多 $O(m^{-.020})$，适用于真实闭值及右迹最优者。结合外围余量，[LowPower (1)–(2)](proofs/LowPower.md) 把不高于 $C m^{.525}$ 的坏层截断正功之和压到 $O(m^{-.001}P_*)$。见[侧界步和指数核对](certificates/tip_refill.py)。
 
+[MiddlePower (1)–(2)](proofs/MiddlePower.md) 给 $B_x\le C(m^{1.111}M+m^{1.110}Y)$。这是无需去除例外点数的估计，尤其 $1.111<1+1/9$。对 $.111<\nu<1/9$ 的正则高压层，任一真实得分平衡都有 $B_y>m^{\nu-.110}$。[TieredRefill](proofs/TieredRefill.md) 先把低层上端推到 $m^{.556}$。[AnchoredDisks](proofs/AnchoredDisks.md) 分带筛盘到端链高度，跨全部相邻带仍保住总半径。[AnchoredGaps (1)](proofs/AnchoredGaps.md) 跨带连算斜投影，用盘边界付辅助表费用。见[有理检验](certificates/middle_power.py)。
+
 [SlantSwap (2)、(9)](proofs/SlantSwap.md) 在普通高度完整翼段去掉 StackLimit 的格位一致可积条件。若 $e^{\beta L}<5/4$ 且一排有正量功，极限截力必有墙原子或与横移跳点重合的内原子。任意固定 $\beta$ 有二尾差控制。见[换序核验](certificates/slant_swap.py)。
 
 [RowLevels 定理 1](proofs/RowLevels.md) 把普通高度的同位原子判据推广到任意固定 $0<\lim mg<\infty$，不需要端高度限制。无异常原子时每个受力排在 $q_j\,dx$ 几乎处处等于两个尾横移。见[水平集核对](certificates/row_levels.py)。

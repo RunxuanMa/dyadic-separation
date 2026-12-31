@@ -26,6 +26,8 @@
 
 [LowPower](proofs/LowPower.md) 与 ShallowPower 的高度间隔为 $.525$ 至 $.700$。重铺时直接在两侧清空一列要付 $R^2/m$，在斜侧界下移 $s$ 可降至 $s R^2/m$，但需要侧界横移误差小于 $s^2$。继续研究中间层的传功，尤其是横、斜线遇稀疏缺陷的情形。
 
+上述间隔已由 [MiddlePower](proofs/MiddlePower.md) 补上。剩余的全整数高压层需要 $B_y>m^{\nu-.110}$。争取先将 $m^{1.110}Y$ 改为 $m^{1+\epsilon}Y$，再把 TipBalance、AllWings、EmptyColumns 接入每个整数的首段，研究大上墙力在固定 $n$ 下的同时出现。
+
 [AllClean](proofs/AllClean.md) 的每个点数版本已解除起始段固定孔外完整性的点数例外。固定正 $h$ 时只保证 $z_h$，且不控制 $h\to0$ 的误差常数。要用完整性与幂次开窗直接排除首段连续高压，仍需力学上的独立输入。
 
 [AllWings](proofs/AllWings.md) 的支撑点上，若 $mg\le.51$，给定斜率的真实平衡有 $B_y<m^{.165}$。这一指数高过目前逐点数的选窗尺度，需要更低体力门槛或直接控制这类支撑点。

@@ -50,6 +50,8 @@
 
 重铺已在 [TipRefill](proofs/TipRefill.md) 完成，只留最上链，向下铺至自由边。远侧补删点数时保留 $r^2/m^2$，二次项需作局部搬运。[LowPower](proofs/LowPower.md) 已排除 $C m^{.525}$ 以下的正功。现在优先解决中间厚度，注意外侧半径费用和接缝费用必须一起控制。
 
+[MiddlePower](proofs/MiddlePower.md) 已在 $Y\le C m^{.890}P_*$ 的假设下消掉全部孔尖供功。关键为按每带高度停止拟合，不能在均方根误差大时直接作相交区的角度比较。中间带不用 $B^2\le R$，而保留 $B^2 Z'$。下一步放宽至 $Y\le m^{1-\beta}P_*$ 任意固定 $\beta>0$，优先在 InnerGate (9) 的第一根号项替换功界。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。
