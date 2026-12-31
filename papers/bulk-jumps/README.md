@@ -26,6 +26,9 @@
 
 [三轴重接](proofs/OuterTracks.md) 保留全部水平外臂，同时抽出两种上行出口。[外侧超出量](proofs/OuterTransfer.md) 在真实交叉区把两个出口的费用分摊给互不相交的两段入口。见[路径核验](certificates/outer_tracks.py)和[独立有理对偶检验](certificates/outer_transfer.py)。
 
+[同侧比较](proofs/OpenSide.md) 在一侧水平臂为空时把两出口都和这一侧比较。右臂非空时，单轴式的费用可由[精确三叉](proofs/SplitTurn.md)取等，两轴合计的加强仍可能成立。见[核验](certificates/open_side.py)。
+
+
 
 
 

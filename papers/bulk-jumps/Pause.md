@@ -1,6 +1,9 @@
 # 副分支研究交接
 
 ## 2026-12-31 UTC 再次恢复
+
+[OpenSide](proofs/OpenSide.md) 与 [SplitTurn](proofs/SplitTurn.md) 证明单侧为空时的无费比较，并在有右臂时实现单轴费用。核验 OPENBLAS_NUM_THREADS=1 python3 -B certificates/open_side.py，798 张有限对偶证书，其中 149 张无右臂，另有 4 张精确格网。下一步处理左上出口向右移动时越过右上出口的困难，保留水平臂。务必保留转轴的自由。
+
 [OuterTracks](proofs/OuterTracks.md) 已完成任意水平外端下的重接，[OuterTransfer](proofs/OuterTransfer.md) 得到两条上行臂的外侧正部和式，均在内区，没有小错配限制。核验 python3 -B certificates/outer_tracks.py 及 OPENBLAS_NUM_THREADS=1 python3 -B certificates/outer_transfer.py。接下来尝试把两个上行方向都推向右侧，使每个入口与其沿线的同侧阈值比较。另一种思路是旋转 (1) 合计，处理收支时的换侧。无跳机制与真跳的分离尚未完成。
 
 [ArmExtension](proofs/ArmExtension.md)、[TwoAxis](proofs/TwoAxis.md) 已把重接接回实际平衡。核验 python3 -B certificates/two_axis.py，不调用重接算法。缺任一轴的交叉点已可从传播费用中删去。下一步集中在有第三轴向外臂时，对另两种上行投影作总比较。全整数真跳仍未解决。
