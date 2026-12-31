@@ -2,6 +2,9 @@
 
 ## 2026-12-31 UTC 再次恢复
 
+[SideChords](proofs/SideChords.md) 和 [AxisFlux](proofs/AxisFlux.md) 已把内区的功差接成可数直线上的通量。核验 python3 -B certificates/side_chords.py。下一步研究各线超出量的有向传播能否形成循环，特别看支撑的极端点与两轴和式。尚未排除中央开带中的全部正功或真实全局无跳。
+
+
 [StarShift](proofs/StarShift.md)、[StarBudget](proofs/StarBudget.md) 得到同一平衡内三向正负超出量的原子总预算。核验 OPENBLAS_NUM_THREADS=1 STAR_TESTS=700 python3 -B certificates/star_budget.py，2100 个一阶有限网，634 个有正项。下一步将 (3) 接入 LocalChords 和 StrainPower 的连续部分，或检查上行两组能否得到更强的单向传递。先看是否可以通过标记和角向投影排除原子费用。这里的原子指宏观功，实际接触功无点质量。
 
 

@@ -4,6 +4,9 @@
 
 ## 三窗的同间距移植
 
+[SideChords (1)–(3)](proofs/SideChords.md) 在原表外加一条更长的平弦，以斜号重排处理任一非减阈值 $C\in[\min U^\pm,\max U^\pm]$，正负量在非原子部分沿各自方向传播，阈值处功为零。原子仍用同一总预算。[AxisFlux (1)–(3)](proofs/AxisFlux.md) 证明内区宏观功满足 $\mathcal M^\theta=\mathcal P-\sum D_L K_C$，阈值为对应平滑核给出的两迹加权平均。任意内紧块上总变差绝对可和，全部功都由承载正质量的可数条晶向直线读出。
+
+
 [StarShift (2)–(4)](proofs/StarShift.md) 沿一轴保留全部受力标记，用两侧常规值控制另两轴一阶矩之和。[StarBudget (2)–(3)](proofs/StarBudget.md) 以两端各可独立截断的测试同时控制正部和负部。若 $X$ 是真实投影高于两侧迹的部分乘轴力，$Y$ 是低于两侧迹的部分乘轴力，按该文归一化，则在任意内紧块 $A$ 有 $\sum_{P,e}((X_R-X_L)_++(Y_L-Y_R)_+)\le 2\mathcal M_{\rm atom}(A)$，还保留新臂的附加项。$\mathcal M$ 是常规宏观应变在极限应力上的功。同一组最优者内可对所有交叉点和三方向求和。
 
 

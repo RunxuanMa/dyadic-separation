@@ -2,6 +2,9 @@
 
 ## 全局真跳
 
+[AxisFlux (1)–(3)](proofs/AxisFlux.md) 将内区的宏观功与真实功差写成带方向的直线通量。结合 [SideChords (1)–(2)](proofs/SideChords.md)，各端点的正部可以沿本轴向前传播。能否排除由三方向相互输入、线段中间增长、再有部分在交叉点损失的封闭传力？需要连同触墙反射、可能稠密的交叉点和孔边通量一起分析。
+
+
 [StarBudget (3)](proofs/StarBudget.md) 已能合计内区三向全部原子来源。能否从同一构型的真实功 $\mathcal P$ 减去 $\mathcal M$ 的非原子部分之后，控制剩余的 $\mathcal M_{\rm atom}$？还需核对壁上原子、两端完整带的通量和孔切点。不要把 $\mathcal P$ 无原子用成 $\mathcal M$ 无原子。
 
 
