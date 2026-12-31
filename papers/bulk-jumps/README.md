@@ -18,6 +18,8 @@
 
 [三窗链比较](proofs/ChainComparison.md) 给实际受力排的错位下界及一族具有准确接触链和外载的局部模型。模型没有实现夹层接触平衡。
 
+[更内的截力](proofs/InsideCuts.md) 和 [侧面下陷](proofs/SideSag.md) 排除由孔尖中央的局部折起独自提供横压。真实平衡还必须在两翼出现有定量下界的向孔位移。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果
