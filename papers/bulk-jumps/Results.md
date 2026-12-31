@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[UnequalCuts (2)–(3)](proofs/UnequalCuts.md) 只要法向力原子不落在横移单侧迹自身的跳点，墙端按该文 (1)，则 [WingTraces (2)](proofs/WingTraces.md) 的奇异截力项可删。该文 §5 允许无原子的奇异力，但移动开口的检验需按 $dx+d\Lambda$。
+
 [ClippedMoment (3)](proofs/ClippedMoment.md)、[WingSweep (1)](proofs/WingSweep.md) 去掉错配上限。若竖向截力有密度且本线本翼有正横功，在厚度 $O(r_m)$ 中至少有 $c/r_m$ 条不同的排，各有一段参考横长 $O(r_m)$，真实水平距增加 $\ge cg$，横投影两两不交，开口的 $O(r_m)$ 邻域覆盖正长度。允许功分散到无限多条排。单有投影约束能造出这种开口，见 WingSweep §4。
 
 [RowMoment (2)、(4)](proofs/RowMoment.md) 在一排任意一列断开，得到该排荷载乘它与上侧横移迹的差不超过 $\beta(P_{>j}+e)$，下侧亦然。[WingRelay (1)–(3)](proofs/WingRelay.md) 对绝对连续的竖向截力，正量横功要求 $4\beta\int_{\{p>0\}}J>1$。特别地只可能有有限多条这样的线，$\lim mg\le\sqrt3/2$ 时没有。$J$ 在此是两侧法向位移差。保留了奇异截力的误差，不包括 $|w|=D$。

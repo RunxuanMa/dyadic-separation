@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[UnequalCuts](proofs/UnequalCuts.md) 完成用一厚一薄两次切口处理奇异部分，核验 python3 -B certificates/unequal_cuts.py。[TwoTails §2](proofs/TwoTails.md) 已改用最近排隙配对及实际路径转送，避免把弱收敛用到同步收缩分割。下一步继续处理在薄带内横向扫过一段的开口。
+
 [ClippedMoment](proofs/ClippedMoment.md)、[WingSweep](proofs/WingSweep.md) 以右向几何平均和路径上的阈值比较，在无横段扫动及绝对连续的截力下去掉了对 $G$ 的上界。核验 python3 -B certificates/clipped_moment.py。几何平均的有向递推是关键。继续研究开口扫动时对齐问题，也要保留有原子的竖力。没有把正功的必要条件当作全局真跳。
 
 [RowMoment](proofs/RowMoment.md)、[WingRelay](proofs/WingRelay.md) 已合计可数多排，核验 python3 -B certificates/wing_relay.py。下步用超出两端横移迹的正部乘横荷载，尝试沿翼的横坐标积分以去掉 $\beta$ 限制。重点检查可能越来越多的正部换号。
