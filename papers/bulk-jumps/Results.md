@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[ArcThreshold (1)](proofs/ArcThreshold.md) 同时确定六段弧的占位，厚度 $m^b$ 管内例外为 $O(m^{1-b})$，$b>0$。在每个实际最优者中，[MatchedSteps (1)–(6)](proofs/MatchedSteps.md) 得到 $D=\lfloor m^{b/12}\rfloor$ 时至少 $cm/D^5$ 个独立同形台阶，宽 $D^2$，高 $D$。每级左下真接触必有。任意同点数多窗之间保持片内接触移植只需线性接缝平移，该安全版本严格亏分，满足开半平面跨界条件的块本身不承载自应力。
+
 [ArcPower (1)、(8)](proofs/ArcPower.md) 在六个晶向切点各自的充分小固定弧上，深度至多 $m^{1/10}$ 的站点总离格量、固定深度以上原 Delaunay 三角形的带深度权边长误差均为 $O(m^{1-\delta})$，其中 $\delta>0$。用 [StepSeams](proofs/StepSeams.md) 控制整排平移的实际费用，含切点，允许非晶格、缺口与自由边。只在有界亏损的闭值全局最优者上断言。
 
 [ArcOrder (1)–(2)](proofs/ArcOrder.md) 对有界亏损闭值全局最优者，在六个切点附近的固定小弧上，距真实连续孔边固定厚度内全部站点的离格距离和为 $o(m)$。若排除切点的任意固定小邻域，可允许厚度 $\exp((\log m)^a)$，$0<a<1$，上界为 $O(m/\log\log m)$。用 [ArcLift (5)](proofs/ArcLift.md) 的真实等点数竞争者及 [SeamTerms (1)](proofs/SeamTerms.md)。不控制个别点上的受力。

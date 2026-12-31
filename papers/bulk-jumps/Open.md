@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[MatchedSteps](proofs/MatchedSteps.md) 中的台阶可接，但所选块与切点仍隔 $\asymp m/D$。能否在只有稀疏接缝失效的情况下将 (5) 推到压力集？要处理相反方向同时来力的切向完整排。
+
 [ArcPower](proofs/ArcPower.md) 的幂次节省能否使压力落在剩下的稀疏例外点时仍有矛盾？需区分按弧长计的密度与逐接触的荷载。
 
 [ArcOrder](proofs/ArcOrder.md) 的 $o(m)$ 能否在所有六个切点的接触集上平均到真实荷载？可能有零密度的离格点，仍传递正量功。

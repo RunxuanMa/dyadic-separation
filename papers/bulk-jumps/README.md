@@ -30,6 +30,8 @@
 
 [整段切点弧的幂次估计](proofs/ArcPower.md) 和 [台阶接缝](proofs/StepSeams.md) 将这条界加强到 $O(m^{1-\delta})$，厚度 $m^{1/10}$，含六个切点，并控制外侧原三角形带权缺陷。
 
+[最后各排占位](proofs/ArcThreshold.md) 由同一个真实最低势决定，允许幂次稀疏例外。[可移植的多排台阶](proofs/MatchedSteps.md) 在所有实际窗口的最优者中都存在，每一排都保留一条指定真接触。安全移植严格亏分，切口限制其传力。
+
 [二维折块](proofs/SlantFan.md) 可在真实得分梯度下向两个尖端接触集中压力，固定支点时严格局部最优。[法向功估计](proofs/NormalWork.md) 对真实外部的传力作进一步限制。
 
 [双前沿分层](proofs/FrontLevels.md) 逐高度约束例外排上的压力。在第七宽度的极限排除孤立重排以有限往返改变左右份额。
