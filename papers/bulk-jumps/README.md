@@ -6,6 +6,8 @@
 
 [研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
 
+[三窗孔尖独立对齐](proofs/BentPatches.md) 及 [有限替换与点数恢复](proofs/FiniteRepairs.md) 给出同一距离下真实拼接的分差下界，允许两侧窗口的点数误差抵消。
+
 [斜切线上的力与位移](proofs/RayTransfer.md) 及 [过切点的弯曲功](proofs/RayLoss.md) 适用于两个孔带。将其应用到远墙力比需 $R_7$ 的高度结论，尚不能移至 $1.29$。
 
 [九窗反力积分](proofs/NormWork.md) 在 $R_7$ 的固定邻域得到比值下界 $EgB_{\rm far}/B_y\ge1-\epsilon$。共同整数范数 $N$ 可取得很大，首段的上墙反力积分除以段长至多为 $O(1/N)$。由 [孔尖高度的稳定性](proofs/StableRoof.md) 和 [完整排带的功界](proofs/ForwardWork.md) 推出，仍有从反力到真实得分的换算系数。

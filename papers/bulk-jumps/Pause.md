@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+新查 [FiniteRepairs](proofs/FiniteRepairs.md) 和 [BentPatches](proofs/BentPatches.md)。完成三网分别对齐后的曲率费用，直接搬整块在实际得分上有负项。尚不能用以排除三窗同时连续。继续查只搬局部接触与密侧重新剪裁。
+
 [RayTransfer](proofs/RayTransfer.md) 和 [RayLoss](proofs/RayLoss.md) 已完成斜切线上过量墙功的必要弯曲下界及自应力的排除，另补正 GrazingPorts §2。仅后一个应用限定 $R_7$ 近旁。按新指示转向同范数三网真实局部替换，保留九网和单窗压力。
 
 先查 [NormWork](proofs/NormWork.md) 的同范数多窗积分及斜切力原子，固定 $n$、先定孔带再选算术网格，系数不依赖 $G$。证明使用 [StableRoof](proofs/StableRoof.md)、[DelayedWaves](proofs/DelayedWaves.md)、[PairedRows](proofs/PairedRows.md) 和 [ForwardWork](proofs/ForwardWork.md)。后面三篇也适用于 $1.29$。该处另有 [StrictTables (2)](proofs/StrictTables.md) 缩小了中央截力支撑。继续考察切点和缺陷如何承担实际高压，尚无新增的真跳下界。

@@ -2,6 +2,10 @@
 
 以下均为本分支的解析研究结论，证明依赖原仓库列出的几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 三窗的同间距移植
+
+[FiniteRepairs (1)、(5)](proofs/FiniteRepairs.md) 对任一实际可行构型和任意局部改点，在相同间距、相同点数下控制真正的分差。孔内过深点和孔外可插空位可以相加。[BentPatches (1)–(3)](proofs/BentPatches.md) 应用于同范数三窗。即便分别平移孔尖、作小角度旋转和分 $P$ 段，若保留两侧窗的局部占据与空缺图案，宽 $L$ 的拼接与受方全局最优值仍有至少 $cn L^5/(P^4m^3)$ 的分差，$C_*\sqrt m\le L/P$ 且 $L=o(m)$。其余位置允许任意调整。改变足够多点、弯曲重定位及单独搬移受力链不受这个结论限制。
+
 ## 完整排带的压力功
 
 [RayTransfer 定理 1](proofs/RayTransfer.md) 和 [RayLoss (2)–(3)](proofs/RayLoss.md) 跟踪斜切线上的受力位移。入射投影超过出射上界的固定正流量必须在任一固定切点邻域支付 $\gtrsim g$ 的法向平方功。在 $R_7$ 附近，[RayLoss (6)–(7)](proofs/RayLoss.md) 把非零自应力的远墙比上限压到 $2+\epsilon$，真实平衡超过此比值则 $B_y=O(m^{3/2}\sqrt{\log m})$。已更正 [GrazingPorts §2](proofs/GrazingPorts.md) 固定横宽时起始截线的适用性。
