@@ -2,6 +2,13 @@
 
 ## 2026-12-31 UTC 恢复
 
+### 最近进展
+
+先查 [AllTips](proofs/AllTips.md) 和 [NineGrids](proofs/NineGrids.md)。每组无跳窗的上墙大反力在共同的绝大部分相对层上已同时强迫。然后读 [MovingRows](proofs/MovingRows.md)、[FrontBalance](proofs/FrontBalance.md)、[CentralRoof](proofs/CentralRoof.md)、[PowerTables](proofs/PowerTables.md)、[SevenRecovery](proofs/SevenRecovery.md)。第七精确半宽 $R_7$ 能量约 $1.32006$，和零孔极限有别。下一步尝试把接表后的最优高度用于固定邻域的真实力，并检查如何排除临界构型之外的连续失分。没有证明 $J(n)$ 的新下界。
+
+### 早先进度（按研究顺序）
+
+
 已在 8eb436f 的干净副分支恢复，主分支仅作只读比对。目标仍是全部整数的 $J(n)\to\infty$，优先研究同一 $n$ 的多个第一深窗。先读 [共同得分层](proofs/CommonLayers.md)。其中 (5) 同时对齐无跳窗，定理 3 将有界跳数反例转成同一子列、至多有限个参数例外。未证明几何矛盾。仍暂缓 Lean 及相邻删点。
 
 [ConeRepair (1)–(2)](proofs/ConeRepair.md) 已解除实际修补的 $mg\le.51$ 上限。证明中特别保留 (11) 的删排选择，不能只以 $O(m^q)$ 乘 $m^{-q}$ 得小量。下一步核对前段保分修补和同一个点数的多个窗口。

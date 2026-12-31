@@ -6,6 +6,10 @@
 
 [研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
 
+[精确正孔的首阶得分](proofs/SevenRecovery.md) 给出 $R_7$ 下侧的三段形状。先有七个步挤在一起，再走两条界线，接表后按 [CentralRoof](proofs/CentralRoof.md) 在两孔尖前各加高度 $0.14033717\ldots$。门槛上界另见 [PowerTables](proofs/PowerTables.md)，直接用宽 $m$ 的表。
+
+[全部长短排](proofs/MovingRows.md) 和 [逐带守恒](proofs/FrontBalance.md) 处理其中第二段的实际隔排接触和上墙大反力。任意竖力分解的斜段净变化绝对值之和在积分中趋零。
+
 [每个点数的起始段](proofs/AllClean.md) 用 [同点数保分比较](proofs/SameTransfer.md) 在任意固定 $mg$ 正紧带上排除外部缺格，适用于全部充分大整数的多个第一深窗。证明顺序为 [CapTrace](proofs/CapTrace.md)、[CollarScale](proofs/CollarScale.md)、[SameTransfer](proofs/SameTransfer.md)、[AllClean](proofs/AllClean.md)。
 
 [AllWings](proofs/AllWings.md) 将两翼预算推至同点数比较的全部起始序列。大上墙力和自应力的整链流检验也可逐个点数用，后者仍要求 $mg\le.51$。

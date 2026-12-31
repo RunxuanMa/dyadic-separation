@@ -2,6 +2,14 @@
 
 以下均为本分支的解析研究结论，证明依赖原仓库列出的几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 第七个精确宽度的全局最优值
+
+[CentralRoof (2)](proofs/CentralRoof.md) 只用可行性与有界亏损。接表至中央孔尖的完整带中，截在 $1+c$ 后的竖移用尽三角区的全部高度，其中 $c>0$ 解 $(1+c)^2+c^2=E_7$。跨过孔尖后给出单位面积上的得分损失下界。[SevenRecovery (1)–(3)](proofs/SevenRecovery.md) 给出达到下界的有限网，同时解决早段七个小步在最优极限中的位置。其构造只要求 $M\to\infty,\ M^2=o(m),\ M|R(b_{mn})-R_7|\to0$ 及能量在指定低侧。见 [独立核查](certificates/seven_recovery.py)。
+
+[PowerTables (1)–(3)](proofs/PowerTables.md) 把有界亏损构型送到**原孔**的宽 $m$ 排高表，能量退让 $O(m^{-\gamma})$，任意 $\gamma<1/9$，另有允许亏损增长的版本。在 $R_7$ 附近用光滑上界时可以取 $\gamma<1/6$。在 $|R-R_7|=o(m^{-2\gamma})$ 时 [SevenRecovery (4)](proofs/SevenRecovery.md) 也给出相同幂次的下侧及相应斜率支撑点的唯一外部极限。
+
+[MovingRows (1)–(2)](proofs/MovingRows.md) 和 [FrontBalance (1)–(3)](proofs/FrontBalance.md) 用固定孔外完整性，适用于第二段任意内闭时间区间。无需排除稀疏整排重载，即有 $H_I=E_7 g B_R+o(1)$ 及竖流在两截面换区的精确加权式。
+
 ## 同点数的整数关系
 
 [NineGrids 定理 1](proofs/NineGrids.md) 在每个充分大的 $n$ 上构造同范数、模任意固定整数相同的一列网格。任意三个编号均可用正有理数权重同时消去两排数。只用两种分类时五窗足以保证同类三元组，等距版本用九窗。见[核验](certificates/nine_grids.py)。

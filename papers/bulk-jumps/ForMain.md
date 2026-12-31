@@ -4,6 +4,8 @@
 
 ## 新增的固定正孔结果
 
+[第七参数处的三段最优场](proofs/SevenRecovery.md) 在一个指定正孔上给出高于一的首阶得分常数，依赖 [接表后的截断高度](proofs/CentralRoof.md)。可将 [PowerTables](proofs/PowerTables.md) 的极大平均筛选独立用于完整长排的表化。第二段的 [力恒等式](proofs/FrontBalance.md) 要保留未抽入表的整排重载。没有得到固定小点数的新断言。
+
 **深窗的局部障碍。** [AtomicGap](proofs/AtomicGap.md) 说明普通高度的正量横边弯曲功需要邻近大斜力及 $c g$ 级横间隙。[LoadedGap](proofs/LoadedGap.md) 在平面给出精确的这种组合和负矩差，且外部固定时有与尺度无关的刚性界 (3)，允许添加体力 (6)。这不能直接移植为正方形最优者。使用尾段功时要保留斜向传力的远端信息。论文 VII 第一段的端值条件仍然有效，本例不具备那些条件。
 
 **论文 II 可直接复核的进展。** [JetBases 定理 3](proofs/JetBases.md) 把原始系数问题压到 $dn$ 维、每条起点行只用一次，不要求给出右支。对每个 $dn$ 元基反向解两次凸问题再代回原约束。存在性证明在正向赢家中取最大范数，算法在反向最优面上取最小范数。第 5 节给 $a_X^{2^k}$ 的加权 Bézout 上界。[JetRemainder 定理 1](proofs/JetRemainder.md) 给全部深度的右迹二阶展开，不要求最优组非退化。最短复核是先看 JetBases (1)–(2)，再查 JetRemainder (4) 误差界及 (5)–(6) 的定量提升。实际正方形十二点的 16 个取等基和论文 II 高维例子见 jet_bases.py。所有结论都先固定起点和点数。

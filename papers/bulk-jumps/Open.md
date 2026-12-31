@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[SevenRecovery](proofs/SevenRecovery.md) 在 $R\to R_7$ 给出首阶得分的下界及一侧恢复。需要把结论传到每个点数可用的固定邻域。不能假定具有 $mg$ 固定正上下界的网格可逐个点数落入宽 $o(m^{-2\gamma})$ 的孔带。即使外部极限唯一，临界附近仍可能付出新的缺陷费用。
+
 [NineGrids (2)](proofs/NineGrids.md) 使任意三个同范数列中的网格有一个残差。需从三种独立的真实最优者获得新约束。仅把接触链数量配平不能说明接触图兼容。
 
 [OrderedPower (1)](proofs/OrderedPower.md) 是数值配给。WorkRoutes 提供带内的实际路径，但尚不能证明同一单位力能跨过多个相邻障碍并按同一方向作功。
