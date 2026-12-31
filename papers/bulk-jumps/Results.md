@@ -28,6 +28,10 @@ $$
 
 证明见 [RootTurns](proofs/RootTurns.md)、[ContinuousTurns](proofs/ContinuousTurns.md)、[ForcedStrip](proofs/ForcedStrip.md) 与 [UniformOpening](proofs/UniformOpening.md)。同一窗口不能由这些折点的个数推出真跳数。
 
+## 任意固定正错配的实际修补
+
+[ConeRepair (1)–(2)](proofs/ConeRepair.md) 在 $0<c_0\le mg\le C_0<\infty$，$m^{-\gamma}\le\epsilon\le\epsilon_0$、固定 $0<\gamma<1/6$ 时成立。任一 $d\le c_*\sqrt m\,\epsilon^{9/2}$ 的见证，降低 $5\cdot10^5\epsilon$ 能量后同点数右迹亏损有界。若目标孔的斜向支撑值至少增加 $12\epsilon$，可用 $c_*\sqrt m\,\epsilon^3$。放宽网格带的关键是横向系数 $1-2\lambda$ 与竖向系数 $1-\lambda$ 的相容性。接头数通过 (11) 单独付费。
+
 ## 同一点数的多个第一深窗
 
 [CommonLayers (2)–(9)](proofs/CommonLayers.md) 对每个固定 $r$ 和全部充分大 $n$ 选出 $r$ 个物理闭包不交的深窗，能量宽 $h_j=o_r(1)$，$m_jg_j\asymp_I r$。若 $J(n)\le B$，至少 $r-B$ 个固定窗口在除至多 $\sum h_jT_j$ 测度外的共同首单位相对得分层满足 $D'_j\ge T_j$。定理 3 给出假设反例子列的算术分布，不能把 $mg\le.51$ 的跨点数平均套在这些窗口上。
