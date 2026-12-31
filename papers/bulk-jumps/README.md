@@ -42,6 +42,8 @@
 
 [侧面开口的斜夹层](proofs/SlantLayers.md) 及 [相邻链的两口功](proofs/SlantPairs.md) 将超额反力门槛进一步降到 $m^{3/4}\log^3(2m)$，见 [幂次核验](certificates/slant_pairs.py)。
 
+[整条翼段的两口比较](proofs/WingTraces.md) 把实际弯曲功限制到两侧宏观横移的差异，包含竖力原子、竖墙和斜切高度。见 [边界符号核验](certificates/wing_traces.py)。
+
 [三个方向的实际接触功](proofs/LinePower.md) 及 [各受力线的合计不等式](proofs/StrainPower.md) 使用孔外位移的单侧迹，保留真实受力点的集中。见 [有理数核验](certificates/strain_power.py)。
 
 [中央薄带的实际功和两口读数](proofs/CentralCut.md) 对所有固定错配给出严格空缺，能区分承担功的密度部分与转向所需的原子。见 [循环移位及系数核验](certificates/central_cut.py)。

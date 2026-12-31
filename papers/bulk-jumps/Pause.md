@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[WingTraces](proofs/WingTraces.md) 在每条中央断排翼上比较了全部路径与真实口力，得到 (1)–(3)。核验 python3 -B certificates/wing_traces.py。$\Lambda_s$ 上的原子无需固定排差的横移连续性。后续检查真实最优者在两侧投影都穿通完整带的范围能否有横移，保留切点处可能的传力。
+
 [LinePower](proofs/LinePower.md)、[StrainPower](proofs/StrainPower.md) 已在中央开带合计三个方向所有受力线，核验 python3 -B certificates/strain_power.py。下一步比较光滑化和原口读数，特别是只有斜步的原子路径，尝试去掉对孔外宏观横移的限制。尚未得到真跳下界。
 
 [CentralCut](proofs/CentralCut.md) 完成任意错配的中央薄带有符号读数下界，核验 python3 -B certificates/central_cut.py。关键是横步联合选排、跨长排距循环比较、只保留最大横步的反向比较。还没有把中央以外的功合计或转成真跳下界。
