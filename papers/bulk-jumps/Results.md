@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[ChordBalance (15)–(16)](proofs/ChordBalance.md) 用实际水平平衡支付弦的剩余，保留所有未抽取排的合计横荷载。[DiffuseWings (1)–(2)](proofs/DiffuseWings.md) 对任意固定 $G>0$ 排除了无原子法向截力下的整条中央翼横功。在 $q>0$ 的每个区间，两侧宏观横移迹相同且为常数。无需排除移动开口。
+
 [ChordSigns (2)–(4)](proofs/ChordSigns.md) 在纯斜路的任意有限排表间只保留全段的正负号数。对任意非减 $1$-Lipschitz 截断，可将被截部分的斜号取共同平均，按经过横步的排计端值，每排至多计两次。草稿 (c) 中若剩余已扣去横步增高，就不可再扣一次。
 
 [UnequalCuts (2)–(3)](proofs/UnequalCuts.md) 只要法向力原子不落在横移单侧迹自身的跳点，墙端按该文 (1)，则 [WingTraces (2)](proofs/WingTraces.md) 的奇异截力项可删。该文 §5 允许无原子的奇异力，但移动开口的检验需按 $dx+d\Lambda$。

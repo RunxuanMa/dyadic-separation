@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-[ChordSigns (4)](proofs/ChordSigns.md) 已核验重排和延拓。还需用真实平衡控制 [TimeChords (d)](drafts/TimeChords.md) 的剩余，计入全部轻排荷载及两端费用。
+[ChordBalance (15)](proofs/ChordBalance.md) 已完成无原子的部分。若法向力有原子，选排横移的左右值和实际力路读数可能三者不同。能否直接在原子两侧比较 [DiffuseWings (4)](proofs/DiffuseWings.md) 的矩？另查斜向线段和两条水平孔尖线。
 
 [UnequalCuts (5)–(6)](proofs/UnequalCuts.md) 能否进一步利用截力的单侧符号，在原子正中横移空间跳点时消去循环移位的误差？
 

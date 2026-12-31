@@ -2,6 +2,8 @@
 
 **恢复后的核对**　(a)–(b) 及修正的 (c) 见 [ChordSigns](../proofs/ChordSigns.md)。按该文 $S$ 的定义，下方 (c) 不能再减一遍横步增高。保留本页的原始推导供比对。
 
+(d) 的带墙测度恒等式及应用见 [ChordBalance (15)](../proofs/ChordBalance.md)、[DiffuseWings](../proofs/DiffuseWings.md)，适用于无原子法向截力。
+
 **状态**　2026-12-31 UTC，证明未完成。这里没有新的已证结论。上一次完整研究提交是 5fa224d。请先查本页的符号、边界项及最后的缺口，不要把目标估计当输入。
 
 ## 1. 为什么换做这个
