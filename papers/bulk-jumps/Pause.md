@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[DepthError](proofs/DepthError.md) 已完成任意亏损的双向配对。[ReachScale](proofs/ReachScale.md) 改进阻挡扩张尺度。继续研究能否去掉力方向偏角乘直径的限制，及离格量如何约束真实传力。
+
 [BlockedDepth](proofs/BlockedDepth.md) 和 [ReachReset](proofs/ReachReset.md) 去掉三边匹配，取得幂次必要扩张。尝试将只阻挡补位的点与必须传力的实际接触相连，及把小亏损稳定性扩为任意亏损的加权位移界。已知逐个原点就近重心分配不可行。
 
 [CapPotential](proofs/CapPotential.md) 已在真实有限点数上将固定层数的比较宽度提高到 $c\sqrt m$。接下来去掉梯形轮廓，研究任意近邻分量挡住的格位。

@@ -22,6 +22,8 @@
 
 [任意点团挡住的格位](proofs/BlockedDepth.md) 及 [按阻挡关系扩张](proofs/ReachReset.md) 去掉梯形轮廓。从单点即可检验有限点数的严格改进，离格大时必须有幂次长的阻挡路径。
 
+[任意亏损的配对](proofs/DepthError.md) 结合格相位刚性，将纵深亏损换成截断位移和。[改进的阻挡路径](proofs/ReachScale.md) 中一次实际替换就能按离格距离绝对和收回得分。
+
 [二维折块](proofs/SlantFan.md) 可在真实得分梯度下向两个尖端接触集中压力，固定支点时严格局部最优。[法向功估计](proofs/NormalWork.md) 对真实外部的传力作进一步限制。
 
 [双前沿分层](proofs/FrontLevels.md) 逐高度约束例外排上的压力。在第七宽度的极限排除孤立重排以有限往返改变左右份额。

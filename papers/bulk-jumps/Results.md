@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[DepthError (1)、(7)](proofs/DepthError.md) 对任意大小的纵深亏损都给截断配距绝对和界。由此 [ReachScale (2)–(4)](proofs/ReachScale.md) 将离格大时的阻挡直径提高至 $c\min(h^{-1/4},\rho^{-1},\sqrt m)-10$，一次实际竞争者即足够，也给梯形任意层数的允许例外点版本。这里按补位阻挡计算，无需承载。
+
 [BlockedDepth (1)](proofs/BlockedDepth.md) 给任意单位分离点团和它挡住的三角格位在六个格法向上的全部有序前缀比较。四点反例排除强加逐点局部重心分配。[ReachReset (2)、(6)、(7)](proofs/ReachReset.md) 用实际可行替换推出必要扩张。距切点单位尺度 $\rho$ 内的离格 $>1/3$ 站点在门槛 $h$ 上有阻挡路径，直径至少 $c\min(h^{-1/4},\rho^{-1/2},m^{1/3})-10$。不假设底排和两翼完整，不要求事先存在力。
 
 [CapPotential (1)–(3)](proofs/CapPotential.md) 消去 CapReset 首次配对的整块宽度。用受方经验势选末排，不作位移近似。固定层数、底边和侧边精度 $O(1/m)$ 且能以 $O(1/\sqrt m)$ 接回时，宽度可达小常数乘 $\sqrt m$。

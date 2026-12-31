@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[DepthError](proofs/DepthError.md) 中任意亏损的远配还要付一次直径。能否对等斜度的整条孔边直接求有序格位和，支持与晶向偏离固定小角的读数？
+
 [ReachReset](proofs/ReachReset.md) 的长路如何与 [WorkRoutes](proofs/WorkRoutes.md) 的传力路径合并？一个阻挡点可能只阻挡候选补位，在原构型中的荷载为零。能否对离格的真实总位移而非点数收取接缝代价？
 
 [CapReset](proofs/CapReset.md) 的外圈是否能在有压力的孔边自动找到？需将宏观完整性传至受力处，或允许有缺口的斜边。
