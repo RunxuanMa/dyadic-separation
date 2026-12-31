@@ -26,6 +26,8 @@
 
 [斜向运输定理](proofs/TiltTransport.md) 给任意有限点团的绝对配距上界，**不截断、不乘直径**。用 [局部通量](proofs/LocalFlux.md)、[逐层恢复](proofs/FreeLayers.md) 和 [斜截线与二维扰动](proofs/ConeDepth.md)。得分梯度可逐点偏离格法向一个固定小角。
 
+[真实孔边的总离格量](proofs/ArcOrder.md) 在六个切点的小弧上，推到距孔边任意固定厚度，得到 $o(m)$。[单侧接回](proofs/ArcLift.md) 按各排作平移，使用 [实际短边费用](proofs/SeamTerms.md)。
+
 [二维折块](proofs/SlantFan.md) 可在真实得分梯度下向两个尖端接触集中压力，固定支点时严格局部最优。[法向功估计](proofs/NormalWork.md) 对真实外部的传力作进一步限制。
 
 [双前沿分层](proofs/FrontLevels.md) 逐高度约束例外排上的压力。在第七宽度的极限排除孤立重排以有限往返改变左右份额。

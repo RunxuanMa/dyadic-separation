@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[ArcOrder](proofs/ArcOrder.md) 的 $o(m)$ 能否在所有六个切点的接触集上平均到真实荷载？可能有零密度的离格点，仍传递正量功。
+
 [TiltTransport](proofs/TiltTransport.md) 已去掉角度乘直径。接下来的费用在接回未动点时产生，能否只按实际短缺的格边付费？能否通过从孔边截断向纵深方向传播的位移，避免把同一接缝误差付给整片？
 
 [ReachReset](proofs/ReachReset.md) 的长路如何与 [WorkRoutes](proofs/WorkRoutes.md) 的传力路径合并？一个阻挡点可能只阻挡候选补位，在原构型中的荷载为零。能否对离格的真实总位移而非点数收取接缝代价？

@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[ArcOrder (1)–(2)](proofs/ArcOrder.md) 对有界亏损闭值全局最优者，在六个切点附近的固定小弧上，距真实连续孔边固定厚度内全部站点的离格距离和为 $o(m)$。若排除切点的任意固定小邻域，可允许厚度 $\exp((\log m)^a)$，$0<a<1$，上界为 $O(m/\log\log m)$。用 [ArcLift (5)](proofs/ArcLift.md) 的真实等点数竞争者及 [SeamTerms (1)](proofs/SeamTerms.md)。不控制个别点上的受力。
+
 [TiltTransport (1)–(7)](proofs/TiltTransport.md) 对任意有限单位分离点团存在到所挡格位的单射，沿一个指定格法向的纵深收益至少是实际总配距的正固定倍。挡位半径缩到 $1-h$ 时另付 $O(h N R_A)$，假设 $h N$ 充分小。全局最优者在整个固定小角邻域满足阻挡直径下界 $c_\zeta\min(h^{-1/4},m)-10$，$h=0$ 时任意小的非零离格也有宏观直径要求。[整数核验及单点反例](proofs/TiltTransport.md) 表明不能由小格样本推测系数 $1/2$。
 
 [DepthError (1)、(7)](proofs/DepthError.md) 对任意大小的纵深亏损都给截断配距绝对和界。由此 [ReachScale (2)–(4)](proofs/ReachScale.md) 将离格大时的阻挡直径提高至 $c\min(h^{-1/4},\rho^{-1},\sqrt m)-10$，一次实际竞争者即足够，也给梯形任意层数的允许例外点版本。这里按补位阻挡计算，无需承载。

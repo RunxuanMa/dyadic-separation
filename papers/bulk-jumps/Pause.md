@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[SeamTerms](proofs/SeamTerms.md)、[ArcLift](proofs/ArcLift.md) 及 [ArcOrder](proofs/ArcOrder.md) 已将公共格的低阶总误差推到固定小弧的最后各排。继续查 TwoLines 消去接缝选排的对数、恢复有幂次的厚度，以及经验势最低值的统一裁格。孔尖集中荷载仍可能。
+
 [TiltTransport](proofs/TiltTransport.md) 已去掉角度乘直径的限制，绝对配距和可由纵深收益控制。证明链 [LocalFlux](proofs/LocalFlux.md) → [FreeLayers](proofs/FreeLayers.md) → [ConeDepth](proofs/ConeDepth.md)。核验 python3 -B certificates/tilt_transport.py。接下来着重于接回的费用和把阻挡与受力相连。没有新增真跳下界。
 
 [DepthError](proofs/DepthError.md) 已完成任意亏损的双向配对。[ReachScale](proofs/ReachScale.md) 改进阻挡扩张尺度。继续研究能否去掉力方向偏角乘直径的限制，及离格量如何约束真实传力。
