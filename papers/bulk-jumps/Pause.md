@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[WallRoutes](proofs/WallRoutes.md)、[WingDiamond](proofs/WingDiamond.md) 已把正量横功归到近墙口对，注意所查是 CapTrace 比较场。核验 python3 -B certificates/wall_routes.py。先看能否消掉很小的反序或用上下口可见的投影变化定位之。上次斜切点法向厚度的路线仍保留。
+
 [RayWings](proofs/RayWings.md)、[RecordRows](proofs/RecordRows.md)、[SlantRecords](proofs/SlantRecords.md) 将过高入射下的上墙反力上界降到 $C m^{2/3}$。核验 python3 -B certificates/slant_records.py。临界两项的对数用高度、厚度双分组消去。下步按法向厚度对孔边可达集重新核算。对无转步无超额的路径仍需另作全局比较。
 
 [RayWidth](proofs/RayWidth.md) 不要求体力幂次衰减，[RaySwitches](proofs/RaySwitches.md) 对 $M=O(m^{-\nu})$ 任意 $0<\nu\le3/8$ 给移动截排比较，在 $3/8$ 取得中段半整数为零。核验 python3 -B certificates/ray_switches.py。[RayLabels](proofs/RayLabels.md) 已解决中段同排。下一步先对正曲率留出净距的两翼和偏高的链计功。遇盘的排可按排号单独排除其两端的转步。再查坏夹层侧移是否真要用整段截力。$1.29$ 不代入第七宽度的出射高度。
