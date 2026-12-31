@@ -43,6 +43,7 @@
 [侧面开口的斜夹层](proofs/SlantLayers.md) 及 [相邻链的两口功](proofs/SlantPairs.md) 将超额反力门槛进一步降到 $m^{3/4}\log^3(2m)$，见 [幂次核验](certificates/slant_pairs.py)。
 
 [斜切线通道宽度](proofs/RayWidth.md) 和 [在任意多次换排后比较](proofs/RaySwitches.md) 保留超额压力的两端投影，取中段的半整数步数。见 [指数和转轴核验](certificates/ray_switches.py)。
+[中段排号](proofs/RayLabels.md) 由真实链的法向偏差所占列数排除换排。
 
 [整条翼段的两口比较](proofs/WingTraces.md) 把实际弯曲功限制到两侧宏观横移的差异，包含竖力原子、竖墙和斜切高度。见 [边界符号核验](certificates/wing_traces.py)。
 

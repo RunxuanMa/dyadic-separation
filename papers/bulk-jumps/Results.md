@@ -4,7 +4,7 @@
 
 ## 三窗的同间距移植
 
-[RayWidth (1)](proofs/RayWidth.md) 对任意 $M=o(1)$ 将超额路径限制在法向 $O(m^{3/4}\log^2(2m))$ 物理带内。[RaySwitches (1)–(3)](proofs/RaySwitches.md) 在 $M\le C m^{-\nu},0<\nu\le3/8$ 时，将超额投影保留到 $|x|\ge3 m^{1-\nu/3}\log^2(2m)$ 外侧的最后、最初换排处。$\nu=3/8$ 时两点之间必须是无转步的真实链。其总切向短缺 $K$ 从 $cg$ 到 $O(m^{-1/2}\log^{-8}(2m))$，尚无跨切点的同排保证。
+[RayWidth (1)](proofs/RayWidth.md) 对任意 $M=o(1)$ 将超额路径限制在法向 $O(m^{3/4}\log^2(2m))$ 物理带内。[RaySwitches (1)–(3)](proofs/RaySwitches.md) 在 $M\le C m^{-\nu},0<\nu\le3/8$ 时，将超额投影保留到 $|x|\ge3 m^{1-\nu/3}\log^2(2m)$ 外侧的最后、最初换排处。$\nu=3/8$ 时两点之间必须是无转步的真实链。其总切向短缺 $K$ 从 $cg$ 到 $O(m^{-1/2}\log^{-8}(2m))$。[RayLabels (1)–(2)](proofs/RayLabels.md) 进一步得到中段逐点同排，且若 $Y\le S$、$S(M+m^{-2})=o(1)$，两端可取在固定截排，$K=O(g)$。
 
 [WingTraces (1)–(3)](proofs/WingTraces.md) 对任意错配、每个 $|t|<D$ 的两侧断排，横功只可能在 $x\le1/2-R-|t|$ 上。对每翼，若两侧横移的左右迹在截力几乎处处都吻合（墙端含零），则整翼横功为零，截力有密度的地方连法向迹差也为零。允许在斜切高度取线。证明把实际受力路径配到任意截力测度，只对有密度部分作全格位的局部一致估计。
 

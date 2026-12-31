@@ -1,4 +1,4 @@
-"""Checks of RayWidth and RaySwitches, including the borderline logarithms."""
+"""Checks of RayWidth, RaySwitches and RayLabels, including the borderline logarithms."""
 from fractions import Fraction as F
 from itertools import product
 from pathlib import Path
@@ -32,6 +32,17 @@ def check_exponents(nu, zeta):
         assert F(7, 8)+zz-F(3, 4) < 0
 
 
+def check_labels():
+    c, nu, high = F(1, 20), F(3, 8), F(1, 2)
+    assert high - nu - 3*c == -F(1, 40)
+    assert high - 2 + 4*c < 0
+    assert F(1, 4) < high and 1-high == high and 8 > 1
+    length, swing = 1-4*c, 2*c
+    depth = 2*length-1
+    assert depth > swing and length > 1-depth
+    assert 1-2*c > high
+
+
 def check_rotated():
     # Integer grid (i/2,alpha*j); 4*tangent, 4/sqrt(3)*normal.
     for i, j in product(range(-8, 9), repeat=2):
@@ -50,7 +61,7 @@ def check_rotated():
 
 
 def check_links():
-    for name in ["RayWidth", "RaySwitches"]:
+    for name in ["RayWidth", "RaySwitches", "RayLabels"]:
         path = Path(__file__).resolve().parents[1]/"proofs"/(name+".md")
         content = path.read_text()
         assert content.count("$$") % 2 == 0
@@ -59,10 +70,11 @@ def check_links():
 
 
 if __name__ == "__main__":
+    check_labels()
     check_rotated()
     for i in range(1, 376):
         nu = F(i, 1000)
         for zeta in (F(0), min(F(1, 200), nu/10)):
             check_exponents(nu, zeta)
     check_links()
-    print("RayWidth / RaySwitches OK. 750 rational exponent cases and grid identities.")
+    print("RayWidth / RaySwitches / RayLabels OK. 750 rational exponent cases and grid identities.")
