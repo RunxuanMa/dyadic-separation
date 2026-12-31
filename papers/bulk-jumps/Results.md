@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[SlantLayers (4)–(6)](proofs/SlantLayers.md) 在没有墙锚的斜夹层，用全部近直链排除高额的横穿流。[SlantPairs (1)–(2)](proofs/SlantPairs.md) 配合不同尺度实际截力，将超额入射的排除门槛改为 $M\le C m^{-3/4}\log^{-3}(2m)$。在第七宽度附近，$Eg B_{\rm far}>(2+\epsilon)B_y$ 时有更强的 $B_y\le C_\epsilon m^{3/4}\log^3(2m)$。
+
 [RayColumns (3)–(4)](proofs/RayColumns.md) 把超过出射值的斜向流量限制到同一参考排的实际接触链，按不同链的法向振幅有 $\sum H_P^3=O(1)$。[RayBundle (1)–(2)](proofs/RayBundle.md) 排除 $M\le C m^{-.95}\log^{-5}(2m)$ 时这类超额占有固定流量。只在第七宽度附近，$Eg B_{\rm far}>(2+\epsilon) B_y$ 的真得分平衡须有 $B_y=O_\epsilon(m^{.95}\log^5(2m))$。这收紧 RayLoss (7)，仍不能排除首段的所有高压。
 
 [ArcThreshold (1)](proofs/ArcThreshold.md) 同时确定六段弧的占位，厚度 $m^b$ 管内例外为 $O(m^{1-b})$，$b>0$。在每个实际最优者中，[MatchedSteps (1)–(6)](proofs/MatchedSteps.md) 得到 $D=\lfloor m^{b/12}\rfloor$ 时至少 $cm/D^5$ 个独立同形台阶，宽 $D^2$，高 $D$。每级左下真接触必有。任意同点数多窗之间保持片内接触移植只需线性接缝平移，该安全版本严格亏分，满足开半平面跨界条件的块本身不承载自应力。

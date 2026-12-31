@@ -40,6 +40,8 @@
 
 [过斜切点的实际同排链](proofs/RayColumns.md) 和 [按链和尺度合计](proofs/RayBundle.md) 给出更小的超额压力上限。用 [ray_bundle.py](certificates/ray_bundle.py) 核对幂次和边界对数。
 
+[侧面开口的斜夹层](proofs/SlantLayers.md) 及 [相邻链的两口功](proofs/SlantPairs.md) 将超额反力门槛进一步降到 $m^{3/4}\log^3(2m)$，见 [幂次核验](certificates/slant_pairs.py)。
+
 [九窗反力积分](proofs/NormWork.md) 在 $R_7$ 的固定邻域得到比值下界 $EgB_{\rm far}/B_y\ge1-\epsilon$。共同整数范数 $N$ 可取得很大，首段的上墙反力积分除以段长至多为 $O(1/N)$。由 [孔尖高度的稳定性](proofs/StableRoof.md) 和 [完整排带的功界](proofs/ForwardWork.md) 推出，仍有从反力到真实得分的换算系数。
 
 [局部高段替换](proofs/DelayedWaves.md) 和 [相邻重载排](proofs/PairedRows.md) 也用于 $1.29$ 深窗。[整表容量的严格增长](proofs/StrictTables.md) 把一个反力分支的中央支撑宽度上界改成 $2\sqrt3R$。

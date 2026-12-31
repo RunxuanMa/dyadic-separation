@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[SlantLayers](proofs/SlantLayers.md) 与 [SlantPairs](proofs/SlantPairs.md) 用相邻斜链的合计把超额反力界降到 $m^{3/4}\log^3(2m)$。核验 python3 -B certificates/slant_pairs.py。后续要避开以大框截力乘整个入射宽度的损失。只适用于超额入射，尚未强迫真跳。
+
 [RayColumns](proofs/RayColumns.md) 及 [RayBundle](proofs/RayBundle.md) 完成超额入射的整排化、三次方高度和及 $m^{19/20}\log^5(2m)$ 上墙力界。核验 python3 -B certificates/ray_bundle.py。下一步将相邻链之间的传力也计入，需处理开口夹层的流入和力路的侧移。第七宽度的远墙比数值不用于 $1.29$。
 
 [ArcThreshold](proofs/ArcThreshold.md)、[MatchedSteps](proofs/MatchedSteps.md) 已完成共同势的裁格、三窗真实台阶的必有接触及其可行移植。核验 python3 -B certificates/matched_steps.py。继续把只需检验跨界方向的截力界用于可能有缺陷的集合。注意接近切点的弧上有大量可互换片并不要求传大力的轨道落在其中。
