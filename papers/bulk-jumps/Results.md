@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[RowMoment (2)、(4)](proofs/RowMoment.md) 在一排任意一列断开，得到该排荷载乘它与上侧横移迹的差不超过 $\beta(P_{>j}+e)$，下侧亦然。[WingRelay (1)–(3)](proofs/WingRelay.md) 对绝对连续的竖向截力，正量横功要求 $4\beta\int_{\{p>0\}}J>1$。特别地只可能有有限多条这样的线，$\lim mg\le\sqrt3/2$ 时没有。$J$ 在此是两侧法向位移差。保留了奇异截力的误差，不包括 $|w|=D$。
+
 [TwoTails (2)–(3)](proofs/TwoTails.md) 对任一 $|t|<D$ 的翼，在贴住指定水平排的截口再计其正向增高，得到其上、下方各自的功都不小于本排功减 $4B\|\Lambda_s\|+o(1)$。若截力有密度，则任意 $2r$ 条实际排之外还要有至少 $2^{-r}$ 比例的横功。
 
 [WingDiamond (2)–(3)](proofs/WingDiamond.md) 对第一深窗满足同点数退让比较的任意错配序列，把一翼 $|w|<D$ 内的正横功归到距墙之和小于 $2a$ 的口对。对 [WallRoutes](proofs/WallRoutes.md) 的格场可使反序量 $d_0/\lambda\to\infty$ 且沿路累计投影增量为 $o(d_0)$。反序会在中排和相应的端口列对上留下代价。不保证反序量有固定下界。仅比较较小能量的右迹。
