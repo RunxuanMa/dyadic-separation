@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[TwoSlantReset](proofs/TwoSlantReset.md) 完成同一边长的斜向接回得分判据。新路线 [MedianCut](proofs/MedianCut.md) 的末排和三角形中点计数已证，尝试覆盖任意层及非晶格。仍在分别研究 $1.29$ 三窗和第七宽度的压力。
+
 [FrontLevels (2)、(6)](proofs/FrontLevels.md) 处理第七宽度双前沿的逐高度流量及孤立重压，保留多个重排接力和单排大量往返的问题。继续以真实三窗为主，另查完整排的制约。
 
 先查 [SlantFan](proofs/SlantFan.md) 和 [NormalWork](proofs/NormalWork.md)。实际 $n$ 点数据上的内部力可以很大，单向内移的折块若接到整体却不能供给过量的斜切功。研究反向供力、错排中继以及远墙比接近一时的传力。

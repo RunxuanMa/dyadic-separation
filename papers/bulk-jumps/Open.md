@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[TwoSlantReset](proofs/TwoSlantReset.md) 仍须在实际高压斜切点处理父步缺失、同排横距和自由边重排。另查 [MedianCut (5)–(7)](proofs/MedianCut.md) 是否能对所有单位分离三角形给出局部证书（用 Delaunay 时含外接半径和对角条件）。三十度旋转的格排已排除单道双侧三角权的简单证明。
+
 [FrontLevels](proofs/FrontLevels.md) 中的中间高度若由多条不同重排接力，能否追踪真实通路？单排存在无界多次往返时，有限个倒数之和的无理性判别不再直接适用。
 
 [NormalWork](proofs/NormalWork.md) 的 (5)、(7) 把超出单向折块费用的平方功转到反向供力和长路径。在破坏内部功界的实际接触图上，需要把这些量与位移场、重新定位和全局最优性相连。

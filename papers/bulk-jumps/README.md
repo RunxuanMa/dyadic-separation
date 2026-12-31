@@ -10,6 +10,8 @@
 
 [按受方剪裁接触](proofs/WindowClipping.md) 给出可行的三窗操作与断缝时真实得分的双边界。
 
+[两组斜向接回与实际得分](proofs/TwoSlantReset.md) 允许小片保留全部供方接触，核对与受方未动点的分离。[锚排及三角形中位数](proofs/MedianCut.md) 研究孔边最后几层的竞争者。
+
 [二维折块](proofs/SlantFan.md) 可在真实得分梯度下向两个尖端接触集中压力，固定支点时严格局部最优。[法向功估计](proofs/NormalWork.md) 对真实外部的传力作进一步限制。
 
 [双前沿分层](proofs/FrontLevels.md) 逐高度约束例外排上的压力。在第七宽度的极限排除孤立重排以有限往返改变左右份额。
