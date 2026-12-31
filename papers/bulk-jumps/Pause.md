@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+由 [DepthStability](proofs/DepthStability.md) 得 [CapReset](proofs/CapReset.md) 在受方原物理间距排除梯形内任意非格接触的充分条件，未给出所有高压点的所需外圈。继续改进第一次配对费用，争取宽至小常数乘根号网格边长。
+
 [FreeRamp](proofs/FreeRamp.md) 已去掉锚的假设，还有底排稳定性。代码与 RampPacking 共用，全部 22 项通过。按任意方向切开真实最优者后，可以比较半条带的分数。放回候选点时仍须控制分离。
 
 [RampPacking](proofs/RampPacking.md) 已完成整锚排任意层上界及边长余项。复核命令在 §7。下一步把精确加权堆积用于实际三窗自由边，处理侧边、锚的不齐、实际势和点数。没有由此断定真跳。

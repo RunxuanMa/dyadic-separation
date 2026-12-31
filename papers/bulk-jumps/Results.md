@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[DepthStability 定理 1](proofs/DepthStability.md) 将有底排时的小纵深亏损转为对全部格位的位移绝对和上界，常数与长宽无关。[CapReset 定理 1](proofs/CapReset.md) 对有底边和两侧接回条件的真实孔尖片，允许内部完全未知，用真实梯度及两次可行替换排除非格接触。
+
 [FreeRamp 定理 1](proofs/FreeRamp.md) 无预置点的横向周期半平面也有尖锐加权上界。整数周期 $L$、$aL+b$ 个点的最小总纵深为 $La(a-1)/2+ab$。$a\ge1$ 时只有三角格上的满排和末排残段能达到（末排可任取格点）。任意一个截断高度的亏损控制整条底排的高度和横距绝对误差。
 
 [RampPacking 定理 1](proofs/RampPacking.md) 解出横向周期整锚排的任意层堆积。按理想排高计的纵深 $y$，$aL+b$ 个新增点的最小总纵深精确为 $La(a+1)/2+b(a+1)$。式 (1) 还给任意实数高度的截断上界，式 (2) 给每一层内侧的三角形边长余项。使用 [整数区间证书](certificates/ramp/median.cpp)，允许非晶格及缺陷。
