@@ -48,6 +48,8 @@
 
 [近墙斜路](proofs/WallRoutes.md) 和 [单翼的得分改进](proofs/WingDiamond.md) 将中央开带的正量横功归到近墙一对高度反序的口和沿途近乎取等的投影，见 [有限格核验](certificates/wall_routes.py)。
 
+[单排的上下两侧](proofs/TwoTails.md) 对竖向截力有密度的翼排除固定条数的实际排集中做全部横功，见 [尾部计数核验](certificates/two_tails.py)。
+
 [整条翼段的两口比较](proofs/WingTraces.md) 把实际弯曲功限制到两侧宏观横移的差异，包含竖力原子、竖墙和斜切高度。见 [边界符号核验](certificates/wing_traces.py)。
 
 [三个方向的实际接触功](proofs/LinePower.md) 及 [各受力线的合计不等式](proofs/StrainPower.md) 使用孔外位移的单侧迹，保留真实受力点的集中。见 [有理数核验](certificates/strain_power.py)。

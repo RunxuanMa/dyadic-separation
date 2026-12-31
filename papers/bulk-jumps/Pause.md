@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[TwoTails](proofs/TwoTails.md) 已完成贴排截口和上下各付一份功，核验 python3 -B certificates/two_tails.py。下一步在一排中途断开，得到荷载乘横移差的逐列界，研究多次接力。
+
 [WallRoutes](proofs/WallRoutes.md)、[WingDiamond](proofs/WingDiamond.md) 已把正量横功归到近墙口对，注意所查是 CapTrace 比较场。核验 python3 -B certificates/wall_routes.py。先看能否消掉很小的反序或用上下口可见的投影变化定位之。上次斜切点法向厚度的路线仍保留。
 
 [RayWings](proofs/RayWings.md)、[RecordRows](proofs/RecordRows.md)、[SlantRecords](proofs/SlantRecords.md) 将过高入射下的上墙反力上界降到 $C m^{2/3}$。核验 python3 -B certificates/slant_records.py。临界两项的对数用高度、厚度双分组消去。下步按法向厚度对孔边可达集重新核算。对无转步无超额的路径仍需另作全局比较。

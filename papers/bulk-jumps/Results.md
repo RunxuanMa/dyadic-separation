@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[TwoTails (2)–(3)](proofs/TwoTails.md) 对任一 $|t|<D$ 的翼，在贴住指定水平排的截口再计其正向增高，得到其上、下方各自的功都不小于本排功减 $4B\|\Lambda_s\|+o(1)$。若截力有密度，则任意 $2r$ 条实际排之外还要有至少 $2^{-r}$ 比例的横功。
+
 [WingDiamond (2)–(3)](proofs/WingDiamond.md) 对第一深窗满足同点数退让比较的任意错配序列，把一翼 $|w|<D$ 内的正横功归到距墙之和小于 $2a$ 的口对。对 [WallRoutes](proofs/WallRoutes.md) 的格场可使反序量 $d_0/\lambda\to\infty$ 且沿路累计投影增量为 $o(d_0)$。反序会在中排和相应的端口列对上留下代价。不保证反序量有固定下界。仅比较较小能量的右迹。
 
 [RayWings (1)](proofs/RayWings.md) 在 $M=O(m^{-\nu}),\nu>1/2$ 时，把超额路径必须承担的弯曲功限制在切向 $O(m^{5/6})$、法向 $O(m^{2/3})$ 的框中。[RecordRows (2)、(6)](proofs/RecordRows.md) 沿法向单调的实际路径只取首次越列的站点，排除横向来回折返造成的额外项。[SlantRecords](proofs/SlantRecords.md) 在 $M=o(m^{-2/3})$ 时排除固定正量的超额入射。仅对第七宽度的邻域推出 $E g B_{\rm far}>(2+\epsilon)B_y$ 时 $B_y\le C_\epsilon m^{2/3}$（原得分归一化）。
