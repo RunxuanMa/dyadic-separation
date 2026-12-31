@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[CentralCut (2)–(3)](proofs/CentralCut.md) 对趋向中央线的任意两截排，$B_y=1$ 时横功至多 $1-2/(1+\sqrt{1+8\beta(1-2R)})+o(1)$，$\beta=\lim mg/\sqrt3$，不要求 $.51$ 门槛。正功要求同一翼的截力同时含原子和绝对连续部分。无体力和高压真实平衡均可。只估这条带内的功。
+
 [SlantLayers (4)–(6)](proofs/SlantLayers.md) 在没有墙锚的斜夹层，用全部近直链排除高额的横穿流。[SlantPairs (1)–(2)](proofs/SlantPairs.md) 配合不同尺度实际截力，将超额入射的排除门槛改为 $M\le C m^{-3/4}\log^{-3}(2m)$。在第七宽度附近，$Eg B_{\rm far}>(2+\epsilon)B_y$ 时有更强的 $B_y\le C_\epsilon m^{3/4}\log^3(2m)$。
 
 [RayColumns (3)–(4)](proofs/RayColumns.md) 把超过出射值的斜向流量限制到同一参考排的实际接触链，按不同链的法向振幅有 $\sum H_P^3=O(1)$。[RayBundle (1)–(2)](proofs/RayBundle.md) 排除 $M\le C m^{-.95}\log^{-5}(2m)$ 时这类超额占有固定流量。只在第七宽度附近，$Eg B_{\rm far}>(2+\epsilon) B_y$ 的真得分平衡须有 $B_y=O_\epsilon(m^{.95}\log^5(2m))$。这收紧 RayLoss (7)，仍不能排除首段的所有高压。
