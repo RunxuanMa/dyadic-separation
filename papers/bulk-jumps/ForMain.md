@@ -4,6 +4,8 @@
 
 ## 新增的固定正孔结果
 
+[任意点团的六方向前缀比较](proofs/BlockedDepth.md) 不需要孔或最优性。一个有限单位分离点团，将距离严格小于一的三角格位全部列出。按任一格法向排序，每个等长前缀的总纵深均不低于格位前缀，点团全长取等强迫全在格上。[ReachReset](proofs/ReachReset.md) 已应用到同间距、同一 $n$ 的真实替换。
+
 [平直锚排的任意层堆积](proofs/RampPacking.md) 有独立的计算机辅助证明。含任意缺陷的周期半平面前方，相同点数下总纵深由先满后残的三角排精确极小化。[FreeRamp](proofs/FreeRamp.md) 进一步去掉锚，给出取等分类和定量的底排误差。可用于有限片的比较，但在弯曲孔边要另核对侧边和真实点数。
 
 [第七参数处的三段最优场](proofs/SevenRecovery.md) 在一个指定正孔上给出高于一的首阶得分常数，依赖 [接表后的截断高度](proofs/CentralRoof.md)。可将 [PowerTables](proofs/PowerTables.md) 的极大平均筛选独立用于完整长排的表化。第二段的 [力恒等式](proofs/FrontBalance.md) 要保留未抽入表的整排重载。没有得到固定小点数的新断言。

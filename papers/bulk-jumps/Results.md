@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[BlockedDepth (1)](proofs/BlockedDepth.md) 给任意单位分离点团和它挡住的三角格位在六个格法向上的全部有序前缀比较。四点反例排除强加逐点局部重心分配。[ReachReset (2)、(6)、(7)](proofs/ReachReset.md) 用实际可行替换推出必要扩张。距切点单位尺度 $\rho$ 内的离格 $>1/3$ 站点在门槛 $h$ 上有阻挡路径，直径至少 $c\min(h^{-1/4},\rho^{-1/2},m^{1/3})-10$。不假设底排和两翼完整，不要求事先存在力。
+
 [CapPotential (1)–(3)](proofs/CapPotential.md) 消去 CapReset 首次配对的整块宽度。用受方经验势选末排，不作位移近似。固定层数、底边和侧边精度 $O(1/m)$ 且能以 $O(1/\sqrt m)$ 接回时，宽度可达小常数乘 $\sqrt m$。
 
 [DepthStability 定理 1](proofs/DepthStability.md) 将有底排时的小纵深亏损转为对全部格位的位移绝对和上界，常数与长宽无关。[CapReset 定理 1](proofs/CapReset.md) 对有底边和两侧接回条件的真实孔尖片，允许内部完全未知，用真实梯度及两次可行替换排除非格接触。

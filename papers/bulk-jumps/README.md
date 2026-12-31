@@ -20,6 +20,8 @@
 
 [经验势的分层比较](proofs/CapPotential.md) 允许用到宽度 $c\sqrt m$、层数有界的受方孔边，并给第一次替换的分差。
 
+[任意点团挡住的格位](proofs/BlockedDepth.md) 及 [按阻挡关系扩张](proofs/ReachReset.md) 去掉梯形轮廓。从单点即可检验有限点数的严格改进，离格大时必须有幂次长的阻挡路径。
+
 [二维折块](proofs/SlantFan.md) 可在真实得分梯度下向两个尖端接触集中压力，固定支点时严格局部最优。[法向功估计](proofs/NormalWork.md) 对真实外部的传力作进一步限制。
 
 [双前沿分层](proofs/FrontLevels.md) 逐高度约束例外排上的压力。在第七宽度的极限排除孤立重排以有限往返改变左右份额。

@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[BlockedDepth](proofs/BlockedDepth.md) 和 [ReachReset](proofs/ReachReset.md) 去掉三边匹配，取得幂次必要扩张。尝试将只阻挡补位的点与必须传力的实际接触相连，及把小亏损稳定性扩为任意亏损的加权位移界。已知逐个原点就近重心分配不可行。
+
 [CapPotential](proofs/CapPotential.md) 已在真实有限点数上将固定层数的比较宽度提高到 $c\sqrt m$。接下来去掉梯形轮廓，研究任意近邻分量挡住的格位。
 
 由 [DepthStability](proofs/DepthStability.md) 得 [CapReset](proofs/CapReset.md) 在受方原物理间距排除梯形内任意非格接触的充分条件，未给出所有高压点的所需外圈。继续改进第一次配对费用，争取宽至小常数乘根号网格边长。
