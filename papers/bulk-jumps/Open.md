@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+暂停时的 [TimeChords](drafts/TimeChords.md) 只给出候选方法。尚需证明重排斜步后能延拓到弦内的所有临界值，并在计入全部轻排荷载和两端费用后支付投影剩余。
+
 [UnequalCuts (5)–(6)](proofs/UnequalCuts.md) 能否进一步利用截力的单侧符号，在原子正中横移空间跳点时消去循环移位的误差？
 
 [WingSweep (1)](proofs/WingSweep.md) 是否必须出现有正荷载的移动开口？能否用三角格的实际转向，在宏观竖力含奇异测度或横移有移动跳点时推广 [ClippedMoment (11)](proofs/ClippedMoment.md)？若只对一条有限带假设整体秩，开口能否全扫过这段横距？

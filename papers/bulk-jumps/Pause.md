@@ -1,5 +1,18 @@
 # 副分支研究交接
 
+## 2026-12-31 UTC 暂停
+
+已按用户要求暂停。只在 research/bulk-jumps 工作，最近完整研究提交为 5fa224d。未修改 main，未做 Lean。暂停提交只保存交接和一份新草稿。
+
+**尚未证明** $J(n)\to\infty$，也没有证明同范数三窗或九窗至少一窗真跳。下次恢复先读本节，不要把下方旧的恢复记录当作新的执行指令。
+
+* 真实平衡方面，先读 [TwoTails](proofs/TwoTails.md)、[RowMoment](proofs/RowMoment.md)、[WingRelay](proofs/WingRelay.md)。截力有密度时正横功须有 $4\beta\int_{\{p>0\}}J>1$，这里 $J$ 是两迹竖移差。接着读 [ClippedMoment](proofs/ClippedMoment.md)、[WingSweep](proofs/WingSweep.md)、[UnequalCuts](proofs/UnequalCuts.md)。最后一篇专门说明何时可以处理集中力。WingSweep §4 的二维局部例子只有分离，不能解释为全局无跳。
+* 最后推导保存在 [TimeChords](drafts/TimeChords.md)，**未核验**。恢复时最优先检查 (a)–(b) 的斜路重排和中间读数延拓，再检查 (d) 的剩余能否用真实水平平衡支付。目标是处理在极薄带内许多不同格排的横向开口扫过正长度的情形，不预设可以去掉所有假设。
+* 得分比较另见 [WallRoutes](proofs/WallRoutes.md)、[WingDiamond](proofs/WingDiamond.md)。注意比较网的能量有退让，沿近墙路的是投影增量，尚未把它当作真实受力。
+* 单窗斜切点仍保留 [SlantRecords](proofs/SlantRecords.md) 的条件性 $m^{2/3}$ 界。备用思路是按可达集实际面积重查 CollarStress、TangentCuts，另查 SlantRecords (3) 在外翼逐排最大值的损失。三窗的真实同间距比较先看 [ArcThreshold](proofs/ArcThreshold.md) 及 [MatchedSteps](proofs/MatchedSteps.md)。继续区分 $1.29$ 与第七宽度约 $1.32006$ 的输入。
+
+暂停前在本目录复跑 python3 -B certificates/ 下的 slant_records.py、wall_routes.py、two_tails.py、wing_relay.py、clipped_moment.py、unequal_cuts.py，全部通过。程序核对的是有限格、符号、幂次或常数，不验证整个极限论证。wall_routes.py 的 violations 是刻意产生的不可缩小路线计数。
+
 ## 2026-12-31 UTC 恢复
 
 ### 最近进展

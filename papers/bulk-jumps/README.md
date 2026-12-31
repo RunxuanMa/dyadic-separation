@@ -6,6 +6,8 @@
 
 [研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
 
+2026-12-31 UTC 已暂停。最后的[排间线性插值设想](drafts/TimeChords.md)尚未核验，恢复入口见 [Pause](Pause.md)。
+
 [三窗孔尖独立对齐](proofs/BentPatches.md) 及 [有限替换与点数恢复](proofs/FiniteRepairs.md) 给出同一距离下真实拼接的分差下界，允许两侧窗口的点数误差抵消。
 
 [按受方剪裁接触](proofs/WindowClipping.md) 给出可行的三窗操作与断缝时真实得分的双边界。
