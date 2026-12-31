@@ -2,6 +2,9 @@
 
 ## 全局真跳
 
+[StarMarks (3)](proofs/StarMarks.md) 的一阶矩允许某条上行臂的高投影同另一条上行臂的低投影抵消。能否保留真实标记，用平移比较把上行两组的正超出量之和控制在下行两组的对应量以内？
+
+
 能否将 [FanTransfer (2)](proofs/FanTransfer.md) 的正尖峰从交叉区一路推至完整排？只逐次相加仍有 $O(gm)$ 的误差。滑动极值可以读到个别未加载格线上的低谷，不可直接用 [LocalChords](proofs/LocalChords.md) 的两侧宏观值替代。
 
 [LocalChords (9)](proofs/LocalChords.md) 在原子处仍读实际进出力路。能否把 (11) 改为沿另外两晶向传来的异常投影？[LoadedGap](proofs/LoadedGap.md) 表明单点不能无条件删项。需要同时考虑相交的平行束以及每条线的远端。

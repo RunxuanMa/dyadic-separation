@@ -2,6 +2,9 @@
 
 ## 2026-12-31 UTC 再次恢复
 
+[StarTrace](proofs/StarTrace.md) 及 [StarMarks](proofs/StarMarks.md) 已把内点交叉区接回原线，六条线外的质量是 $o(r)$。投影分布有单侧极限，守恒一阶矩。核验 python3 -B certificates/star_trace.py。下一步用各晶向平移作交叉点比较，尝试改善一阶矩的符号。
+
+
 [RowFilters](proofs/RowFilters.md) 和 [FanTransfer](proofs/FanTransfer.md) 给实际受力集中点两种斜投影的局部传递，核验 python3 -B certificates/row_filters.py。关键是沿同排滑动 min 和 max 处理两个投影，第三向负变差不增。下一步试将 $gR$ 误差局部化到真正的尖峰，或改进所用极值以配合 LocalChords。
 
 [LoadQuantiles](proofs/LoadQuantiles.md)、[LocalChords](proofs/LocalChords.md) 已给任意三晶向的局部不等式，核验 python3 -B certificates/load_quantiles.py。下一步研究原子传力。以前的 [LoadedGap](proofs/LoadedGap.md) 水平反射即为真实局部原子的例子，勿再搜同一菱形。

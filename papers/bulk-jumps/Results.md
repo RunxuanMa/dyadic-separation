@@ -4,6 +4,9 @@
 
 ## 三窗的同间距移植
 
+[StarTrace (2)–(4)](proofs/StarTrace.md) 在每个内点得到六条力臂的全变差极限，臂力为原尺度线上强度的 BV 单侧迹。截力原子等于一边各臂的法向分力和。[StarMarks (2)–(3)](proofs/StarMarks.md) 的各臂真实投影分布有单侧弱迹，各朝外投影一阶矩之和为零。前者只用零散度和三晶向，后者使用非负实际平衡及匹配。
+
+
 [RowFilters (1)–(6)](proofs/RowFilters.md) 给两个斜投影的同排极值测试、第三向负变差收缩及同向加权振幅界。[FanTransfer (2)](proofs/FanTransfer.md) 给实际截口的上行正尖峰量，代价为 $C(gR+(h+1)/L+M)$，故可越过有多次传力的 $o(m)$ 格步交叉区。这里 $R$ 是测试区大小，$h$ 是横向检验步数，$M$ 是体力总模；这三者在该文另定。
 
 [LoadQuantiles (3)](proofs/LoadQuantiles.md) 用 $O(N)$ 张追加的分位排和极限排间荷载控制真实标记的加权绝对误差，空间积分至多 $C/\sqrt N$。不要求法向截力无原子。[LocalChords (2)–(4)](proofs/LocalChords.md) 对任一晶向的内段，令 $\Phi=\beta^{-1}\int(z-\max(U^-,U^+))_+\,d\nu_x$，则 $D\Phi+p_{>}\,dx\le 4B\beta\Phi\,dx+6B\Lambda_a$。在无原子的整翼上所有标记都等于两侧横移迹。

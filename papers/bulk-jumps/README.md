@@ -14,6 +14,9 @@
 
 [滑动极值的变差](proofs/RowFilters.md) 与 [受力交叉区进出比较](proofs/FanTransfer.md) 在实际平衡上比较两种斜向投影的局部尖峰。适用于有集中力和多次转向的区域。见 [有限检验](certificates/row_filters.py)。
 
+[截力原子与六条直线](proofs/StarTrace.md) 识别了任意内点放大后的全部臂力。小球内六线以外的总力为 $o(r)$。[真实投影标记](proofs/StarMarks.md) 在各臂有单侧分布，交叉点守恒一阶矩。见[有限核验](certificates/star_trace.py)。
+
+
 [三窗孔尖独立对齐](proofs/BentPatches.md) 及 [有限替换与点数恢复](proofs/FiniteRepairs.md) 给出同一距离下真实拼接的分差下界，允许两侧窗口的点数误差抵消。
 
 [按受方剪裁接触](proofs/WindowClipping.md) 给出可行的三窗操作与断缝时真实得分的双边界。
