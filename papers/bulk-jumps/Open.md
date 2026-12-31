@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[WingSweep (1)](proofs/WingSweep.md) 是否必须出现有正荷载的移动开口？能否用三角格的实际转向，在宏观竖力含奇异测度或横移有移动跳点时推广 [ClippedMoment (11)](proofs/ClippedMoment.md)？若只对一条有限带假设整体秩，开口能否全扫过这段横距？
+
 [WingRelay (8)](proofs/WingRelay.md) 可否用比值 $\beta$ 之外的有向比较？把横移超过两侧迹的实际排成组，用这些排中向上的真实路径同时计功。难点在横移符号来回切换，尤其是没走横步的斜向力路。
 
 [TwoTails (2)](proofs/TwoTails.md) 允许截力原子，也允许每条线有向两边无限延伸的正功列。如何将不同排上的竖力及位移联系起来，排除这种接力？

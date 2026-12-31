@@ -4,6 +4,8 @@
 
 ## 新增的固定正孔结果
 
+[横向阈值测试](proofs/ClippedMoment.md) 用单侧几何平均控制沿实际力路的阈值换号，总变差和横向误差同时有界。在 [WingSweep](proofs/WingSweep.md) 的横移条件及法向截力有密度时，任意固定错配都有中央开带横功为零。
+
 [横排中任一列切开](proofs/RowMoment.md) 把该排的荷载与上下宏观横移之差联系到两边的功。[多排接力](proofs/WingRelay.md) 对任何多排合计，排除绝对连续截力和 $\lim mg\le\sqrt3/2$ 下的中央开带横功。截力有原子时还保留一笔代价。
 
 [墙边斜路](proofs/WallRoutes.md) 给投影锥格场的精确换值判据，允许近墙折返、端点不在同列、奇数排间距。[单翼比较](proofs/WingDiamond.md) 用此处理固定正孔中央开带内的横功，目标能量有退让。

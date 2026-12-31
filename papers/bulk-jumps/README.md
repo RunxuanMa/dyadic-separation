@@ -52,6 +52,8 @@
 
 [横排中途截断](proofs/RowMoment.md) 和 [任意多排接力的限制](proofs/WingRelay.md) 对每条线给出所需的截力宽度与法向高差，与 [计数及换向核验](certificates/wing_relay.py) 同用。
 
+[超过两侧横移的荷载](proofs/ClippedMoment.md) 和 [开口位置的分布](proofs/WingSweep.md) 使用有方向的平均及沿真实路径的阈值比较，允许任意固定错配。核验见 [clipped_moment.py](certificates/clipped_moment.py)。
+
 [整条翼段的两口比较](proofs/WingTraces.md) 把实际弯曲功限制到两侧宏观横移的差异，包含竖力原子、竖墙和斜切高度。见 [边界符号核验](certificates/wing_traces.py)。
 
 [三个方向的实际接触功](proofs/LinePower.md) 及 [各受力线的合计不等式](proofs/StrainPower.md) 使用孔外位移的单侧迹，保留真实受力点的集中。见 [有理数核验](certificates/strain_power.py)。

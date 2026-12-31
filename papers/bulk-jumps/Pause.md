@@ -4,6 +4,8 @@
 
 ### 最近进展
 
+[ClippedMoment](proofs/ClippedMoment.md)、[WingSweep](proofs/WingSweep.md) 以右向几何平均和路径上的阈值比较，在无横段扫动及绝对连续的截力下去掉了对 $G$ 的上界。核验 python3 -B certificates/clipped_moment.py。几何平均的有向递推是关键。继续研究开口扫动时对齐问题，也要保留有原子的竖力。没有把正功的必要条件当作全局真跳。
+
 [RowMoment](proofs/RowMoment.md)、[WingRelay](proofs/WingRelay.md) 已合计可数多排，核验 python3 -B certificates/wing_relay.py。下步用超出两端横移迹的正部乘横荷载，尝试沿翼的横坐标积分以去掉 $\beta$ 限制。重点检查可能越来越多的正部换号。
 
 [TwoTails](proofs/TwoTails.md) 已完成贴排截口和上下各付一份功，核验 python3 -B certificates/two_tails.py。下一步在一排中途断开，得到荷载乘横移差的逐列界，研究多次接力。
