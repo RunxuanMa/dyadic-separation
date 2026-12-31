@@ -32,6 +32,8 @@
 
 [SinglePort](proofs/SinglePort.md) 的逐链竖功界及[幂次核验](certificates/single_port.py) 结合 [SeparatedBands](proofs/SeparatedBands.md)，在同点数的多个开窗上排除由小上墙力且只有少量接触障碍夹层的平衡承担正量连续下降。
 
+[压缩横坐标](proofs/ColumnCollapse.md) 与[短层扣力](proofs/SignedShort.md) 直接估计实际端口功。[两次转弯](proofs/DoubleTurns.md) 与[少数厚层](proofs/SparseGaps.md) 估计两端高度比较误差。
+
 ## 固定点数的共同得分层
 
 [CommonLayers](proofs/CommonLayers.md) 证明首单位的对数及截断压力计数。若 $J(n)$ 在无穷子列上有界，则在更细的同一子列、同一个满测度的相对得分层集合上，除有限个参数外，所有固定网格参数都要求 $p/m\to\infty$。这些参数在每个开孔带、指定同余类中均有无穷多个。[有限核对](certificates/common_layers.py) 仅检验算术和开窗截断。

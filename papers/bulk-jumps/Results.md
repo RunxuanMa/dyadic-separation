@@ -42,6 +42,8 @@ $$
 
 [SinglePort (1)](proofs/SinglePort.md) 对任一最短贯穿链给出两口绝对竖功和 $\sigma r_P$ 的上界 $C_\epsilon m^\epsilon(m^{-53/57}M+m^{-1}Y+m^{-7/171}P_*)$，$P_*=(B_x+F)/m^2$。[SeparatedBands 推论 2](proofs/SeparatedBands.md) 将之用在每个充分大点数的多窗首单位。除总量为负幂阶的正则连续损失外，若有平衡 $B_y\le m^\omega$，则同一全局最优者须有 $\ge m^\lambda$ 个两两分开的闭带，各有一族嵌套的实际接触延拓障碍。可取 $0<\lambda<7/171$，$0<\omega<1/9-\lambda$，不限制 $mg\le.51$。
 
+在单个内矩形，[ColumnCollapse](proofs/ColumnCollapse.md) 把压过例外盘的显式费用从 $B^2 Z'/m$ 改为 $B^{3/2} Z'/m$。[SignedShort](proofs/SignedShort.md) 允许完整标号但不满接触的短层。[DoubleTurns](proofs/DoubleTurns.md) 在 $hH=o(1)$ 的干净层把转点横排误差分摊到至少半数排上，得 $e_{pq}\lesssim h^2\sigma+S_{pq}/U+Q_{pq}^2+Q_{pq}/h$。[SparseGaps](proofs/SparseGaps.md) 处理少数很厚或受盘影响的层。
+
 ## 同一点数的多个第一深窗
 
 [CommonLayers (2)–(9)](proofs/CommonLayers.md) 对每个固定 $r$ 和全部充分大 $n$ 选出 $r$ 个物理闭包不交的深窗，能量宽 $h_j=o_r(1)$，$m_jg_j\asymp_I r$。若 $J(n)\le B$，至少 $r-B$ 个固定窗口在除至多 $\sum h_jT_j$ 测度外的共同首单位相对得分层满足 $D'_j\ge T_j$。定理 3 给出假设反例子列的算术分布，不能把 $mg\le.51$ 的跨点数平均套在这些窗口上。

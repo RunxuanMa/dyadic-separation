@@ -16,6 +16,8 @@
 
 [SinglePort](proofs/SinglePort.md) + [SeparatedBands](proofs/SeparatedBands.md) 在每个充分大点数的多窗首单位内，把小上墙反力和高压并存归约到多组相互分开的接触障碍。已按实际体力、贴墙符号和零荷载边核对。继续看能否结合 SignedPorts 与 EighthCut 的夹层和排除这些情形。
 
+已保存 ColumnCollapse、SignedShort、DoubleTurns 和 SparseGaps。中等厚度整层须用两个转点，端斜线另付局部平方和，不能把整条斜线的误差都除以层高。下一步接到第一深窗的环带截力和最内区。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。
