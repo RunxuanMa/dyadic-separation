@@ -40,6 +40,8 @@
 
 [SeventhRadius](proofs/SeventhRadius.md) 和 [SeventhForce](proofs/SeventhForce.md) 在 $R_7=T-2/7$ 及其右侧一小段做完了 EmptyColumns (4)，任意 $mg$ 正紧带，能量约 $1.32006$。下一步检查 SlitCapacity 价格达到等号时每列的高度区间，寻找迫使极限场分侧恒定的刚性。仍需保留 $1.29$ 窗及两尖方向。
 
+[SeamSplit](proofs/SeamSplit.md) 和 [OuterShare (1)](proofs/OuterShare.md) 已取得真实切口的左右分流。高上墙力必须伴随可比的远侧墙功，两侧都可在 $R_7$ 附近使用。下一步继续核对饱和的步长种类、排列方向和实际传力。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。

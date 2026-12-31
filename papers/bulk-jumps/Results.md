@@ -18,6 +18,8 @@
 
 [SeventhRadius (2)](proofs/SeventhRadius.md) 将首层的显式几何范围延至 $r=\sqrt{b/\pi}\le.0026$，使 $R_7=T-2/7$ 可用于原孔。[SeventhForce (1)–(4)](proofs/SeventhForce.md) 因此在 $R_7\le R\le R_7+10^{-10}$ 证明起始一段内全部平衡的 $B_y\le C(c_f+B_x/m)$，包括自应力。适用于九窗同范数选取，任意固定 $mg$ 正紧带。这里 $1.320<E<1.321$。见[有理核验](certificates/seventh_radius.py)。
 
+[SeamSplit (2)、(6)](proofs/SeamSplit.md) 对逼近精确点的任意两表证明末端分侧，把高值传回真实切排。[OuterShare (1)](proofs/OuterShare.md) 用左右分流与带内功证明 $B_y\le C(c_f+B_{\rm far}/m)$、$B_{\rm far}\le Cm(B_y+c_f)$，$B_{\rm far}$ 只计 $|w|\ge .002$ 的一面竖墙。可在 $R_7$ 两侧的一个固定邻域使用。见[价格核验](certificates/seam_split.py)。
+
 ## 同点数的外部完整性
 
 [SameTransfer (1)](proofs/SameTransfer.md) 比较同一个 $n$ 的源端实际得分和 $E-m^{-\kappa}$ 处的全局右迹，保留任意固定外部正缺数的势费用，$0<\kappa<1/9$。核心是 [CapTrace](proofs/CapTrace.md) 中两侧分别向近墙缩放及孔尖逆推，和 [CollarScale (3)–(4)](proofs/CollarScale.md) 的选层与横带估计。

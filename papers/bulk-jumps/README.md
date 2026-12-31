@@ -20,6 +20,8 @@
 
 另一条路线用[原孔的显式范围](proofs/SeventhRadius.md)和[严格排高表比较](proofs/SeventhForce.md)。在一个第一层能量约 $1.32006$ 的固定孔带上，已排除上墙反力相对于 $1+B_x/m$ 无界。
 
+[接头分侧](proofs/SeamSplit.md) 和 [远处侧墙](proofs/OuterShare.md) 进一步在精确孔宽两侧得到 $B_{\rm far}/m$ 与 $B_y$ 的双向估计，误差为体力常数倍。
+
 [按高度分配横流](proofs/OrderedPower.md) 在小上墙力与高压并存时，将几乎全部最小横流配给孔尖附近的嵌套障碍，所有前缀都控制误差。
 
 [三窗链比较](proofs/ChainComparison.md) 给实际受力排的错位下界及一族具有准确接触链和外载的局部模型。模型没有实现夹层接触平衡。
