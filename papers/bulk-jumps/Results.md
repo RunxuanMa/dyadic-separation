@@ -16,6 +16,8 @@
 
 [RowLevels 定理 1](proofs/RowLevels.md) 把普通高度的同位原子判据推广到任意固定 $0<\lim mg<\infty$，不需要端高度限制。无异常原子时每个受力排在 $q_j\,dx$ 几乎处处等于两个尾横移。见[水平集核对](certificates/row_levels.py)。
 
+[SeventhRadius (2)](proofs/SeventhRadius.md) 将首层的显式几何范围延至 $r=\sqrt{b/\pi}\le.0026$，使 $R_7=T-2/7$ 可用于原孔。[SeventhForce (1)–(4)](proofs/SeventhForce.md) 因此在 $R_7\le R\le R_7+10^{-10}$ 证明起始一段内全部平衡的 $B_y\le C(c_f+B_x/m)$，包括自应力。适用于九窗同范数选取，任意固定 $mg$ 正紧带。这里 $1.320<E<1.321$。见[有理核验](certificates/seventh_radius.py)。
+
 ## 同点数的外部完整性
 
 [SameTransfer (1)](proofs/SameTransfer.md) 比较同一个 $n$ 的源端实际得分和 $E-m^{-\kappa}$ 处的全局右迹，保留任意固定外部正缺数的势费用，$0<\kappa<1/9$。核心是 [CapTrace](proofs/CapTrace.md) 中两侧分别向近墙缩放及孔尖逆推，和 [CollarScale (3)–(4)](proofs/CollarScale.md) 的选层与横带估计。

@@ -38,6 +38,8 @@
 
 [RowLevels (5)–(9)](proofs/RowLevels.md) 用同一段内横步支付横移水平集的不利力差，已解除上一段的大错配限制。仍有横移跳点和墙的可能。下一条思路是用 $v+u-1,v-u$ 两个投影给外侧截面上的斜边功定号，检查与孔尖整排余力的交接。
 
+[SeventhRadius](proofs/SeventhRadius.md) 和 [SeventhForce](proofs/SeventhForce.md) 在 $R_7=T-2/7$ 及其右侧一小段做完了 EmptyColumns (4)，任意 $mg$ 正紧带，能量约 $1.32006$。下一步检查 SlitCapacity 价格达到等号时每列的高度区间，寻找迫使极限场分侧恒定的刚性。仍需保留 $1.29$ 窗及两尖方向。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。
