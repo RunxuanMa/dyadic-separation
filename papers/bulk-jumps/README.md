@@ -22,6 +22,8 @@
 
 [ConeRepair](proofs/ConeRepair.md) 在任意固定 $0<c_0\le mg\le C_0$ 上给出 [DeepRepair](proofs/DeepRepair.md) 的两种真实网格修补，取 $m^{-\gamma}\le\epsilon$、任意固定 $\gamma<1/6$。证明在每个完整段仅加入小系数的斜向不减表，逐排核算全部横步及断口误差。[有限核对](certificates/cone_repair.py) 包含许多小高度差同向受损的测试。
 
+[PowerLayers](proofs/PowerLayers.md) 对同一点数、任意固定正错配带内的全部合格网格求和。逐点无跳窗在几乎全部共同相对损失层必须有 $p>m^{1+\nu}$，$\nu<1/9$。在同一个自然密度一集上可取 $5/32<\nu<1/6$，并同时要求 $B_y>m^\nu$，在一段固定正长度的初段还可要求孔外完整及 $p\le Cm B_y$。
+
 ## 固定点数的共同得分层
 
 [CommonLayers](proofs/CommonLayers.md) 证明首单位的对数及截断压力计数。若 $J(n)$ 在无穷子列上有界，则在更细的同一子列、同一个满测度的相对得分层集合上，除有限个参数外，所有固定网格参数都要求 $p/m\to\infty$。这些参数在每个开孔带、指定同余类中均有无穷多个。[有限核对](certificates/common_layers.py) 仅检验算术和开窗截断。

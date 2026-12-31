@@ -32,6 +32,8 @@ $$
 
 [ConeRepair (1)–(2)](proofs/ConeRepair.md) 在 $0<c_0\le mg\le C_0<\infty$，$m^{-\gamma}\le\epsilon\le\epsilon_0$、固定 $0<\gamma<1/6$ 时成立。任一 $d\le c_*\sqrt m\,\epsilon^{9/2}$ 的见证，降低 $5\cdot10^5\epsilon$ 能量后同点数右迹亏损有界。若目标孔的斜向支撑值至少增加 $12\epsilon$，可用 $c_*\sqrt m\,\epsilon^3$。放宽网格带的关键是横向系数 $1-2\lambda$ 与竖向系数 $1-\lambda$ 的相容性。接头数通过 (11) 单独付费。
 
+[PowerLayers (1)–(3)](proofs/PowerLayers.md) 在同一点数对上述网格求和。首单位内低压力 $p\le m^{1+\nu}$ 承担的连续归一化损失总计 $\le C n^{-(\xi-\nu)/2}$，其中 $0<\nu<\xi<1/9$，取宽度 $\asymp m^{-\xi}$ 的内窗。在自然密度一集上可另取 $5/32<\nu<\xi<1/6$，把 $B_y\le m^\nu$ 的部分也计入，总计 $\le C n^{-(\xi-\nu)/4}$。后一种窗的前 $z_h>0$ 单位损失有离孔 $h$ 外完整匹配。该结论适用于任意固定 $mg$ 正紧带，仍未排除同时高压。
+
 ## 同一点数的多个第一深窗
 
 [CommonLayers (2)–(9)](proofs/CommonLayers.md) 对每个固定 $r$ 和全部充分大 $n$ 选出 $r$ 个物理闭包不交的深窗，能量宽 $h_j=o_r(1)$，$m_jg_j\asymp_I r$。若 $J(n)\le B$，至少 $r-B$ 个固定窗口在除至多 $\sum h_jT_j$ 测度外的共同首单位相对得分层满足 $D'_j\ge T_j$。定理 3 给出假设反例子列的算术分布，不能把 $mg\le.51$ 的跨点数平均套在这些窗口上。
