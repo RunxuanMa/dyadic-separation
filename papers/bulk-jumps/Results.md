@@ -8,6 +8,8 @@
 
 [OrderedPower (1)–(3)](proofs/OrderedPower.md) 将 InnerGate 的固定比例加强为渐近全量。任意连续一段链的横流，乘 $2\sigma$ 后至多等于段内有障碍层的容量加 $O(m^{-1/10000}P_*)$。可同时控制全部前缀。使用允许共用端链的相邻带。
 
+[ChainComparison 定理 1、(4)–(5)](proofs/ChainComparison.md) 给出网格两轴完全消元后仍存在的受力排错位。带高度的三窗测度无法抵消，标量残差可在独立链模型中精确抵消。见[有理核对](certificates/chain_comparison.py)。
+
 ## 同点数的外部完整性
 
 [SameTransfer (1)](proofs/SameTransfer.md) 比较同一个 $n$ 的源端实际得分和 $E-m^{-\kappa}$ 处的全局右迹，保留任意固定外部正缺数的势费用，$0<\kappa<1/9$。核心是 [CapTrace](proofs/CapTrace.md) 中两侧分别向近墙缩放及孔尖逆推，和 [CollarScale (3)–(4)](proofs/CollarScale.md) 的选层与横带估计。

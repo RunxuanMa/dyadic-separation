@@ -16,6 +16,8 @@
 
 [按高度分配横流](proofs/OrderedPower.md) 在小上墙力与高压并存时，将几乎全部最小横流配给孔尖附近的嵌套障碍，所有前缀都控制误差。
 
+[三窗链比较](proofs/ChainComparison.md) 给实际受力排的错位下界及一族具有准确接触链和外载的局部模型。模型没有实现夹层接触平衡。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果
