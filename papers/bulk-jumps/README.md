@@ -6,7 +6,7 @@
 
 [研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
 
-2026-12-31 UTC 已暂停。最后的[排间线性插值设想](drafts/TimeChords.md)尚未核验，恢复入口见 [Pause](Pause.md)。
+2026-12-31 UTC 已恢复。[斜号重排](proofs/ChordSigns.md) 核对[暂停草稿](drafts/TimeChords.md)中的弦内延拓，修正 (c) 的重复扣费，见[有限检验](certificates/chord_signs.py)。
 
 [三窗孔尖独立对齐](proofs/BentPatches.md) 及 [有限替换与点数恢复](proofs/FiniteRepairs.md) 给出同一距离下真实拼接的分差下界，允许两侧窗口的点数误差抵消。
 

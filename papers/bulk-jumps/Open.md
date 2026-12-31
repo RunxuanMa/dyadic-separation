@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-暂停时的 [TimeChords](drafts/TimeChords.md) 只给出候选方法。尚需证明重排斜步后能延拓到弦内的所有临界值，并在计入全部轻排荷载和两端费用后支付投影剩余。
+[ChordSigns (4)](proofs/ChordSigns.md) 已核验重排和延拓。还需用真实平衡控制 [TimeChords (d)](drafts/TimeChords.md) 的剩余，计入全部轻排荷载及两端费用。
 
 [UnequalCuts (5)–(6)](proofs/UnequalCuts.md) 能否进一步利用截力的单侧符号，在原子正中横移空间跳点时消去循环移位的误差？
 

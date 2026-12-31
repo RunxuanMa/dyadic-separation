@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2026-12-31 UTC 再次恢复
+
+从 7de3fb9 继续。[ChordSigns](proofs/ChordSigns.md) 核验弦内延拓，修正 (c)，核验 python3 -B certificates/chord_signs.py。下步完成横向功的插值比较。
+
 ## 2026-12-31 UTC 暂停
 
 已按用户要求暂停。只在 research/bulk-jumps 工作，最近完整研究提交为 5fa224d。未修改 main，未做 Lean。暂停提交只保存交接和一份新草稿。

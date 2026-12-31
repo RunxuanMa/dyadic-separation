@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[ChordSigns (2)–(4)](proofs/ChordSigns.md) 在纯斜路的任意有限排表间只保留全段的正负号数。对任意非减 $1$-Lipschitz 截断，可将被截部分的斜号取共同平均，按经过横步的排计端值，每排至多计两次。草稿 (c) 中若剩余已扣去横步增高，就不可再扣一次。
+
 [UnequalCuts (2)–(3)](proofs/UnequalCuts.md) 只要法向力原子不落在横移单侧迹自身的跳点，墙端按该文 (1)，则 [WingTraces (2)](proofs/WingTraces.md) 的奇异截力项可删。该文 §5 允许无原子的奇异力，但移动开口的检验需按 $dx+d\Lambda$。
 
 [ClippedMoment (3)](proofs/ClippedMoment.md)、[WingSweep (1)](proofs/WingSweep.md) 去掉错配上限。若竖向截力有密度且本线本翼有正横功，在厚度 $O(r_m)$ 中至少有 $c/r_m$ 条不同的排，各有一段参考横长 $O(r_m)$，真实水平距增加 $\ge cg$，横投影两两不交，开口的 $O(r_m)$ 邻域覆盖正长度。允许功分散到无限多条排。单有投影约束能造出这种开口，见 WingSweep §4。
