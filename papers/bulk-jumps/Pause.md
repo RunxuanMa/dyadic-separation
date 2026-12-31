@@ -1,6 +1,8 @@
 # 副分支研究交接
 
 ## 2026-12-31 UTC 再次恢复
+[OuterTracks](proofs/OuterTracks.md) 已完成任意水平外端下的重接，[OuterTransfer](proofs/OuterTransfer.md) 得到两条上行臂的外侧正部和式，均在内区，没有小错配限制。核验 python3 -B certificates/outer_tracks.py 及 OPENBLAS_NUM_THREADS=1 python3 -B certificates/outer_transfer.py。接下来尝试把两个上行方向都推向右侧，使每个入口与其沿线的同侧阈值比较。另一种思路是旋转 (1) 合计，处理收支时的换侧。无跳机制与真跳的分离尚未完成。
+
 [ArmExtension](proofs/ArmExtension.md)、[TwoAxis](proofs/TwoAxis.md) 已把重接接回实际平衡。核验 python3 -B certificates/two_axis.py，不调用重接算法。缺任一轴的交叉点已可从传播费用中删去。下一步集中在有第三轴向外臂时，对另两种上行投影作总比较。全整数真跳仍未解决。
 
 [TrackSwitch](proofs/TrackSwitch.md) 已证有限两轴重接，核验 python3 -B certificates/track_switch.py。下一步要保证把实际截臂沿原直线延到统一读数口时代价可忽略，再在缩放后的真实交叉区上用 (6)。三轴外臂未处理。

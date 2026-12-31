@@ -24,6 +24,9 @@
 
 [受力外臂的延长](proofs/ArmExtension.md) 保留实际截线上的全部荷载标记。[缺一轴的交叉点](proofs/TwoAxis.md) 按两口分位比较，去掉这些点上的全部正增长费用。见[独立核验](certificates/two_axis.py)。
 
+[三轴重接](proofs/OuterTracks.md) 保留全部水平外臂，同时抽出两种上行出口。[外侧超出量](proofs/OuterTransfer.md) 在真实交叉区把两个出口的费用分摊给互不相交的两段入口。见[路径核验](certificates/outer_tracks.py)和[独立有理对偶检验](certificates/outer_transfer.py)。
+
+
 
 
 
