@@ -6,6 +6,8 @@
 
 [研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
 
+[每个点数的起始段](proofs/AllClean.md) 用 [同点数保分比较](proofs/SameTransfer.md) 在任意固定 $mg$ 正紧带上排除外部缺格，适用于全部充分大整数的多个第一深窗。证明顺序为 [CapTrace](proofs/CapTrace.md)、[CollarScale](proofs/CollarScale.md)、[SameTransfer](proofs/SameTransfer.md)、[AllClean](proofs/AllClean.md)。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果
