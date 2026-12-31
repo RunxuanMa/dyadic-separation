@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[LinePower (3)](proofs/LinePower.md) 将三向实际弯曲功限制在可数条直线上，功密度 $p$ 满足 $2p\le q(J-d)^2$ 及 $p/\rho+\sqrt{p/(2q)}\le J$，其中 $J,d$ 为该线上位移的法向增量及缩放后的切向差的模。[StrainPower (2)–(3)](proofs/StrainPower.md) 由一次光滑化后的功同时支付全部线的下界。对仅有竖移的区域，若边界读数一致则排除正量功。适用于中央开带的孔外紧集，无小错配条件。
+
 [CentralCut (2)–(3)](proofs/CentralCut.md) 对趋向中央线的任意两截排，$B_y=1$ 时横功至多 $1-2/(1+\sqrt{1+8\beta(1-2R)})+o(1)$，$\beta=\lim mg/\sqrt3$，不要求 $.51$ 门槛。正功要求同一翼的截力同时含原子和绝对连续部分。无体力和高压真实平衡均可。只估这条带内的功。
 
 [SlantLayers (4)–(6)](proofs/SlantLayers.md) 在没有墙锚的斜夹层，用全部近直链排除高额的横穿流。[SlantPairs (1)–(2)](proofs/SlantPairs.md) 配合不同尺度实际截力，将超额入射的排除门槛改为 $M\le C m^{-3/4}\log^{-3}(2m)$。在第七宽度附近，$Eg B_{\rm far}>(2+\epsilon)B_y$ 时有更强的 $B_y\le C_\epsilon m^{3/4}\log^3(2m)$。

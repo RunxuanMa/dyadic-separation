@@ -42,6 +42,8 @@
 
 [侧面开口的斜夹层](proofs/SlantLayers.md) 及 [相邻链的两口功](proofs/SlantPairs.md) 将超额反力门槛进一步降到 $m^{3/4}\log^3(2m)$，见 [幂次核验](certificates/slant_pairs.py)。
 
+[三个方向的实际接触功](proofs/LinePower.md) 及 [各受力线的合计不等式](proofs/StrainPower.md) 使用孔外位移的单侧迹，保留真实受力点的集中。见 [有理数核验](certificates/strain_power.py)。
+
 [中央薄带的实际功和两口读数](proofs/CentralCut.md) 对所有固定错配给出严格空缺，能区分承担功的密度部分与转向所需的原子。见 [循环移位及系数核验](certificates/central_cut.py)。
 
 [九窗反力积分](proofs/NormWork.md) 在 $R_7$ 的固定邻域得到比值下界 $EgB_{\rm far}/B_y\ge1-\epsilon$。共同整数范数 $N$ 可取得很大，首段的上墙反力积分除以段长至多为 $O(1/N)$。由 [孔尖高度的稳定性](proofs/StableRoof.md) 和 [完整排带的功界](proofs/ForwardWork.md) 推出，仍有从反力到真实得分的换算系数。
