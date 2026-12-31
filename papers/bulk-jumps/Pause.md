@@ -18,6 +18,8 @@
 
 已保存 ColumnCollapse、SignedShort、DoubleTurns 和 SparseGaps。中等厚度整层须用两个转点，端斜线另付局部平方和，不能把整条斜线的误差都除以层高。下一步接到第一深窗的环带截力和最内区。
 
+[InnerGate](proofs/InnerGate.md) 已接到第一深窗，用 WiderStart 的偏心截线。在“整宽功传给局部”时保留 (16) 的正部方向。短层体力单用 ReverseHeights，不能改用端链振幅。下一步优先攻 (17) 的最内乘积，或独立改善同点数开窗宽度。
+
 ## 2026-12-30 UTC 暂停
 
 按用户要求暂停，等待明确恢复。分支为 `research/bulk-jumps`。最近完整证明提交为 `48ec95d`。以下为恢复入口，后面各节保留历史。

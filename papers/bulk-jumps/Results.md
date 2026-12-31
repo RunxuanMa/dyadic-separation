@@ -44,6 +44,8 @@ $$
 
 在单个内矩形，[ColumnCollapse](proofs/ColumnCollapse.md) 把压过例外盘的显式费用从 $B^2 Z'/m$ 改为 $B^{3/2} Z'/m$。[SignedShort](proofs/SignedShort.md) 允许完整标号但不满接触的短层。[DoubleTurns](proofs/DoubleTurns.md) 在 $hH=o(1)$ 的干净层把转点横排误差分摊到至少半数排上，得 $e_{pq}\lesssim h^2\sigma+S_{pq}/U+Q_{pq}^2+Q_{pq}/h$。[SparseGaps](proofs/SparseGaps.md) 处理少数很厚或受盘影响的层。
 
+[InnerGate (2)–(3)](proofs/InnerGate.md) 在每个充分大点数的首单位中，取 $.111<\nu<\xi_{\rm win}<1/9$。除去总量至多 $C n^{-(\xi_{\rm win}-\nu)/2}$ 的正则连续损失，若 $B_y\le m^\omega,\ \omega<\nu-.055$，两尖横半径 $4m^{-.127}$、高 $O(m^{-.254})$ 的矩形内实际横截力必须在 $[c P_*\sqrt{m/(L l)},C P_*m^{.508}L]$。在这些高度至少有 $c\,m^{4/7-.508}/L^{8/7}$ 个不共点闭带同时满足整图障碍、传功和内口正功，且 $\sum\sqrt{hN}\ge c m^{.492}/(L\sqrt l)$。此处 $L=\log(2m), l=\log(2L)$。
+
 ## 同一点数的多个第一深窗
 
 [CommonLayers (2)–(9)](proofs/CommonLayers.md) 对每个固定 $r$ 和全部充分大 $n$ 选出 $r$ 个物理闭包不交的深窗，能量宽 $h_j=o_r(1)$，$m_jg_j\asymp_I r$。若 $J(n)\le B$，至少 $r-B$ 个固定窗口在除至多 $\sum h_jT_j$ 测度外的共同首单位相对得分层满足 $D'_j\ge T_j$。定理 3 给出假设反例子列的算术分布，不能把 $mg\le.51$ 的跨点数平均套在这些窗口上。

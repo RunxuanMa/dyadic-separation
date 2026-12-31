@@ -34,6 +34,8 @@
 
 [压缩横坐标](proofs/ColumnCollapse.md) 与[短层扣力](proofs/SignedShort.md) 直接估计实际端口功。[两次转弯](proofs/DoubleTurns.md) 与[少数厚层](proofs/SparseGaps.md) 估计两端高度比较误差。
 
+[偏心起始带](proofs/WiderStart.md) 和上述四项合用得 [InnerGate](proofs/InnerGate.md) 的逐点多窗必要条件。[有理幂次检查](certificates/inner_gate.py) 可单独重放。
+
 ## 固定点数的共同得分层
 
 [CommonLayers](proofs/CommonLayers.md) 证明首单位的对数及截断压力计数。若 $J(n)$ 在无穷子列上有界，则在更细的同一子列、同一个满测度的相对得分层集合上，除有限个参数外，所有固定网格参数都要求 $p/m\to\infty$。这些参数在每个开孔带、指定同余类中均有无穷多个。[有限核对](certificates/common_layers.py) 仅检验算术和开窗截断。
