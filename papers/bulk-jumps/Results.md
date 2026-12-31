@@ -4,6 +4,8 @@
 
 ## 三窗的同间距移植
 
+[RayColumns (3)–(4)](proofs/RayColumns.md) 把超过出射值的斜向流量限制到同一参考排的实际接触链，按不同链的法向振幅有 $\sum H_P^3=O(1)$。[RayBundle (1)–(2)](proofs/RayBundle.md) 排除 $M\le C m^{-.95}\log^{-5}(2m)$ 时这类超额占有固定流量。只在第七宽度附近，$Eg B_{\rm far}>(2+\epsilon) B_y$ 的真得分平衡须有 $B_y=O_\epsilon(m^{.95}\log^5(2m))$。这收紧 RayLoss (7)，仍不能排除首段的所有高压。
+
 [ArcThreshold (1)](proofs/ArcThreshold.md) 同时确定六段弧的占位，厚度 $m^b$ 管内例外为 $O(m^{1-b})$，$b>0$。在每个实际最优者中，[MatchedSteps (1)–(6)](proofs/MatchedSteps.md) 得到 $D=\lfloor m^{b/12}\rfloor$ 时至少 $cm/D^5$ 个独立同形台阶，宽 $D^2$，高 $D$。每级左下真接触必有。任意同点数多窗之间保持片内接触移植只需线性接缝平移，该安全版本严格亏分，满足开半平面跨界条件的块本身不承载自应力。
 
 [ArcPower (1)、(8)](proofs/ArcPower.md) 在六个晶向切点各自的充分小固定弧上，深度至多 $m^{1/10}$ 的站点总离格量、固定深度以上原 Delaunay 三角形的带深度权边长误差均为 $O(m^{1-\delta})$，其中 $\delta>0$。用 [StepSeams](proofs/StepSeams.md) 控制整排平移的实际费用，含切点，允许非晶格、缺口与自由边。只在有界亏损的闭值全局最优者上断言。
