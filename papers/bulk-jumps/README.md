@@ -32,6 +32,8 @@
 
 [独立压缩高度](proofs/ShallowPower.md) 用九窗中较小的红色反力门槛，将供功和截力移到 $O(m^{.700})$ 物理高度以内。
 
+[打开水平缝](proofs/FallingCut.md) 用首次跨越斜格线的次序控制向下平移传播的面积，允许没有干净标号的自由边。
+
 [论文 VII](https://github.com/RunxuanMa/dyadic-separation/tree/4615e3d/papers/turns) 的五份修订已同步到本目录。平衡约定及左窗匹配见 [Inputs](proofs/Inputs.md)。使用 [PinnedStrip](proofs/PinnedStrip.md) 时，短底排允许首长排有一个例外列，必须保留前两层的费用。
 
 ## 最主要的结果
