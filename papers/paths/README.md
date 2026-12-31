@@ -290,6 +290,10 @@ For the population in the parameter 39 construction of Paper V, the number of ge
 
 [Integer grids on the orbit of parameter two](TwoMesh.md) classifies bounded-cost grids of either sign and gives sharp norm bounds as the hole shrinks. It also gives explicit simultaneous choices for the fixed positive hole results of Paper VII.
 
+[断开的水平排与配对路径](BrokenRows.md)把参数 $2$ 数列的端点无跳区间扩到 $[T_n-c n^{-23/16},T_n]$。在更宽的 $T_n-t=o(n^{-17/12})$ 范围内若有真跳，水平接触功即使集中到方心也至多为 $2bB_y+o(1)$，斜向接触至少承担 $2B_x-o(1)$。在 $D=O(k^{1/8})$ 内排除了 $B_y\to0$，更大缺额仍可能以很小的竖向力传递斜向功。[有限检查](../../scripts/peak_paths/broken_rows.py)不参与一般证明。
+
+[Broken rows](BrokenRows.md) uses a second lattice path and counts the diagonal forces near breaks. It excludes true jumps up to a distance $c n^{-23/16}$ below the packing endpoint on the parameter-two sequence. The work estimate holds even for contacts concentrating at the center.
+
 [方心受力](CentralRays.md)给出了参数 $2$ 数列在更宽范围内可能出现真跳的必要条件。若 $T_n-t=o(n^{-17/12})$ 处发生真跳，则任一最优构型的每个非负平衡应力至少有四分之一的归一化接触功集中到方心。方心的极限受力只沿六条射线传递，穿过方心的竖向力还会提高这个比例的下界。尚未排除这种受力。
 
 [Central forces](CentralRays.md) proves concentration of at least a quarter of the contact work and a six-ray restriction on the stress at the center for a possible jump at distance $o(n^{-17/12})$ below the endpoint on the parameter $2$ sequence.
