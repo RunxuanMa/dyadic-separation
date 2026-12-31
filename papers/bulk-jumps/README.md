@@ -18,6 +18,11 @@
 * [统一急降](proofs/UniformWindows.md)与[排高表临界值](proofs/TableThreshold.md)研究更深的另一个窗口。在适当的固定带上，单个点数的实际下降至少为 $(1-o(1))n m^{1-\epsilon}$，覆盖整带整数。这里 $1.2913021019141568998<E_*\le1.2958203125$。尚未分离该窗口的连续份额。当前没有由本目录证明的 $A(X)$ 新下界。
 * [一阶经验测度](proofs/BoundaryDerivative.md)与[跨点数交换](proofs/Marginal.md)证明，在同一固定正孔带、有界亏损的条件下，点数改变量 $u$ 趋于无穷且 $|u|=O(\sqrt n)$ 时，扣除体项和表面项的增量是 $o(\sqrt n |u|)$。可将单次足够大的真跳传给同一间距附近一整段整数。该推论需要一个起始真跳。
 
+## 固定点数的共同得分层
+
+[CommonLayers](proofs/CommonLayers.md) 证明首单位的对数及截断压力计数。若 $J(n)$ 在无穷子列上有界，则在更细的同一子列、同一个满测度的相对得分层集合上，除有限个参数外，所有固定网格参数都要求 $p/m\to\infty$。这些参数在每个开孔带、指定同余类中均有无穷多个。[有限核对](certificates/common_layers.py) 仅检验算术和开窗截断。
+
+
 ## 固定正孔深窗的阅读入口
 
 * [桥接格](proofs/BridgeGrid.md)、[双表分界](proofs/SlitTables.md)、[多层阈值](proofs/SlitHierarchy.md) 与 [九个分离窗口](proofs/NineBands.md) 确定全局得分损失的位置和量级。解析价格与端值构造见 [SlitCapacity](proofs/SlitCapacity.md)、[FixedEnds](proofs/FixedEnds.md) 和 [CapOpening](proofs/CapOpening.md)。
