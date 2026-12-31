@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[FrontLevels](proofs/FrontLevels.md) 中的中间高度若由多条不同重排接力，能否追踪真实通路？单排存在无界多次往返时，有限个倒数之和的无理性判别不再直接适用。
+
 [NormalWork](proofs/NormalWork.md) 的 (5)、(7) 把超出单向折块费用的平方功转到反向供力和长路径。在破坏内部功界的实际接触图上，需要把这些量与位移场、重新定位和全局最优性相连。
 
 [BentPatches](proofs/BentPatches.md) 排除了同段双侧孔边图案的刚性移植。[WindowClipping](proofs/WindowClipping.md) 已能按大孔的轮廓重新剪裁且满足全部跨缝分离，但须真实接回，特别是穿越斜切线的传力路。还需研究 $L\lesssim\sqrt m$ 的离散排。

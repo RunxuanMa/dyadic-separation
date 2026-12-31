@@ -12,6 +12,8 @@
 
 [二维折块](proofs/SlantFan.md) 可在真实得分梯度下向两个尖端接触集中压力，固定支点时严格局部最优。[法向功估计](proofs/NormalWork.md) 对真实外部的传力作进一步限制。
 
+[双前沿分层](proofs/FrontLevels.md) 逐高度约束例外排上的压力。在第七宽度的极限排除孤立重排以有限往返改变左右份额。
+
 [斜切线上的力与位移](proofs/RayTransfer.md) 及 [过切点的弯曲功](proofs/RayLoss.md) 适用于两个孔带。将其应用到远墙力比需 $R_7$ 的高度结论，尚不能移至 $1.29$。
 
 [九窗反力积分](proofs/NormWork.md) 在 $R_7$ 的固定邻域得到比值下界 $EgB_{\rm far}/B_y\ge1-\epsilon$。共同整数范数 $N$ 可取得很大，首段的上墙反力积分除以段长至多为 $O(1/N)$。由 [孔尖高度的稳定性](proofs/StableRoof.md) 和 [完整排带的功界](proofs/ForwardWork.md) 推出，仍有从反力到真实得分的换算系数。

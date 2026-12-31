@@ -12,6 +12,8 @@
 
 ## 完整排带的压力功
 
+[FrontLevels (2)–(6)](proofs/FrontLevels.md) 在 $R_7$ 的双前沿极限，把竖流的换区按每个中间高度结算，得到例外排累计流量的 $L^1$ 约束。单独一条重排在缩到同一时刻的带中占据正比例而其余整排合力可略时，若跨中间高度带的往返数有界，则左右份额必为 $h:1$。证明使用实际力、二阶可行单点替换（单点附加结论）与 $h^2$ 的无理性。有限核验见 [front_levels.py](certificates/front_levels.py)。
+
 [RayTransfer 定理 1](proofs/RayTransfer.md) 和 [RayLoss (2)–(3)](proofs/RayLoss.md) 跟踪斜切线上的受力位移。入射投影超过出射上界的固定正流量必须在任一固定切点邻域支付 $\gtrsim g$ 的法向平方功。在 $R_7$ 附近，[RayLoss (6)–(7)](proofs/RayLoss.md) 把非零自应力的远墙比上限压到 $2+\epsilon$，真实平衡超过此比值则 $B_y=O(m^{3/2}\sqrt{\log m})$。已更正 [GrazingPorts §2](proofs/GrazingPorts.md) 固定横宽时起始截线的适用性。
 
 [DelayedWaves (2)](proofs/DelayedWaves.md) 在亏损与小退让右迹相差 $o(1)$ 时排除外部完整带上正测度列的同时跃升，含墙端，并给出水平达到时间的斜率下界。使用 [PairedRows (7)](proofs/PairedRows.md) 处理有限排距的换序，[ForwardWork (1)–(2)](proofs/ForwardWork.md) 给出任一完整排段传出的竖力增高功 $A\le EgB+o(1)$。两项都适用于 $1.29$ 和 $R_7$ 附近的第一深窗。有限替换检查见 [delayed_waves.py](certificates/delayed_waves.py)。
