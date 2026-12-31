@@ -6,6 +6,8 @@
 
 [FiniteRepairs (1)、(5)](proofs/FiniteRepairs.md) 对任一实际可行构型和任意局部改点，在相同间距、相同点数下控制真正的分差。孔内过深点和孔外可插空位可以相加。[BentPatches (1)–(3)](proofs/BentPatches.md) 应用于同范数三窗。即便分别平移孔尖、作小角度旋转和分 $P$ 段，若保留两侧窗的局部占据与空缺图案，宽 $L$ 的拼接与受方全局最优值仍有至少 $cn L^5/(P^4m^3)$ 的分差，$C_*\sqrt m\le L/P$ 且 $L=o(m)$。其余位置允许任意调整。改变足够多点、弯曲重定位及单独搬移受力链不受这个结论限制。
 
+[WindowClipping (5)–(6)](proofs/WindowClipping.md) 从左右窗复制真实接触，按受方的连续孔边剪裁，严格断开新旧接缝。$C_*\sqrt m\le L\le c m^{2/3}$ 时所得同点数可行者有精确量级 $\Theta(nL^3/m^2)$ 的分差。下界由一次有限平移和真实得分凸性给出。
+
 ## 完整排带的压力功
 
 [RayTransfer 定理 1](proofs/RayTransfer.md) 和 [RayLoss (2)–(3)](proofs/RayLoss.md) 跟踪斜切线上的受力位移。入射投影超过出射上界的固定正流量必须在任一固定切点邻域支付 $\gtrsim g$ 的法向平方功。在 $R_7$ 附近，[RayLoss (6)–(7)](proofs/RayLoss.md) 把非零自应力的远墙比上限压到 $2+\epsilon$，真实平衡超过此比值则 $B_y=O(m^{3/2}\sqrt{\log m})$。已更正 [GrazingPorts §2](proofs/GrazingPorts.md) 固定横宽时起始截线的适用性。

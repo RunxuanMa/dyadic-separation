@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-[BentPatches](proofs/BentPatches.md) 排除了同段双侧孔边图案的刚性移植。在同一切向段内可否只取小孔的较密图案而沿大孔的真实轮廓重新剪裁？需要同间距下满足真实跨缝分离，特别是穿越斜切线的传力路。还需研究 $L\lesssim\sqrt m$ 的离散排。
+[BentPatches](proofs/BentPatches.md) 排除了同段双侧孔边图案的刚性移植。[WindowClipping](proofs/WindowClipping.md) 已能按大孔的轮廓重新剪裁且满足全部跨缝分离，但须真实接回，特别是穿越斜切线的传力路。还需研究 $L\lesssim\sqrt m$ 的离散排。
 
 [RayLoss (2)](proofs/RayLoss.md) 给出过斜切点改低的必需法向平方功。真实体力与轻载微弯仍可共存。即使把远墙比完全限制在一至二之间，也须处理此区间内的蓝色高压。跨网移植应先在受方同一间距、相同点数下核对所有接缝。
 
