@@ -63,3 +63,5 @@
 27. [HalfRays](proofs/HalfRays.md) 在两个孔带上对 $D<d_0<R$ 的切线界点超额，将 SlantRecords 反力指数从 $2/3$ 放宽至每个固定 $\nu>1/2$。第七宽度邻域有 $EgB_{\rm far}/B_y\in[1-\epsilon,2+\epsilon]$，按先孔带后 $G$。精确 $R=R_7$ 第一重序列的比值趋一，任意紧 $D<d<R$ 带不再承担正量横功，外带全部横步按流量扫出的高度密度在 $L^1$ 中趋于单位区间指标。反向检查 NormWork (7) 仍有 $N$ 倍换算。运行 python3 -B certificates/mean_flow.py 和 python3 -B certificates/slit_times.py。
 
 28. [SlowTrace](proofs/SlowTrace.md) 去掉 NullLevels 关于横移的时间一致可积假设，两个孔带皆可用。将横移集中的任意稀疏排装入许多短带，控制新增切口总误差，证明有号斜增高的极限只在慢于晶向的曲线读取高度场的绝对连续部分上产生。上限另有高度值域长度及 $E_0G|I|/(2\sqrt3)$。净变化绝对值按连续斜段取。它不排除高度场有平滑上升，亦不控制真实得分下降总量。
+
+29. [ZigzagRise](proofs/ZigzagRise.md) 给真正的二维单位接触、两侧墙、两端竖荷载和逐点非负平衡，斜功有正下界，$EgB/A$ 可逼近二。[ZigzagSwap](proofs/ZigzagSwap.md) 分批扩张再合并，保留两端长排在原间距、原点数严格提高得分，允许内部仅有平均近似。运行 python3 -B certificates/zigzag.py 检查实际坐标、逐点平衡和新旧分离。故截口内静力允许二，最优性却排除这一族。尚无任意端排结论或九窗总降幅界。
