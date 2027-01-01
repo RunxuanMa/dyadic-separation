@@ -28,6 +28,9 @@
 
 [同侧比较](proofs/OpenSide.md) 在一侧水平臂为空时把两出口都和这一侧比较。右臂非空时，单轴式的费用可由[精确三叉](proofs/SplitTurn.md)取等，两轴合计的加强仍可能成立。见[核验](certificates/open_side.py)。
 
+[受力名次末段](proofs/RankTails.md) 保留六臂原来的全部水平力，允许同时移动各上口从右起任意份数。给出所有相容下口分配的有号比较。见[有理检验](certificates/rank_tails.py)。
+
+
 
 
 

@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2027-01-01 UTC 继续
+
+[RankTails](proofs/RankTails.md) 在六臂全非零时处理任意同侧末段，核验 OPENBLAS_NUM_THREADS=1 python3 -B certificates/rank_tails.py，1447 张有理对偶证书，含 898 次换轴。向前看用逐排截力与功的平衡处理这种有号累计量在非原子部分的导数。要检查末段全取时与在内部极大时的区别。
+
 ## 2026-12-31 UTC 再次恢复
 
 [OpenSide](proofs/OpenSide.md) 与 [SplitTurn](proofs/SplitTurn.md) 证明单侧为空时的无费比较，并在有右臂时实现单轴费用。核验 OPENBLAS_NUM_THREADS=1 python3 -B certificates/open_side.py，798 张有限对偶证书，其中 149 张无右臂，另有 4 张精确格网。下一步处理左上出口向右移动时越过右上出口的困难，保留水平臂。务必保留转轴的自由。
