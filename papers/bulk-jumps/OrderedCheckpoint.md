@@ -61,3 +61,5 @@
 26. [SlitTimes](proofs/SlitTimes.md) 将长排的列缝时刻用于相差三个半格的短步，证明第七宽度精确极限中最早七步及中央屋顶的横移时间一致可积。短排可只有一个步。[NullLevels](proofs/NullLevels.md) 用每个有理阈值的达到图形与实际力路相遇的区间，证明值域零测且横移一致可积时所有斜段净高差绝对值的流量积分趋零。$R=R_7$ 的第一重极限在距孔尖任意正余量的完整带有 $A=H=EgB+o(1)$，不要求最初为单个七倍速前沿。运行 python3 -B certificates/slit_times.py。反向将 NormWork (4) 的系数二降到一，仅适用于这个极限。还须排除切点超额、处理任意 $G$ 的双重一致性和持续高压，不能移植到第一深窗。
 
 27. [HalfRays](proofs/HalfRays.md) 在两个孔带上对 $D<d_0<R$ 的切线界点超额，将 SlantRecords 反力指数从 $2/3$ 放宽至每个固定 $\nu>1/2$。第七宽度邻域有 $EgB_{\rm far}/B_y\in[1-\epsilon,2+\epsilon]$，按先孔带后 $G$。精确 $R=R_7$ 第一重序列的比值趋一，任意紧 $D<d<R$ 带不再承担正量横功，外带全部横步按流量扫出的高度密度在 $L^1$ 中趋于单位区间指标。反向检查 NormWork (7) 仍有 $N$ 倍换算。运行 python3 -B certificates/mean_flow.py 和 python3 -B certificates/slit_times.py。
+
+28. [SlowTrace](proofs/SlowTrace.md) 去掉 NullLevels 关于横移的时间一致可积假设，两个孔带皆可用。将横移集中的任意稀疏排装入许多短带，控制新增切口总误差，证明有号斜增高的极限只在慢于晶向的曲线读取高度场的绝对连续部分上产生。上限另有高度值域长度及 $E_0G|I|/(2\sqrt3)$。净变化绝对值按连续斜段取。它不排除高度场有平滑上升，亦不控制真实得分下降总量。
