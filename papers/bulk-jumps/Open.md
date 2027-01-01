@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+暂停时的未核验方案见 [BlockRows](drafts/BlockRows.md)。能否只抽查固定数目的完整长排，且保留真实方向误差和各墙的界？即使这一步成立，仍须控制其余费用 $P_0$ 与整块同时开隙。
+
 [FastLong (4)–(7)](proofs/FastLong.md) 需处理长排横步在 $O_\gamma(1/m)$ 总间隙下承担连续下降的可能性，及其余行的贡献。若只抽查最便宜的少数几排，能否使所需的相对速度再增大？
 
 [NoLongCost (6)](proofs/NoLongCost.md) 已可不计长排横向开隙。[TrimRows (6)](proofs/TrimRows.md) 又去掉任意指定的正比例小批短排，尚须分析分散在正比例短排上的开隙，及斜边与墙隙是否足以承担余下的损失。

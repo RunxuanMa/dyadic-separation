@@ -86,3 +86,5 @@
 39. [ShortObservations](proofs/ShortObservations.md) 从底排的奇偶相位重建速度，容许删去所有长排横边。[ShortExterior](proofs/ShortExterior.md) 的短排两倍权在贴墙斜边用三倍权，相邻两排的一阶矩差按有号速度抵消。[NoLongCost (6)](proofs/NoLongCost.md) 在两类九窗的固定起始段都可不计孔外长排的任何横向开隙，仍须短排、斜边、墙及孔层支付合计 $\gtrsim9z$ 才能全部连续。运行 python3 -B certificates/short_observations.py。反向删除在双短底相位有交替运动，浅带也会失秩。没有推断真实长排弯曲功为零。
 40. [TrimRows](proofs/TrimRows.md) 在不计孔外长排横向开隙后，又去掉最贵的 $\lfloor\rho_\gamma m\rfloor$ 条短排。水平墙反射，竖墙端点补射线。$0<\rho_\gamma$ 在固定孔外余量、起始段和匹配精度之后选择。若九窗全连续，舍去低速层后每窗都须有其他项已足够大，或正比例短排同时快速开隙，见 (5)–(7)。运行 python3 -B certificates/trim_rows.py。每排一条间隙的标量量级仍允许后者。
 41. [LongObservations](proofs/LongObservations.md) 的一小段短排观测解决底排为短排时的交替障碍，[FastLong (4)–(7)](proofs/FastLong.md) 由此不计外部短排横边，同时允许任意小比例长排不计横边。完整长排横步和两竖墙隙的当前间隙合计 $O_\gamma(1/m)$，只需计 $s'_e/s_e>c_\gamma m Z$ 的这些项。九窗反向检验若只靠它们须有关闭量或至少网格量级的换段，尚未排除接力。运行 python3 -B certificates/long_observations.py。
+
+42. **暂停记录，待审。** [DetourAiry](drafts/DetourAiry.md)、[SampledSlants](drafts/SampledSlants.md)、[BlockRows](drafts/BlockRows.md) 暂存绕孔压力和稀疏长排观测的完整推导。若复核通过，有望将远带横步的相对开隙门槛提高到 $c m^2 Z$，仍留其他费用及整块长排的同步张开问题。不能作已证定理引用。复核清单见 [Pause](Pause.md)。
