@@ -2,6 +2,12 @@
 
 以下为本分支研究结论。涉及计算证明的部分单列证书，实际最优构型的定位依赖仓库原有几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 先选孔带的全墙估计及其反向检验
+
+[SeventhLines](proofs/SeventhLines.md) 先用全局得分比较排除单条斜线的损耗，[MarkedTrace](proofs/MarkedTrace.md) 在一条路径上只对选中的横步合并计费。[WholeWall](proofs/WholeWall.md) 证明在第七宽度右侧，任给误差先固定孔带，再固定任意 $0<c_0\le mg\le C_0$，可取统一起始段使 $EgB_x/B_y$ 在 $1$ 与 $4(1+c)$ 之间至给定误差，$c=(\sqrt{2E_7-1}-1)/2$，条件是 $B_y\ge m^{.111}$。任意固定 $\nu_1>1/2$ 的门槛 $m^{\nu_1}$ 或自应力时上界降至二。若另有 $G(R-R_7)\to0$，相应上界再减半。
+
+[TwoSidedNorm (1)](proofs/TwoSidedNorm.md) 在真实九窗首段上的任意可测正则层给反力积分双边界，低压余量为 $O(n^{-(\xi-\nu)/2})$。起跳自应力也满足相应估计，见该文 (3)。此项未推出真跳。
+
 ## 截断传力与全部竖墙上的水平反力
 
 [LocalSlant](proofs/LocalSlant.md) 给斜增高所需的区间下确界，[ClippedTurns](proofs/ClippedTurns.md) 和 [TurnBudget](proofs/TurnBudget.md) 用实际力流的转向次数和 [LinearSlits](proofs/LinearSlits.md) 的列缝余量估计总和。[SeventhTurns](proofs/SeventhTurns.md) 在 $R=R_7+\delta,\ \delta\ge0$ 给 $O(\sqrt{G\delta}+G\delta+\delta)$。[PhaseTargets](proofs/PhaseTargets.md) 能在自然密度一上选任意多窗使 $G\delta$ 小，也给出全整数障碍。[SeventhTips](proofs/SeventhTips.md) 把这一选取接到真实高压层。该选取不产生同范数九窗。

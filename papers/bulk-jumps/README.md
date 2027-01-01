@@ -4,7 +4,9 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
-第七宽度最新的全墙估计见 [TipEntry](proofs/TipEntry.md)。在精确 $R=R_7$ 的第一重极限，若得分平衡的上墙力 $\gtrsim m^\nu$，固定 $\nu>1/2$，或取非零非负自应力，则 $Eg B_x/B_y\to1$，包含两水平孔尖高度的反力。较低门槛时用 [SeventhTips](proofs/SeventhTips.md) 和 [PhaseTargets](proofs/PhaseTargets.md) 在密度一选网上得到几乎所有正则起始层的斜功小量。两项量词不同，均未推出真跳。研究记录见 [OrderedCheckpoint 第 31–34 项](OrderedCheckpoint.md)。
+[WholeWall](proofs/WholeWall.md) 先定第七宽度的孔带，再允许任意固定错配常数。它把包含两处孔尖高度的全墙反力估计用于每个充分大整数的同范数九窗。[TwoSidedNorm](proofs/TwoSidedNorm.md) 证明上墙反力积分乘 $N$ 后，与真实连续损失有双边同阶比较。尚未在九窗总和中得到严格缺口。
+
+第七宽度精确极限的全墙估计见 [TipEntry](proofs/TipEntry.md)。在精确 $R=R_7$ 的第一重极限，若得分平衡的上墙力 $\gtrsim m^\nu$，固定 $\nu>1/2$，或取非零非负自应力，则 $Eg B_x/B_y\to1$，包含两水平孔尖高度的反力。较低门槛时用 [SeventhTips](proofs/SeventhTips.md) 和 [PhaseTargets](proofs/PhaseTargets.md) 在密度一选网上得到几乎所有正则起始层的斜功小量。两项量词不同，均未推出真跳。研究记录见 [OrderedCheckpoint 第 31–34 项](OrderedCheckpoint.md)。
 
 新的高度场约束见 [HeightTangents](proofs/HeightTangents.md)。第一深窗及第七宽度各自的起始比较序列上，任一完整带极限场的绝对连续导数几乎处处满足 $\partial_t^a v=|\partial_x^a v|$。因此不能让两种斜向在同一面积上都有正的连续增量。证明从 [FrontTiles](proofs/FrontTiles.md)、[FrontReplay](proofs/FrontReplay.md) 到 [NoSlowPlateau](proofs/NoSlowPlateau.md)，按各段丢失的能量补排。对照 [ZigzagRise](proofs/ZigzagRise.md) 的实际截口平衡及 [ZigzagSwap](proofs/ZigzagSwap.md) 的原间距替换。此项仍未消去 [SlowTrace](proofs/SlowTrace.md) 中沿单路的升高。
 

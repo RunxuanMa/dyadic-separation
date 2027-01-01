@@ -2,7 +2,10 @@
 
 ## 全局真跳
 
-[TipEntry](proofs/TipEntry.md) 已排除精确第七宽度、大反力时水平孔尖高度的墙力原子。如何在第一重极限后令 $R\to R_7$，同时容许 $G$ 任意大？即使得到全墙比值一，[NormWork (7)](proofs/NormWork.md) 仍有真实的 $N$ 倍换算。下一步要控制在相对得分上能连续走过多长，或找到正则平衡和起跳自应力可分离的量。[SeventhTips](proofs/SeventhTips.md) 已解决 [PhaseTargets §4](proofs/PhaseTargets.md) 使用小斜功时的大反力下界问题，暂未解决斜切点所需的更高门槛。
+如何独立压低 [TwoSidedNorm (1)](proofs/TwoSidedNorm.md) 的正则上墙积分，使 $N$ 倍的量严格小于无跳条件的下界？对跳处也成立的同阶比较不够，需要专门对正则最优运动的约束。
+
+
+[TipEntry](proofs/TipEntry.md) 已排除精确第七宽度、大反力时水平孔尖高度的墙力原子。[WholeWall](proofs/WholeWall.md) 允许第一重极限后令 $R\to R_7$ 且 $G$ 任意大，但在大反力下还有系数二。即使得到全墙比值一，[NormWork (7)](proofs/NormWork.md) 仍有真实的 $N$ 倍换算。下一步要控制在相对得分上能连续走过多长，或找到正则平衡和起跳自应力可分离的量。[SeventhTips](proofs/SeventhTips.md) 已解决 [PhaseTargets §4](proofs/PhaseTargets.md) 使用小斜功时的大反力下界问题，暂未解决斜切点所需的更高门槛。
 
 
 [HeightTangents](proofs/HeightTangents.md) 的面积恒等式怎样限制 [SlowTrace](proofs/SlowTrace.md) 的实际力路？沿一个晶向不变的坡仍可在竖线上读出正增量，且脊线可以是面积零测集。优先从真实横移的相位差、斜接触的受力方向、整链或余力的传递求额外限制。还要区分系数二的改进与 [NineBudget](proofs/NineBudget.md) 的真实积分缺口。

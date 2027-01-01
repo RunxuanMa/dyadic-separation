@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2027-01-01 UTC 同范数九窗的双边换算
+
+研究继续。读 [OrderedCheckpoint 第 35 项](OrderedCheckpoint.md) 及 [TwoSidedNorm](proofs/TwoSidedNorm.md)。已把全墙上界推广到先选孔带的量词。反力积分的 $1/N$ 和得分换算的 $N$ 确实同时出现。接着检验只在正则最优运动上成立的几何条件，不再仅调静力换算系数。全整数发散仍待证。
+
 ## 2027-01-01 UTC 孔尖高度的全墙估计
 
 研究进行中。按 [OrderedCheckpoint 第 31–34 项](OrderedCheckpoint.md) 读到 [TipEntry](proofs/TipEntry.md)。正文中 $R=R_7$ 是精确第一重极限，不能把最后的等式直接用于密度一选择，尤其不能换成同范数九窗。当前全整数 $J(n)$ 发散仍未解决。暂不做 Lean。

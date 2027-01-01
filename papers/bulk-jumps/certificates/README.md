@@ -1,5 +1,8 @@
 # 有限核验
 
+[marked_trace.py](marked_trace.py) 检验 [MarkedTrace](../proofs/MarkedTrace.md) 的可选步比较及 [TwoSidedNorm](../proofs/TwoSidedNorm.md) 的得分换算。1000 个整数格例上共检验 48635 个端点，其中 10793 个需用负向修正。另检验 162 组有理参数的恒等式。用 python3 -B papers/bulk-jumps/certificates/marked_trace.py 可复现。此程序没有假设整数格例为真实全局最优者。
+
+
 [wall_remainder.py](wall_remainder.py) 检查 [WallRemainder](../proofs/WallRemainder.md) 的分段费用及空弦检验和 [TipEntry (4)](../proofs/TipEntry.md) 的两种斜向记录。1000 条有理单位步路径中有 542 条离开扩大带、974 条用于截面检验。四种格步的全部 65536 个八步词中，16960 个用首次下降，39009 个在两斜步锥内按两段比较，9567 个要改用反射的编号。运行 `python3 -B papers/bulk-jumps/certificates/wall_remainder.py`。只检查费用和标号，路径不必能在一个真实最优者中实现。
 
 
