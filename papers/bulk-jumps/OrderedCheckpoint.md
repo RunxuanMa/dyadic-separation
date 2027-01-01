@@ -49,3 +49,5 @@
 20. [RowSlices](proofs/RowSlices.md) 对完整两带每条实际长排分别用前、后容量。$S=2(T-d)\ge.574,\ d>R$ 时，若一条排仅略去 $.001m$ 个格位就能落在宽 $.02$ 的区间内，则其余点向内高度都小于 $.032$。这类横步两带合计功至多 $.064$，无需切点假设。整排振幅趋零时至多 $.018$，排除了 CutBalance §5 分层多折表。核验 python3 -B certificates/row_slices.py。跨度由许多小步爬升的排、异常列上的集中传力仍可能绕开，需要研究每个高度的可达区和相邻实排的费用。不能将此理解为所有小步都已排除。
 
 21. [Accordion](proofs/Accordion.md) 让等幅小折与三脚斜接触真正相接。任意每层切换位置，$w^2\beta\le .01$ 的有限矩形全点一阶刚死、有正自应力；全宽延续的内部排可合付一单位真实横功，但需上下输入。[AccordionSwap](proofs/AccordionSwap.md) 固定四条长排的外边界，在原间距作有限重排，真实得分严格提高。可只在近似同相的一小块使用，需夹层两侧余量。精确全宽时用真梯度把三排的换向位置定位到同一有界列带，故必能替换。运行 OPENBLAS_NUM_THREADS=1 python3 -B certificates/accordion.py。反向检验仍无 $C_{\rm rest}$ 总界，下一步研究不齐振幅的长坡、没有侧余量的锁住块与完整排逐列力的传递。
+
+22. [TurningPorts (9)](proofs/TurningPorts.md) 用夹层切向力平衡，真正贯通两截面的同排水平力有好符号，可从侧面项目扣掉。即使只选部分链，(5) 仍可统一付清。[GradedSections](proofs/GradedSections.md) 允许通道外换排，中段按实际投影亏损分档，每次只列本档。第一深窗两口 $d_\pm>R$ 时无正量回落的条件降至固定 $\nu>7/12$、原 $B_y\ge c m^\nu$ 或自应力。核验 python3 -B certificates/graded_sections.py。与九窗保证值的指数差降至 $17/36$，仍无 $9z$ 的严格缺口。下一步压缩坏层在首次越列时的立方根项，特别是法向路在同排走很远时究竟能否一直承担大力。
