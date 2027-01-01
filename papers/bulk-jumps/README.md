@@ -4,6 +4,8 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
+[InnerSections](proofs/InnerSections.md) 把斜切点的反力门槛降至 $m^{3/5+\epsilon}$。[RowSlices](proofs/RowSlices.md) 在第一深窗选两截口，对每条实际长排切分前后容量，排除把整份功交给许多小振幅排的模型。残余压力与真实连续损失的缺口见 [Open](Open.md)。
+
 [研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
 
 ## 第一深窗的两处切位

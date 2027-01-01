@@ -45,3 +45,5 @@
 18. [TangentDrop](proofs/TangentDrop.md) 对任一正回落，指定一个斜切点的实际角度平方代价。出射端恰为直线延长线时保留单侧格号次序。[OuterTangent](proofs/OuterTangent.md) 在 $M\le C m^{-\nu},\nu>1/2$ 时迫使实际路径进入物理宽 $C m^{2/3}$，用路径自身平方和计穿盘尾部。[NoReturn](proofs/NoReturn.md) 将 SlantRecords 的链表部分用到第一深窗。$M=o(m^{-2/3})$ 时任意 $R<d_\pm<T$ 的两口无正量回落，包括自应力和原 $B_y/m^{2/3}\to\infty$ 的得分平衡。整链的双大步类别至多承担 .856，等长双折齐备时整链至多承担 .8051。CutBalance 在这类平衡上去掉中间备选项。核验 python3 -B certificates/return_costs.py。尚须推进到 $M=O(m^{-.111})$，且需考虑 $D<d\le R$ 的两切点路径、余力、复杂链高。不能把此条件下的路径位移结论当作任一得分窗内无跳或有跳。
 
 19. [InnerSections](proofs/InnerSections.md) 保留固定锚，在物理距离 $m^{4/5+\epsilon}$ 的侧面截断法向流，按实际穿口分力给缺头的路补值。借用 NarrowStress (1)，所有普通层都可按首次越列处理，原 $N\ge\eta_0$ 不是必需。NoReturn 的上墙反力门槛降为任意固定 $\nu>3/5$ 时 $B_y^{\rm orig}\ge c m^\nu$。对九窗连续段仍差指数 $22/45$，尚无整链饱和或高反力积分上界。运行 python3 -B certificates/inner_sections.py。下一步区分轻链位置、局部格缺陷的角度成本和可从受力反向逼迫的弯曲量。
+
+20. [RowSlices](proofs/RowSlices.md) 对完整两带每条实际长排分别用前、后容量。$S=2(T-d)\ge.574,\ d>R$ 时，若一条排仅略去 $.001m$ 个格位就能落在宽 $.02$ 的区间内，则其余点向内高度都小于 $.032$。这类横步两带合计功至多 $.064$，无需切点假设。整排振幅趋零时至多 $.018$，排除了 CutBalance §5 分层多折表。核验 python3 -B certificates/row_slices.py。跨度由许多小步爬升的排、异常列上的集中传力仍可能绕开，需要研究每个高度的可达区和相邻实排的费用。不能将此理解为所有小步都已排除。
