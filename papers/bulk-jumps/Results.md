@@ -2,6 +2,10 @@
 
 以下为本分支研究结论。涉及计算证明的部分单列证书，实际最优构型的定位依赖仓库原有几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 不计长排横向开隙
+
+[ShortObservations (1)](proofs/ShortObservations.md) 用两族斜线读数、短排横边和三面墙标记控制逐排速度模和与全部平方和的平方根，包含短底排。[ShortExterior (4)](proofs/ShortExterior.md) 平均相邻两排的一阶矩，墙角按实际相位截断。[NoLongCost (1)–(2)、(6)](proofs/NoLongCost.md) 在两类窗口各自起始段、任意充分小固定余量以外，计费行中同时删去长排横边，保持当前间隙界和与余量无关的连续损失估计系数。首段长度在余量之后选。整数检验见 [short_observations.py](certificates/short_observations.py)。
+
 ## 增长亏损下的稀疏计费
 
 [AdaptiveBand (4)–(7)](proofs/AdaptiveBand.md) 按实际缺陷密度调节孔边带宽。[CellWork (1)–(2)](proofs/CellWork.md) 在截墙胞元上施加非负压力，消去交错墙的半格宽度。[SparseOpenings (1)–(2)](proofs/SparseOpenings.md) 用同一组行控制正开隙并使其当前加权间隙和至多 $Cmd$。固定正孔紧带、全局最优、$d=o(m^2)$ 即可。补入行后的双边有界平衡不是活跃约束平衡。

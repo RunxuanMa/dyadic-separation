@@ -4,6 +4,8 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
+[NoLongCost (1)–(2)](proofs/NoLongCost.md) 从实际得分下降上界中同时去掉孔外所有长排横边，包括不完全接触的排和两墙端。新增的 [ShortObservations](proofs/ShortObservations.md) 只读短排横边与两族斜边。反方向删除在短底排相位会留下非零运动。对九窗所余缺口见 (6)。
+
 [SparseOpenings (1)、(6)](proofs/SparseOpenings.md) 同时只计正开隙并控制计费行的当前间隙总量，无需孔外完整匹配。[LogOpenings (3)–(4)](proofs/LogOpenings.md) 将九窗共同检验从常数个得分单位扩展到 $Y\asymp n^{b_*/2}$，按 $dy/(1+y)$ 积分后，无跳时要求的快速开隙贡献至少为对数级。尚无相反的几何上界。
 
 [OpeningRates (5)–(6)](proofs/OpeningRates.md) 把九窗真实连续损失限制到**正向开隙**，不再另计水平速度越界。孔外只需近接触格邻及墙隙，任意薄的固定孔边带中另计固定长度内的点对。[FillStress (1)](proofs/FillStress.md) 是补入这些行后的有界辅助平衡。它不能替代原接触力。尚未压下累计开隙。

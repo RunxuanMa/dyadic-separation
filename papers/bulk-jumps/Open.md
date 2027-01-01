@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[NoLongCost (6)](proofs/NoLongCost.md) 已可不计长排横向开隙。能否同时去掉少数任意短排的横向开隙？还须分析斜边与墙隙是否足以承担余下的损失。
+
 [LogOpenings (3)](proofs/LogOpenings.md) 右侧能否得到 $o(\log n)$ 的独立估计？[SparseOpenings (2)](proofs/SparseOpenings.md) 给当前间隙代价小的正平衡，仍须研究真实接触支能否把亏损从 $O(1)$ 推到 $m^{b_*}$。同一组行只张开一次的标量例子也能通过对数积分检验，限制反复开合次数本身不够。
 
 [OpeningRates (6)](proofs/OpeningRates.md) 去掉了水平速度项。能否证明正向开隙在九窗内不能反复承担正量损失？长度微小不保证正变差微小。[FillStress (4)](proofs/FillStress.md) 中的有号式可比较任意两个构型，但跨支时既有角度余量又有未接触点对，需另证累加上界。
