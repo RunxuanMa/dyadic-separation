@@ -1,5 +1,8 @@
 # 有限核验
 
+[opening_rates.py](opening_rates.py) 对 [WallCalibration (4)–(7)](../proofs/WallCalibration.md) 用整数坐标核验两种相位，含全部短、长首末排组合及角点。1352 个矩形共 356928 个点，62868 个有墙标记，274456 次内点仿射压力与二阶矩检验。另以 1000 组有理数据核验 [AnnularPairs (8)](../proofs/AnnularPairs.md) 的重心插值消转动。运行 python3 -B papers/bulk-jumps/certificates/opening_rates.py。这些检查不代替连续估计及开窗量词的证明。
+
+
 [probe_flow.py](probe_flow.py) 枚举 [ProbeFlow (1)](../proofs/ProbeFlow.md) 中 12032 种整体平移，含 41 次有序点对恰好相切的检验。另用 1000 组有理坐标与速度核对 [ProbeWork (2)](../proofs/ProbeWork.md) 的等式、各墙端符号及截断上界。运行 python3 -B papers/bulk-jumps/certificates/probe_flow.py。后半是代数检验，不要求速度来自实际最优曲线。
 
 

@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2027-01-01 UTC 单侧开隙
+
+研究继续，见 [OrderedCheckpoint 第 37 项](OrderedCheckpoint.md)。[OpeningRates (6)](proofs/OpeningRates.md) 不含静力反力、下折次数或水平越界速度，孔边带还要计固定半径内的短弦。[FillStress](proofs/FillStress.md) 给一份严格正且有界的辅助平衡。要继续攻克未接触长度反复打开及变换最优支的问题，避免把间隙瞬时振幅充当路径总变差。目前没有 $J(n)$ 全整数发散证明。
+
 ## 2027-01-01 UTC 有限位移与正则运动
 
 按 [OrderedCheckpoint 第 36 项](OrderedCheckpoint.md) 读到 [ProbeWork](proofs/ProbeWork.md)。研究继续。正则层的新估计不适用于跳过的层。接着研究仅用实际间隙的正向打开控制连续损失，核对孔边和四墙。尚无全整数真跳保证。

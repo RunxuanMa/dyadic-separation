@@ -4,6 +4,8 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
+[OpeningRates (5)–(6)](proofs/OpeningRates.md) 把九窗真实连续损失限制到**正向开隙**，不再另计水平速度越界。孔外只需近接触格邻及墙隙，任意薄的固定孔边带中另计固定长度内的点对。[FillStress (1)](proofs/FillStress.md) 是补入这些行后的有界辅助平衡。它不能替代原接触力。尚未压下累计开隙。
+
 [ProbeFlow](proofs/ProbeFlow.md) 用同一间距处的点群平移检验最优性，[ProbeWork](proofs/ProbeWork.md) 则用连续运动的速度，把九窗连续损失定位到水平速度越界或未接触的阻挡间隙打开。见 [OrderedCheckpoint 第 36 项](OrderedCheckpoint.md)。
 
 [WholeWall](proofs/WholeWall.md) 先定第七宽度的孔带，再允许任意固定错配常数。它把包含两处孔尖高度的全墙反力估计用于每个充分大整数的同范数九窗。[TwoSidedNorm](proofs/TwoSidedNorm.md) 证明上墙反力积分乘 $N$ 后，与真实连续损失有双边同阶比较。尚未在九窗总和中得到严格缺口。
