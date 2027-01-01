@@ -17,3 +17,5 @@
 4. [WallTriangle](proofs/WallTriangle.md) 从得分最优性推出开带的墙边横移迹为零，按高度几乎处处。关键是用 $i=w-x,j=w+x$ 的格编号，在一列投影有单侧界时，用另一行的后缀最大值同时填平一个三角形。这只动比较格场，尖端仍逐步合格。核验用 python3 -B certificates/wall_triangle.py。切勿在 WingAtoms 的单一入口或一个水平力线的墙端直接调用几乎处处结论。
 
 5. [WingSorting](proofs/WingSorting.md) 给出保持孔外强极限的格场。横移一增长，两条来自左边的斜投影都取等。再有一条从受力体积内部通向下口或上口的投影等号路。沿向上折线读横移差，每次右推只把相邻两数作一次受限双随机混合。下端高度非减时可在三角内判零。使用 python3 -B certificates/wing_sorting.py。这里保留的是投影等号，不是原物理网接触力。
+
+6. [DropTransport](proofs/DropTransport.md) 的截断传递律用整排高度下降步，逐列支付反向观测的投影正变差。靠墙的开三角形 $0<x<D-|w|,\ w\ne0$ 内根本没有输入可到达。下半 $P$ 沿两个离墙斜向非减，上半 $-Q$ 同理，因此**真实**水平接触功在两开三角形为零。核验 python3 -B certificates/drop_transport.py。支撑限制还未覆盖中央水平线和三角形外部。
