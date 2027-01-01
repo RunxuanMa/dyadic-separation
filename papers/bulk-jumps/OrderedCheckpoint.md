@@ -37,3 +37,5 @@
 14. [ReturnRays](proofs/ReturnRays.md) 在 $R<d<.02$ 的对称口上证明回落至多为中央有限多个最大原子的质量之和。逐高度只有切点半射线与两口间整条直线两种。后一种由 [ReturnRanks](proofs/ReturnRanks.md) 定量限制在有界个斜格号上，且要求沿该线有严格的横移跳差和反向的切向投影跳差。换号时保留真实左上接触项，不能由未受力的格步直接认定斜功。运行 python3 -B certificates/return_rays.py。下一步用目标网的三向投影比较，检验这种双重跳差是否违背得分最优性。
 
 15. [RankPaths](proofs/RankPaths.md) 在原格测两种横穿投影的余量正部，改动再由 SameTransfer 转为同点数的真实目标网。全局得分比较迫使任意合适内块有低费用横穿。若有避孔直路回落，固定这样的路后上下平移又必有正的平均费用；差额按倒斜步段的转折点精确收费。因而排除了没有足够转折投影变化的直路。未界定所有路径的转折总量。[RankPulse](proofs/RankPulse.md) 给固定侧边的局部反例，不能只凭两迹的严格间隔切掉横移跳差。运行 python3 -B certificates/rank_paths.py。下一步对接外部蜂窝快照 869a23e 的 ChannelReturn、ChannelScale 和 ChannelClose，分离切位原子与其余直路。
+
+16. [ChannelCheck](proofs/ChannelCheck.md) 独立检查 869a23e、5b053b1 所需的闭合、长度和截力费用，明确不同口的远区系数。[BothSides](proofs/BothSides.md) 对同一端点对用左右两套严格比较，把截口范围放宽到 $R<\delta<T$，在 $R\le|c|<2\delta-R$ 每个高度至多两个中央位置，且切位与直路不能并用。整个斜切半边上的轴力恒定，另一半若也通过切点，必须在离开断排区以后转向。[PairedHits](proofs/PairedHits.md) 证明两个完整带长步合流的下界。功饱和且几乎全是等长双折时，至少 .2422 路径质量回落不小于 .6；双大步条件给 .1798 和 .058。运行 python3 -B certificates/both_sides.py。仍未排除切位原子大、内带整链或无界层数，更不能以位移回落代替得分损失。
