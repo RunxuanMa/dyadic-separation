@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2027-01-01 UTC 完整带研究推进中
+
+先读 [OrderedCheckpoint 第 26–30 项](OrderedCheckpoint.md)。最新的最优性限制为 [HeightTangents](proofs/HeightTangents.md)，反力路径输入为 [SlowTrace](proofs/SlowTrace.md)。下一步检验有斜率的坡和面积零测脊线上的实际接触，勿把面积结论用于任意一条力路。第七宽度上的两种极限见 [HalfRays](proofs/HalfRays.md)。
+
 ## 2027-01-01 UTC 斜切点路线推进中
 
 先读 [OrderedCheckpoint 第 25 项](OrderedCheckpoint.md)。最新反力条件以 [HalfReaction](proofs/HalfReaction.md) 为准，内层新方法是 [MeanFlow](proofs/MeanFlow.md)。阈值为任意固定 $\nu>1/2$，尚不能取等号。

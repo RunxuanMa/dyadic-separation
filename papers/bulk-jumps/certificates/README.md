@@ -1,5 +1,7 @@
 # 有限核验
 
+第 26–30 项在 papers/bulk-jumps 运行 python3 -B certificates/slit_times.py、python3 -B certificates/mean_flow.py、python3 -B certificates/zigzag.py 和 python3 -B certificates/front_replay.py。后两项分别检查真实格点压力平衡和替换、后缀最大值与快表及合并高段在两种奇偶两种方向的组合。初选不补排的样例中两阶段扣宽不足，按缺额各加一个高段后通过。数值检查不替代得分证明。
+
 第 25 项在 papers/bulk-jumps 运行 python3 -B certificates/mean_flow.py。用有理分段三次函数检验带跃变数据的分部积分、平均后投影和换排项，包括未经纠正的功确为负的情形。另查两层三角格单点下沉的反例与 HalfReaction 的幂次。
 
 

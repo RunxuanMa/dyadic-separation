@@ -65,3 +65,5 @@
 28. [SlowTrace](proofs/SlowTrace.md) 去掉 NullLevels 关于横移的时间一致可积假设，两个孔带皆可用。将横移集中的任意稀疏排装入许多短带，控制新增切口总误差，证明有号斜增高的极限只在慢于晶向的曲线读取高度场的绝对连续部分上产生。上限另有高度值域长度及 $E_0G|I|/(2\sqrt3)$。净变化绝对值按连续斜段取。它不排除高度场有平滑上升，亦不控制真实得分下降总量。
 
 29. [ZigzagRise](proofs/ZigzagRise.md) 给真正的二维单位接触、两侧墙、两端竖荷载和逐点非负平衡，斜功有正下界，$EgB/A$ 可逼近二。[ZigzagSwap](proofs/ZigzagSwap.md) 分批扩张再合并，保留两端长排在原间距、原点数严格提高得分，允许内部仅有平均近似。运行 python3 -B certificates/zigzag.py 检查实际坐标、逐点平衡和新旧分离。故截口内静力允许二，最优性却排除这一族。尚无任意端排结论或九窗总降幅界。
+
+30. [FrontTiles](proofs/FrontTiles.md)、[FrontReplay](proofs/FrontReplay.md) 在同一窗口的比较网上保留快慢界线的共同扣宽量。[NoSlowPlateau](proofs/NoSlowPlateau.md) 排除任一连续开区中横向恒值、向内升高的高度场，不再规定端排。按丢失的能量逐段补排，[HeightTangents](proofs/HeightTangents.md) 证明任意连续放大极限的单侧最小值等式，并在第一深窗与第七宽度各自起始序列的完整带上得到 $\partial_t^a v=|\partial_x^a v|$ 几乎处处。运行 python3 -B certificates/front_replay.py。反向检验仍允许沿一个晶向不升高的坡，面积零测的脊线也可能传力，不能把 SlowTrace 的单路增量或九窗真实连续损失置零。

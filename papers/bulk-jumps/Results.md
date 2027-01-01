@@ -2,6 +2,14 @@
 
 以下为本分支研究结论。涉及计算证明的部分单列证书，实际最优构型的定位依赖仓库原有几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 比较网中的移动界线和受力路径
+
+[FrontTiles](proofs/FrontTiles.md) 用一张网的同一时刻同时选取速度接近一的界线，速度较大的界线用另一张固定网上的共同表。[FrontReplay](proofs/FrontReplay.md) 将这些步放回实际排。[NoSlowPlateau](proofs/NoSlowPlateau.md) 证明在任意连续开区内的单侧最小值等式，进而 [HeightTangents](proofs/HeightTangents.md) 对所有连续放大极限也得到相同等式，特别给出 $\partial_t^a v=|\partial_x^a v|$ 几乎处处。假设是 DelayedWaves (1)，包含略退能量上的得分控制。不是原间距连续开动。
+
+[ZigzagRise](proofs/ZigzagRise.md) 以实际单位接触实现斜功和连续爬升的低台，只在两截口指定竖力。[ZigzagSwap](proofs/ZigzagSwap.md) 不改间距即排除其端排固定的版本。上项排除了仅一块开矩形有这种低台的最优极限。
+
+[SlowTrace](proofs/SlowTrace.md) 对两个孔带把斜增高限制为慢于晶向的受力路径上读出的绝对连续增量。[HalfRays](proofs/HalfRays.md) 合并 [SlitTimes](proofs/SlitTimes.md)、[NullLevels](proofs/NullLevels.md) 的第七宽度精确极限，在 $R=R_7$ 的第一重序列及规定反力条件下得到 $EgB_{\rm far}/B_y\to1$，不能直接移到第二重极限或第一深窗。
+
 ## 第一深窗的完整排与斜切点
 
 [HalfReaction](proofs/HalfReaction.md) 将下述两口无正量回落的反力条件推进至任意固定 $\nu>1/2$。[RankColumns](proofs/RankColumns.md)、[MeanHeights](proofs/MeanHeights.md) 与 [MeanFlow](proofs/MeanFlow.md) 给出的夹层估计允许接触链换排，并按同一层的真实水平力平均。没有把不同窗口的力放在一起平均。干净厚层的横向侧费由 [TwoAnchorTrace](proofs/TwoAnchorTrace.md) 支付。
