@@ -2,6 +2,10 @@
 
 以下为本分支研究结论。涉及计算证明的部分单列证书，实际最优构型的定位依赖仓库原有几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 完整长排的速度门槛
+
+[LongObservations (1)–(4)](proofs/LongObservations.md) 用孔边原有的短段作为观测，消掉短底排的交替运动。[FastLong](proofs/FastLong.md) 给第二份估计，孔外只用斜步、墙及任意小批以外的长排横步。完整长排的横步与两竖墙隙的间隙总量合计 $O_\gamma(1/m)$，故在 (5) 中可只保留 $s'_e/s_e>c_\gamma mZ$ 的这些行。若其他项不足，须有相应关闭量或频繁换段。常数及孔层短弦上界允许依赖余量。运行 [long_observations.py](certificates/long_observations.py)。
+
 ## 去掉最贵的一批短排
 
 [TrimRows 定理 4 及推论 5](proofs/TrimRows.md) 在 NoLongCost 的孔外余量 $\gamma$ 和匹配精度之后定 $\rho_\gamma>0$，允许再按任意准则去掉 $\lfloor\rho_\gamma m\rfloor$ 条短排的外部横向开隙。做法是在每个被删短排的两端沿斜线改变系数，镜面反射后再截断。若其他费用不足，快速层上至少 $\rho_\gamma m/2$ 条不同的短排各有当前加权费用 $O_\gamma(1)$，且各自的加权快速开隙至少 $c Z$。运行 [trim_rows.py](certificates/trim_rows.py)。

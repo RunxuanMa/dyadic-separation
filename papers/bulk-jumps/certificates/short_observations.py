@@ -15,7 +15,7 @@ def vertices(m, h, phase):
         (i, j) for j in range(h+1) for i in range((phase+j) % 2, 2*m+1, 2))}
 
 
-def rank(m, h, phase, omit=()):
+def rank(m, h, phase, omit=(), use_h=None):
     pts = vertices(m, h, phase)
     pivots = {}
 
@@ -39,7 +39,7 @@ def rank(m, h, phase, omit=()):
         if j == 0:
             add({p+1: 1})
         for a, b in [(1, -1), (-1, -1), (-2, 0)]:
-            if not b and (i % 2 == 0 or j in omit):
+            if not b and not (use_h(i, j) if use_h else (i % 2 and j not in omit)):
                 continue
             if (i+a, j+b) in pts:
                 q = pts[i+a, j+b]

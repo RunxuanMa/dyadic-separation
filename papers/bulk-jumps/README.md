@@ -4,6 +4,8 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
+[LongObservations](proofs/LongObservations.md) 用孔边的一小段消去交替运动。[FastLong (4)–(7)](proofs/FastLong.md) 在九窗的另一份实际得分估计中可不计外部短排，完整长排的横边和两墙隙须超过 $c_\gamma m Z$ 的相对开隙速度才要计费。若只靠完整横排，则须同时通过两份检验。
+
 [TrimRows (5)–(7)](proofs/TrimRows.md) 在不计长排横边后，还可逐个正则点删掉开隙最大的正比例小批短排，包含两端。若仅靠短排，则每个快速得分层必须有正比例短排同时张开。比例在孔外余量之后选，仍须估计斜步、墙隙和孔层。
 
 [NoLongCost (1)–(2)](proofs/NoLongCost.md) 从实际得分下降上界中同时去掉孔外所有长排横边，包括不完全接触的排和两墙端。新增的 [ShortObservations](proofs/ShortObservations.md) 只读短排横边与两族斜边。反方向删除在短底排相位会留下非零运动。对九窗所余缺口见 (6)。
