@@ -13,3 +13,5 @@
 核验用 python3 -B certificates/horn_shift.py、OPENBLAS_NUM_THREADS=1 python3 -B certificates/same_side_flux.py 及 python3 -B certificates/wall_flux.py。前一项按 Horn 原递归，第二项为独立一阶格网有理对偶，最后一项检验墙边整数投影。都不代替极限证明。
 
 下一步先用得分最优性检查断排侧横移迹能否有跳点，尤其 $x=0$ 的墙端。可在 WingDiamond 的可行目标网上逐列缩小横移，保留左右两方向投影不等式。若遇到近墙端口反序，须保留反序本身的代价，不能直接把完整带横移零值延至断排。同步检查剩余中央水平线的斜切输入。完整排的功和真跳的分离尚未完成。
+
+4. [WallTriangle](proofs/WallTriangle.md) 从得分最优性推出开带的墙边横移迹为零，按高度几乎处处。关键是用 $i=w-x,j=w+x$ 的格编号，在一列投影有单侧界时，用另一行的后缀最大值同时填平一个三角形。这只动比较格场，尖端仍逐步合格。核验用 python3 -B certificates/wall_triangle.py。切勿在 WingAtoms 的单一入口或一个水平力线的墙端直接调用几乎处处结论。
