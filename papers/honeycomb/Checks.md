@@ -11,6 +11,7 @@ python3 -B wall_shift.py
 python3 -B double_turn.py
 python3 -B moving_rank.py
 python3 -B wall_intervals.py
+python3 -B channel_square.py
 ```
 
 ## 同侧重接
@@ -87,3 +88,7 @@ python3 -B choice_dual.py --mode choice --seed 68345 --trials 1050 --radius 5
 ```
 
 短检查可改为 `--trials 30 --radius 2`。这些是确定范围的程序测试。本文未对无限格的解析证明、孔尖极限的假设传递或原跳数问题作形式化证明。
+
+## 三排模型
+
+[channel_square.py](channel_square.py) 用半格坐标核对 230,496 个位置判定、40,376 个转点、536,256 次平块读数、8,661 次中线读数，以及 11,607 对近墙端口，其中 5,344 对读到同一平块。另有 77,003 条绕路的投影符号检查、1,976 组平行线的区分和 1,200 组有理数荷载恒等式。绕路使用任意赋值验算恒等式，不把这些赋值当作实际点集。上述计数都不验证全局最优性或连续极限。
