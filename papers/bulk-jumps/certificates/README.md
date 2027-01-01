@@ -1,5 +1,8 @@
 # 有限核验
 
+[probe_flow.py](probe_flow.py) 枚举 [ProbeFlow (1)](../proofs/ProbeFlow.md) 中 12032 种整体平移，含 41 次有序点对恰好相切的检验。另用 1000 组有理坐标与速度核对 [ProbeWork (2)](../proofs/ProbeWork.md) 的等式、各墙端符号及截断上界。运行 python3 -B papers/bulk-jumps/certificates/probe_flow.py。后半是代数检验，不要求速度来自实际最优曲线。
+
+
 [marked_trace.py](marked_trace.py) 检验 [MarkedTrace](../proofs/MarkedTrace.md) 的可选步比较及 [TwoSidedNorm](../proofs/TwoSidedNorm.md) 的得分换算。1000 个整数格例上共检验 48635 个端点，其中 10793 个需用负向修正。另检验 162 组有理参数的恒等式。用 python3 -B papers/bulk-jumps/certificates/marked_trace.py 可复现。此程序没有假设整数格例为真实全局最优者。
 
 

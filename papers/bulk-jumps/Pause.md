@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2027-01-01 UTC 有限位移与正则运动
+
+按 [OrderedCheckpoint 第 36 项](OrderedCheckpoint.md) 读到 [ProbeWork](proofs/ProbeWork.md)。研究继续。正则层的新估计不适用于跳过的层。接着研究仅用实际间隙的正向打开控制连续损失，核对孔边和四墙。尚无全整数真跳保证。
+
 ## 2027-01-01 UTC 同范数九窗的双边换算
 
 研究继续。读 [OrderedCheckpoint 第 35 项](OrderedCheckpoint.md) 及 [TwoSidedNorm](proofs/TwoSidedNorm.md)。已把全墙上界推广到先选孔带的量词。反力积分的 $1/N$ 和得分换算的 $N$ 确实同时出现。接着检验只在正则最优运动上成立的几何条件，不再仅调静力换算系数。全整数发散仍待证。
