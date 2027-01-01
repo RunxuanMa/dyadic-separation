@@ -23,3 +23,7 @@
 7. [CenterWave](proofs/CenterWave.md) 将两个三角形接到中央线上。对 $0<x<D$ 的两侧宏观迹有 $u_-=u_+=(P_--Q_+)_+/2$，$J=(Q_+-P_-)_+$。用一条截断的非增函数做有限薄带替换，按带厚除得分时竖向项消失。核验 python3 -B certificates/center_wave.py。故中央线在此只能在从墙开始的零横移初段上有真实水平功。要再控制从该段孔侧传入的异常标记，不能直接认为零横移蕴含每一格标记为零。
 
 8. [WallSaturation](proofs/WallSaturation.md) 只读中央线 $w=0,\ 0<x<D$。在 $J=q-p>0$ 的初段上，正标记全无。若 $\Lambda\{0\}>0$，则 $p,q$ 恒定，所有负标记恰为有限个短排，各排轴力都等于 $\Lambda([0,x])/\alpha$。因此整段中央线没有真实水平功；连同 6–7，内三角形全无横功。证明利用两相邻长排夹住短排，逐排比较可用高度差，有限表上剩余量的平方支配任意一排的弯曲能。传过新原子时必须保留先前的竖力。核验 python3 -B certificates/wall_saturation.py。下一步处理起始无原子的情形，及负标记能否在初段终点接到足够的反力。仍须覆盖外部三角及完整带。
+
+9. 零墙端竖力确有二维局部障碍。[ChannelWidth](proofs/ChannelWidth.md) 求出三排共同重排的最小横宽，[ChannelScore](proofs/ChannelScore.md) 在固定外部及固定格位邻域中最大化所有点对距离和。$T_1$ 处必须改用墙上两点的圆交点，否则有有限严格改进。[ChannelForce](proofs/ChannelForce.md) 给从墙出发的精确受力，中央水平功为 $\epsilon/2$，墙端竖力无原子。[ChannelBlock](proofs/ChannelBlock.md) 让 $O(N^2)$ 个点全部可动，得严格局部极大。[ChannelLoad](proofs/ChannelLoad.md) 用逐列望远镜和线性规划对偶，允许任意趋零速度的归一化得分体力。运行 OPENBLAS_NUM_THREADS=1 python3 -B certificates/channel.py。全部仍需外部输入，不是原方形的全局反例。特别是向孔方向始终有正横力输出。不要再用纯局部平衡排除此模型。
+
+10. 研究优先级已调整。先按 research/honeycomb 的 3398e776 只读复核，反向检验即使内三角和中央线横功完全为零，九窗总连续损失预算是否有缺口。暂不继续细分墙端，尤其不得把上面的局部模型当作真实最优者、把有功直接当作分数下降。
