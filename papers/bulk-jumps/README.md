@@ -4,6 +4,8 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
+[TrimRows (5)–(7)](proofs/TrimRows.md) 在不计长排横边后，还可逐个正则点删掉开隙最大的正比例小批短排，包含两端。若仅靠短排，则每个快速得分层必须有正比例短排同时张开。比例在孔外余量之后选，仍须估计斜步、墙隙和孔层。
+
 [NoLongCost (1)–(2)](proofs/NoLongCost.md) 从实际得分下降上界中同时去掉孔外所有长排横边，包括不完全接触的排和两墙端。新增的 [ShortObservations](proofs/ShortObservations.md) 只读短排横边与两族斜边。反方向删除在短底排相位会留下非零运动。对九窗所余缺口见 (6)。
 
 [SparseOpenings (1)、(6)](proofs/SparseOpenings.md) 同时只计正开隙并控制计费行的当前间隙总量，无需孔外完整匹配。[LogOpenings (3)–(4)](proofs/LogOpenings.md) 将九窗共同检验从常数个得分单位扩展到 $Y\asymp n^{b_*/2}$，按 $dy/(1+y)$ 积分后，无跳时要求的快速开隙贡献至少为对数级。尚无相反的几何上界。

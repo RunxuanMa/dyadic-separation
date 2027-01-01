@@ -2,6 +2,10 @@
 
 以下为本分支研究结论。涉及计算证明的部分单列证书，实际最优构型的定位依赖仓库原有几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 去掉最贵的一批短排
+
+[TrimRows 定理 4 及推论 5](proofs/TrimRows.md) 在 NoLongCost 的孔外余量 $\gamma$ 和匹配精度之后定 $\rho_\gamma>0$，允许再按任意准则去掉 $\lfloor\rho_\gamma m\rfloor$ 条短排的外部横向开隙。做法是在每个被删短排的两端沿斜线改变系数，镜面反射后再截断。若其他费用不足，快速层上至少 $\rho_\gamma m/2$ 条不同的短排各有当前加权费用 $O_\gamma(1)$，且各自的加权快速开隙至少 $c Z$。运行 [trim_rows.py](certificates/trim_rows.py)。
+
 ## 不计长排横向开隙
 
 [ShortObservations (1)](proofs/ShortObservations.md) 用两族斜线读数、短排横边和三面墙标记控制逐排速度模和与全部平方和的平方根，包含短底排。[ShortExterior (4)](proofs/ShortExterior.md) 平均相邻两排的一阶矩，墙角按实际相位截断。[NoLongCost (1)–(2)、(6)](proofs/NoLongCost.md) 在两类窗口各自起始段、任意充分小固定余量以外，计费行中同时删去长排横边，保持当前间隙界和与余量无关的连续损失估计系数。首段长度在余量之后选。整数检验见 [short_observations.py](certificates/short_observations.py)。

@@ -2,7 +2,7 @@
 
 ## 全局真跳
 
-[NoLongCost (6)](proofs/NoLongCost.md) 已可不计长排横向开隙。能否同时去掉少数任意短排的横向开隙？还须分析斜边与墙隙是否足以承担余下的损失。
+[NoLongCost (6)](proofs/NoLongCost.md) 已可不计长排横向开隙。[TrimRows (6)](proofs/TrimRows.md) 又去掉任意指定的正比例小批短排，尚须分析分散在正比例短排上的开隙，及斜边与墙隙是否足以承担余下的损失。
 
 [LogOpenings (3)](proofs/LogOpenings.md) 右侧能否得到 $o(\log n)$ 的独立估计？[SparseOpenings (2)](proofs/SparseOpenings.md) 给当前间隙代价小的正平衡，仍须研究真实接触支能否把亏损从 $O(1)$ 推到 $m^{b_*}$。同一组行只张开一次的标量例子也能通过对数积分检验，限制反复开合次数本身不够。
 
