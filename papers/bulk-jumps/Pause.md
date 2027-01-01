@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2027-01-01 UTC 斜切点路线推进中
+
+最新详情优先读 [OrderedCheckpoint](OrderedCheckpoint.md) 第 11 项以后。已独立核对蜂窝分支两个指定快照中的本线输入。[NoStraight](proofs/NoStraight.md) 排除避孔直线，[NoReturn](proofs/NoReturn.md) 已在自应力及原上墙力远大于 $m^{2/3}$ 时排除两个切位的正回落。核验 python3 -B certificates/rank_splice.py 和 python3 -B certificates/return_costs.py。还没有九窗连续得分损失的总上界。下文保留更早的不同路线记录。
+
 ## 2027-01-01 UTC 继续
 
 [OrderedMarks](proofs/OrderedMarks.md)、[TailMotion](proofs/TailMotion.md)、[TailFlux](proofs/TailFlux.md) 已接起有序传递，核验 python3 -B certificates/tail_motion.py，11473 处内切、18576 种极大值选择和 3000 张名次表。下一步研究 TailFlux (2) 的全取费和实际边界通量。可先试 $U$ 横跨各排单调增加、$v-U$ 沿左上格线不变而沿横排高低交替的模式，若能实现正来源，再分析真实水平平衡是否允许在一段正长度上维持这种模式。内部截断的证明只适用于符号穿零，勿直接用于全取。

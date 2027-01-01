@@ -6,6 +6,14 @@
 
 [研究交接与恢复位置](Pause.md) 区分完整证明稿和未完成草案。
 
+## 第一深窗的两处切位
+
+最近一轮的顺序记录在 [OrderedCheckpoint](OrderedCheckpoint.md) 第 11–18 项。先读 [NineBudget](proofs/NineBudget.md) 的正则得分恒等式，再读 [ThroughLevels](proofs/ThroughLevels.md) 的两完整带路径恒等式。二者计量不同。
+
+* [ChannelCheck](proofs/ChannelCheck.md)、[BothSides](proofs/BothSides.md) 核对独立分支 research/honeycomb 的 869a23e 和 5b053b1，并在同一对端点使用两翼比较。
+* [RankSplice](proofs/RankSplice.md)、[NoStraight](proofs/NoStraight.md) 排除全部避孔直路的正量回落。收回分数时允许同点数比较能量的微小退让。完整带口取 $R<d<T$，所有回落共同只剩中央两切位。
+* [TangentDrop](proofs/TangentDrop.md)、[OuterTangent](proofs/OuterTangent.md)、[NoReturn](proofs/NoReturn.md) 排除非负自应力和足够大真实上墙反力下的切位回落，含另一端恰好直达的情形。不能由此推出原得分窗有跳或无跳。
+
 2026-12-31 UTC 已恢复。[斜号重排](proofs/ChordSigns.md) 核对[暂停草稿](drafts/TimeChords.md)中的弦内延拓，修正 (c) 的重复扣费，见[有限检验](certificates/chord_signs.py)。
 
 [弦的水平平衡](proofs/ChordBalance.md) 与 [无原子截力](proofs/DiffuseWings.md) 去掉移动开口限制。任意固定错配下，一条中央断排翼有正横功就要求该线的法向力有原子。含奇异连续部分时也适用。见 [符号及选排检验](certificates/chord_balance.py)。

@@ -2,6 +2,12 @@
 
 以下为本分支研究结论。涉及计算证明的部分单列证书，实际最优构型的定位依赖仓库原有几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 第一深窗的完整排与斜切点
+
+以下使用 [AllWings (1)](proofs/AllWings.md)，固定小正孔，$mg\to G\in(0,\infty)$，不要求 $G\le.51$。对 [NineBudget](proofs/NineBudget.md) 中的起始相对损失 $o(1)$ 可用。格号取任一晶向，位移 $W$ 除以 $g$。在中央开带孔外任意内紧段上，若势梯度沿线法向分量几乎处处非零，则一个实际格号上 $g\sum|\Delta W|^2=o(1)$，包括非接触格步。斜线全满足此条件。水平线只剩中央线例外。见 [RankSplice](proofs/RankSplice.md)、[NoStraight 定理 1、推论 3](proofs/NoStraight.md)。
+
+闭值最优者的非负平衡除以上墙力后取体力趋零。两长排口 $w=\mp d+o(1),\ R<d<T$ 之间，正回落只能经中央截力原子 $\pm R$。每份回落在一个指定斜切点支付二次弯曲，见 [TangentDrop (4)](proofs/TangentDrop.md)。在 $m^2\max|f_i|=O(m^{-\nu}),\nu>1/2$ 时，付费路径必须进物理法向宽度 $O(m^{2/3})$，见 [OuterTangent](proofs/OuterTangent.md)。若 $m^2\max|f_i|=o(m^{-2/3})$，则对任意固定 $R<d_\pm<T$ 两口间回落积分 $o(1)$。包括零体力，也包括原上墙反力 $B_y/m^{2/3}\to\infty$。此时等长双折齐备的整链功至多 $.8051+o(1)$；[CutBalance](proofs/CutBalance.md) 可只留整链功未饱和及高度分散两项。统一首段、常数与选网量词见 [NoReturn §3](proofs/NoReturn.md)。
+
 ## 三窗的同间距移植
 
 [OrderedMarks](proofs/OrderedMarks.md) 构造同一子列上的有序累计曲线。由 [TailMotion (1)](proofs/TailMotion.md)，从某一物理侧起取受力名次的有号超出量最大值，只有取尽荷载且另一侧的斜号反向时才可有连续正增量。尤其任何内部截断的主项及全部奇异连续正项都能消去。[TailFlux (1)–(6)](proofs/TailFlux.md) 对两种上行方向在同一真实平衡中合计，消去三轴交叉点的全部正原子。若条带没有两端及侧边的异常输入，必须有先正后负的来源和充分大的累计系数才能有两轴功。没有小错配限制的部分是局部估计。尚未为实际正方形建立无输入或排除全取。

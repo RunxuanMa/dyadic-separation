@@ -2,6 +2,8 @@
 
 ## 全局真跳
 
+[TangentDrop](proofs/TangentDrop.md) 和 [NoReturn](proofs/NoReturn.md) 给出第一深窗的回落排除范围。能否用移动的小方块和实际法向高度的分层，替代固定框中 $W M=o(1)$ 的要求？若中央两切位都能消去，在 $D<d\le R$ 还要处理同一路从两个切点转向的可能性。另一方面 [ThroughLevels](proofs/ThroughLevels.md) 已知只用高度密度不能排除无界种高度。需要将一条整链的受力高度与所有其他排的横向位置联立，再接回 [NineBudget (9)](proofs/NineBudget.md)。
+
 [TailFlux](proofs/TailFlux.md) 已将 [RankTails](proofs/RankTails.md) 的有号末段比较接上连续部分。余项在 $X^*=K$ 且 $D>0$ 或 $Y^*=-K$ 且 $D<0$，还必须 $-m_+D>\sqrt{p/(2q)}$。先研究这种端点费能否在真实接触中实现，以及两种方向的正源能否接续。其次把转墙和完整带的输入接进 (1)。仍然不能把有号末段的最大值与全部正部等同。
 
 
