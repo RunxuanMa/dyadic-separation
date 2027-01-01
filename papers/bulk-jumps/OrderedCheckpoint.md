@@ -27,3 +27,5 @@
 9. 零墙端竖力确有二维局部障碍。[ChannelWidth](proofs/ChannelWidth.md) 求出三排共同重排的最小横宽，[ChannelScore](proofs/ChannelScore.md) 在固定外部及固定格位邻域中最大化所有点对距离和。$T_1$ 处必须改用墙上两点的圆交点，否则有有限严格改进。[ChannelForce](proofs/ChannelForce.md) 给从墙出发的精确受力，中央水平功为 $\epsilon/2$，墙端竖力无原子。[ChannelBlock](proofs/ChannelBlock.md) 让 $O(N^2)$ 个点全部可动，得严格局部极大。[ChannelLoad](proofs/ChannelLoad.md) 用逐列望远镜和线性规划对偶，允许任意趋零速度的归一化得分体力。运行 OPENBLAS_NUM_THREADS=1 python3 -B certificates/channel.py。全部仍需外部输入，不是原方形的全局反例。特别是向孔方向始终有正横力输出。不要再用纯局部平衡排除此模型。
 
 10. 研究优先级已调整。先按 research/honeycomb 的 3398e776 只读复核，反向检验即使内三角和中央线横功完全为零，九窗总连续损失预算是否有缺口。暂不继续细分墙端，尤其不得把上面的局部模型当作真实最优者、把有功直接当作分数下降。
+
+11. [NineBudget](proofs/NineBudget.md)、[LayerStress](proofs/LayerStress.md) 交付反向检验。固定 $r$ 选 $9r$ 个同范数第一深窗，(9) 给出每组的精确差额。格邻横功在 (8) 是减项，消去全部断排横功仍不排除完整排承担约一半的归一化接触功。不能由此断言有真实无跳模型。更强的限制是，给真跳配上闭值最优者的自应力原子，**真实**平衡的全量恒等式仍精确成立。每个被跳过的相对层都可在起点构型上取得任意大的真实体力墙力，但实际得分有错层，不能用正则速度。下一步优先用完整排的活动性、最小代价平衡及真实接触运动。蜂窝 3398e776 的 WallIntervals §§1–3 已独立核对并在 NineBudget 重证所用项；WallSpread、ExitMark、NarrowFront、GateRanks 的附加条件未用于此项结论。暂停墙端细分。核验 python3 -B certificates/nine_budget.py，只验证代数。
