@@ -2,6 +2,9 @@
 
 ## 全局真跳
 
+[TipEntry](proofs/TipEntry.md) 已排除精确第七宽度、大反力时水平孔尖高度的墙力原子。如何在第一重极限后令 $R\to R_7$，同时容许 $G$ 任意大？即使得到全墙比值一，[NormWork (7)](proofs/NormWork.md) 仍有真实的 $N$ 倍换算。下一步要控制在相对得分上能连续走过多长，或找到正则平衡和起跳自应力可分离的量。[SeventhTips](proofs/SeventhTips.md) 已解决 [PhaseTargets §4](proofs/PhaseTargets.md) 使用小斜功时的大反力下界问题，暂未解决斜切点所需的更高门槛。
+
+
 [HeightTangents](proofs/HeightTangents.md) 的面积恒等式怎样限制 [SlowTrace](proofs/SlowTrace.md) 的实际力路？沿一个晶向不变的坡仍可在竖线上读出正增量，且脊线可以是面积零测集。优先从真实横移的相位差、斜接触的受力方向、整链或余力的传递求额外限制。还要区分系数二的改进与 [NineBudget](proofs/NineBudget.md) 的真实积分缺口。
 
 [HalfReaction](proofs/HalfReaction.md) 消去了内层较外段多出的反力指数，仍差 $7/18$。需要不通过 $m B_r A_r Z_r$、$\sqrt m B_r^{3/2}Z_r$ 的外部转步和穿盘估计，或直接限制正则段承受的连续损失。前者若只用共同静力公式，将仍受 LayerStress 的限制。

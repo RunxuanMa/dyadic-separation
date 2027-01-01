@@ -1,5 +1,8 @@
 # 有限核验
 
+[wall_remainder.py](wall_remainder.py) 检查 [WallRemainder](../proofs/WallRemainder.md) 的分段费用及空弦检验和 [TipEntry (4)](../proofs/TipEntry.md) 的两种斜向记录。1000 条有理单位步路径中有 542 条离开扩大带、974 条用于截面检验。四种格步的全部 65536 个八步词中，16960 个用首次下降，39009 个在两斜步锥内按两段比较，9567 个要改用反射的编号。运行 `python3 -B papers/bulk-jumps/certificates/wall_remainder.py`。只检查费用和标号，路径不必能在一个真实最优者中实现。
+
+
 第 26–30 项在 papers/bulk-jumps 运行 python3 -B certificates/slit_times.py、python3 -B certificates/mean_flow.py、python3 -B certificates/zigzag.py 和 python3 -B certificates/front_replay.py。后两项分别检查真实格点压力平衡和替换、后缀最大值与快表及合并高段在两种奇偶两种方向的组合。初选不补排的样例中两阶段扣宽不足，按缺额各加一个高段后通过。数值检查不替代得分证明。
 
 第 25 项在 papers/bulk-jumps 运行 python3 -B certificates/mean_flow.py。用有理分段三次函数检验带跃变数据的分部积分、平均后投影和换排项，包括未经纠正的功确为负的情形。另查两层三角格单点下沉的反例与 HalfReaction 的幂次。

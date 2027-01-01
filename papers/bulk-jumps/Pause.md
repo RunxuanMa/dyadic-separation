@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2027-01-01 UTC 孔尖高度的全墙估计
+
+研究进行中。按 [OrderedCheckpoint 第 31–34 项](OrderedCheckpoint.md) 读到 [TipEntry](proofs/TipEntry.md)。正文中 $R=R_7$ 是精确第一重极限，不能把最后的等式直接用于密度一选择，尤其不能换成同范数九窗。当前全整数 $J(n)$ 发散仍未解决。暂不做 Lean。
+
 ## 2027-01-01 UTC 完整带研究推进中
 
 先读 [OrderedCheckpoint 第 26–30 项](OrderedCheckpoint.md)。最新的最优性限制为 [HeightTangents](proofs/HeightTangents.md)，反力路径输入为 [SlowTrace](proofs/SlowTrace.md)。下一步检验有斜率的坡和面积零测脊线上的实际接触，勿把面积结论用于任意一条力路。第七宽度上的两种极限见 [HalfRays](proofs/HalfRays.md)。

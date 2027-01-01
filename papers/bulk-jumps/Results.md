@@ -2,6 +2,12 @@
 
 以下为本分支研究结论。涉及计算证明的部分单列证书，实际最优构型的定位依赖仓库原有几何估计。没有假定结论适用于尚未证明的点数范围。
 
+## 截断传力与全部竖墙上的水平反力
+
+[LocalSlant](proofs/LocalSlant.md) 给斜增高所需的区间下确界，[ClippedTurns](proofs/ClippedTurns.md) 和 [TurnBudget](proofs/TurnBudget.md) 用实际力流的转向次数和 [LinearSlits](proofs/LinearSlits.md) 的列缝余量估计总和。[SeventhTurns](proofs/SeventhTurns.md) 在 $R=R_7+\delta,\ \delta\ge0$ 给 $O(\sqrt{G\delta}+G\delta+\delta)$。[PhaseTargets](proofs/PhaseTargets.md) 能在自然密度一上选任意多窗使 $G\delta$ 小，也给出全整数障碍。[SeventhTips](proofs/SeventhTips.md) 把这一选取接到真实高压层。该选取不产生同范数九窗。
+
+[WallRemainder](proofs/WallRemainder.md) 给任意接触网的墙段界和空弦阻断。[RoofTrace](proofs/RoofTrace.md) 在 $R=R_7$ 把孔尖高度的最短链横功合到一个竖力路径首尾差上。[TipEntry](proofs/TipEntry.md) 在此极限将全部墙力而不只远侧墙力限制到两侧断排的切线入射。$B_y=1,\ M=O(m^{-.111})$ 时 $1-o(1)\le Eg B_x\le 2(1+c)+o(1)$，在固定 $\nu>1/2,\ M=O(m^{-\nu})$ 时趋一。后一条件尚未覆盖全部正则高压层。
+
 ## 比较网中的移动界线和受力路径
 
 [FrontTiles](proofs/FrontTiles.md) 用一张网的同一时刻同时选取速度接近一的界线，速度较大的界线用另一张固定网上的共同表。[FrontReplay](proofs/FrontReplay.md) 将这些步放回实际排。[NoSlowPlateau](proofs/NoSlowPlateau.md) 证明在任意连续开区内的单侧最小值等式，进而 [HeightTangents](proofs/HeightTangents.md) 对所有连续放大极限也得到相同等式，特别给出 $\partial_t^a v=|\partial_x^a v|$ 几乎处处。假设是 DelayedWaves (1)，包含略退能量上的得分控制。不是原间距连续开动。
