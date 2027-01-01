@@ -19,3 +19,5 @@
 5. [WingSorting](proofs/WingSorting.md) 给出保持孔外强极限的格场。横移一增长，两条来自左边的斜投影都取等。再有一条从受力体积内部通向下口或上口的投影等号路。沿向上折线读横移差，每次右推只把相邻两数作一次受限双随机混合。下端高度非减时可在三角内判零。使用 python3 -B certificates/wing_sorting.py。这里保留的是投影等号，不是原物理网接触力。
 
 6. [DropTransport](proofs/DropTransport.md) 的截断传递律用整排高度下降步，逐列支付反向观测的投影正变差。靠墙的开三角形 $0<x<D-|w|,\ w\ne0$ 内根本没有输入可到达。下半 $P$ 沿两个离墙斜向非减，上半 $-Q$ 同理，因此**真实**水平接触功在两开三角形为零。核验 python3 -B certificates/drop_transport.py。支撑限制还未覆盖中央水平线和三角形外部。
+
+7. [CenterWave](proofs/CenterWave.md) 将两个三角形接到中央线上。对 $0<x<D$ 的两侧宏观迹有 $u_-=u_+=(P_--Q_+)_+/2$，$J=(Q_+-P_-)_+$。用一条截断的非增函数做有限薄带替换，按带厚除得分时竖向项消失。核验 python3 -B certificates/center_wave.py。故中央线在此只能在从墙开始的零横移初段上有真实水平功。要再控制从该段孔侧传入的异常标记，不能直接认为零横移蕴含每一格标记为零。
