@@ -53,3 +53,5 @@
 22. [TurningPorts (9)](proofs/TurningPorts.md) 用夹层切向力平衡，真正贯通两截面的同排水平力有好符号，可从侧面项目扣掉。即使只选部分链，(5) 仍可统一付清。[GradedSections](proofs/GradedSections.md) 允许通道外换排，中段按实际投影亏损分档，每次只列本档。第一深窗两口 $d_\pm>R$ 时无正量回落的条件降至固定 $\nu>7/12$、原 $B_y\ge c m^\nu$ 或自应力。核验 python3 -B certificates/graded_sections.py。与九窗保证值的指数差降至 $17/36$，仍无 $9z$ 的严格缺口。下一步压缩坏层在首次越列时的立方根项，特别是法向路在同排走很远时究竟能否一直承担大力。
 
 23. [SlopeProjection (6)–(11)](proofs/SlopeProjection.md) 在有缺陷的薄夹层中补入所有近直通链。允许其角度平方和远超两条原链。检验函数逐链按斜率内积取凸组合，负的交叉功被正交掉，全部相邻检验的正超出量由一份平方和控制。两辅助链之间的压高比较还去掉了常量切移。[ProjectedSections](proofs/ProjectedSections.md) 降低第一深窗的反力门槛到固定 $\nu>9/16$。运行 python3 -B certificates/slope_projection.py。与九窗所需指数仍差 $65/144$。下一步考虑厚层的变化排号、贯通路径中没有稳定法向参考高度的部分，或利用实际力层的收缩进一步改进对侧区的收费。
+
+24. [RankShiftProjection](proofs/RankShiftProjection.md) 允许辅助链换排，按两端参考高度差作仿射纠正；[SmoothProjection](proofs/SmoothProjection.md) 以偶延拓平均测试值、奇延拓平均斜率，改用含原斜率的正定内积。[SmoothedSections](proofs/SmoothedSections.md) 用无盘长缓冲和高处振幅把第一深窗反力条件降为固定 $\nu>14/25$、原 $B_y\ge c m^\nu$ 或自应力。运行 python3 -B certificates/smooth_projection.py。反向代入指数差仍为 $101/225$，尚无 $9z$ 缺口。继续压缩常量的价值有限。外层 $M a_0^{-3}$ 与 $\sqrt m B_r^{3/2} Z_r$ 要换估计，另须寻找对全部整链功或连续得分的直接限制。

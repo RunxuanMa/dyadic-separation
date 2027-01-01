@@ -2,6 +2,9 @@
 
 ## 全局真跳
 
+更新至 [SmoothedSections](proofs/SmoothedSections.md)。消去两口正量回落的反力幂次与九窗连续段的预算临界仍相差 $101/225$。外层盘中路径及干净角度的费用能否在法向上按真实传力而非坏盘最大半径计？即使两口回落已消失，尚须限制多高度并存的整链和非整链的分工。[AccordionSwap](proofs/AccordionSwap.md) 排除的同相小折叠是否有允许相位改变、不需两侧余量的推广？
+
+
 [InnerSections](proofs/InnerSections.md) 将无回落门槛改为任意固定 $\nu>3/5$，仍高于九窗可强迫的反力。[RowSlices](proofs/RowSlices.md) 对同一网格的长排另有振幅要求。能否在仅用很短的横步时，通过大量同向小步覆盖宽区间，同时在很少的列上积累大部分功？必须检查真实斜接触怎样供给这些横步。
 
 [TangentDrop](proofs/TangentDrop.md) 和 [NoReturn](proofs/NoReturn.md) 给出第一深窗的回落排除范围。能否用移动的小方块和实际法向高度的分层，替代固定框中 $W M=o(1)$ 的要求？若中央两切位都能消去，在 $D<d\le R$ 还要处理同一路从两个切点转向的可能性。另一方面 [ThroughLevels](proofs/ThroughLevels.md) 已知只用高度密度不能排除无界种高度。需要将一条整链的受力高度与所有其他排的横向位置联立，再接回 [NineBudget (9)](proofs/NineBudget.md)。

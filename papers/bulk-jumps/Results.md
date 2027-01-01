@@ -4,6 +4,11 @@
 
 ## 第一深窗的完整排与斜切点
 
+取起始相对亏损趋零的第一深窗序列，$mg\to G\in(0,\infty)$、固定正小孔。两口 $d_\pm>R$。任意固定 $\nu>14/25$、$c>0$，在原上墙力 $B_y^{\rm orig}\ge c m^\nu$ 的实际得分平衡或无体力归一自应力上，$D_{\rm mid}=o(1)$。证明依次改用 [TurningPorts](proofs/TurningPorts.md) 的同排水平功、[GradedSections](proofs/GradedSections.md) 的中段分档、[SlopeProjection](proofs/SlopeProjection.md) 的辅助链逐次正交、[ProjectedSections](proofs/ProjectedSections.md) 的分层、[RankShiftProjection](proofs/RankShiftProjection.md) 的换排费用及 [SmoothProjection](proofs/SmoothProjection.md) 的卷积内积，最终合计见 [SmoothedSections](proofs/SmoothedSections.md)。
+
+[Accordion](proofs/Accordion.md) 给出真实三脚接触的有限矩形自应力（相应边界有支承），允许短步累积出整排投影亏损。满足 [AccordionSwap](proofs/AccordionSwap.md) 的四相邻同相长排在同一间距有严格增分的有限替换，因而全局最优者不能含这种块。局部版本须另有侧边余量。
+
+
 [InnerSections](proofs/InnerSections.md) 将下文无回落的反力条件降至任意固定 $\nu>3/5,\ B_y^{\rm orig}\ge c m^\nu$，所用两长排口仍须 $d_\pm>R$。[RowSlices](proofs/RowSlices.md) 独立于这个加强的反力条件。$S\ge .574$ 时，所有振幅趋零的整链合计功至多 $.018+o(1)$，排除了薄高度带逐个接力的反例模型。若还满足无回落、整链饱和，则双大步类和宽 $.02$ 的近常排保留部分合起来仍缺至少 $.080$，其中近常排可略去千分之一的格位。
 
 以下使用 [AllWings (1)](proofs/AllWings.md)，固定小正孔，$mg\to G\in(0,\infty)$，不要求 $G\le.51$。对 [NineBudget](proofs/NineBudget.md) 中的起始相对损失 $o(1)$ 可用。格号取任一晶向，位移 $W$ 除以 $g$。在中央开带孔外任意内紧段上，若势梯度沿线法向分量几乎处处非零，则一个实际格号上 $g\sum|\Delta W|^2=o(1)$，包括非接触格步。斜线全满足此条件。水平线只剩中央线例外。见 [RankSplice](proofs/RankSplice.md)、[NoStraight 定理 1、推论 3](proofs/NoStraight.md)。

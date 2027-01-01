@@ -1,5 +1,8 @@
 # 有限核验
 
+第 21–24 项从 papers/bulk-jumps 运行 OPENBLAS_NUM_THREADS=1 python3 -B certificates/accordion.py 以及 python3 -B certificates/ 下的 graded_sections.py、slope_projection.py、smooth_projection.py。依次检查三脚小折和同间距替换、侧口水平力配对、真实横坐标上的逐次投影、端部反射与换排的恒等式及各门槛的有理幂次。有限测试不承担全局定位或渐近几何证明。
+
+
 在仓库根目录运行 `python3 papers/bulk-jumps/certificates/table.py`。只需 Python 标准库。程序逐格验证高度范围、相邻排锥序、每排平方能量和宽高比，用整数或有理数计算。它检验的是 [TableThreshold 命题 2](../proofs/TableThreshold.md) 的严格下界。
 
 运行 `python3 papers/bulk-jumps/certificates/thin_core.py` 可用有理数重放 [NarrowStress](../proofs/NarrowStress.md) 和 [ThinCore](../proofs/ThinCore.md) 的指数端点，检查两斜向合成及深度计费，并在有理单位步中核对 3044 个可取整的路径端点区间。程序不检验自由边局部极限和全部构型的受力性质。

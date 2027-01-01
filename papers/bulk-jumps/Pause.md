@@ -2,6 +2,9 @@
 
 ## 2027-01-01 UTC 斜切点路线推进中
 
+优先读 [OrderedCheckpoint 第 21–24 项](OrderedCheckpoint.md)。当前反力指数为任意固定 $\nu>14/25$，以 [SmoothedSections](proofs/SmoothedSections.md) 为准。第 21 项给出与此不同的同一间距增分排除。核验入口见 [certificates/README](certificates/README.md)。未得九窗连续损失的严格缺口。
+
+
 续接请先读 [OrderedCheckpoint 第 19、20 项](OrderedCheckpoint.md)。新门槛见 [InnerSections](proofs/InnerSections.md)，按实际长排得到的限制见 [RowSlices](proofs/RowSlices.md)。两份证明分别运行 python3 -B certificates/inner_sections.py 和 python3 -B certificates/row_slices.py。
 
 最新详情优先读 [OrderedCheckpoint](OrderedCheckpoint.md) 第 11 项以后。已独立核对蜂窝分支两个指定快照中的本线输入。[NoStraight](proofs/NoStraight.md) 排除避孔直线，[NoReturn](proofs/NoReturn.md) 已在自应力及原上墙力远大于 $m^{2/3}$ 时排除两个切位的正回落。核验 python3 -B certificates/rank_splice.py 和 python3 -B certificates/return_costs.py。还没有九窗连续得分损失的总上界。下文保留更早的不同路线记录。
