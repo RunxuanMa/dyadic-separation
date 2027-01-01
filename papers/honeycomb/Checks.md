@@ -12,6 +12,7 @@ python3 -B double_turn.py
 python3 -B moving_rank.py
 python3 -B wall_intervals.py
 python3 -B channel_square.py
+python3 -B channel_relay.py
 ```
 
 ## 同侧重接
@@ -92,3 +93,14 @@ python3 -B choice_dual.py --mode choice --seed 68345 --trials 1050 --radius 5
 ## 三排模型
 
 [channel_square.py](channel_square.py) 用半格坐标核对 230,496 个位置判定、40,376 个转点、536,256 次平块读数、8,661 次中线读数，以及 11,607 对近墙端口，其中 5,344 对读到同一平块。另有 77,003 条绕路的投影符号检查、1,976 组平行线的区分和 1,200 组有理数荷载恒等式。绕路使用任意赋值验算恒等式，不把这些赋值当作实际点集。上述计数都不验证全局最优性或连续极限。
+
+## 内部闭合、换排和孔尖修改
+
+[channel_relay.py](channel_relay.py) 使用 Python 标准库，固定种子 104729。执行结果如下。
+
+* [ChannelClose](ChannelClose.md) 用两侧端排相隔 5 到 44 个半格步的所有合法近墙口对，共 7,330 对。首次能转向时有 3,420 对在墙上转向，3,910 对在离墙一个半格步的地方转向。另有 16,885 次严格未碰面的移动，核对中央取样格位 248,490 次，其中 98,956 次中线在两排之间。
+* [ChannelRelay](ChannelRelay.md) 采用 [DropTransport](../bulk-jumps/proofs/DropTransport.md) 的有限格条件。两种奇偶各以 5 个位置、高度 0 到 2 的所有端排和另 180 份长度 14 的随机端排为输入。每份选一个满足逐格等号的延伸，复核全部用到的格步和等号。846 张网、7,470 列中有 623 列的正增量个数超过端排下降步个数。对每个时间后缀和每个取数分别测试可达前缀、终值加转出总和，共 697,815 次成对检验，204,020 次两部分同时为正。没有穷举每份输入的全部延伸。
+* [ChannelBand](ChannelBand.md) 在 60 张格上验算 10,080 个斜步差和 60 次分部求和，另验算 58 个阶梯逼近。[ChannelTotal](ChannelTotal.md) 有 13,122 次端点反序后的高度差估计。
+* [ChannelScale](ChannelScale.md) 按缩小的内接菱形测试台阶附近 597,868 个格步，含 624 个扣宽横步和 1,296 个横修正改变的斜步。后者中有 684 个由 $N$ 而非台阶跳差补偿。面积与常数的有理余量另行验算。测试在孔尖局部进行，不生成完整的最优点集。
+
+以上数字对应不同项目，不能相加成独立样本数。强极限、带功的实际标记和得分误差由正文论证。

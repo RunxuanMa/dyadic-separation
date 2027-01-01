@@ -6,6 +6,10 @@
 
 **三排模型放回正方形**请读 [ChannelSquare](ChannelSquare.md)、[ChannelExit](ChannelExit.md) 和 [ChannelEnd](ChannelEnd.md)。前者用起始段得分比较限制平整区域的尺寸。后两篇处理短通道。在近墙区内闭合时，同一个位置必须有两条受力斜臂，但原模型的负横移又不允许把它们直接做成两条通到完整带的直链。需要继续检查换排接力和近墙区端点。副分支的三排模型以固定快照链接，九窗总量检验继续由副分支处理。
 
+**本次更新处理了末端和换排。** 先读 [ChannelClose](ChannelClose.md) 和 [ChannelScale](ChannelScale.md)。在第一深窗起始得分条件及真实高压平衡下，中央近墙段若有正水平功，开口必在 $0<d<D$ 闭合，必须在同一点向两边传力。三排模型保留长度 $l$ 满足 $bGr^2l(1+rGl/\sqrt3)\le C D(D-d)$。当传力倍数 $b$、错配尺度 $G$、相对高度 $r$ 均有正下界时，$l=O(D^2)$。这里先固定孔再取大点数极限，最后比较不同孔。另有同一构型两翼的中央近墙总功上界，不预设具体模型。
+
+[ChannelRelay](ChannelRelay.md) 说明频繁换排仍要在两条原斜线上各走至少 $D-d$ 的距离，且转走和留下的份额要共用同一批端排下降步。[ChannelBand](ChannelBand.md) 把必要条件换成上下两片真实完整带中的位移变化。[ChannelTotal](ChannelTotal.md) 给出不预先找闭合点的另一条推导。下一步要检验固定正孔下的短通道能否同时满足这些条件，尤其是两片完整带所需的变化能否和整排的得分最优性相容。副分支 [NineBudget](https://github.com/RunxuanMa/dyadic-separation/blob/d15b25a87933402c1af0de6684769538c19645cd/papers/bulk-jumps/proofs/NineBudget.md) 已指出，消去靠墙区横功后还需控制完整排。
+
 **第一深窗的接续工作**请先读[九个窗口的反向检验](WallSpread-handoff.md)。它检验即使消去靠墙区域的横功，剩余区域是否仍能承担全部连续下降。若这一步确实影响总量，再复核 [WallSpread](WallSpread.md) 的条件和证明。
 
 ## 最值得先读的三件事
