@@ -13,6 +13,7 @@ python3 -B moving_rank.py
 python3 -B wall_intervals.py
 python3 -B channel_square.py
 python3 -B channel_relay.py
+python3 -B channel_return.py
 ```
 
 ## 同侧重接
@@ -104,3 +105,7 @@ python3 -B choice_dual.py --mode choice --seed 68345 --trials 1050 --radius 5
 * [ChannelScale](ChannelScale.md) 按缩小的内接菱形测试台阶附近 597,868 个格步，含 624 个扣宽横步和 1,296 个横修正改变的斜步。后者中有 684 个由 $N$ 而非台阶跳差补偿。面积与常数的有理余量另行验算。测试在孔尖局部进行，不生成完整的最优点集。
 
 以上数字对应不同项目，不能相加成独立样本数。强极限、带功的实际标记和得分误差由正文论证。
+
+## 两种回落斜率和共同面积
+
+[channel_return.py](channel_return.py) 对 [ChannelReturn](ChannelReturn.md) 检查 226,032 对不同中央位置的两种斜率组合，包括近处 13,668 对、严格阈值边界 3,060 对，另含 1,224 组同位反斜率。固定种子 8208，用有理数核对 7,436 条线的费用、1,500 次整组求和、2,520 种竖力分配和 $2/65$ 的换算。人工生成的横移跳差用来核对求和不等式，不预设路径或最优构型能够实现。

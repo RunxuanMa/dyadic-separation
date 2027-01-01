@@ -10,6 +10,8 @@
 
 [ChannelRelay](ChannelRelay.md) 说明频繁换排仍要在两条原斜线上各走至少 $D-d$ 的距离，且转走和留下的份额要共用同一批端排下降步。[ChannelBand](ChannelBand.md) 把必要条件换成上下两片真实完整带中的位移变化。[ChannelTotal](ChannelTotal.md) 给出不预先找闭合点的另一条推导。下一步要检验固定正孔下的短通道能否同时满足这些条件，尤其是两片完整带所需的变化能否和整排的得分最优性相容。副分支 [NineBudget](https://github.com/RunxuanMa/dyadic-separation/blob/d15b25a87933402c1af0de6684769538c19645cd/papers/bulk-jumps/proofs/NineBudget.md) 已指出，消去靠墙区横功后还需控制完整排。
 
+**与副分支整链回落的对接**见 [ChannelReturn](ChannelReturn.md)。同一窗口中，能产生高度回落的路径与中央短通道的闭合点占用不同的竖力。把两个斜率放在一起检查后，靠孔部分在每个高度最多读四个中央位置。较远的路径则受同一份整翼横移积分约束。第 5 节将这两个限制代回副分支的双折检验。
+
 **第一深窗的接续工作**请先读[九个窗口的反向检验](WallSpread-handoff.md)。它检验即使消去靠墙区域的横功，剩余区域是否仍能承担全部连续下降。若这一步确实影响总量，再复核 [WallSpread](WallSpread.md) 的条件和证明。
 
 ## 最值得先读的三件事
