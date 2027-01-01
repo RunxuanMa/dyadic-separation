@@ -33,3 +33,5 @@
 12. [LogTangent](proofs/LogTangent.md) 的相对求导引理同时对所有纤维点成立。由此给出受力格位只有固定种平移（或接触功误差满足明确相对条件）时的真实压力界。[AvoidLevels](proofs/AvoidLevels.md) 在 $1.29584$ 至 $1.29597$ 内先避开有限例外能量，再对所有充分大整数选择 $9r$ 窗。此类正则段合计下降 $O(n^{-\xi/2})$，不乘换支次数。运行 python3 -B certificates/log_tangent.py 独立检查 $54$ 排的阈值见证和三种平移的真实单位接触样例。尚未控制任意多种位移，或证明该类必占固定得分。下一步从完整链的实际竖流读高度分布，检查总量反例能否沿每层支付。
 
 13. [ThroughLevels](proofs/ThroughLevels.md) 同时按高度检验两个完整排带，**同窗**共用从下到上的完整路径。NineBudget 的等长双折若让整链承担一单位升高，要求中间两截口间 $D_{\rm mid}\ge .145-o(1)$。若每链两个最大步承担至少 $1.28$，下界为 $.0101-o(1)$。[CutBalance](proofs/CutBalance.md) 将按功覆盖的 $K$ 种高度归结为可数闭例外能量，选网可避开。允许种数增长后，形式分层流有稠密反例，包括各链真实长度与高度的换算。仍未实现链与链间的斜接触。运行 python3 -B certificates/through_levels.py。下一步要限制 $D_{\rm mid}$ 的来源、检验小振幅多次往返及完善其余力部分。
+
+14. [ReturnRays](proofs/ReturnRays.md) 在 $R<d<.02$ 的对称口上证明回落至多为中央有限多个最大原子的质量之和。逐高度只有切点半射线与两口间整条直线两种。后一种由 [ReturnRanks](proofs/ReturnRanks.md) 定量限制在有界个斜格号上，且要求沿该线有严格的横移跳差和反向的切向投影跳差。换号时保留真实左上接触项，不能由未受力的格步直接认定斜功。运行 python3 -B certificates/return_rays.py。下一步用目标网的三向投影比较，检验这种双重跳差是否违背得分最优性。
