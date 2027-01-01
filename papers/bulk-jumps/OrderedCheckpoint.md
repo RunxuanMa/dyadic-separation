@@ -47,3 +47,5 @@
 19. [InnerSections](proofs/InnerSections.md) 保留固定锚，在物理距离 $m^{4/5+\epsilon}$ 的侧面截断法向流，按实际穿口分力给缺头的路补值。借用 NarrowStress (1)，所有普通层都可按首次越列处理，原 $N\ge\eta_0$ 不是必需。NoReturn 的上墙反力门槛降为任意固定 $\nu>3/5$ 时 $B_y^{\rm orig}\ge c m^\nu$。对九窗连续段仍差指数 $22/45$，尚无整链饱和或高反力积分上界。运行 python3 -B certificates/inner_sections.py。下一步区分轻链位置、局部格缺陷的角度成本和可从受力反向逼迫的弯曲量。
 
 20. [RowSlices](proofs/RowSlices.md) 对完整两带每条实际长排分别用前、后容量。$S=2(T-d)\ge.574,\ d>R$ 时，若一条排仅略去 $.001m$ 个格位就能落在宽 $.02$ 的区间内，则其余点向内高度都小于 $.032$。这类横步两带合计功至多 $.064$，无需切点假设。整排振幅趋零时至多 $.018$，排除了 CutBalance §5 分层多折表。核验 python3 -B certificates/row_slices.py。跨度由许多小步爬升的排、异常列上的集中传力仍可能绕开，需要研究每个高度的可达区和相邻实排的费用。不能将此理解为所有小步都已排除。
+
+21. [Accordion](proofs/Accordion.md) 让等幅小折与三脚斜接触真正相接。任意每层切换位置，$w^2\beta\le .01$ 的有限矩形全点一阶刚死、有正自应力；全宽延续的内部排可合付一单位真实横功，但需上下输入。[AccordionSwap](proofs/AccordionSwap.md) 固定四条长排的外边界，在原间距作有限重排，真实得分严格提高。可只在近似同相的一小块使用，需夹层两侧余量。精确全宽时用真梯度把三排的换向位置定位到同一有界列带，故必能替换。运行 OPENBLAS_NUM_THREADS=1 python3 -B certificates/accordion.py。反向检验仍无 $C_{\rm rest}$ 总界，下一步研究不齐振幅的长坡、没有侧余量的锁住块与完整排逐列力的传递。
