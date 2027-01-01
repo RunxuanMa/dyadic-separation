@@ -35,3 +35,5 @@
 13. [ThroughLevels](proofs/ThroughLevels.md) 同时按高度检验两个完整排带，**同窗**共用从下到上的完整路径。NineBudget 的等长双折若让整链承担一单位升高，要求中间两截口间 $D_{\rm mid}\ge .145-o(1)$。若每链两个最大步承担至少 $1.28$，下界为 $.0101-o(1)$。[CutBalance](proofs/CutBalance.md) 将按功覆盖的 $K$ 种高度归结为可数闭例外能量，选网可避开。允许种数增长后，形式分层流有稠密反例，包括各链真实长度与高度的换算。仍未实现链与链间的斜接触。运行 python3 -B certificates/through_levels.py。下一步要限制 $D_{\rm mid}$ 的来源、检验小振幅多次往返及完善其余力部分。
 
 14. [ReturnRays](proofs/ReturnRays.md) 在 $R<d<.02$ 的对称口上证明回落至多为中央有限多个最大原子的质量之和。逐高度只有切点半射线与两口间整条直线两种。后一种由 [ReturnRanks](proofs/ReturnRanks.md) 定量限制在有界个斜格号上，且要求沿该线有严格的横移跳差和反向的切向投影跳差。换号时保留真实左上接触项，不能由未受力的格步直接认定斜功。运行 python3 -B certificates/return_rays.py。下一步用目标网的三向投影比较，检验这种双重跳差是否违背得分最优性。
+
+15. [RankPaths](proofs/RankPaths.md) 在原格测两种横穿投影的余量正部，改动再由 SameTransfer 转为同点数的真实目标网。全局得分比较迫使任意合适内块有低费用横穿。若有避孔直路回落，固定这样的路后上下平移又必有正的平均费用；差额按倒斜步段的转折点精确收费。因而排除了没有足够转折投影变化的直路。未界定所有路径的转折总量。[RankPulse](proofs/RankPulse.md) 给固定侧边的局部反例，不能只凭两迹的严格间隔切掉横移跳差。运行 python3 -B certificates/rank_paths.py。下一步对接外部蜂窝快照 869a23e 的 ChannelReturn、ChannelScale 和 ChannelClose，分离切位原子与其余直路。
