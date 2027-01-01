@@ -30,6 +30,9 @@
 
 [受力名次末段](proofs/RankTails.md) 保留六臂原来的全部水平力，允许同时移动各上口从右起任意份数。给出所有相容下口分配的有号比较。见[有理检验](certificates/rank_tails.py)。
 
+[有序标记](proofs/OrderedMarks.md) 统一各点所用的受力名次。[名次截断的功](proofs/TailMotion.md) 在内截断收回横步费用，[两向合计](proofs/TailFlux.md) 消去所有交叉点的正来源。还剩斜号逆向时的全取费用和工作区边界。见[有限检验](certificates/tail_motion.py)。
+
+
 
 
 

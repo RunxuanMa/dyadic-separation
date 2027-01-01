@@ -2,6 +2,9 @@
 
 ## 2027-01-01 UTC 继续
 
+[OrderedMarks](proofs/OrderedMarks.md)、[TailMotion](proofs/TailMotion.md)、[TailFlux](proofs/TailFlux.md) 已接起有序传递，核验 python3 -B certificates/tail_motion.py，11473 处内切、18576 种极大值选择和 3000 张名次表。下一步研究 TailFlux (2) 的全取费和实际边界通量。可先试 $U$ 横跨各排单调增加、$v-U$ 沿左上格线不变而沿横排高低交替的模式，若能实现正来源，再分析真实水平平衡是否允许在一段正长度上维持这种模式。内部截断的证明只适用于符号穿零，勿直接用于全取。
+
+
 [RankTails](proofs/RankTails.md) 在六臂全非零时处理任意同侧末段，核验 OPENBLAS_NUM_THREADS=1 python3 -B certificates/rank_tails.py，1447 张有理对偶证书，含 898 次换轴。向前看用逐排截力与功的平衡处理这种有号累计量在非原子部分的导数。要检查末段全取时与在内部极大时的区别。
 
 ## 2026-12-31 UTC 再次恢复
