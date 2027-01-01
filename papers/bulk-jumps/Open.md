@@ -2,6 +2,9 @@
 
 ## 全局真跳
 
+[HalfReaction](proofs/HalfReaction.md) 消去了内层较外段多出的反力指数，仍差 $7/18$。需要不通过 $m B_r A_r Z_r$、$\sqrt m B_r^{3/2}Z_r$ 的外部转步和穿盘估计，或直接限制正则段承受的连续损失。前者若只用共同静力公式，将仍受 LayerStress 的限制。
+
+
 更新至 [SmoothedSections](proofs/SmoothedSections.md)。消去两口正量回落的反力幂次与九窗连续段的预算临界仍相差 $101/225$。外层盘中路径及干净角度的费用能否在法向上按真实传力而非坏盘最大半径计？即使两口回落已消失，尚须限制多高度并存的整链和非整链的分工。[AccordionSwap](proofs/AccordionSwap.md) 排除的同相小折叠是否有允许相位改变、不需两侧余量的推广？
 
 

@@ -2,6 +2,9 @@
 
 ## 2027-01-01 UTC 斜切点路线推进中
 
+先读 [OrderedCheckpoint 第 25 项](OrderedCheckpoint.md)。最新反力条件以 [HalfReaction](proofs/HalfReaction.md) 为准，内层新方法是 [MeanFlow](proofs/MeanFlow.md)。阈值为任意固定 $\nu>1/2$，尚不能取等号。
+
+
 优先读 [OrderedCheckpoint 第 21–24 项](OrderedCheckpoint.md)。当前反力指数为任意固定 $\nu>14/25$，以 [SmoothedSections](proofs/SmoothedSections.md) 为准。第 21 项给出与此不同的同一间距增分排除。核验入口见 [certificates/README](certificates/README.md)。未得九窗连续损失的严格缺口。
 
 

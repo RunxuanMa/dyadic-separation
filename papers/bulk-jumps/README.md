@@ -4,7 +4,7 @@
 
 [给主线的交叉核对说明](ForMain.md)列出了整网可直接使用的部分，以及固定正孔和负错配的适用边界。
 
-当前第一深窗的斜切点结论见 [SmoothedSections](proofs/SmoothedSections.md)。从上墙力归一的真实竖力路径看，足够高反力处两长排口之间的正回落消失。对完整长排，[Accordion](proofs/Accordion.md) 给出有力的局部小折叠，[AccordionSwap](proofs/AccordionSwap.md) 在同一间距严格提高相邻四排同相时的全局得分。两项都还没有给出连续损失总额的严格缺口。
+当前第一深窗的斜切点结论见 [HalfReaction](proofs/HalfReaction.md)，反力条件已降至任意固定幂次 $\nu>1/2$。从上墙力归一的真实竖力路径看，足够高反力处两长排口之间的正回落消失。对完整长排，[Accordion](proofs/Accordion.md) 给出有力的局部小折叠，[AccordionSwap](proofs/AccordionSwap.md) 在同一间距严格提高相邻四排同相时的全局得分。两项都还没有给出连续损失总额的严格缺口。
 
 [InnerSections](proofs/InnerSections.md) 把斜切点的反力门槛降至 $m^{3/5+\epsilon}$。[RowSlices](proofs/RowSlices.md) 在第一深窗选两截口，对每条实际长排切分前后容量，排除把整份功交给许多小振幅排的模型。残余压力与真实连续损失的缺口见 [Open](Open.md)。
 

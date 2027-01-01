@@ -4,6 +4,9 @@
 
 ## 第一深窗的完整排与斜切点
 
+[HalfReaction](proofs/HalfReaction.md) 将下述两口无正量回落的反力条件推进至任意固定 $\nu>1/2$。[RankColumns](proofs/RankColumns.md)、[MeanHeights](proofs/MeanHeights.md) 与 [MeanFlow](proofs/MeanFlow.md) 给出的夹层估计允许接触链换排，并按同一层的真实水平力平均。没有把不同窗口的力放在一起平均。干净厚层的横向侧费由 [TwoAnchorTrace](proofs/TwoAnchorTrace.md) 支付。
+
+
 取起始相对亏损趋零的第一深窗序列，$mg\to G\in(0,\infty)$、固定正小孔。两口 $d_\pm>R$。任意固定 $\nu>14/25$、$c>0$，在原上墙力 $B_y^{\rm orig}\ge c m^\nu$ 的实际得分平衡或无体力归一自应力上，$D_{\rm mid}=o(1)$。证明依次改用 [TurningPorts](proofs/TurningPorts.md) 的同排水平功、[GradedSections](proofs/GradedSections.md) 的中段分档、[SlopeProjection](proofs/SlopeProjection.md) 的辅助链逐次正交、[ProjectedSections](proofs/ProjectedSections.md) 的分层、[RankShiftProjection](proofs/RankShiftProjection.md) 的换排费用及 [SmoothProjection](proofs/SmoothProjection.md) 的卷积内积，最终合计见 [SmoothedSections](proofs/SmoothedSections.md)。
 
 [Accordion](proofs/Accordion.md) 给出真实三脚接触的有限矩形自应力（相应边界有支承），允许短步累积出整排投影亏损。满足 [AccordionSwap](proofs/AccordionSwap.md) 的四相邻同相长排在同一间距有严格增分的有限替换，因而全局最优者不能含这种块。局部版本须另有侧边余量。

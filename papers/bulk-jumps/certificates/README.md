@@ -1,5 +1,8 @@
 # 有限核验
 
+第 25 项在 papers/bulk-jumps 运行 python3 -B certificates/mean_flow.py。用有理分段三次函数检验带跃变数据的分部积分、平均后投影和换排项，包括未经纠正的功确为负的情形。另查两层三角格单点下沉的反例与 HalfReaction 的幂次。
+
+
 第 21–24 项从 papers/bulk-jumps 运行 OPENBLAS_NUM_THREADS=1 python3 -B certificates/accordion.py 以及 python3 -B certificates/ 下的 graded_sections.py、slope_projection.py、smooth_projection.py。依次检查三脚小折和同间距替换、侧口水平力配对、真实横坐标上的逐次投影、端部反射与换排的恒等式及各门槛的有理幂次。有限测试不承担全局定位或渐近几何证明。
 
 
