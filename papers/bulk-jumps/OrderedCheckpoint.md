@@ -81,3 +81,5 @@
 36. [ProbeFlow](proofs/ProbeFlow.md) 对任一有限竖移步长，用同一点数、同间距的全局最优性检验所有闭点群，得到竖向体力及其一小邻域的非负路径流。[ProbeWork (2)](proofs/ProbeWork.md) 在实际正则支上逐路扣掉两墙间的速度，得到水平速度越界和未接触阻挡间隙打开两笔费用。单窗误差 $O(h/\tau_*^2)$，在九窗真实损失积分上可直接求和。任意下折次数均可。运行 python3 -B certificates/probe_flow.py。两笔费用尚未同时压小。步长取零时没有开隙费，但允许很大的余切变差。
 
 37. [AnnularPairs](proofs/AnnularPairs.md) 的着色胞元估计和保持重心的短弦接力处理无格匹配的孔边。[WallCalibration](proofs/WallCalibration.md) 的离散压力用两倍贴竖墙斜步、半倍首末排横步，保留角点并以墙速固定刚体项。[OpeningRates (5)–(6)](proofs/OpeningRates.md) 因而给只需正开隙的连续损失上界，不含折点数。系数和短弦上界先定，孔边带随后可任意缩小，再选首段和点数下界。[FillStress](proofs/FillStress.md) 给所有补入行及每点扰动的正权平衡，含同箱及变箱的有号有限比较。运行 python3 -B certificates/opening_rates.py。反向检验仍需控制未接触行的累计开隙。激活时真实平衡可以极大，不可用补入行的有界平衡来替代。
+
+38. [AdaptiveBand](proofs/AdaptiveBand.md) 用局部密度和变带宽射线给孔边短弦收费。[CellWork](proofs/CellWork.md) 在实际截墙胞元上积分，局部删点图补足投影，交错墙深点转给两条斜边和相邻浅点，切向项按系数差收费。[SparseOpenings (1)、(2)、(6)](proofs/SparseOpenings.md) 同时控制正开隙和当前加权间隙总量，允许 $d=o(m^2)$。[LogOpenings (3)](proofs/LogOpenings.md) 使第一深窗和第七宽度分别在 $1\ll Y\asymp n^{b_*/2}$ 的得分段上要求快速开隙贡献，九窗均连续时对数积分至少 $\Omega(\log n)$。运行 python3 -B certificates/cell_work.py 检验散度公式、交错墙符号与预算分配。标量单次张开仍可通过检验，需研究真实接触运动。

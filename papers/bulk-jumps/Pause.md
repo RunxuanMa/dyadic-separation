@@ -1,5 +1,9 @@
 # 副分支研究交接
 
+## 2027-01-01 UTC 增长得分层
+
+研究进行中。[OrderedCheckpoint 第 38 项](OrderedCheckpoint.md) 给出按当前间隙收费的正开隙估计。两类九窗可各自检验至幂次增长的亏损，完整连续通过须支付发散的对数费用。需要新的真实几何限制，特别是单调扩大一组间隙的可能性。没有证明真跳。
+
 ## 2027-01-01 UTC 单侧开隙
 
 研究继续，见 [OrderedCheckpoint 第 37 项](OrderedCheckpoint.md)。[OpeningRates (6)](proofs/OpeningRates.md) 不含静力反力、下折次数或水平越界速度，孔边带还要计固定半径内的短弦。[FillStress](proofs/FillStress.md) 给一份严格正且有界的辅助平衡。要继续攻克未接触长度反复打开及变换最优支的问题，避免把间隙瞬时振幅充当路径总变差。目前没有 $J(n)$ 全整数发散证明。
