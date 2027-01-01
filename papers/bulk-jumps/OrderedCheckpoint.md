@@ -1,0 +1,15 @@
+# 交叉点与断排翼续研记录
+
+本记录只跟踪本次交叉点、断排翼方向。在副分支另有工作的情况下，独立记录以便两边分别续接。当前未得到任何新真跳下界，也没有证明任何深窗无跳。
+
+## 2027-01-01 UTC
+
+由 88636d1 的 [TailFlux](proofs/TailFlux.md) 继续。旧的有号末段最大值有真实二维局部反例，见 deb4a2b 的 [OrderedRelay](proofs/OrderedRelay.md)。同一例子又被 [NormalSeams](proofs/NormalSeams.md) 在真实斜向最优内段上排除。不要再试图只对有号极值用单向 Gronwall。
+
+1. 73045e3 的 [HornShift](proofs/HornShift.md) 用谱不等式实现有限六臂的任意选份同侧重接。一次改动可能要付两份入口。重接网大小没有统一界。
+2. 3c08817 的 [LongArms](proofs/LongArms.md) 和 [SameSideFlux](proofs/SameSideFlux.md) 解决重接网直径问题。在整个无界网使用按六个方向截断的格排平均，在径向单调公式选出的圆上接回实际位移。结果是两条相邻正方向按同一旋向读的正部通量在任意内交叉点不增。可用 SideChords 做逐向积分，无小错配限制。
+3. [WallFlux](proofs/WallFlux.md) 和 [WingAtoms](proofs/WingAtoms.md) 把这一步接到断排翼。短排镜点未必分离，不要假定整张镜网可行。只在长排上通过墙，另用两个斜方向转接。下半翼横功由下接口竖力与断排侧横移的共同原子支付，上半同理。中央水平线还要留一条斜切线入口。这里只把**力**跨斜切点传递，没有假定标记跨点连续。
+
+核验用 python3 -B certificates/horn_shift.py、OPENBLAS_NUM_THREADS=1 python3 -B certificates/same_side_flux.py 及 python3 -B certificates/wall_flux.py。前一项按 Horn 原递归，第二项为独立一阶格网有理对偶，最后一项检验墙边整数投影。都不代替极限证明。
+
+下一步先用得分最优性检查断排侧横移迹能否有跳点，尤其 $x=0$ 的墙端。可在 WingDiamond 的可行目标网上逐列缩小横移，保留左右两方向投影不等式。若遇到近墙端口反序，须保留反序本身的代价，不能直接把完整带横移零值延至断排。同步检查剩余中央水平线的斜切输入。完整排的功和真跳的分离尚未完成。
