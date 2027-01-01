@@ -67,3 +67,5 @@
 29. [ZigzagRise](proofs/ZigzagRise.md) 给真正的二维单位接触、两侧墙、两端竖荷载和逐点非负平衡，斜功有正下界，$EgB/A$ 可逼近二。[ZigzagSwap](proofs/ZigzagSwap.md) 分批扩张再合并，保留两端长排在原间距、原点数严格提高得分，允许内部仅有平均近似。运行 python3 -B certificates/zigzag.py 检查实际坐标、逐点平衡和新旧分离。故截口内静力允许二，最优性却排除这一族。尚无任意端排结论或九窗总降幅界。
 
 30. [FrontTiles](proofs/FrontTiles.md)、[FrontReplay](proofs/FrontReplay.md) 在同一窗口的比较网上保留快慢界线的共同扣宽量。[NoSlowPlateau](proofs/NoSlowPlateau.md) 排除任一连续开区中横向恒值、向内升高的高度场，不再规定端排。按丢失的能量逐段补排，[HeightTangents](proofs/HeightTangents.md) 证明任意连续放大极限的单侧最小值等式，并在第一深窗与第七宽度各自起始序列的完整带上得到 $\partial_t^a v=|\partial_x^a v|$ 几乎处处。运行 python3 -B certificates/front_replay.py。反向检验仍允许沿一个晶向不升高的坡，面积零测的脊线也可能传力，不能把 SlowTrace 的单路增量或九窗真实连续损失置零。
+
+31. [PhaseVariation](proofs/PhaseVariation.md) 在实际网上控制横移相邻排的变差面密度。[LocalSlant (3)](proofs/LocalSlant.md) 用任意小空间区间的平均横移测试真实平衡，扣去折步平方后可用整区间的本质下确界。净斜功非零时须有正长区间，几乎每列都要有严格正下界的横向绝对连续斜率，单条细脊本身不够。[LinearSlits](proofs/LinearSlits.md) 给每道缝未用高度收一次费用，第一深窗 $R<d\le .0016$ 截口以外两半平均连续增量和接缝余量合计小于 $.02212$，给出按区间长度加权的真实力路限制。运行 python3 -B certificates/linear_slits.py。反向检验仍有紧夹在折步之间的短区间、整排贯穿力与归一化反力积分，尚不能推出九窗必跳。
